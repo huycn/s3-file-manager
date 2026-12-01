@@ -25,6 +25,7 @@ class RemoteFiles;
 class ProviderRegistry;
 class TransferDock;
 class TransferJob;
+struct SyncPlan;
 class TransferQueue;
 
 class MainWindow : public QMainWindow
@@ -58,6 +59,11 @@ public:
     // Compares the two panels with `options` (no dialog); emits compareFinished() when the
     // marks are shown or the comparison was given up. Exposed for tests.
     void comparePanelsWith(const CompareOptions& options);
+
+    // Why the panels cannot be synchronized (empty: they can).
+    QString syncRefusal() const;
+    // Queues the jobs that carry out a synchronization plan. Exposed for tests.
+    QList<TransferJob*> queueSync(const SyncPlan& plan);
 
     static Location resolveTarget(const QString& text, const Location& base, bool* isDirectory);
 
@@ -109,6 +115,7 @@ private:
     void quickFilter();
     void findFiles();
     void comparePanels();
+    void synchronizeFolders();
     void goToContainingFolder();
     // After a delete/move job: drops the results it removed from search result panels.
     void pruneSearchResults(const TransferJob* job);

@@ -1958,6 +1958,10 @@
         <translation>مقارنة اللوحتين(&amp;C)…</translation>
     </message>
     <message>
+        <source>S&amp;ynchronize Folders…</source>
+        <translation>مزامنة المجلدات(&amp;Y)…</translation>
+    </message>
+    <message>
         <source>Go to &amp;Containing Folder</source>
         <translation>الانتقال إلى المجلد الحاوي(&amp;C)</translation>
     </message>
@@ -2144,6 +2148,22 @@
     <message>
         <source>Only the items loaded so far were compared (scroll down to load more).</source>
         <translation>قورنت العناصر المحمّلة حتى الآن فقط (مرّر لأسفل لتحميل المزيد).</translation>
+    </message>
+    <message>
+        <source>Both panels need to show a folder (on S3: a bucket or a folder in it).</source>
+        <translation>يجب أن تعرض كلتا اللوحتين مجلدًا (في S3: حاوية أو مجلدًا داخلها).</translation>
+    </message>
+    <message>
+        <source>Leave the versions view to synchronize the panels.</source>
+        <translation>اخرج من عرض الإصدارات لمزامنة اللوحتين.</translation>
+    </message>
+    <message>
+        <source>One folder is inside the other.</source>
+        <translation>أحد المجلدين موجود داخل الآخر.</translation>
+    </message>
+    <message>
+        <source>Synchronize Folders</source>
+        <translation>مزامنة المجلدات</translation>
     </message>
     <message numerus="yes">
         <source>Copied %n location(s) to the clipboard</source>
@@ -4704,6 +4724,417 @@ Started by: %2</source>
     </message>
 </context>
 <context>
+    <name>s3fm::Sync</name>
+    <message>
+        <source>only left</source>
+        <translation>في اليسرى فقط</translation>
+    </message>
+    <message>
+        <source>only right</source>
+        <translation>في اليمنى فقط</translation>
+    </message>
+    <message>
+        <source>left newer</source>
+        <translation>اليسرى أحدث</translation>
+    </message>
+    <message>
+        <source>right newer</source>
+        <translation>اليمنى أحدث</translation>
+    </message>
+    <message>
+        <source>different</source>
+        <translation>مختلف</translation>
+    </message>
+    <message>
+        <source>identical</source>
+        <translation>متطابق</translation>
+    </message>
+    <message>
+        <source>same size and time</source>
+        <translation>الحجم والوقت نفسهما</translation>
+    </message>
+    <message>
+        <source>folder vs. file</source>
+        <translation>مجلد/ملف</translation>
+    </message>
+    <message>
+        <source>file vs. folder</source>
+        <translation>ملف/مجلد</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) (%1) to the right</source>
+        <translation>
+            <numerusform>لا ملفات (%1) إلى اليمنى</numerusform>
+            <numerusform>ملف واحد (%1) إلى اليمنى</numerusform>
+            <numerusform>ملفان (%1) إلى اليمنى</numerusform>
+            <numerusform>%n ملفات (%1) إلى اليمنى</numerusform>
+            <numerusform>%n ملفًا (%1) إلى اليمنى</numerusform>
+            <numerusform>%n ملف (%1) إلى اليمنى</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) (%1) to the left</source>
+        <translation>
+            <numerusform>لا ملفات (%1) إلى اليسرى</numerusform>
+            <numerusform>ملف واحد (%1) إلى اليسرى</numerusform>
+            <numerusform>ملفان (%1) إلى اليسرى</numerusform>
+            <numerusform>%n ملفات (%1) إلى اليسرى</numerusform>
+            <numerusform>%n ملفًا (%1) إلى اليسرى</numerusform>
+            <numerusform>%n ملف (%1) إلى اليسرى</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new folder(s) on the right</source>
+        <translation>
+            <numerusform>مجلدات جديدة في اليمنى: %n</numerusform>
+            <numerusform>مجلدات جديدة في اليمنى: %n</numerusform>
+            <numerusform>مجلدات جديدة في اليمنى: %n</numerusform>
+            <numerusform>مجلدات جديدة في اليمنى: %n</numerusform>
+            <numerusform>مجلدات جديدة في اليمنى: %n</numerusform>
+            <numerusform>مجلدات جديدة في اليمنى: %n</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new folder(s) on the left</source>
+        <translation>
+            <numerusform>مجلدات جديدة في اليسرى: %n</numerusform>
+            <numerusform>مجلدات جديدة في اليسرى: %n</numerusform>
+            <numerusform>مجلدات جديدة في اليسرى: %n</numerusform>
+            <numerusform>مجلدات جديدة في اليسرى: %n</numerusform>
+            <numerusform>مجلدات جديدة في اليسرى: %n</numerusform>
+            <numerusform>مجلدات جديدة في اليسرى: %n</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n to delete on the right</source>
+        <translation>
+            <numerusform>للحذف في اليمنى: %n</numerusform>
+            <numerusform>للحذف في اليمنى: %n</numerusform>
+            <numerusform>للحذف في اليمنى: %n</numerusform>
+            <numerusform>للحذف في اليمنى: %n</numerusform>
+            <numerusform>للحذف في اليمنى: %n</numerusform>
+            <numerusform>للحذف في اليمنى: %n</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n to delete on the left</source>
+        <translation>
+            <numerusform>للحذف في اليسرى: %n</numerusform>
+            <numerusform>للحذف في اليسرى: %n</numerusform>
+            <numerusform>للحذف في اليسرى: %n</numerusform>
+            <numerusform>للحذف في اليسرى: %n</numerusform>
+            <numerusform>للحذف في اليسرى: %n</numerusform>
+            <numerusform>للحذف في اليسرى: %n</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conflict(s) skipped</source>
+        <translation>
+            <numerusform>تعارضات متخطاة: %n</numerusform>
+            <numerusform>تعارضات متخطاة: %n</numerusform>
+            <numerusform>تعارضات متخطاة: %n</numerusform>
+            <numerusform>تعارضات متخطاة: %n</numerusform>
+            <numerusform>تعارضات متخطاة: %n</numerusform>
+            <numerusform>تعارضات متخطاة: %n</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Nothing to do: %n identical file(s)</source>
+        <translation>
+            <numerusform>لا شيء للقيام به: لا ملفات متطابقة</numerusform>
+            <numerusform>لا شيء للقيام به: ملف واحد متطابق</numerusform>
+            <numerusform>لا شيء للقيام به: ملفان متطابقان</numerusform>
+            <numerusform>لا شيء للقيام به: %n ملفات متطابقة</numerusform>
+            <numerusform>لا شيء للقيام به: %n ملفًا متطابقًا</numerusform>
+            <numerusform>لا شيء للقيام به: %n ملف متطابق</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Nothing to do</source>
+        <translation>لا شيء للقيام به</translation>
+    </message>
+    <message>
+        <source>, </source>
+        <comment>list separator in the sync summary</comment>
+        <translation>، </translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::SyncDialog</name>
+    <message>
+        <source>Synchronize Folders</source>
+        <translation>مزامنة المجلدات</translation>
+    </message>
+    <message>
+        <source>Left:</source>
+        <translation>اليسرى:</translation>
+    </message>
+    <message>
+        <source>Right:</source>
+        <translation>اليمنى:</translation>
+    </message>
+    <message>
+        <source>Left → right (update the right folder)</source>
+        <translation>من اليسرى إلى اليمنى (تحديث المجلد الأيمن)</translation>
+    </message>
+    <message>
+        <source>Right → left (update the left folder)</source>
+        <translation>من اليمنى إلى اليسرى (تحديث المجلد الأيسر)</translation>
+    </message>
+    <message>
+        <source>Both ways (newer files win)</source>
+        <translation>في الاتجاهين (تفوز الملفات الأحدث)</translation>
+    </message>
+    <message>
+        <source>&amp;Direction:</source>
+        <translation>الاتجاه(&amp;D):</translation>
+    </message>
+    <message>
+        <source>&amp;Mirror: delete what is not in the source</source>
+        <translation>نسخة مطابقة: حذف ما ليس في المصدر(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Also replaces a folder by a file of the same name, or the other way round. Two-way synchronization never deletes.</source>
+        <translation>يستبدل أيضًا مجلدًا بملف يحمل الاسم نفسه أو العكس. المزامنة في الاتجاهين لا تحذف أي شيء أبدًا.</translation>
+    </message>
+    <message>
+        <source>Compare modification &amp;times</source>
+        <translation>مقارنة أوقات التعديل(&amp;T)</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <comment>seconds</comment>
+        <translation> ث</translation>
+    </message>
+    <message>
+        <source>T&amp;olerance:</source>
+        <translation>هامش التسامح(&amp;O):</translation>
+    </message>
+    <message>
+        <source>Compare the co&amp;ntent of files with the same size</source>
+        <translation>مقارنة محتوى الملفات المتساوية في الحجم(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Local files are read; S3 objects are compared by ETag and stored checksums. S3 times are upload times, so without this check files uploaded after their local copy was changed look newer.</source>
+        <translation>تُقرأ الملفات المحلية؛ وتُقارن كائنات S3 بواسطة ETag ومجاميع التحقق المخزنة. أوقات S3 هي أوقات الرفع، لذا من دون هذا التحقق تبدو الملفات المرفوعة بعد تعديل نسختها المحلية أحدث.</translation>
+    </message>
+    <message>
+        <source>everything</source>
+        <translation>كل شيء</translation>
+    </message>
+    <message>
+        <source>e.g. *.tmp; .git</source>
+        <translation>مثل ‎*.tmp; .git</translation>
+    </message>
+    <message>
+        <source>Wildcards separated by &apos;;&apos;. A pattern with &apos;/&apos; matches the relative path, otherwise the name. Excluded items are neither copied nor deleted.</source>
+        <translation>أحرف بدل مفصولة بـ &apos;;&apos;. النمط الذي يحتوي &apos;/&apos; يطابق المسار النسبي، وإلا فيطابق الاسم. العناصر المستبعدة لا تُنسخ ولا تُحذف.</translation>
+    </message>
+    <message>
+        <source>&amp;Include:</source>
+        <translation>تضمين(&amp;I):</translation>
+    </message>
+    <message>
+        <source>E&amp;xclude:</source>
+        <translation>استبعاد(&amp;X):</translation>
+    </message>
+    <message>
+        <source>&amp;Compare</source>
+        <translation>مقارنة(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Show &amp;unchanged items</source>
+        <translation>إظهار العناصر غير المتغيرة(&amp;U)</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;Nothing changes until you click Synchronize: the list above is a dry run. Uncheck rows to skip them, or right-click to choose another action. The work runs in the Transfers panel.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;لا يتغير شيء حتى تنقر على مزامنة: القائمة أعلاه تشغيل تجريبي. ألغِ تحديد الصفوف لتخطيها، أو انقر بزر الماوس الأيمن لاختيار إجراء آخر. يجري العمل في لوحة عمليات النقل.&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>&amp;Synchronize</source>
+        <translation>مزامنة(&amp;S)</translation>
+    </message>
+    <message>
+        <source>No provider for this location</source>
+        <translation>لا يوجد موفّر لهذا الموقع</translation>
+    </message>
+    <message>
+        <source>Sto&amp;p</source>
+        <translation>إيقاف(&amp;P)</translation>
+    </message>
+    <message>
+        <source>Scanning…</source>
+        <translation>جارٍ الفحص…</translation>
+    </message>
+    <message numerus="yes">
+        <source>Scanning… %n item(s)</source>
+        <translation>
+            <numerusform>جارٍ الفحص… لا عناصر</numerusform>
+            <numerusform>جارٍ الفحص… عنصر واحد</numerusform>
+            <numerusform>جارٍ الفحص… عنصران</numerusform>
+            <numerusform>جارٍ الفحص… %n عناصر</numerusform>
+            <numerusform>جارٍ الفحص… %n عنصرًا</numerusform>
+            <numerusform>جارٍ الفحص… %n عنصر</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Comparing contents… %1 of %2</source>
+        <translation>جارٍ مقارنة المحتوى… %1 من %2</translation>
+    </message>
+    <message>
+        <source>Comparison cancelled</source>
+        <translation>أُلغيت المقارنة</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n item(s) compared</source>
+        <translation>
+            <numerusform>لم تُقارن أي عناصر</numerusform>
+            <numerusform>قُورن عنصر واحد</numerusform>
+            <numerusform>قُورن عنصران</numerusform>
+            <numerusform>قُورنت %n عناصر</numerusform>
+            <numerusform>قُورن %n عنصرًا</numerusform>
+            <numerusform>قُورن %n عنصر</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n not verified by content</source>
+        <translation>
+            <numerusform>لم يُتحقق من محتواها: %n</numerusform>
+            <numerusform>لم يُتحقق من محتواها: %n</numerusform>
+            <numerusform>لم يُتحقق من محتواها: %n</numerusform>
+            <numerusform>لم يُتحقق من محتواها: %n</numerusform>
+            <numerusform>لم يُتحقق من محتواها: %n</numerusform>
+            <numerusform>لم يُتحقق من محتواها: %n</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n content check(s) failed</source>
+        <translation>
+            <numerusform>عمليات تحقق من المحتوى فشلت: %n</numerusform>
+            <numerusform>عمليات تحقق من المحتوى فشلت: %n</numerusform>
+            <numerusform>عمليات تحقق من المحتوى فشلت: %n</numerusform>
+            <numerusform>عمليات تحقق من المحتوى فشلت: %n</numerusform>
+            <numerusform>عمليات تحقق من المحتوى فشلت: %n</numerusform>
+            <numerusform>عمليات تحقق من المحتوى فشلت: %n</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>, </source>
+        <comment>list separator in the sync status</comment>
+        <translation>، </translation>
+    </message>
+    <message>
+        <source>Click Compare to see what would change.</source>
+        <translation>انقر على مقارنة لترى ما الذي سيتغير.</translation>
+    </message>
+    <message>
+        <source>The comparison options changed: compare again.</source>
+        <translation>تغيّرت خيارات المقارنة: قارن مرة أخرى.</translation>
+    </message>
+    <message>
+        <source>Copy to the &amp;Right</source>
+        <translation>نسخ إلى اليمنى(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Copy to the &amp;Left</source>
+        <translation>نسخ إلى اليسرى(&amp;L)</translation>
+    </message>
+    <message>
+        <source>Delete on the Ri&amp;ght</source>
+        <translation>حذف في اليمنى(&amp;G)</translation>
+    </message>
+    <message>
+        <source>Delete on the L&amp;eft</source>
+        <translation>حذف في اليسرى(&amp;E)</translation>
+    </message>
+    <message>
+        <source>S&amp;kip</source>
+        <translation>تخطٍّ(&amp;K)</translation>
+    </message>
+    <message>
+        <source>Back to the Proposed &amp;Action</source>
+        <translation>العودة إلى الإجراء المقترح(&amp;A)</translation>
+    </message>
+    <message numerus="yes">
+        <source>The synchronization deletes %n item(s) (folders with everything in them). Deleted files cannot be restored unless the bucket keeps versions. Continue?</source>
+        <translation>
+            <numerusform>لن تحذف المزامنة أي عنصر. هل تريد المتابعة؟</numerusform>
+            <numerusform>ستحذف المزامنة عنصرًا واحدًا (المجلدات مع كل ما فيها). لا يمكن استعادة الملفات المحذوفة إلا إذا كانت الحاوية تحتفظ بالإصدارات. هل تريد المتابعة؟</numerusform>
+            <numerusform>ستحذف المزامنة عنصرين (المجلدات مع كل ما فيها). لا يمكن استعادة الملفات المحذوفة إلا إذا كانت الحاوية تحتفظ بالإصدارات. هل تريد المتابعة؟</numerusform>
+            <numerusform>ستحذف المزامنة %n عناصر (المجلدات مع كل ما فيها). لا يمكن استعادة الملفات المحذوفة إلا إذا كانت الحاوية تحتفظ بالإصدارات. هل تريد المتابعة؟</numerusform>
+            <numerusform>ستحذف المزامنة %n عنصرًا (المجلدات مع كل ما فيها). لا يمكن استعادة الملفات المحذوفة إلا إذا كانت الحاوية تحتفظ بالإصدارات. هل تريد المتابعة؟</numerusform>
+            <numerusform>ستحذف المزامنة %n عنصر (المجلدات مع كل ما فيها). لا يمكن استعادة الملفات المحذوفة إلا إذا كانت الحاوية تحتفظ بالإصدارات. هل تريد المتابعة؟</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::SyncPlanModel</name>
+    <message>
+        <source>copy →</source>
+        <comment>sync action: copy from the left panel to the right one</comment>
+        <translation>نسخ إلى اليمنى</translation>
+    </message>
+    <message>
+        <source>← copy</source>
+        <comment>sync action: copy from the right panel to the left one</comment>
+        <translation>نسخ إلى اليسرى</translation>
+    </message>
+    <message>
+        <source>delete right</source>
+        <comment>sync action: delete in the right panel</comment>
+        <translation>حذف في اليمنى</translation>
+    </message>
+    <message>
+        <source>delete left</source>
+        <comment>sync action: delete in the left panel</comment>
+        <translation>حذف في اليسرى</translation>
+    </message>
+    <message>
+        <source>A file on one side and a folder on the other: choose what to keep.</source>
+        <translation>ملف في جهة ومجلد في الأخرى: اختر ما تريد الاحتفاظ به.</translation>
+    </message>
+    <message>
+        <source>Both sides changed and neither is newer: choose what to keep.</source>
+        <translation>تغيّرت الجهتان وليست أي منهما أحدث: اختر ما تريد الاحتفاظ به.</translation>
+    </message>
+    <message>
+        <source>This folder holds items left out by the filters, so it is never deleted as a whole.</source>
+        <translation>يحتوي هذا المجلد على عناصر استبعدتها عوامل التصفية، لذا لا يُحذف كاملًا أبدًا.</translation>
+    </message>
+    <message>
+        <source>The content could not be checked.</source>
+        <translation>تعذّر التحقق من المحتوى.</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>الاسم</translation>
+    </message>
+    <message>
+        <source>Left Size</source>
+        <translation>حجم اليسرى</translation>
+    </message>
+    <message>
+        <source>Left Modified</source>
+        <translation>تعديل اليسرى</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>الإجراء</translation>
+    </message>
+    <message>
+        <source>Right Modified</source>
+        <translation>تعديل اليمنى</translation>
+    </message>
+    <message>
+        <source>Right Size</source>
+        <translation>حجم اليمنى</translation>
+    </message>
+    <message>
+        <source>Comparison</source>
+        <translation>المقارنة</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::TargetDialog</name>
     <message>
         <source>&amp;Options</source>
@@ -4887,6 +5318,10 @@ Started by: %2</source>
         <translation>حذف %1</translation>
     </message>
     <message>
+        <source>Synchronize %1 to %2</source>
+        <translation>مزامنة %1 إلى %2</translation>
+    </message>
+    <message>
         <source>No provider for this location</source>
         <translation>لا يوجد موفّر لهذا الموقع</translation>
     </message>
@@ -4901,6 +5336,10 @@ Started by: %2</source>
     <message>
         <source>No free name found</source>
         <translation>لم يتم العثور على اسم متاح</translation>
+    </message>
+    <message>
+        <source>Invalid synchronization job</source>
+        <translation>مهمة مزامنة غير صالحة</translation>
     </message>
     <message>
         <source>A folder with this name already exists</source>
@@ -4955,6 +5394,10 @@ Started by: %2</source>
     <message>
         <source>Moving</source>
         <translation>جارٍ النقل</translation>
+    </message>
+    <message>
+        <source>Synchronizing</source>
+        <translation>جارٍ المزامنة</translation>
     </message>
     <message>
         <source>Copying</source>

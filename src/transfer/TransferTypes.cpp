@@ -34,6 +34,8 @@ QString kindName(TransferKind k)
         return QStringLiteral("move");
     case TransferKind::Delete:
         return QStringLiteral("delete");
+    case TransferKind::Sync:
+        return QStringLiteral("sync");
     }
     return {};
 }
@@ -44,6 +46,8 @@ TransferKind kindFromName(const QString& n)
         return TransferKind::Move;
     if (n == u"delete")
         return TransferKind::Delete;
+    if (n == u"sync")
+        return TransferKind::Sync;
     return TransferKind::Copy;
 }
 
@@ -244,6 +248,17 @@ QJsonObject TransferRequest::toJson() const
         o.insert(QStringLiteral("destination"), destination.toString());
     o.insert(QStringLiteral("destinationIsDirectory"), destinationIsDirectory);
     o.insert(QStringLiteral("options"), options.toJson());
+    if (kind == TransferKind::Sync) {
+        o.insert(QStringLiteral("sourceRoot"), sourceRoot.toString());
+        QJsonArray t;
+        for (const Location& l : targets)
+            t.push_back(l.toString());
+        o.insert(QStringLiteral("targets"), t);
+        QJsonArray rm;
+        for (const Entry& e : removals)
+            rm.push_back(entryToJson(e));
+        o.insert(QStringLiteral("removals"), rm);
+    }
     return o;
 }
 
@@ -257,6 +272,15 @@ TransferRequest TransferRequest::fromJson(const QJsonObject& o)
     r.destination = Location::fromString(o.value(QStringLiteral("destination")).toString());
     r.destinationIsDirectory = o.value(QStringLiteral("destinationIsDirectory")).toBool();
     r.options = TransferOptions::fromJson(o.value(QStringLiteral("options")).toObject());
+    if (r.kind == TransferKind::Sync) {
+        r.sourceRoot = Location::fromString(o.value(QStringLiteral("sourceRoot")).toString());
+        const QJsonArray targets = o.value(QStringLiteral("targets")).toArray();
+        for (const auto& v : targets)
+            r.targets.push_back(Location::fromString(v.toString()));
+        const QJsonArray removals = o.value(QStringLiteral("removals")).toArray();
+        for (const auto& v : removals)
+            r.removals.push_back(entryFromJson(v.toObject()));
+    }
     return r;
 }
 

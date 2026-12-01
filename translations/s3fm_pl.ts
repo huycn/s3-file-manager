@@ -1940,6 +1940,10 @@
         <translation>&amp;Porównaj panele…</translation>
     </message>
     <message>
+        <source>S&amp;ynchronize Folders…</source>
+        <translation>S&amp;ynchronizuj foldery…</translation>
+    </message>
+    <message>
         <source>Go to &amp;Containing Folder</source>
         <translation>&amp;Otwórz folder zawierający</translation>
     </message>
@@ -2123,6 +2127,22 @@
     <message>
         <source>Only the items loaded so far were compared (scroll down to load more).</source>
         <translation>Porównano tylko dotychczas wczytane elementy (przewiń w dół, aby wczytać więcej).</translation>
+    </message>
+    <message>
+        <source>Both panels need to show a folder (on S3: a bucket or a folder in it).</source>
+        <translation>Oba panele muszą pokazywać folder (w S3: zasobnik lub folder w nim).</translation>
+    </message>
+    <message>
+        <source>Leave the versions view to synchronize the panels.</source>
+        <translation>Wyjdź z widoku wersji, aby zsynchronizować panele.</translation>
+    </message>
+    <message>
+        <source>One folder is inside the other.</source>
+        <translation>Jeden folder znajduje się w drugim.</translation>
+    </message>
+    <message>
+        <source>Synchronize Folders</source>
+        <translation>Synchronizuj foldery</translation>
     </message>
     <message numerus="yes">
         <source>Copied %n location(s) to the clipboard</source>
@@ -4566,6 +4586,378 @@ Rozpoczęte przez: %2</translation>
     </message>
 </context>
 <context>
+    <name>s3fm::Sync</name>
+    <message>
+        <source>only left</source>
+        <translation>tylko po lewej</translation>
+    </message>
+    <message>
+        <source>only right</source>
+        <translation>tylko po prawej</translation>
+    </message>
+    <message>
+        <source>left newer</source>
+        <translation>nowszy po lewej</translation>
+    </message>
+    <message>
+        <source>right newer</source>
+        <translation>nowszy po prawej</translation>
+    </message>
+    <message>
+        <source>different</source>
+        <translation>inny</translation>
+    </message>
+    <message>
+        <source>identical</source>
+        <translation>identyczny</translation>
+    </message>
+    <message>
+        <source>same size and time</source>
+        <translation>ten sam rozmiar i czas</translation>
+    </message>
+    <message>
+        <source>folder vs. file</source>
+        <translation>folder/plik</translation>
+    </message>
+    <message>
+        <source>file vs. folder</source>
+        <translation>plik/folder</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) (%1) to the right</source>
+        <translation>
+            <numerusform>%n plik (%1) na prawo</numerusform>
+            <numerusform>%n pliki (%1) na prawo</numerusform>
+            <numerusform>%n plików (%1) na prawo</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) (%1) to the left</source>
+        <translation>
+            <numerusform>%n plik (%1) na lewo</numerusform>
+            <numerusform>%n pliki (%1) na lewo</numerusform>
+            <numerusform>%n plików (%1) na lewo</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new folder(s) on the right</source>
+        <translation>
+            <numerusform>%n nowy folder po prawej</numerusform>
+            <numerusform>%n nowe foldery po prawej</numerusform>
+            <numerusform>%n nowych folderów po prawej</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new folder(s) on the left</source>
+        <translation>
+            <numerusform>%n nowy folder po lewej</numerusform>
+            <numerusform>%n nowe foldery po lewej</numerusform>
+            <numerusform>%n nowych folderów po lewej</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n to delete on the right</source>
+        <translation>
+            <numerusform>%n do usunięcia po prawej</numerusform>
+            <numerusform>%n do usunięcia po prawej</numerusform>
+            <numerusform>%n do usunięcia po prawej</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n to delete on the left</source>
+        <translation>
+            <numerusform>%n do usunięcia po lewej</numerusform>
+            <numerusform>%n do usunięcia po lewej</numerusform>
+            <numerusform>%n do usunięcia po lewej</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conflict(s) skipped</source>
+        <translation>
+            <numerusform>%n konflikt pominięty</numerusform>
+            <numerusform>%n konflikty pominięte</numerusform>
+            <numerusform>%n konfliktów pominiętych</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Nothing to do: %n identical file(s)</source>
+        <translation>
+            <numerusform>Nic do zrobienia: %n identyczny plik</numerusform>
+            <numerusform>Nic do zrobienia: %n identyczne pliki</numerusform>
+            <numerusform>Nic do zrobienia: %n identycznych plików</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Nothing to do</source>
+        <translation>Nic do zrobienia</translation>
+    </message>
+    <message>
+        <source>, </source>
+        <comment>list separator in the sync summary</comment>
+        <translation>, </translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::SyncDialog</name>
+    <message>
+        <source>Synchronize Folders</source>
+        <translation>Synchronizuj foldery</translation>
+    </message>
+    <message>
+        <source>Left:</source>
+        <translation>Lewy:</translation>
+    </message>
+    <message>
+        <source>Right:</source>
+        <translation>Prawy:</translation>
+    </message>
+    <message>
+        <source>Left → right (update the right folder)</source>
+        <translation>Lewy → prawy (zaktualizuj prawy folder)</translation>
+    </message>
+    <message>
+        <source>Right → left (update the left folder)</source>
+        <translation>Prawy → lewy (zaktualizuj lewy folder)</translation>
+    </message>
+    <message>
+        <source>Both ways (newer files win)</source>
+        <translation>W obie strony (wygrywają nowsze pliki)</translation>
+    </message>
+    <message>
+        <source>&amp;Direction:</source>
+        <translation>&amp;Kierunek:</translation>
+    </message>
+    <message>
+        <source>&amp;Mirror: delete what is not in the source</source>
+        <translation>&amp;Lustro: usuń to, czego nie ma w źródle</translation>
+    </message>
+    <message>
+        <source>Also replaces a folder by a file of the same name, or the other way round. Two-way synchronization never deletes.</source>
+        <translation>Zastępuje też folder plikiem o tej samej nazwie lub odwrotnie. Synchronizacja w obie strony nigdy niczego nie usuwa.</translation>
+    </message>
+    <message>
+        <source>Compare modification &amp;times</source>
+        <translation>Porównaj czasy &amp;modyfikacji</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <comment>seconds</comment>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>T&amp;olerance:</source>
+        <translation>T&amp;olerancja:</translation>
+    </message>
+    <message>
+        <source>Compare the co&amp;ntent of files with the same size</source>
+        <translation>Porównaj &amp;zawartość plików o tym samym rozmiarze</translation>
+    </message>
+    <message>
+        <source>Local files are read; S3 objects are compared by ETag and stored checksums. S3 times are upload times, so without this check files uploaded after their local copy was changed look newer.</source>
+        <translation>Pliki lokalne są odczytywane; obiekty S3 są porównywane według ETag i zapisanych sum kontrolnych. Czasy S3 to czasy przesłania: bez tego sprawdzenia pliki przesłane po zmianie ich lokalnej kopii wyglądają na nowsze.</translation>
+    </message>
+    <message>
+        <source>everything</source>
+        <translation>wszystko</translation>
+    </message>
+    <message>
+        <source>e.g. *.tmp; .git</source>
+        <translation>np. *.tmp; .git</translation>
+    </message>
+    <message>
+        <source>Wildcards separated by &apos;;&apos;. A pattern with &apos;/&apos; matches the relative path, otherwise the name. Excluded items are neither copied nor deleted.</source>
+        <translation>Symbole wieloznaczne oddzielone znakiem „;”. Wzorzec z „/” dotyczy ścieżki względnej, w przeciwnym razie nazwy. Wykluczone elementy nie są ani kopiowane, ani usuwane.</translation>
+    </message>
+    <message>
+        <source>&amp;Include:</source>
+        <translation>Uwzględn&amp;ij:</translation>
+    </message>
+    <message>
+        <source>E&amp;xclude:</source>
+        <translation>&amp;Wyklucz:</translation>
+    </message>
+    <message>
+        <source>&amp;Compare</source>
+        <translation>&amp;Porównaj</translation>
+    </message>
+    <message>
+        <source>Show &amp;unchanged items</source>
+        <translation>Pokaż &amp;niezmienione elementy</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;Nothing changes until you click Synchronize: the list above is a dry run. Uncheck rows to skip them, or right-click to choose another action. The work runs in the Transfers panel.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;Nic się nie zmieni, dopóki nie klikniesz Synchronizuj: lista powyżej to przebieg próbny. Odznacz wiersze, aby je pominąć, lub kliknij prawym przyciskiem, aby wybrać inną akcję. Praca odbywa się w panelu Transfery.&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>&amp;Synchronize</source>
+        <translation>S&amp;ynchronizuj</translation>
+    </message>
+    <message>
+        <source>No provider for this location</source>
+        <translation>Brak dostawcy dla tej lokalizacji</translation>
+    </message>
+    <message>
+        <source>Sto&amp;p</source>
+        <translation>Za&amp;trzymaj</translation>
+    </message>
+    <message>
+        <source>Scanning…</source>
+        <translation>Skanowanie…</translation>
+    </message>
+    <message numerus="yes">
+        <source>Scanning… %n item(s)</source>
+        <translation>
+            <numerusform>Skanowanie… %n element</numerusform>
+            <numerusform>Skanowanie… %n elementy</numerusform>
+            <numerusform>Skanowanie… %n elementów</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Comparing contents… %1 of %2</source>
+        <translation>Porównywanie zawartości… %1 z %2</translation>
+    </message>
+    <message>
+        <source>Comparison cancelled</source>
+        <translation>Porównanie anulowane</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n item(s) compared</source>
+        <translation>
+            <numerusform>Porównano %n element</numerusform>
+            <numerusform>Porównano %n elementy</numerusform>
+            <numerusform>Porównano %n elementów</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n not verified by content</source>
+        <translation>
+            <numerusform>%n niezweryfikowany po zawartości</numerusform>
+            <numerusform>%n niezweryfikowane po zawartości</numerusform>
+            <numerusform>%n niezweryfikowanych po zawartości</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n content check(s) failed</source>
+        <translation>
+            <numerusform>%n sprawdzenie zawartości nie powiodło się</numerusform>
+            <numerusform>%n sprawdzenia zawartości nie powiodły się</numerusform>
+            <numerusform>%n sprawdzeń zawartości nie powiodło się</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>, </source>
+        <comment>list separator in the sync status</comment>
+        <translation>, </translation>
+    </message>
+    <message>
+        <source>Click Compare to see what would change.</source>
+        <translation>Kliknij Porównaj, aby zobaczyć, co by się zmieniło.</translation>
+    </message>
+    <message>
+        <source>The comparison options changed: compare again.</source>
+        <translation>Opcje porównania się zmieniły: porównaj ponownie.</translation>
+    </message>
+    <message>
+        <source>Copy to the &amp;Right</source>
+        <translation>Kopiuj na p&amp;rawo</translation>
+    </message>
+    <message>
+        <source>Copy to the &amp;Left</source>
+        <translation>Kopiuj na l&amp;ewo</translation>
+    </message>
+    <message>
+        <source>Delete on the Ri&amp;ght</source>
+        <translation>&amp;Usuń po prawej</translation>
+    </message>
+    <message>
+        <source>Delete on the L&amp;eft</source>
+        <translation>U&amp;suń po lewej</translation>
+    </message>
+    <message>
+        <source>S&amp;kip</source>
+        <translation>Pozostaw &amp;bez zmian</translation>
+    </message>
+    <message>
+        <source>Back to the Proposed &amp;Action</source>
+        <translation>Wróć do proponowanej &amp;akcji</translation>
+    </message>
+    <message numerus="yes">
+        <source>The synchronization deletes %n item(s) (folders with everything in them). Deleted files cannot be restored unless the bucket keeps versions. Continue?</source>
+        <translation>
+            <numerusform>Synchronizacja usunie %n element (foldery z całą zawartością). Usuniętych plików nie da się przywrócić, chyba że zasobnik przechowuje wersje. Kontynuować?</numerusform>
+            <numerusform>Synchronizacja usunie %n elementy (foldery z całą zawartością). Usuniętych plików nie da się przywrócić, chyba że zasobnik przechowuje wersje. Kontynuować?</numerusform>
+            <numerusform>Synchronizacja usunie %n elementów (foldery z całą zawartością). Usuniętych plików nie da się przywrócić, chyba że zasobnik przechowuje wersje. Kontynuować?</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::SyncPlanModel</name>
+    <message>
+        <source>copy →</source>
+        <comment>sync action: copy from the left panel to the right one</comment>
+        <translation>kopiuj →</translation>
+    </message>
+    <message>
+        <source>← copy</source>
+        <comment>sync action: copy from the right panel to the left one</comment>
+        <translation>← kopiuj</translation>
+    </message>
+    <message>
+        <source>delete right</source>
+        <comment>sync action: delete in the right panel</comment>
+        <translation>usuń po prawej</translation>
+    </message>
+    <message>
+        <source>delete left</source>
+        <comment>sync action: delete in the left panel</comment>
+        <translation>usuń po lewej</translation>
+    </message>
+    <message>
+        <source>A file on one side and a folder on the other: choose what to keep.</source>
+        <translation>Po jednej stronie plik, po drugiej folder: wybierz, co zachować.</translation>
+    </message>
+    <message>
+        <source>Both sides changed and neither is newer: choose what to keep.</source>
+        <translation>Obie strony się zmieniły i żadna nie jest nowsza: wybierz, co zachować.</translation>
+    </message>
+    <message>
+        <source>This folder holds items left out by the filters, so it is never deleted as a whole.</source>
+        <translation>Ten folder zawiera elementy wykluczone przez filtry, więc nigdy nie jest usuwany w całości.</translation>
+    </message>
+    <message>
+        <source>The content could not be checked.</source>
+        <translation>Nie udało się sprawdzić zawartości.</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nazwa</translation>
+    </message>
+    <message>
+        <source>Left Size</source>
+        <translation>Rozmiar po lewej</translation>
+    </message>
+    <message>
+        <source>Left Modified</source>
+        <translation>Zmodyfikowano po lewej</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>Akcja</translation>
+    </message>
+    <message>
+        <source>Right Modified</source>
+        <translation>Zmodyfikowano po prawej</translation>
+    </message>
+    <message>
+        <source>Right Size</source>
+        <translation>Rozmiar po prawej</translation>
+    </message>
+    <message>
+        <source>Comparison</source>
+        <translation>Porównanie</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::TargetDialog</name>
     <message>
         <source>&amp;Options</source>
@@ -4746,6 +5138,10 @@ Rozpoczęte przez: %2</translation>
         <translation>Usuwanie: %1</translation>
     </message>
     <message>
+        <source>Synchronize %1 to %2</source>
+        <translation>Synchronizacja %1 do %2</translation>
+    </message>
+    <message>
         <source>No provider for this location</source>
         <translation>Brak dostawcy dla tej lokalizacji</translation>
     </message>
@@ -4760,6 +5156,10 @@ Rozpoczęte przez: %2</translation>
     <message>
         <source>No free name found</source>
         <translation>Nie znaleziono wolnej nazwy</translation>
+    </message>
+    <message>
+        <source>Invalid synchronization job</source>
+        <translation>Nieprawidłowe zadanie synchronizacji</translation>
     </message>
     <message>
         <source>A folder with this name already exists</source>
@@ -4811,6 +5211,10 @@ Rozpoczęte przez: %2</translation>
     <message>
         <source>Moving</source>
         <translation>Przenoszenie</translation>
+    </message>
+    <message>
+        <source>Synchronizing</source>
+        <translation>Synchronizowanie</translation>
     </message>
     <message>
         <source>Copying</source>

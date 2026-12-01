@@ -50,6 +50,11 @@ public:
         QMutexLocker lock(&m_mutex);
         m_buckets[bucket][key] = {data, QDateTime::currentDateTimeUtc()};
     }
+    void setModified(const QString& bucket, const QString& key, const QDateTime& modified)
+    {
+        QMutexLocker lock(&m_mutex);
+        m_buckets[bucket][key].modified = modified;
+    }
     bool has(const QString& bucket, const QString& key) const
     {
         QMutexLocker lock(&m_mutex);

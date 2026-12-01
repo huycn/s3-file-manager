@@ -1922,6 +1922,10 @@
         <translation>패널 비교(&amp;C)…</translation>
     </message>
     <message>
+        <source>S&amp;ynchronize Folders…</source>
+        <translation>폴더 동기화(&amp;Y)…</translation>
+    </message>
+    <message>
         <source>Go to &amp;Containing Folder</source>
         <translation>포함된 폴더로 이동(&amp;C)</translation>
     </message>
@@ -2103,6 +2107,22 @@
     <message>
         <source>Only the items loaded so far were compared (scroll down to load more).</source>
         <translation>지금까지 불러온 항목만 비교했습니다(더 불러오려면 아래로 스크롤하세요).</translation>
+    </message>
+    <message>
+        <source>Both panels need to show a folder (on S3: a bucket or a folder in it).</source>
+        <translation>두 패널 모두 폴더를 표시해야 합니다(S3에서는 버킷 또는 그 안의 폴더).</translation>
+    </message>
+    <message>
+        <source>Leave the versions view to synchronize the panels.</source>
+        <translation>패널을 동기화하려면 버전 보기를 종료하세요.</translation>
+    </message>
+    <message>
+        <source>One folder is inside the other.</source>
+        <translation>한 폴더가 다른 폴더 안에 있습니다.</translation>
+    </message>
+    <message>
+        <source>Synchronize Folders</source>
+        <translation>폴더 동기화</translation>
     </message>
     <message numerus="yes">
         <source>Copied %n location(s) to the clipboard</source>
@@ -4474,6 +4494,352 @@ Started by: %2</source>
     </message>
 </context>
 <context>
+    <name>s3fm::Sync</name>
+    <message>
+        <source>only left</source>
+        <translation>왼쪽에만</translation>
+    </message>
+    <message>
+        <source>only right</source>
+        <translation>오른쪽에만</translation>
+    </message>
+    <message>
+        <source>left newer</source>
+        <translation>왼쪽이 최신</translation>
+    </message>
+    <message>
+        <source>right newer</source>
+        <translation>오른쪽이 최신</translation>
+    </message>
+    <message>
+        <source>different</source>
+        <translation>다름</translation>
+    </message>
+    <message>
+        <source>identical</source>
+        <translation>동일</translation>
+    </message>
+    <message>
+        <source>same size and time</source>
+        <translation>크기와 시간 같음</translation>
+    </message>
+    <message>
+        <source>folder vs. file</source>
+        <translation>폴더/파일</translation>
+    </message>
+    <message>
+        <source>file vs. folder</source>
+        <translation>파일/폴더</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) (%1) to the right</source>
+        <translation>
+            <numerusform>파일 %n개(%1)를 오른쪽으로</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) (%1) to the left</source>
+        <translation>
+            <numerusform>파일 %n개(%1)를 왼쪽으로</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new folder(s) on the right</source>
+        <translation>
+            <numerusform>오른쪽에 새 폴더 %n개</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new folder(s) on the left</source>
+        <translation>
+            <numerusform>왼쪽에 새 폴더 %n개</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n to delete on the right</source>
+        <translation>
+            <numerusform>오른쪽에서 %n개 삭제</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n to delete on the left</source>
+        <translation>
+            <numerusform>왼쪽에서 %n개 삭제</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conflict(s) skipped</source>
+        <translation>
+            <numerusform>충돌 %n개 건너뜀</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Nothing to do: %n identical file(s)</source>
+        <translation>
+            <numerusform>할 일 없음: 동일한 파일 %n개</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Nothing to do</source>
+        <translation>할 일 없음</translation>
+    </message>
+    <message>
+        <source>, </source>
+        <comment>list separator in the sync summary</comment>
+        <translation>, </translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::SyncDialog</name>
+    <message>
+        <source>Synchronize Folders</source>
+        <translation>폴더 동기화</translation>
+    </message>
+    <message>
+        <source>Left:</source>
+        <translation>왼쪽:</translation>
+    </message>
+    <message>
+        <source>Right:</source>
+        <translation>오른쪽:</translation>
+    </message>
+    <message>
+        <source>Left → right (update the right folder)</source>
+        <translation>왼쪽 → 오른쪽(오른쪽 폴더 업데이트)</translation>
+    </message>
+    <message>
+        <source>Right → left (update the left folder)</source>
+        <translation>오른쪽 → 왼쪽(왼쪽 폴더 업데이트)</translation>
+    </message>
+    <message>
+        <source>Both ways (newer files win)</source>
+        <translation>양방향(최신 파일 우선)</translation>
+    </message>
+    <message>
+        <source>&amp;Direction:</source>
+        <translation>방향(&amp;D):</translation>
+    </message>
+    <message>
+        <source>&amp;Mirror: delete what is not in the source</source>
+        <translation>미러: 원본에 없는 항목 삭제(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Also replaces a folder by a file of the same name, or the other way round. Two-way synchronization never deletes.</source>
+        <translation>이름이 같은 폴더를 파일로 바꾸거나 그 반대로도 바꿉니다. 양방향 동기화는 아무것도 삭제하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Compare modification &amp;times</source>
+        <translation>수정 시간 비교(&amp;T)</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <comment>seconds</comment>
+        <translation>초</translation>
+    </message>
+    <message>
+        <source>T&amp;olerance:</source>
+        <translation>허용 오차(&amp;O):</translation>
+    </message>
+    <message>
+        <source>Compare the co&amp;ntent of files with the same size</source>
+        <translation>크기가 같은 파일의 내용 비교(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Local files are read; S3 objects are compared by ETag and stored checksums. S3 times are upload times, so without this check files uploaded after their local copy was changed look newer.</source>
+        <translation>로컬 파일은 읽어서 비교하고, S3 객체는 ETag와 저장된 체크섬으로 비교합니다. S3 시간은 업로드 시간이므로 이 검사를 하지 않으면 로컬 사본을 변경한 뒤 업로드한 파일이 더 최신으로 보입니다.</translation>
+    </message>
+    <message>
+        <source>everything</source>
+        <translation>전체</translation>
+    </message>
+    <message>
+        <source>e.g. *.tmp; .git</source>
+        <translation>예: *.tmp; .git</translation>
+    </message>
+    <message>
+        <source>Wildcards separated by &apos;;&apos;. A pattern with &apos;/&apos; matches the relative path, otherwise the name. Excluded items are neither copied nor deleted.</source>
+        <translation>&apos;;&apos;로 구분한 와일드카드입니다. &apos;/&apos;가 들어간 패턴은 상대 경로에, 그렇지 않으면 이름에 일치합니다. 제외된 항목은 복사되거나 삭제되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>&amp;Include:</source>
+        <translation>포함(&amp;I):</translation>
+    </message>
+    <message>
+        <source>E&amp;xclude:</source>
+        <translation>제외(&amp;X):</translation>
+    </message>
+    <message>
+        <source>&amp;Compare</source>
+        <translation>비교(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Show &amp;unchanged items</source>
+        <translation>변경되지 않은 항목 표시(&amp;U)</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;Nothing changes until you click Synchronize: the list above is a dry run. Uncheck rows to skip them, or right-click to choose another action. The work runs in the Transfers panel.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;[동기화]를 클릭하기 전에는 아무것도 바뀌지 않습니다. 위 목록은 시험 실행입니다. 행의 선택을 해제하면 건너뛰고, 마우스 오른쪽 버튼으로 다른 작업을 고를 수 있습니다. 작업은 전송 패널에서 실행됩니다.&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>&amp;Synchronize</source>
+        <translation>동기화(&amp;S)</translation>
+    </message>
+    <message>
+        <source>No provider for this location</source>
+        <translation>이 위치에 대한 공급자가 없습니다</translation>
+    </message>
+    <message>
+        <source>Sto&amp;p</source>
+        <translation>중지(&amp;P)</translation>
+    </message>
+    <message>
+        <source>Scanning…</source>
+        <translation>검색 중…</translation>
+    </message>
+    <message numerus="yes">
+        <source>Scanning… %n item(s)</source>
+        <translation>
+            <numerusform>검색 중… 항목 %n개</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Comparing contents… %1 of %2</source>
+        <translation>내용 비교 중… %1/%2</translation>
+    </message>
+    <message>
+        <source>Comparison cancelled</source>
+        <translation>비교 취소됨</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n item(s) compared</source>
+        <translation>
+            <numerusform>항목 %n개 비교함</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n not verified by content</source>
+        <translation>
+            <numerusform>%n개는 내용으로 확인되지 않음</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n content check(s) failed</source>
+        <translation>
+            <numerusform>내용 검사 %n개 실패</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>, </source>
+        <comment>list separator in the sync status</comment>
+        <translation>, </translation>
+    </message>
+    <message>
+        <source>Click Compare to see what would change.</source>
+        <translation>[비교]를 클릭하면 무엇이 바뀔지 볼 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>The comparison options changed: compare again.</source>
+        <translation>비교 옵션이 바뀌었습니다. 다시 비교하세요.</translation>
+    </message>
+    <message>
+        <source>Copy to the &amp;Right</source>
+        <translation>오른쪽으로 복사(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Copy to the &amp;Left</source>
+        <translation>왼쪽으로 복사(&amp;L)</translation>
+    </message>
+    <message>
+        <source>Delete on the Ri&amp;ght</source>
+        <translation>오른쪽에서 삭제(&amp;G)</translation>
+    </message>
+    <message>
+        <source>Delete on the L&amp;eft</source>
+        <translation>왼쪽에서 삭제(&amp;E)</translation>
+    </message>
+    <message>
+        <source>S&amp;kip</source>
+        <translation>건너뛰기(&amp;K)</translation>
+    </message>
+    <message>
+        <source>Back to the Proposed &amp;Action</source>
+        <translation>제안된 작업으로 되돌리기(&amp;A)</translation>
+    </message>
+    <message numerus="yes">
+        <source>The synchronization deletes %n item(s) (folders with everything in them). Deleted files cannot be restored unless the bucket keeps versions. Continue?</source>
+        <translation>
+            <numerusform>동기화하면 항목 %n개가 삭제됩니다(폴더는 내용 전체와 함께). 버킷이 버전을 보관하지 않으면 삭제된 파일은 복원할 수 없습니다. 계속하시겠습니까?</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::SyncPlanModel</name>
+    <message>
+        <source>copy →</source>
+        <comment>sync action: copy from the left panel to the right one</comment>
+        <translation>복사 →</translation>
+    </message>
+    <message>
+        <source>← copy</source>
+        <comment>sync action: copy from the right panel to the left one</comment>
+        <translation>← 복사</translation>
+    </message>
+    <message>
+        <source>delete right</source>
+        <comment>sync action: delete in the right panel</comment>
+        <translation>오른쪽에서 삭제</translation>
+    </message>
+    <message>
+        <source>delete left</source>
+        <comment>sync action: delete in the left panel</comment>
+        <translation>왼쪽에서 삭제</translation>
+    </message>
+    <message>
+        <source>A file on one side and a folder on the other: choose what to keep.</source>
+        <translation>한쪽은 파일, 다른 쪽은 폴더입니다. 남길 것을 선택하세요.</translation>
+    </message>
+    <message>
+        <source>Both sides changed and neither is newer: choose what to keep.</source>
+        <translation>양쪽 모두 바뀌었고 어느 쪽도 더 최신이 아닙니다. 남길 것을 선택하세요.</translation>
+    </message>
+    <message>
+        <source>This folder holds items left out by the filters, so it is never deleted as a whole.</source>
+        <translation>이 폴더에는 필터로 제외된 항목이 있으므로 통째로 삭제되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>The content could not be checked.</source>
+        <translation>내용을 검사할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>이름</translation>
+    </message>
+    <message>
+        <source>Left Size</source>
+        <translation>왼쪽 크기</translation>
+    </message>
+    <message>
+        <source>Left Modified</source>
+        <translation>왼쪽 수정 시간</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>작업</translation>
+    </message>
+    <message>
+        <source>Right Modified</source>
+        <translation>오른쪽 수정 시간</translation>
+    </message>
+    <message>
+        <source>Right Size</source>
+        <translation>오른쪽 크기</translation>
+    </message>
+    <message>
+        <source>Comparison</source>
+        <translation>비교</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::TargetDialog</name>
     <message>
         <source>&amp;Options</source>
@@ -4652,6 +5018,10 @@ Started by: %2</source>
         <translation>%1 삭제</translation>
     </message>
     <message>
+        <source>Synchronize %1 to %2</source>
+        <translation>%1을(를) %2(으)로 동기화</translation>
+    </message>
+    <message>
         <source>No provider for this location</source>
         <translation>이 위치에 대한 공급자가 없습니다</translation>
     </message>
@@ -4666,6 +5036,10 @@ Started by: %2</source>
     <message>
         <source>No free name found</source>
         <translation>사용 가능한 이름을 찾을 수 없습니다</translation>
+    </message>
+    <message>
+        <source>Invalid synchronization job</source>
+        <translation>잘못된 동기화 작업</translation>
     </message>
     <message>
         <source>A folder with this name already exists</source>
@@ -4715,6 +5089,10 @@ Started by: %2</source>
     <message>
         <source>Moving</source>
         <translation>이동 중</translation>
+    </message>
+    <message>
+        <source>Synchronizing</source>
+        <translation>동기화 중</translation>
     </message>
     <message>
         <source>Copying</source>

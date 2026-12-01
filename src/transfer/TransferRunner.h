@@ -45,6 +45,7 @@ private:
     Location uniqueTarget(const Location& target, OperationContext& ctx);
 
     bool plan(QList<TransferTask>& tasks);
+    bool planSync(QList<TransferTask>& tasks);
     bool expandSource(int top, const Entry& source, const Location& target, QList<TransferTask>& tasks);
     void initCounters();
     void executeDirectories();

@@ -1931,6 +1931,10 @@
         <translation>Panelen &amp;vergelijken…</translation>
     </message>
     <message>
+        <source>S&amp;ynchronize Folders…</source>
+        <translation>Mappen s&amp;ynchroniseren…</translation>
+    </message>
+    <message>
         <source>Go to &amp;Containing Folder</source>
         <translation>Naar &amp;map met bestand</translation>
     </message>
@@ -2113,6 +2117,22 @@
     <message>
         <source>Only the items loaded so far were compared (scroll down to load more).</source>
         <translation>Alleen de tot nu toe geladen items zijn vergeleken (scroll omlaag om meer te laden).</translation>
+    </message>
+    <message>
+        <source>Both panels need to show a folder (on S3: a bucket or a folder in it).</source>
+        <translation>Beide panelen moeten een map tonen (bij S3: een bucket of een map daarin).</translation>
+    </message>
+    <message>
+        <source>Leave the versions view to synchronize the panels.</source>
+        <translation>Verlaat de versieweergave om de panelen te synchroniseren.</translation>
+    </message>
+    <message>
+        <source>One folder is inside the other.</source>
+        <translation>De ene map staat in de andere.</translation>
+    </message>
+    <message>
+        <source>Synchronize Folders</source>
+        <translation>Mappen synchroniseren</translation>
     </message>
     <message numerus="yes">
         <source>Copied %n location(s) to the clipboard</source>
@@ -4520,6 +4540,365 @@ Gestart door: %2</translation>
     </message>
 </context>
 <context>
+    <name>s3fm::Sync</name>
+    <message>
+        <source>only left</source>
+        <translation>alleen links</translation>
+    </message>
+    <message>
+        <source>only right</source>
+        <translation>alleen rechts</translation>
+    </message>
+    <message>
+        <source>left newer</source>
+        <translation>links nieuwer</translation>
+    </message>
+    <message>
+        <source>right newer</source>
+        <translation>rechts nieuwer</translation>
+    </message>
+    <message>
+        <source>different</source>
+        <translation>verschillend</translation>
+    </message>
+    <message>
+        <source>identical</source>
+        <translation>identiek</translation>
+    </message>
+    <message>
+        <source>same size and time</source>
+        <translation>zelfde grootte en tijd</translation>
+    </message>
+    <message>
+        <source>folder vs. file</source>
+        <translation>map/bestand</translation>
+    </message>
+    <message>
+        <source>file vs. folder</source>
+        <translation>bestand/map</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) (%1) to the right</source>
+        <translation>
+            <numerusform>%n bestand (%1) naar rechts</numerusform>
+            <numerusform>%n bestanden (%1) naar rechts</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) (%1) to the left</source>
+        <translation>
+            <numerusform>%n bestand (%1) naar links</numerusform>
+            <numerusform>%n bestanden (%1) naar links</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new folder(s) on the right</source>
+        <translation>
+            <numerusform>%n nieuwe map rechts</numerusform>
+            <numerusform>%n nieuwe mappen rechts</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new folder(s) on the left</source>
+        <translation>
+            <numerusform>%n nieuwe map links</numerusform>
+            <numerusform>%n nieuwe mappen links</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n to delete on the right</source>
+        <translation>
+            <numerusform>%n te verwijderen rechts</numerusform>
+            <numerusform>%n te verwijderen rechts</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n to delete on the left</source>
+        <translation>
+            <numerusform>%n te verwijderen links</numerusform>
+            <numerusform>%n te verwijderen links</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conflict(s) skipped</source>
+        <translation>
+            <numerusform>%n conflict overgeslagen</numerusform>
+            <numerusform>%n conflicten overgeslagen</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Nothing to do: %n identical file(s)</source>
+        <translation>
+            <numerusform>Niets te doen: %n identiek bestand</numerusform>
+            <numerusform>Niets te doen: %n identieke bestanden</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Nothing to do</source>
+        <translation>Niets te doen</translation>
+    </message>
+    <message>
+        <source>, </source>
+        <comment>list separator in the sync summary</comment>
+        <translation>, </translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::SyncDialog</name>
+    <message>
+        <source>Synchronize Folders</source>
+        <translation>Mappen synchroniseren</translation>
+    </message>
+    <message>
+        <source>Left:</source>
+        <translation>Links:</translation>
+    </message>
+    <message>
+        <source>Right:</source>
+        <translation>Rechts:</translation>
+    </message>
+    <message>
+        <source>Left → right (update the right folder)</source>
+        <translation>Links → rechts (de rechtermap bijwerken)</translation>
+    </message>
+    <message>
+        <source>Right → left (update the left folder)</source>
+        <translation>Rechts → links (de linkermap bijwerken)</translation>
+    </message>
+    <message>
+        <source>Both ways (newer files win)</source>
+        <translation>In beide richtingen (nieuwere bestanden winnen)</translation>
+    </message>
+    <message>
+        <source>&amp;Direction:</source>
+        <translation>&amp;Richting:</translation>
+    </message>
+    <message>
+        <source>&amp;Mirror: delete what is not in the source</source>
+        <translation>Spie&amp;gelen: verwijderen wat niet in de bron staat</translation>
+    </message>
+    <message>
+        <source>Also replaces a folder by a file of the same name, or the other way round. Two-way synchronization never deletes.</source>
+        <translation>Vervangt ook een map door een bestand met dezelfde naam, of omgekeerd. Synchroniseren in beide richtingen verwijdert nooit iets.</translation>
+    </message>
+    <message>
+        <source>Compare modification &amp;times</source>
+        <translation>Wijzigings&amp;tijden vergelijken</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <comment>seconds</comment>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>T&amp;olerance:</source>
+        <translation>T&amp;olerantie:</translation>
+    </message>
+    <message>
+        <source>Compare the co&amp;ntent of files with the same size</source>
+        <translation>I&amp;nhoud van bestanden met dezelfde grootte vergelijken</translation>
+    </message>
+    <message>
+        <source>Local files are read; S3 objects are compared by ETag and stored checksums. S3 times are upload times, so without this check files uploaded after their local copy was changed look newer.</source>
+        <translation>Lokale bestanden worden gelezen; S3-objecten worden vergeleken op ETag en opgeslagen controlesommen. S3-tijden zijn uploadtijden: zonder deze controle lijken bestanden die na een wijziging van hun lokale kopie zijn geüpload nieuwer.</translation>
+    </message>
+    <message>
+        <source>everything</source>
+        <translation>alles</translation>
+    </message>
+    <message>
+        <source>e.g. *.tmp; .git</source>
+        <translation>bijv. *.tmp; .git</translation>
+    </message>
+    <message>
+        <source>Wildcards separated by &apos;;&apos;. A pattern with &apos;/&apos; matches the relative path, otherwise the name. Excluded items are neither copied nor deleted.</source>
+        <translation>Jokertekens gescheiden door &apos;;&apos;. Een patroon met &apos;/&apos; geldt voor het relatieve pad, anders voor de naam. Uitgesloten items worden niet gekopieerd en niet verwijderd.</translation>
+    </message>
+    <message>
+        <source>&amp;Include:</source>
+        <translation>Opn&amp;emen:</translation>
+    </message>
+    <message>
+        <source>E&amp;xclude:</source>
+        <translation>&amp;Uitsluiten:</translation>
+    </message>
+    <message>
+        <source>&amp;Compare</source>
+        <translation>&amp;Vergelijken</translation>
+    </message>
+    <message>
+        <source>Show &amp;unchanged items</source>
+        <translation>Ongewijzig&amp;de items tonen</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;Nothing changes until you click Synchronize: the list above is a dry run. Uncheck rows to skip them, or right-click to choose another action. The work runs in the Transfers panel.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;Er verandert niets totdat u op Synchroniseren klikt: de lijst hierboven is een proefrun. Haal vinkjes weg om rijen over te slaan, of klik met rechts om een andere actie te kiezen. Het werk loopt in het paneel Overdrachten.&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>&amp;Synchronize</source>
+        <translation>S&amp;ynchroniseren</translation>
+    </message>
+    <message>
+        <source>No provider for this location</source>
+        <translation>Geen provider voor deze locatie</translation>
+    </message>
+    <message>
+        <source>Sto&amp;p</source>
+        <translation>Sto&amp;ppen</translation>
+    </message>
+    <message>
+        <source>Scanning…</source>
+        <translation>Scannen…</translation>
+    </message>
+    <message numerus="yes">
+        <source>Scanning… %n item(s)</source>
+        <translation>
+            <numerusform>Scannen… %n item</numerusform>
+            <numerusform>Scannen… %n items</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Comparing contents… %1 of %2</source>
+        <translation>Inhoud vergelijken… %1 van %2</translation>
+    </message>
+    <message>
+        <source>Comparison cancelled</source>
+        <translation>Vergelijking geannuleerd</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n item(s) compared</source>
+        <translation>
+            <numerusform>%n item vergeleken</numerusform>
+            <numerusform>%n items vergeleken</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n not verified by content</source>
+        <translation>
+            <numerusform>%n niet op inhoud gecontroleerd</numerusform>
+            <numerusform>%n niet op inhoud gecontroleerd</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n content check(s) failed</source>
+        <translation>
+            <numerusform>%n inhoudscontrole mislukt</numerusform>
+            <numerusform>%n inhoudscontroles mislukt</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>, </source>
+        <comment>list separator in the sync status</comment>
+        <translation>, </translation>
+    </message>
+    <message>
+        <source>Click Compare to see what would change.</source>
+        <translation>Klik op Vergelijken om te zien wat er zou veranderen.</translation>
+    </message>
+    <message>
+        <source>The comparison options changed: compare again.</source>
+        <translation>De vergelijkingsopties zijn gewijzigd: vergelijk opnieuw.</translation>
+    </message>
+    <message>
+        <source>Copy to the &amp;Right</source>
+        <translation>Naar rechts &amp;kopiëren</translation>
+    </message>
+    <message>
+        <source>Copy to the &amp;Left</source>
+        <translation>Naar &amp;links kopiëren</translation>
+    </message>
+    <message>
+        <source>Delete on the Ri&amp;ght</source>
+        <translation>Rec&amp;hts verwijderen</translation>
+    </message>
+    <message>
+        <source>Delete on the L&amp;eft</source>
+        <translation>Links ver&amp;wijderen</translation>
+    </message>
+    <message>
+        <source>S&amp;kip</source>
+        <translation>Over&amp;slaan</translation>
+    </message>
+    <message>
+        <source>Back to the Proposed &amp;Action</source>
+        <translation>Terug naar de voorgestelde &amp;actie</translation>
+    </message>
+    <message numerus="yes">
+        <source>The synchronization deletes %n item(s) (folders with everything in them). Deleted files cannot be restored unless the bucket keeps versions. Continue?</source>
+        <translation>
+            <numerusform>De synchronisatie verwijdert %n item (mappen met alles erin). Verwijderde bestanden kunnen niet worden hersteld, tenzij de bucket versies bewaart. Doorgaan?</numerusform>
+            <numerusform>De synchronisatie verwijdert %n items (mappen met alles erin). Verwijderde bestanden kunnen niet worden hersteld, tenzij de bucket versies bewaart. Doorgaan?</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::SyncPlanModel</name>
+    <message>
+        <source>copy →</source>
+        <comment>sync action: copy from the left panel to the right one</comment>
+        <translation>kopiëren →</translation>
+    </message>
+    <message>
+        <source>← copy</source>
+        <comment>sync action: copy from the right panel to the left one</comment>
+        <translation>← kopiëren</translation>
+    </message>
+    <message>
+        <source>delete right</source>
+        <comment>sync action: delete in the right panel</comment>
+        <translation>rechts verwijderen</translation>
+    </message>
+    <message>
+        <source>delete left</source>
+        <comment>sync action: delete in the left panel</comment>
+        <translation>links verwijderen</translation>
+    </message>
+    <message>
+        <source>A file on one side and a folder on the other: choose what to keep.</source>
+        <translation>Aan de ene kant een bestand, aan de andere een map: kies wat u wilt behouden.</translation>
+    </message>
+    <message>
+        <source>Both sides changed and neither is newer: choose what to keep.</source>
+        <translation>Beide kanten zijn gewijzigd en geen van beide is nieuwer: kies wat u wilt behouden.</translation>
+    </message>
+    <message>
+        <source>This folder holds items left out by the filters, so it is never deleted as a whole.</source>
+        <translation>Deze map bevat items die door de filters zijn uitgesloten en wordt daarom nooit in zijn geheel verwijderd.</translation>
+    </message>
+    <message>
+        <source>The content could not be checked.</source>
+        <translation>De inhoud kon niet worden gecontroleerd.</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Naam</translation>
+    </message>
+    <message>
+        <source>Left Size</source>
+        <translation>Grootte links</translation>
+    </message>
+    <message>
+        <source>Left Modified</source>
+        <translation>Gewijzigd links</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>Actie</translation>
+    </message>
+    <message>
+        <source>Right Modified</source>
+        <translation>Gewijzigd rechts</translation>
+    </message>
+    <message>
+        <source>Right Size</source>
+        <translation>Grootte rechts</translation>
+    </message>
+    <message>
+        <source>Comparison</source>
+        <translation>Vergelijking</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::TargetDialog</name>
     <message>
         <source>&amp;Options</source>
@@ -4699,6 +5078,10 @@ Gestart door: %2</translation>
         <translation>%1 verwijderen</translation>
     </message>
     <message>
+        <source>Synchronize %1 to %2</source>
+        <translation>%1 naar %2 synchroniseren</translation>
+    </message>
+    <message>
         <source>No provider for this location</source>
         <translation>Geen provider voor deze locatie</translation>
     </message>
@@ -4713,6 +5096,10 @@ Gestart door: %2</translation>
     <message>
         <source>No free name found</source>
         <translation>Geen vrije naam gevonden</translation>
+    </message>
+    <message>
+        <source>Invalid synchronization job</source>
+        <translation>Ongeldige synchronisatietaak</translation>
     </message>
     <message>
         <source>A folder with this name already exists</source>
@@ -4763,6 +5150,10 @@ Gestart door: %2</translation>
     <message>
         <source>Moving</source>
         <translation>Verplaatsen</translation>
+    </message>
+    <message>
+        <source>Synchronizing</source>
+        <translation>Synchroniseren</translation>
     </message>
     <message>
         <source>Copying</source>

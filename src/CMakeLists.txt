@@ -44,6 +44,7 @@ add_library(s3fm_core STATIC
     providers/s3/S3VersionService.cpp providers/s3/S3VersionService.h
 
     transfer/TransferJob.cpp transfer/TransferJob.h
+    transfer/Sync.cpp transfer/Sync.h
     transfer/TransferMath.cpp transfer/TransferMath.h
     transfer/TransferQueue.cpp transfer/TransferQueue.h
     transfer/TransferRunner.cpp transfer/TransferRunner.h
@@ -67,6 +68,7 @@ add_library(s3fm_ui STATIC
     models/EntryListModel.cpp models/EntryListModel.h
     models/EntrySortProxy.cpp models/EntrySortProxy.h
     models/IconCache.cpp models/IconCache.h
+    models/SyncPlanModel.cpp models/SyncPlanModel.h
     models/TransferModel.cpp models/TransferModel.h
 
     ui/dialogs/BucketPropertiesDialog.cpp ui/dialogs/BucketPropertiesDialog.h
@@ -86,6 +88,7 @@ add_library(s3fm_ui STATIC
     ui/dialogs/SearchDialog.cpp ui/dialogs/SearchDialog.h
     ui/dialogs/SettingsDialog.cpp ui/dialogs/SettingsDialog.h
     ui/dialogs/SseKeyDialog.cpp ui/dialogs/SseKeyDialog.h
+    ui/dialogs/SyncDialog.cpp ui/dialogs/SyncDialog.h
     ui/dialogs/TargetDialog.cpp ui/dialogs/TargetDialog.h
     ui/dialogs/TransferSettingsDialog.cpp ui/dialogs/TransferSettingsDialog.h
     ui/dialogs/VersionHistoryDialog.cpp ui/dialogs/VersionHistoryDialog.h

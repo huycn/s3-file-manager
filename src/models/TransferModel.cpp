@@ -120,7 +120,9 @@ QString TransferModel::statusText(const TransferJob* job)
     case TransferProgress::Stage::Deleting:
         return tr("Deleting");
     case TransferProgress::Stage::Transferring:
-        return job->kind() == TransferKind::Move ? tr("Moving") : tr("Copying");
+        return job->kind() == TransferKind::Move   ? tr("Moving")
+               : job->kind() == TransferKind::Sync ? tr("Synchronizing")
+                                                   : tr("Copying");
     case TransferProgress::Stage::Finished:
         return tr("Finishing");
     }

@@ -27,6 +27,8 @@ QString TransferJob::title() const
         return tr("Move %1 to %2").arg(what, r.destination.displayString());
     case TransferKind::Delete:
         return tr("Delete %1").arg(what);
+    case TransferKind::Sync:
+        return tr("Synchronize %1 to %2").arg(r.sourceRoot.displayString(), r.destination.displayString());
     }
     return {};
 }

@@ -145,11 +145,12 @@ void JobRunner::jobFail(const Location& item, const Error& error)
 void JobRunner::run()
 {
     m_clock.start();
-    if (m_req.sources.isEmpty()) {
+    const bool sync = m_req.kind == TransferKind::Sync;
+    if (m_req.sources.isEmpty() && !(sync && !m_req.removals.isEmpty())) {
         setStage(TransferProgress::Stage::Finished);
         return;
     }
-    m_src = c.registry->providerFor(m_req.sources.first().location);
+    m_src = c.registry->providerFor(sync ? m_req.sourceRoot : m_req.sources.first().location);
     if (m_req.kind == TransferKind::Delete) {
         if (!m_src)
             jobFail(m_req.sources.first().location,
@@ -174,7 +175,7 @@ void JobRunner::run()
     }
     if (!expanded) {
         QList<TransferTask> tasks;
-        const bool planned = plan(tasks);
+        const bool planned = sync ? planSync(tasks) : plan(tasks);
         if (!planned || cancelled()) {
             setStage(TransferProgress::Stage::Finished);
             return;
@@ -397,6 +398,60 @@ bool JobRunner::plan(QList<TransferTask>& tasks)
             return false;
     }
     return !cancelled();
+}
+
+// Sync: the plan was made in the preview. Delete what goes on the destination side, then one
+// task per source with its exact target (folders are created, never expanded).
+bool JobRunner::planSync(QList<TransferTask>& tasks)
+{
+    OperationContext& ctx = *m_master;
+    if (m_req.targets.size() != m_req.sources.size()) {
+        jobFail(m_req.destination,
+                Error::make(ErrorCode::InvalidArgument, Tr::tr("Invalid synchronization job")));
+        return false;
+    }
+    EntryList removals;
+    for (const Entry& e : m_req.removals) {
+        if (!e.location.isLocal() || localExists(e.location)) // gone already: an earlier, interrupted run
+            removals.push_back(e);
+    }
+    if (!removals.isEmpty()) {
+        setStage(TransferProgress::Stage::Deleting, removals.size() == 1 ? removals.first().name : QString());
+        if (auto r = m_dst->remove(removals, ctx); !r) {
+            if (r.error().isCancelled() || cancelled())
+                return false;
+            jobFail(removals.size() == 1 ? removals.first().location : m_req.destination, r.error());
+        }
+    }
+    if (cancelled())
+        return false;
+    if (m_req.sources.isEmpty())
+        return true;
+
+    setStage(TransferProgress::Stage::Scanning);
+    if (auto ex = m_dst->exists(m_req.destination, ctx); !ex) {
+        jobFail(m_req.destination, ex.error());
+        return false;
+    } else if (!ex.value()) {
+        if (auto r = m_dst->makeDirectory(m_req.destination, ctx);
+            !r && r.error().code != ErrorCode::AlreadyExists) {
+            jobFail(m_req.destination, r.error());
+            return false;
+        }
+    }
+    QMutexLocker lock(&m_progressMutex);
+    for (int i = 0; i < m_req.sources.size(); ++i) {
+        TransferTask t;
+        t.source = m_req.sources[i];
+        t.target = m_req.targets[i];
+        t.top = i;
+        tasks.push_back(t);
+        if (!t.isDirectory()) {
+            ++m_progress.filesTotal;
+            m_progress.bytesTotal += t.size();
+        }
+    }
+    return true;
 }
 
 bool JobRunner::expandSource(int top, const Entry& source, const Location& target, QList<TransferTask>& tasks)

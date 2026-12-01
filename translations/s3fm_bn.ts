@@ -1931,6 +1931,10 @@
         <translation>প্যানেল তুলনা করুন(&amp;C)…</translation>
     </message>
     <message>
+        <source>S&amp;ynchronize Folders…</source>
+        <translation>ফোল্ডার সিঙ্ক করুন(&amp;Y)…</translation>
+    </message>
+    <message>
         <source>Go to &amp;Containing Folder</source>
         <translation>ধারণকারী ফোল্ডারে যান(&amp;C)</translation>
     </message>
@@ -2113,6 +2117,22 @@
     <message>
         <source>Only the items loaded so far were compared (scroll down to load more).</source>
         <translation>শুধু এখন পর্যন্ত লোড হওয়া আইটেমগুলো তুলনা করা হয়েছে (আরও লোড করতে নিচে স্ক্রল করুন)।</translation>
+    </message>
+    <message>
+        <source>Both panels need to show a folder (on S3: a bucket or a folder in it).</source>
+        <translation>দুটি প্যানেলেই একটি ফোল্ডার দেখাতে হবে (S3-এ: একটি বাকেট বা তার ভেতরের ফোল্ডার)।</translation>
+    </message>
+    <message>
+        <source>Leave the versions view to synchronize the panels.</source>
+        <translation>প্যানেল সিঙ্ক করতে সংস্করণ দৃশ্য থেকে বেরিয়ে আসুন।</translation>
+    </message>
+    <message>
+        <source>One folder is inside the other.</source>
+        <translation>একটি ফোল্ডার অন্যটির ভেতরে আছে।</translation>
+    </message>
+    <message>
+        <source>Synchronize Folders</source>
+        <translation>ফোল্ডার সিঙ্ক করুন</translation>
     </message>
     <message numerus="yes">
         <source>Copied %n location(s) to the clipboard</source>
@@ -4520,6 +4540,365 @@ Started by: %2</source>
     </message>
 </context>
 <context>
+    <name>s3fm::Sync</name>
+    <message>
+        <source>only left</source>
+        <translation>শুধু বাঁয়ে</translation>
+    </message>
+    <message>
+        <source>only right</source>
+        <translation>শুধু ডানে</translation>
+    </message>
+    <message>
+        <source>left newer</source>
+        <translation>বাঁয়েরটি নতুন</translation>
+    </message>
+    <message>
+        <source>right newer</source>
+        <translation>ডানেরটি নতুন</translation>
+    </message>
+    <message>
+        <source>different</source>
+        <translation>ভিন্ন</translation>
+    </message>
+    <message>
+        <source>identical</source>
+        <translation>অভিন্ন</translation>
+    </message>
+    <message>
+        <source>same size and time</source>
+        <translation>একই আকার ও সময়</translation>
+    </message>
+    <message>
+        <source>folder vs. file</source>
+        <translation>ফোল্ডার/ফাইল</translation>
+    </message>
+    <message>
+        <source>file vs. folder</source>
+        <translation>ফাইল/ফোল্ডার</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) (%1) to the right</source>
+        <translation>
+            <numerusform>%nটি ফাইল (%1) ডানে</numerusform>
+            <numerusform>%nটি ফাইল (%1) ডানে</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) (%1) to the left</source>
+        <translation>
+            <numerusform>%nটি ফাইল (%1) বাঁয়ে</numerusform>
+            <numerusform>%nটি ফাইল (%1) বাঁয়ে</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new folder(s) on the right</source>
+        <translation>
+            <numerusform>ডানে %nটি নতুন ফোল্ডার</numerusform>
+            <numerusform>ডানে %nটি নতুন ফোল্ডার</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new folder(s) on the left</source>
+        <translation>
+            <numerusform>বাঁয়ে %nটি নতুন ফোল্ডার</numerusform>
+            <numerusform>বাঁয়ে %nটি নতুন ফোল্ডার</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n to delete on the right</source>
+        <translation>
+            <numerusform>ডানে %nটি মুছতে হবে</numerusform>
+            <numerusform>ডানে %nটি মুছতে হবে</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n to delete on the left</source>
+        <translation>
+            <numerusform>বাঁয়ে %nটি মুছতে হবে</numerusform>
+            <numerusform>বাঁয়ে %nটি মুছতে হবে</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conflict(s) skipped</source>
+        <translation>
+            <numerusform>%nটি দ্বন্দ্ব এড়িয়ে যাওয়া হয়েছে</numerusform>
+            <numerusform>%nটি দ্বন্দ্ব এড়িয়ে যাওয়া হয়েছে</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Nothing to do: %n identical file(s)</source>
+        <translation>
+            <numerusform>করার কিছু নেই: %nটি অভিন্ন ফাইল</numerusform>
+            <numerusform>করার কিছু নেই: %nটি অভিন্ন ফাইল</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Nothing to do</source>
+        <translation>করার কিছু নেই</translation>
+    </message>
+    <message>
+        <source>, </source>
+        <comment>list separator in the sync summary</comment>
+        <translation>, </translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::SyncDialog</name>
+    <message>
+        <source>Synchronize Folders</source>
+        <translation>ফোল্ডার সিঙ্ক করুন</translation>
+    </message>
+    <message>
+        <source>Left:</source>
+        <translation>বাঁ:</translation>
+    </message>
+    <message>
+        <source>Right:</source>
+        <translation>ডান:</translation>
+    </message>
+    <message>
+        <source>Left → right (update the right folder)</source>
+        <translation>বাঁ → ডান (ডানের ফোল্ডার হালনাগাদ করুন)</translation>
+    </message>
+    <message>
+        <source>Right → left (update the left folder)</source>
+        <translation>ডান → বাঁ (বাঁয়ের ফোল্ডার হালনাগাদ করুন)</translation>
+    </message>
+    <message>
+        <source>Both ways (newer files win)</source>
+        <translation>দুই দিকেই (নতুন ফাইল জেতে)</translation>
+    </message>
+    <message>
+        <source>&amp;Direction:</source>
+        <translation>দিক(&amp;D):</translation>
+    </message>
+    <message>
+        <source>&amp;Mirror: delete what is not in the source</source>
+        <translation>মিরর: উৎসে যা নেই তা মুছুন(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Also replaces a folder by a file of the same name, or the other way round. Two-way synchronization never deletes.</source>
+        <translation>একই নামের ফাইল দিয়ে ফোল্ডার (বা উল্টোটা) প্রতিস্থাপনও করে। দুই দিকের সিঙ্ক কখনো কিছু মোছে না।</translation>
+    </message>
+    <message>
+        <source>Compare modification &amp;times</source>
+        <translation>পরিবর্তনের সময় তুলনা করুন(&amp;T)</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <comment>seconds</comment>
+        <translation> সে.</translation>
+    </message>
+    <message>
+        <source>T&amp;olerance:</source>
+        <translation>সহনসীমা(&amp;O):</translation>
+    </message>
+    <message>
+        <source>Compare the co&amp;ntent of files with the same size</source>
+        <translation>একই আকারের ফাইলের বিষয়বস্তু তুলনা করুন(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Local files are read; S3 objects are compared by ETag and stored checksums. S3 times are upload times, so without this check files uploaded after their local copy was changed look newer.</source>
+        <translation>স্থানীয় ফাইল পড়া হয়; S3 অবজেক্ট ETag ও সংরক্ষিত চেকসাম দিয়ে তুলনা করা হয়। S3-এর সময় হলো আপলোডের সময়, তাই এই যাচাই ছাড়া স্থানীয় কপি বদলানোর পরে আপলোড করা ফাইলগুলো নতুন মনে হয়।</translation>
+    </message>
+    <message>
+        <source>everything</source>
+        <translation>সবকিছু</translation>
+    </message>
+    <message>
+        <source>e.g. *.tmp; .git</source>
+        <translation>যেমন *.tmp; .git</translation>
+    </message>
+    <message>
+        <source>Wildcards separated by &apos;;&apos;. A pattern with &apos;/&apos; matches the relative path, otherwise the name. Excluded items are neither copied nor deleted.</source>
+        <translation>&apos;;&apos; দিয়ে আলাদা করা ওয়াইল্ডকার্ড। &apos;/&apos; সহ প্যাটার্ন আপেক্ষিক পথের সঙ্গে মেলে, নইলে নামের সঙ্গে। বাদ দেওয়া আইটেম কপিও হয় না, মোছাও হয় না।</translation>
+    </message>
+    <message>
+        <source>&amp;Include:</source>
+        <translation>অন্তর্ভুক্ত করুন(&amp;I):</translation>
+    </message>
+    <message>
+        <source>E&amp;xclude:</source>
+        <translation>বাদ দিন(&amp;X):</translation>
+    </message>
+    <message>
+        <source>&amp;Compare</source>
+        <translation>তুলনা করুন(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Show &amp;unchanged items</source>
+        <translation>অপরিবর্তিত আইটেম দেখান(&amp;U)</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;Nothing changes until you click Synchronize: the list above is a dry run. Uncheck rows to skip them, or right-click to choose another action. The work runs in the Transfers panel.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;সিঙ্ক-এ ক্লিক না করা পর্যন্ত কিছুই বদলায় না: ওপরের তালিকাটি একটি পরীক্ষামূলক রান। সারি এড়াতে টিক তুলে দিন, বা অন্য কাজ বেছে নিতে ডান-ক্লিক করুন। কাজটি স্থানান্তর প্যানেলে চলে।&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>&amp;Synchronize</source>
+        <translation>সিঙ্ক করুন(&amp;S)</translation>
+    </message>
+    <message>
+        <source>No provider for this location</source>
+        <translation>এই অবস্থানের জন্য কোনো প্রদানকারী নেই</translation>
+    </message>
+    <message>
+        <source>Sto&amp;p</source>
+        <translation>থামান(&amp;P)</translation>
+    </message>
+    <message>
+        <source>Scanning…</source>
+        <translation>স্ক্যান করা হচ্ছে…</translation>
+    </message>
+    <message numerus="yes">
+        <source>Scanning… %n item(s)</source>
+        <translation>
+            <numerusform>স্ক্যান করা হচ্ছে… %nটি আইটেম</numerusform>
+            <numerusform>স্ক্যান করা হচ্ছে… %nটি আইটেম</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Comparing contents… %1 of %2</source>
+        <translation>বিষয়বস্তু তুলনা করা হচ্ছে… %2-এর মধ্যে %1</translation>
+    </message>
+    <message>
+        <source>Comparison cancelled</source>
+        <translation>তুলনা বাতিল হয়েছে</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n item(s) compared</source>
+        <translation>
+            <numerusform>%nটি আইটেম তুলনা করা হয়েছে</numerusform>
+            <numerusform>%nটি আইটেম তুলনা করা হয়েছে</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n not verified by content</source>
+        <translation>
+            <numerusform>%nটি বিষয়বস্তু দিয়ে যাচাই হয়নি</numerusform>
+            <numerusform>%nটি বিষয়বস্তু দিয়ে যাচাই হয়নি</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n content check(s) failed</source>
+        <translation>
+            <numerusform>%nটি বিষয়বস্তু যাচাই ব্যর্থ হয়েছে</numerusform>
+            <numerusform>%nটি বিষয়বস্তু যাচাই ব্যর্থ হয়েছে</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>, </source>
+        <comment>list separator in the sync status</comment>
+        <translation>, </translation>
+    </message>
+    <message>
+        <source>Click Compare to see what would change.</source>
+        <translation>কী বদলাবে দেখতে তুলনা করুন-এ ক্লিক করুন।</translation>
+    </message>
+    <message>
+        <source>The comparison options changed: compare again.</source>
+        <translation>তুলনার বিকল্প বদলেছে: আবার তুলনা করুন।</translation>
+    </message>
+    <message>
+        <source>Copy to the &amp;Right</source>
+        <translation>ডানে কপি করুন(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Copy to the &amp;Left</source>
+        <translation>বাঁয়ে কপি করুন(&amp;L)</translation>
+    </message>
+    <message>
+        <source>Delete on the Ri&amp;ght</source>
+        <translation>ডানে মুছুন(&amp;G)</translation>
+    </message>
+    <message>
+        <source>Delete on the L&amp;eft</source>
+        <translation>বাঁয়ে মুছুন(&amp;E)</translation>
+    </message>
+    <message>
+        <source>S&amp;kip</source>
+        <translation>এড়িয়ে যান(&amp;K)</translation>
+    </message>
+    <message>
+        <source>Back to the Proposed &amp;Action</source>
+        <translation>প্রস্তাবিত কাজে ফিরে যান(&amp;A)</translation>
+    </message>
+    <message numerus="yes">
+        <source>The synchronization deletes %n item(s) (folders with everything in them). Deleted files cannot be restored unless the bucket keeps versions. Continue?</source>
+        <translation>
+            <numerusform>সিঙ্ক %nটি আইটেম মুছে ফেলবে (ফোল্ডার তার সব বিষয়বস্তুসহ)। বাকেট সংস্করণ না রাখলে মুছে ফেলা ফাইল ফেরানো যায় না। চালিয়ে যাবেন?</numerusform>
+            <numerusform>সিঙ্ক %nটি আইটেম মুছে ফেলবে (ফোল্ডার তার সব বিষয়বস্তুসহ)। বাকেট সংস্করণ না রাখলে মুছে ফেলা ফাইল ফেরানো যায় না। চালিয়ে যাবেন?</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::SyncPlanModel</name>
+    <message>
+        <source>copy →</source>
+        <comment>sync action: copy from the left panel to the right one</comment>
+        <translation>কপি →</translation>
+    </message>
+    <message>
+        <source>← copy</source>
+        <comment>sync action: copy from the right panel to the left one</comment>
+        <translation>← কপি</translation>
+    </message>
+    <message>
+        <source>delete right</source>
+        <comment>sync action: delete in the right panel</comment>
+        <translation>ডানে মুছুন</translation>
+    </message>
+    <message>
+        <source>delete left</source>
+        <comment>sync action: delete in the left panel</comment>
+        <translation>বাঁয়ে মুছুন</translation>
+    </message>
+    <message>
+        <source>A file on one side and a folder on the other: choose what to keep.</source>
+        <translation>এক দিকে ফাইল, অন্য দিকে ফোল্ডার: কী রাখবেন বেছে নিন।</translation>
+    </message>
+    <message>
+        <source>Both sides changed and neither is newer: choose what to keep.</source>
+        <translation>দুই দিকই বদলেছে এবং কোনোটিই নতুন নয়: কী রাখবেন বেছে নিন।</translation>
+    </message>
+    <message>
+        <source>This folder holds items left out by the filters, so it is never deleted as a whole.</source>
+        <translation>এই ফোল্ডারে ফিল্টারে বাদ পড়া আইটেম আছে, তাই এটি কখনো পুরোটা মোছা হয় না।</translation>
+    </message>
+    <message>
+        <source>The content could not be checked.</source>
+        <translation>বিষয়বস্তু যাচাই করা যায়নি।</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>নাম</translation>
+    </message>
+    <message>
+        <source>Left Size</source>
+        <translation>বাঁয়ের আকার</translation>
+    </message>
+    <message>
+        <source>Left Modified</source>
+        <translation>বাঁয়ের পরিবর্তন</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>কাজ</translation>
+    </message>
+    <message>
+        <source>Right Modified</source>
+        <translation>ডানের পরিবর্তন</translation>
+    </message>
+    <message>
+        <source>Right Size</source>
+        <translation>ডানের আকার</translation>
+    </message>
+    <message>
+        <source>Comparison</source>
+        <translation>তুলনা</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::TargetDialog</name>
     <message>
         <source>&amp;Options</source>
@@ -4699,6 +5078,10 @@ Started by: %2</source>
         <translation>%1 মুছুন</translation>
     </message>
     <message>
+        <source>Synchronize %1 to %2</source>
+        <translation>%1 %2-এ সিঙ্ক করুন</translation>
+    </message>
+    <message>
         <source>No provider for this location</source>
         <translation>এই অবস্থানের জন্য কোনো প্রদানকারী নেই</translation>
     </message>
@@ -4713,6 +5096,10 @@ Started by: %2</source>
     <message>
         <source>No free name found</source>
         <translation>কোনো খালি নাম পাওয়া যায়নি</translation>
+    </message>
+    <message>
+        <source>Invalid synchronization job</source>
+        <translation>অবৈধ সিঙ্ক কাজ</translation>
     </message>
     <message>
         <source>A folder with this name already exists</source>
@@ -4763,6 +5150,10 @@ Started by: %2</source>
     <message>
         <source>Moving</source>
         <translation>সরানো হচ্ছে</translation>
+    </message>
+    <message>
+        <source>Synchronizing</source>
+        <translation>সিঙ্ক হচ্ছে</translation>
     </message>
     <message>
         <source>Copying</source>

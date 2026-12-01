@@ -36,6 +36,10 @@ A dual-panel (Commander-style) file manager for Amazon S3 and S3-compatible stor
 - Compare Panels (Shift+F2): marks what is only on one side, newer, older, different or
   identical, and selects what is missing or newer on each side, ready for F5. Content is
   checked by bytes (local), ETag/MD5 and stored checksums (S3), never by downloading
+- Synchronize Folders (Ctrl+Shift+S): one-way (optionally mirroring: deletes what the source
+  lacks) or two-way between any two folders, local or S3. Shows a dry run first, where each
+  row's action can be changed or skipped; include/exclude patterns; runs as resumable jobs
+  in the transfer queue
 
 ## Using it
 

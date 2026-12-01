@@ -1940,6 +1940,10 @@
         <translation>Сравнить &amp;панели…</translation>
     </message>
     <message>
+        <source>S&amp;ynchronize Folders…</source>
+        <translation>Син&amp;хронизировать папки…</translation>
+    </message>
+    <message>
         <source>Go to &amp;Containing Folder</source>
         <translation>Перейти в папку с &amp;файлом</translation>
     </message>
@@ -2123,6 +2127,22 @@
     <message>
         <source>Only the items loaded so far were compared (scroll down to load more).</source>
         <translation>Сравнены только загруженные элементы (прокрутите вниз, чтобы загрузить ещё).</translation>
+    </message>
+    <message>
+        <source>Both panels need to show a folder (on S3: a bucket or a folder in it).</source>
+        <translation>Обе панели должны показывать папку (в S3 — бакет или папку в нём).</translation>
+    </message>
+    <message>
+        <source>Leave the versions view to synchronize the panels.</source>
+        <translation>Выйдите из просмотра версий, чтобы синхронизировать панели.</translation>
+    </message>
+    <message>
+        <source>One folder is inside the other.</source>
+        <translation>Одна папка находится внутри другой.</translation>
+    </message>
+    <message>
+        <source>Synchronize Folders</source>
+        <translation>Синхронизация папок</translation>
     </message>
     <message numerus="yes">
         <source>Copied %n location(s) to the clipboard</source>
@@ -4566,6 +4586,378 @@ Started by: %2</source>
     </message>
 </context>
 <context>
+    <name>s3fm::Sync</name>
+    <message>
+        <source>only left</source>
+        <translation>только слева</translation>
+    </message>
+    <message>
+        <source>only right</source>
+        <translation>только справа</translation>
+    </message>
+    <message>
+        <source>left newer</source>
+        <translation>слева новее</translation>
+    </message>
+    <message>
+        <source>right newer</source>
+        <translation>справа новее</translation>
+    </message>
+    <message>
+        <source>different</source>
+        <translation>отличается</translation>
+    </message>
+    <message>
+        <source>identical</source>
+        <translation>идентичен</translation>
+    </message>
+    <message>
+        <source>same size and time</source>
+        <translation>тот же размер и время</translation>
+    </message>
+    <message>
+        <source>folder vs. file</source>
+        <translation>папка/файл</translation>
+    </message>
+    <message>
+        <source>file vs. folder</source>
+        <translation>файл/папка</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) (%1) to the right</source>
+        <translation>
+            <numerusform>%n файл (%1) вправо</numerusform>
+            <numerusform>%n файла (%1) вправо</numerusform>
+            <numerusform>%n файлов (%1) вправо</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) (%1) to the left</source>
+        <translation>
+            <numerusform>%n файл (%1) влево</numerusform>
+            <numerusform>%n файла (%1) влево</numerusform>
+            <numerusform>%n файлов (%1) влево</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new folder(s) on the right</source>
+        <translation>
+            <numerusform>%n новая папка справа</numerusform>
+            <numerusform>%n новые папки справа</numerusform>
+            <numerusform>%n новых папок справа</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new folder(s) on the left</source>
+        <translation>
+            <numerusform>%n новая папка слева</numerusform>
+            <numerusform>%n новые папки слева</numerusform>
+            <numerusform>%n новых папок слева</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n to delete on the right</source>
+        <translation>
+            <numerusform>%n к удалению справа</numerusform>
+            <numerusform>%n к удалению справа</numerusform>
+            <numerusform>%n к удалению справа</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n to delete on the left</source>
+        <translation>
+            <numerusform>%n к удалению слева</numerusform>
+            <numerusform>%n к удалению слева</numerusform>
+            <numerusform>%n к удалению слева</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conflict(s) skipped</source>
+        <translation>
+            <numerusform>%n конфликт пропущен</numerusform>
+            <numerusform>%n конфликта пропущено</numerusform>
+            <numerusform>%n конфликтов пропущено</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Nothing to do: %n identical file(s)</source>
+        <translation>
+            <numerusform>Делать нечего: %n идентичный файл</numerusform>
+            <numerusform>Делать нечего: %n идентичных файла</numerusform>
+            <numerusform>Делать нечего: %n идентичных файлов</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Nothing to do</source>
+        <translation>Делать нечего</translation>
+    </message>
+    <message>
+        <source>, </source>
+        <comment>list separator in the sync summary</comment>
+        <translation>, </translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::SyncDialog</name>
+    <message>
+        <source>Synchronize Folders</source>
+        <translation>Синхронизация папок</translation>
+    </message>
+    <message>
+        <source>Left:</source>
+        <translation>Слева:</translation>
+    </message>
+    <message>
+        <source>Right:</source>
+        <translation>Справа:</translation>
+    </message>
+    <message>
+        <source>Left → right (update the right folder)</source>
+        <translation>Слева → направо (обновить правую папку)</translation>
+    </message>
+    <message>
+        <source>Right → left (update the left folder)</source>
+        <translation>Справа → налево (обновить левую папку)</translation>
+    </message>
+    <message>
+        <source>Both ways (newer files win)</source>
+        <translation>В обе стороны (побеждают более новые файлы)</translation>
+    </message>
+    <message>
+        <source>&amp;Direction:</source>
+        <translation>Направ&amp;ление:</translation>
+    </message>
+    <message>
+        <source>&amp;Mirror: delete what is not in the source</source>
+        <translation>&amp;Зеркало: удалять то, чего нет в источнике</translation>
+    </message>
+    <message>
+        <source>Also replaces a folder by a file of the same name, or the other way round. Two-way synchronization never deletes.</source>
+        <translation>Также заменяет папку файлом с тем же именем или наоборот. Синхронизация в обе стороны никогда ничего не удаляет.</translation>
+    </message>
+    <message>
+        <source>Compare modification &amp;times</source>
+        <translation>Сравнивать &amp;время изменения</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <comment>seconds</comment>
+        <translation> с</translation>
+    </message>
+    <message>
+        <source>T&amp;olerance:</source>
+        <translation>&amp;Допуск:</translation>
+    </message>
+    <message>
+        <source>Compare the co&amp;ntent of files with the same size</source>
+        <translation>Сравнивать &amp;содержимое файлов одинакового размера</translation>
+    </message>
+    <message>
+        <source>Local files are read; S3 objects are compared by ETag and stored checksums. S3 times are upload times, so without this check files uploaded after their local copy was changed look newer.</source>
+        <translation>Локальные файлы читаются; объекты S3 сравниваются по ETag и сохранённым контрольным суммам. Время в S3 — это время загрузки, поэтому без этой проверки файлы, загруженные после изменения их локальной копии, выглядят новее.</translation>
+    </message>
+    <message>
+        <source>everything</source>
+        <translation>всё</translation>
+    </message>
+    <message>
+        <source>e.g. *.tmp; .git</source>
+        <translation>напр. *.tmp; .git</translation>
+    </message>
+    <message>
+        <source>Wildcards separated by &apos;;&apos;. A pattern with &apos;/&apos; matches the relative path, otherwise the name. Excluded items are neither copied nor deleted.</source>
+        <translation>Шаблоны с подстановочными знаками через «;». Шаблон с «/» сравнивается с относительным путём, иначе — с именем. Исключённые элементы не копируются и не удаляются.</translation>
+    </message>
+    <message>
+        <source>&amp;Include:</source>
+        <translation>Вкл&amp;ючить:</translation>
+    </message>
+    <message>
+        <source>E&amp;xclude:</source>
+        <translation>&amp;Исключить:</translation>
+    </message>
+    <message>
+        <source>&amp;Compare</source>
+        <translation>С&amp;равнить</translation>
+    </message>
+    <message>
+        <source>Show &amp;unchanged items</source>
+        <translation>Показывать &amp;неизменённые элементы</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;Nothing changes until you click Synchronize: the list above is a dry run. Uncheck rows to skip them, or right-click to choose another action. The work runs in the Transfers panel.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;Ничего не меняется, пока вы не нажмёте «Синхронизировать»: список выше — пробный прогон. Снимите флажки, чтобы пропустить строки, или выберите другое действие правой кнопкой мыши. Работа выполняется в панели «Передачи».&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>&amp;Synchronize</source>
+        <translation>Син&amp;хронизировать</translation>
+    </message>
+    <message>
+        <source>No provider for this location</source>
+        <translation>Нет поставщика для этого расположения</translation>
+    </message>
+    <message>
+        <source>Sto&amp;p</source>
+        <translation>&amp;Остановить</translation>
+    </message>
+    <message>
+        <source>Scanning…</source>
+        <translation>Сканирование…</translation>
+    </message>
+    <message numerus="yes">
+        <source>Scanning… %n item(s)</source>
+        <translation>
+            <numerusform>Сканирование… %n элемент</numerusform>
+            <numerusform>Сканирование… %n элемента</numerusform>
+            <numerusform>Сканирование… %n элементов</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Comparing contents… %1 of %2</source>
+        <translation>Сравнение содержимого… %1 из %2</translation>
+    </message>
+    <message>
+        <source>Comparison cancelled</source>
+        <translation>Сравнение отменено</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n item(s) compared</source>
+        <translation>
+            <numerusform>Сравнён %n элемент</numerusform>
+            <numerusform>Сравнено %n элемента</numerusform>
+            <numerusform>Сравнено %n элементов</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n not verified by content</source>
+        <translation>
+            <numerusform>%n не проверен по содержимому</numerusform>
+            <numerusform>%n не проверены по содержимому</numerusform>
+            <numerusform>%n не проверено по содержимому</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n content check(s) failed</source>
+        <translation>
+            <numerusform>%n проверка содержимого не удалась</numerusform>
+            <numerusform>%n проверки содержимого не удались</numerusform>
+            <numerusform>%n проверок содержимого не удались</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>, </source>
+        <comment>list separator in the sync status</comment>
+        <translation>, </translation>
+    </message>
+    <message>
+        <source>Click Compare to see what would change.</source>
+        <translation>Нажмите «Сравнить», чтобы увидеть, что изменится.</translation>
+    </message>
+    <message>
+        <source>The comparison options changed: compare again.</source>
+        <translation>Параметры сравнения изменились: сравните заново.</translation>
+    </message>
+    <message>
+        <source>Copy to the &amp;Right</source>
+        <translation>Копировать в&amp;право</translation>
+    </message>
+    <message>
+        <source>Copy to the &amp;Left</source>
+        <translation>Копировать вл&amp;ево</translation>
+    </message>
+    <message>
+        <source>Delete on the Ri&amp;ght</source>
+        <translation>&amp;Удалить справа</translation>
+    </message>
+    <message>
+        <source>Delete on the L&amp;eft</source>
+        <translation>Уд&amp;алить слева</translation>
+    </message>
+    <message>
+        <source>S&amp;kip</source>
+        <translation>Пропус&amp;тить</translation>
+    </message>
+    <message>
+        <source>Back to the Proposed &amp;Action</source>
+        <translation>Вернуть предло&amp;женное действие</translation>
+    </message>
+    <message numerus="yes">
+        <source>The synchronization deletes %n item(s) (folders with everything in them). Deleted files cannot be restored unless the bucket keeps versions. Continue?</source>
+        <translation>
+            <numerusform>Синхронизация удалит %n элемент (папки вместе со всем содержимым). Удалённые файлы нельзя восстановить, если бакет не хранит версии. Продолжить?</numerusform>
+            <numerusform>Синхронизация удалит %n элемента (папки вместе со всем содержимым). Удалённые файлы нельзя восстановить, если бакет не хранит версии. Продолжить?</numerusform>
+            <numerusform>Синхронизация удалит %n элементов (папки вместе со всем содержимым). Удалённые файлы нельзя восстановить, если бакет не хранит версии. Продолжить?</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::SyncPlanModel</name>
+    <message>
+        <source>copy →</source>
+        <comment>sync action: copy from the left panel to the right one</comment>
+        <translation>копировать →</translation>
+    </message>
+    <message>
+        <source>← copy</source>
+        <comment>sync action: copy from the right panel to the left one</comment>
+        <translation>← копировать</translation>
+    </message>
+    <message>
+        <source>delete right</source>
+        <comment>sync action: delete in the right panel</comment>
+        <translation>удалить справа</translation>
+    </message>
+    <message>
+        <source>delete left</source>
+        <comment>sync action: delete in the left panel</comment>
+        <translation>удалить слева</translation>
+    </message>
+    <message>
+        <source>A file on one side and a folder on the other: choose what to keep.</source>
+        <translation>С одной стороны файл, с другой — папка: выберите, что оставить.</translation>
+    </message>
+    <message>
+        <source>Both sides changed and neither is newer: choose what to keep.</source>
+        <translation>Изменились обе стороны, и ни одна не новее: выберите, что оставить.</translation>
+    </message>
+    <message>
+        <source>This folder holds items left out by the filters, so it is never deleted as a whole.</source>
+        <translation>В этой папке есть элементы, исключённые фильтрами, поэтому она никогда не удаляется целиком.</translation>
+    </message>
+    <message>
+        <source>The content could not be checked.</source>
+        <translation>Не удалось проверить содержимое.</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Имя</translation>
+    </message>
+    <message>
+        <source>Left Size</source>
+        <translation>Размер слева</translation>
+    </message>
+    <message>
+        <source>Left Modified</source>
+        <translation>Изменён слева</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>Действие</translation>
+    </message>
+    <message>
+        <source>Right Modified</source>
+        <translation>Изменён справа</translation>
+    </message>
+    <message>
+        <source>Right Size</source>
+        <translation>Размер справа</translation>
+    </message>
+    <message>
+        <source>Comparison</source>
+        <translation>Сравнение</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::TargetDialog</name>
     <message>
         <source>&amp;Options</source>
@@ -4746,6 +5138,10 @@ Started by: %2</source>
         <translation>Удаление %1</translation>
     </message>
     <message>
+        <source>Synchronize %1 to %2</source>
+        <translation>Синхронизация %1 в %2</translation>
+    </message>
+    <message>
         <source>No provider for this location</source>
         <translation>Нет поставщика для этого расположения</translation>
     </message>
@@ -4760,6 +5156,10 @@ Started by: %2</source>
     <message>
         <source>No free name found</source>
         <translation>Не найдено свободное имя</translation>
+    </message>
+    <message>
+        <source>Invalid synchronization job</source>
+        <translation>Недопустимое задание синхронизации</translation>
     </message>
     <message>
         <source>A folder with this name already exists</source>
@@ -4811,6 +5211,10 @@ Started by: %2</source>
     <message>
         <source>Moving</source>
         <translation>Перемещение</translation>
+    </message>
+    <message>
+        <source>Synchronizing</source>
+        <translation>Синхронизация</translation>
     </message>
     <message>
         <source>Copying</source>

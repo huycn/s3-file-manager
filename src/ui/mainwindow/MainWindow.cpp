@@ -13,6 +13,7 @@
 #include "providers/s3/S3ObjectService.h"
 #include "providers/s3/S3Provider.h"
 #include "providers/s3/S3VersionService.h"
+#include "transfer/Sync.h"
 #include "transfer/TransferJob.h"
 #include "transfer/TransferQueue.h"
 #include "ui/HeaderColors.h"
@@ -31,6 +32,7 @@
 #include "ui/dialogs/RestoreArchiveDialog.h"
 #include "ui/dialogs/SearchDialog.h"
 #include "ui/dialogs/SettingsDialog.h"
+#include "ui/dialogs/SyncDialog.h"
 #include "ui/dialogs/TargetDialog.h"
 #include "ui/dialogs/TransferSettingsDialog.h"
 #include "ui/dialogs/VersionHistoryDialog.h"
@@ -269,6 +271,8 @@ void MainWindow::createActions()
               {K(Qt::ALT | Qt::Key_F7), K(Qt::CTRL | Qt::SHIFT | Qt::Key_F)}, &MainWindow::findFiles);
     addAction(QStringLiteral("comparePanels"), tr("&Compare Panels…"), {K(Qt::SHIFT | Qt::Key_F2)},
               &MainWindow::comparePanels);
+    addAction(QStringLiteral("synchronize"), tr("S&ynchronize Folders…"),
+              {K(Qt::CTRL | Qt::SHIFT | Qt::Key_S)}, &MainWindow::synchronizeFolders);
     addAction(QStringLiteral("containingFolder"), tr("Go to &Containing Folder"), {K(Qt::CTRL | Qt::Key_G)},
               &MainWindow::goToContainingFolder);
 
@@ -329,11 +333,12 @@ void MainWindow::createMenus()
     add(menuBar()->addMenu(tr("&File")),
         {QStringLiteral("view"),         QStringLiteral("edit"),       {},
          QStringLiteral("copy"),         QStringLiteral("move"),       QStringLiteral("rename"),
-         QStringLiteral("mkdir"),        QStringLiteral("delete"),     QStringLiteral("findFiles"), {},
-         QStringLiteral("copyLocation"), QStringLiteral("copyS3Uri"),  QStringLiteral("copyUrl"),
-         QStringLiteral("copyArn"),      QStringLiteral("shareLink"),  {},
-         QStringLiteral("editObjects"),  QStringLiteral("properties"), {},
-         QStringLiteral("settings"),     QStringLiteral("quit")});
+         QStringLiteral("mkdir"),        QStringLiteral("delete"),     QStringLiteral("findFiles"),
+         QStringLiteral("synchronize"),  {},                           QStringLiteral("copyLocation"),
+         QStringLiteral("copyS3Uri"),    QStringLiteral("copyUrl"),    QStringLiteral("copyArn"),
+         QStringLiteral("shareLink"),    {},                           QStringLiteral("editObjects"),
+         QStringLiteral("properties"),   {},                           QStringLiteral("settings"),
+         QStringLiteral("quit")});
     add(menuBar()->addMenu(tr("&Select")), {QStringLiteral("selectAll"),
                                             QStringLiteral("deselectAll"),
                                             QStringLiteral("invertSelection"),
@@ -738,6 +743,51 @@ void MainWindow::comparePanelsWith(const CompareOptions& requested)
     });
 }
 
+QString MainWindow::syncRefusal() const
+{
+    const Location left = m_left->location();
+    const Location right = m_right->location();
+    auto isFolder = [](const Location& l) { return l.isLocal() || (l.isS3() && !l.bucket().isEmpty()); };
+    if (!left.isValid() || !right.isValid() || !isFolder(left) || !isFolder(right))
+        return tr("Both panels need to show a folder (on S3: a bucket or a folder in it).");
+    if (m_left->showsVersions() || m_right->showsVersions())
+        return tr("Leave the versions view to synchronize the panels.");
+    const Location l = left.asDirectory();
+    const Location r = right.asDirectory();
+    if (l == r)
+        return tr("Both panels show the same folder.");
+    if (l.isAncestorOf(r) || r.isAncestorOf(l))
+        return tr("One folder is inside the other.");
+    return {};
+}
+
+void MainWindow::synchronizeFolders()
+{
+    if (const QString problem = syncRefusal(); !problem.isEmpty()) {
+        QMessageBox::information(this, tr("Synchronize Folders"), problem);
+        return;
+    }
+    QSettings settings;
+    SyncOptions options = SyncDialog::load(settings);
+#ifdef Q_OS_WIN
+    if (m_left->location().isLocal() && m_right->location().isLocal())
+        options.compare.caseSensitivity = Qt::CaseInsensitive;
+#endif
+    SyncDialog dialog(m_registry, m_left->location(), m_right->location(), options, this);
+    if (dialog.exec() != QDialog::Accepted)
+        return;
+    queueSync(dialog.plan());
+}
+
+QList<TransferJob*> MainWindow::queueSync(const SyncPlan& plan)
+{
+    QList<TransferJob*> jobs;
+    const QList<TransferRequest> requests = syncRequests(plan, m_lastOptions);
+    for (const TransferRequest& request : requests)
+        jobs.push_back(startTransfer(request));
+    return jobs;
+}
+
 void MainWindow::goToContainingFolder()
 {
     if (const auto current = m_active->currentEntry())
@@ -746,9 +796,13 @@ void MainWindow::goToContainingFolder()
 
 void MainWindow::pruneSearchResults(const TransferJob* job)
 {
-    if (job->kind() != TransferKind::Delete && job->kind() != TransferKind::Move)
+    if (job->kind() != TransferKind::Delete && job->kind() != TransferKind::Move &&
+        job->kind() != TransferKind::Sync)
         return;
-    const EntryList sources = job->request().sources;
+    const EntryList sources =
+        job->kind() == TransferKind::Sync ? job->request().removals : job->request().sources;
+    if (sources.isEmpty())
+        return;
     auto removedBy = [sources](const Entry& e) {
         return std::any_of(sources.cbegin(), sources.cend(), [&e](const Entry& source) {
             return source.location == e.location ||

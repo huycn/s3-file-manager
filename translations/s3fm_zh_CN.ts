@@ -1913,6 +1913,10 @@
         <translation>比较面板(&amp;C)…</translation>
     </message>
     <message>
+        <source>S&amp;ynchronize Folders…</source>
+        <translation>同步文件夹(&amp;Y)…</translation>
+    </message>
+    <message>
         <source>Go to &amp;Containing Folder</source>
         <translation>转到所在文件夹(&amp;C)</translation>
     </message>
@@ -2094,6 +2098,22 @@
     <message>
         <source>Only the items loaded so far were compared (scroll down to load more).</source>
         <translation>仅比较了目前已加载的项目（向下滚动以加载更多）。</translation>
+    </message>
+    <message>
+        <source>Both panels need to show a folder (on S3: a bucket or a folder in it).</source>
+        <translation>两个面板都需要显示文件夹（在 S3 上：存储桶或其中的文件夹）。</translation>
+    </message>
+    <message>
+        <source>Leave the versions view to synchronize the panels.</source>
+        <translation>请先退出版本视图再同步面板。</translation>
+    </message>
+    <message>
+        <source>One folder is inside the other.</source>
+        <translation>一个文件夹位于另一个文件夹之内。</translation>
+    </message>
+    <message>
+        <source>Synchronize Folders</source>
+        <translation>同步文件夹</translation>
     </message>
     <message numerus="yes">
         <source>Copied %n location(s) to the clipboard</source>
@@ -4474,6 +4494,352 @@ Started by: %2</source>
     </message>
 </context>
 <context>
+    <name>s3fm::Sync</name>
+    <message>
+        <source>only left</source>
+        <translation>仅左侧</translation>
+    </message>
+    <message>
+        <source>only right</source>
+        <translation>仅右侧</translation>
+    </message>
+    <message>
+        <source>left newer</source>
+        <translation>左侧较新</translation>
+    </message>
+    <message>
+        <source>right newer</source>
+        <translation>右侧较新</translation>
+    </message>
+    <message>
+        <source>different</source>
+        <translation>不同</translation>
+    </message>
+    <message>
+        <source>identical</source>
+        <translation>相同</translation>
+    </message>
+    <message>
+        <source>same size and time</source>
+        <translation>大小和时间相同</translation>
+    </message>
+    <message>
+        <source>folder vs. file</source>
+        <translation>文件夹/文件</translation>
+    </message>
+    <message>
+        <source>file vs. folder</source>
+        <translation>文件/文件夹</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) (%1) to the right</source>
+        <translation>
+            <numerusform>%n 个文件（%1）复制到右侧</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) (%1) to the left</source>
+        <translation>
+            <numerusform>%n 个文件（%1）复制到左侧</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new folder(s) on the right</source>
+        <translation>
+            <numerusform>右侧新建 %n 个文件夹</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new folder(s) on the left</source>
+        <translation>
+            <numerusform>左侧新建 %n 个文件夹</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n to delete on the right</source>
+        <translation>
+            <numerusform>右侧删除 %n 项</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n to delete on the left</source>
+        <translation>
+            <numerusform>左侧删除 %n 项</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conflict(s) skipped</source>
+        <translation>
+            <numerusform>跳过 %n 个冲突</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Nothing to do: %n identical file(s)</source>
+        <translation>
+            <numerusform>无需操作：%n 个相同文件</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Nothing to do</source>
+        <translation>无需操作</translation>
+    </message>
+    <message>
+        <source>, </source>
+        <comment>list separator in the sync summary</comment>
+        <translation>，</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::SyncDialog</name>
+    <message>
+        <source>Synchronize Folders</source>
+        <translation>同步文件夹</translation>
+    </message>
+    <message>
+        <source>Left:</source>
+        <translation>左侧：</translation>
+    </message>
+    <message>
+        <source>Right:</source>
+        <translation>右侧：</translation>
+    </message>
+    <message>
+        <source>Left → right (update the right folder)</source>
+        <translation>左 → 右（更新右侧文件夹）</translation>
+    </message>
+    <message>
+        <source>Right → left (update the left folder)</source>
+        <translation>右 → 左（更新左侧文件夹）</translation>
+    </message>
+    <message>
+        <source>Both ways (newer files win)</source>
+        <translation>双向（较新的文件优先）</translation>
+    </message>
+    <message>
+        <source>&amp;Direction:</source>
+        <translation>方向(&amp;D)：</translation>
+    </message>
+    <message>
+        <source>&amp;Mirror: delete what is not in the source</source>
+        <translation>镜像：删除源中没有的内容(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Also replaces a folder by a file of the same name, or the other way round. Two-way synchronization never deletes.</source>
+        <translation>也会用同名文件替换文件夹，反之亦然。双向同步从不删除任何内容。</translation>
+    </message>
+    <message>
+        <source>Compare modification &amp;times</source>
+        <translation>比较修改时间(&amp;T)</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <comment>seconds</comment>
+        <translation> 秒</translation>
+    </message>
+    <message>
+        <source>T&amp;olerance:</source>
+        <translation>容差(&amp;O)：</translation>
+    </message>
+    <message>
+        <source>Compare the co&amp;ntent of files with the same size</source>
+        <translation>比较大小相同的文件的内容(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Local files are read; S3 objects are compared by ETag and stored checksums. S3 times are upload times, so without this check files uploaded after their local copy was changed look newer.</source>
+        <translation>会读取本地文件；S3 对象按 ETag 和已存储的校验和比较。S3 时间是上传时间，因此如果不做此检查，在本地副本修改后上传的文件会显得较新。</translation>
+    </message>
+    <message>
+        <source>everything</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>e.g. *.tmp; .git</source>
+        <translation>例如 *.tmp; .git</translation>
+    </message>
+    <message>
+        <source>Wildcards separated by &apos;;&apos;. A pattern with &apos;/&apos; matches the relative path, otherwise the name. Excluded items are neither copied nor deleted.</source>
+        <translation>以“;”分隔的通配符。含“/”的模式匹配相对路径，否则匹配名称。被排除的项目既不会被复制也不会被删除。</translation>
+    </message>
+    <message>
+        <source>&amp;Include:</source>
+        <translation>包括(&amp;I)：</translation>
+    </message>
+    <message>
+        <source>E&amp;xclude:</source>
+        <translation>排除(&amp;X)：</translation>
+    </message>
+    <message>
+        <source>&amp;Compare</source>
+        <translation>比较(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Show &amp;unchanged items</source>
+        <translation>显示未更改的项目(&amp;U)</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;Nothing changes until you click Synchronize: the list above is a dry run. Uncheck rows to skip them, or right-click to choose another action. The work runs in the Transfers panel.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;在您单击“同步”之前不会有任何更改：上面的列表只是试运行。取消勾选行可跳过它们，或右键单击选择其他操作。任务在“传输”面板中运行。&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>&amp;Synchronize</source>
+        <translation>同步(&amp;S)</translation>
+    </message>
+    <message>
+        <source>No provider for this location</source>
+        <translation>此位置没有提供程序</translation>
+    </message>
+    <message>
+        <source>Sto&amp;p</source>
+        <translation>停止(&amp;P)</translation>
+    </message>
+    <message>
+        <source>Scanning…</source>
+        <translation>正在扫描…</translation>
+    </message>
+    <message numerus="yes">
+        <source>Scanning… %n item(s)</source>
+        <translation>
+            <numerusform>正在扫描… %n 项</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Comparing contents… %1 of %2</source>
+        <translation>正在比较内容… %1 / %2</translation>
+    </message>
+    <message>
+        <source>Comparison cancelled</source>
+        <translation>已取消比较</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n item(s) compared</source>
+        <translation>
+            <numerusform>已比较 %n 项</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n not verified by content</source>
+        <translation>
+            <numerusform>%n 项未按内容验证</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n content check(s) failed</source>
+        <translation>
+            <numerusform>%n 次内容检查失败</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>, </source>
+        <comment>list separator in the sync status</comment>
+        <translation>，</translation>
+    </message>
+    <message>
+        <source>Click Compare to see what would change.</source>
+        <translation>单击“比较”查看将会发生的更改。</translation>
+    </message>
+    <message>
+        <source>The comparison options changed: compare again.</source>
+        <translation>比较选项已更改：请重新比较。</translation>
+    </message>
+    <message>
+        <source>Copy to the &amp;Right</source>
+        <translation>复制到右侧(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Copy to the &amp;Left</source>
+        <translation>复制到左侧(&amp;L)</translation>
+    </message>
+    <message>
+        <source>Delete on the Ri&amp;ght</source>
+        <translation>在右侧删除(&amp;G)</translation>
+    </message>
+    <message>
+        <source>Delete on the L&amp;eft</source>
+        <translation>在左侧删除(&amp;E)</translation>
+    </message>
+    <message>
+        <source>S&amp;kip</source>
+        <translation>跳过(&amp;K)</translation>
+    </message>
+    <message>
+        <source>Back to the Proposed &amp;Action</source>
+        <translation>恢复为建议的操作(&amp;A)</translation>
+    </message>
+    <message numerus="yes">
+        <source>The synchronization deletes %n item(s) (folders with everything in them). Deleted files cannot be restored unless the bucket keeps versions. Continue?</source>
+        <translation>
+            <numerusform>同步将删除 %n 项（文件夹连同其全部内容）。除非存储桶保留版本，否则删除的文件无法恢复。要继续吗？</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::SyncPlanModel</name>
+    <message>
+        <source>copy →</source>
+        <comment>sync action: copy from the left panel to the right one</comment>
+        <translation>复制 →</translation>
+    </message>
+    <message>
+        <source>← copy</source>
+        <comment>sync action: copy from the right panel to the left one</comment>
+        <translation>← 复制</translation>
+    </message>
+    <message>
+        <source>delete right</source>
+        <comment>sync action: delete in the right panel</comment>
+        <translation>在右侧删除</translation>
+    </message>
+    <message>
+        <source>delete left</source>
+        <comment>sync action: delete in the left panel</comment>
+        <translation>在左侧删除</translation>
+    </message>
+    <message>
+        <source>A file on one side and a folder on the other: choose what to keep.</source>
+        <translation>一侧是文件，另一侧是文件夹：请选择要保留的内容。</translation>
+    </message>
+    <message>
+        <source>Both sides changed and neither is newer: choose what to keep.</source>
+        <translation>两侧都已更改且都不更新：请选择要保留的内容。</translation>
+    </message>
+    <message>
+        <source>This folder holds items left out by the filters, so it is never deleted as a whole.</source>
+        <translation>此文件夹包含被筛选器排除的项目，因此永远不会被整体删除。</translation>
+    </message>
+    <message>
+        <source>The content could not be checked.</source>
+        <translation>无法检查内容。</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Left Size</source>
+        <translation>左侧大小</translation>
+    </message>
+    <message>
+        <source>Left Modified</source>
+        <translation>左侧修改时间</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>操作</translation>
+    </message>
+    <message>
+        <source>Right Modified</source>
+        <translation>右侧修改时间</translation>
+    </message>
+    <message>
+        <source>Right Size</source>
+        <translation>右侧大小</translation>
+    </message>
+    <message>
+        <source>Comparison</source>
+        <translation>比较</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::TargetDialog</name>
     <message>
         <source>&amp;Options</source>
@@ -4652,6 +5018,10 @@ Started by: %2</source>
         <translation>删除 %1</translation>
     </message>
     <message>
+        <source>Synchronize %1 to %2</source>
+        <translation>将 %1 同步到 %2</translation>
+    </message>
+    <message>
         <source>No provider for this location</source>
         <translation>没有用于此位置的提供程序</translation>
     </message>
@@ -4666,6 +5036,10 @@ Started by: %2</source>
     <message>
         <source>No free name found</source>
         <translation>找不到可用的名称</translation>
+    </message>
+    <message>
+        <source>Invalid synchronization job</source>
+        <translation>无效的同步作业</translation>
     </message>
     <message>
         <source>A folder with this name already exists</source>
@@ -4715,6 +5089,10 @@ Started by: %2</source>
     <message>
         <source>Moving</source>
         <translation>正在移动</translation>
+    </message>
+    <message>
+        <source>Synchronizing</source>
+        <translation>正在同步</translation>
     </message>
     <message>
         <source>Copying</source>

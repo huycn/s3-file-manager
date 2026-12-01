@@ -1922,6 +1922,10 @@
         <translation>&amp;So sánh hai bảng…</translation>
     </message>
     <message>
+        <source>S&amp;ynchronize Folders…</source>
+        <translation>Đồn&amp;g bộ thư mục…</translation>
+    </message>
+    <message>
         <source>Go to &amp;Containing Folder</source>
         <translation>Đến thư mục c&amp;hứa</translation>
     </message>
@@ -2103,6 +2107,22 @@
     <message>
         <source>Only the items loaded so far were compared (scroll down to load more).</source>
         <translation>Chỉ các mục đã tải đến giờ được so sánh (cuộn xuống để tải thêm).</translation>
+    </message>
+    <message>
+        <source>Both panels need to show a folder (on S3: a bucket or a folder in it).</source>
+        <translation>Cả hai bảng cần hiển thị một thư mục (trên S3: một bucket hoặc một thư mục trong đó).</translation>
+    </message>
+    <message>
+        <source>Leave the versions view to synchronize the panels.</source>
+        <translation>Hãy thoát chế độ xem phiên bản để đồng bộ hai bảng.</translation>
+    </message>
+    <message>
+        <source>One folder is inside the other.</source>
+        <translation>Một thư mục nằm bên trong thư mục kia.</translation>
+    </message>
+    <message>
+        <source>Synchronize Folders</source>
+        <translation>Đồng bộ thư mục</translation>
     </message>
     <message numerus="yes">
         <source>Copied %n location(s) to the clipboard</source>
@@ -4474,6 +4494,352 @@ Bắt đầu bởi: %2</translation>
     </message>
 </context>
 <context>
+    <name>s3fm::Sync</name>
+    <message>
+        <source>only left</source>
+        <translation>chỉ ở bên trái</translation>
+    </message>
+    <message>
+        <source>only right</source>
+        <translation>chỉ ở bên phải</translation>
+    </message>
+    <message>
+        <source>left newer</source>
+        <translation>bên trái mới hơn</translation>
+    </message>
+    <message>
+        <source>right newer</source>
+        <translation>bên phải mới hơn</translation>
+    </message>
+    <message>
+        <source>different</source>
+        <translation>khác nhau</translation>
+    </message>
+    <message>
+        <source>identical</source>
+        <translation>giống hệt</translation>
+    </message>
+    <message>
+        <source>same size and time</source>
+        <translation>cùng kích thước và thời gian</translation>
+    </message>
+    <message>
+        <source>folder vs. file</source>
+        <translation>thư mục/tệp</translation>
+    </message>
+    <message>
+        <source>file vs. folder</source>
+        <translation>tệp/thư mục</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) (%1) to the right</source>
+        <translation>
+            <numerusform>%n tệp (%1) sang phải</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) (%1) to the left</source>
+        <translation>
+            <numerusform>%n tệp (%1) sang trái</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new folder(s) on the right</source>
+        <translation>
+            <numerusform>%n thư mục mới bên phải</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new folder(s) on the left</source>
+        <translation>
+            <numerusform>%n thư mục mới bên trái</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n to delete on the right</source>
+        <translation>
+            <numerusform>%n mục cần xóa bên phải</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n to delete on the left</source>
+        <translation>
+            <numerusform>%n mục cần xóa bên trái</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conflict(s) skipped</source>
+        <translation>
+            <numerusform>Bỏ qua %n xung đột</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Nothing to do: %n identical file(s)</source>
+        <translation>
+            <numerusform>Không có gì để làm: %n tệp giống hệt</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Nothing to do</source>
+        <translation>Không có gì để làm</translation>
+    </message>
+    <message>
+        <source>, </source>
+        <comment>list separator in the sync summary</comment>
+        <translation>, </translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::SyncDialog</name>
+    <message>
+        <source>Synchronize Folders</source>
+        <translation>Đồng bộ thư mục</translation>
+    </message>
+    <message>
+        <source>Left:</source>
+        <translation>Trái:</translation>
+    </message>
+    <message>
+        <source>Right:</source>
+        <translation>Phải:</translation>
+    </message>
+    <message>
+        <source>Left → right (update the right folder)</source>
+        <translation>Trái → phải (cập nhật thư mục bên phải)</translation>
+    </message>
+    <message>
+        <source>Right → left (update the left folder)</source>
+        <translation>Phải → trái (cập nhật thư mục bên trái)</translation>
+    </message>
+    <message>
+        <source>Both ways (newer files win)</source>
+        <translation>Cả hai chiều (tệp mới hơn được giữ)</translation>
+    </message>
+    <message>
+        <source>&amp;Direction:</source>
+        <translation>&amp;Hướng:</translation>
+    </message>
+    <message>
+        <source>&amp;Mirror: delete what is not in the source</source>
+        <translation>&amp;Phản chiếu: xóa những gì không có ở nguồn</translation>
+    </message>
+    <message>
+        <source>Also replaces a folder by a file of the same name, or the other way round. Two-way synchronization never deletes.</source>
+        <translation>Cũng thay một thư mục bằng một tệp cùng tên, hoặc ngược lại. Đồng bộ hai chiều không bao giờ xóa.</translation>
+    </message>
+    <message>
+        <source>Compare modification &amp;times</source>
+        <translation>So sánh &amp;thời gian sửa đổi</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <comment>seconds</comment>
+        <translation> giây</translation>
+    </message>
+    <message>
+        <source>T&amp;olerance:</source>
+        <translation>Dung s&amp;ai:</translation>
+    </message>
+    <message>
+        <source>Compare the co&amp;ntent of files with the same size</source>
+        <translation>So sánh &amp;nội dung các tệp cùng kích thước</translation>
+    </message>
+    <message>
+        <source>Local files are read; S3 objects are compared by ETag and stored checksums. S3 times are upload times, so without this check files uploaded after their local copy was changed look newer.</source>
+        <translation>Tệp cục bộ được đọc; đối tượng S3 được so sánh bằng ETag và tổng kiểm tra đã lưu. Thời gian trên S3 là thời gian tải lên, nên nếu không kiểm tra này, các tệp được tải lên sau khi bản sao cục bộ bị sửa trông mới hơn.</translation>
+    </message>
+    <message>
+        <source>everything</source>
+        <translation>mọi thứ</translation>
+    </message>
+    <message>
+        <source>e.g. *.tmp; .git</source>
+        <translation>vd. *.tmp; .git</translation>
+    </message>
+    <message>
+        <source>Wildcards separated by &apos;;&apos;. A pattern with &apos;/&apos; matches the relative path, otherwise the name. Excluded items are neither copied nor deleted.</source>
+        <translation>Ký tự đại diện phân tách bằng &apos;;&apos;. Mẫu có &apos;/&apos; khớp với đường dẫn tương đối, nếu không thì khớp với tên. Mục bị loại trừ không được sao chép và không bị xóa.</translation>
+    </message>
+    <message>
+        <source>&amp;Include:</source>
+        <translation>&amp;Bao gồm:</translation>
+    </message>
+    <message>
+        <source>E&amp;xclude:</source>
+        <translation>&amp;Loại trừ:</translation>
+    </message>
+    <message>
+        <source>&amp;Compare</source>
+        <translation>&amp;So sánh</translation>
+    </message>
+    <message>
+        <source>Show &amp;unchanged items</source>
+        <translation>Hiện các mục &amp;không thay đổi</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;Nothing changes until you click Synchronize: the list above is a dry run. Uncheck rows to skip them, or right-click to choose another action. The work runs in the Transfers panel.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;Không có gì thay đổi cho đến khi bạn bấm Đồng bộ: danh sách trên chỉ là chạy thử. Bỏ chọn các hàng để bỏ qua, hoặc bấm chuột phải để chọn hành động khác. Công việc chạy trong bảng Truyền.&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>&amp;Synchronize</source>
+        <translation>Đồn&amp;g bộ</translation>
+    </message>
+    <message>
+        <source>No provider for this location</source>
+        <translation>Không có nhà cung cấp cho vị trí này</translation>
+    </message>
+    <message>
+        <source>Sto&amp;p</source>
+        <translation>&amp;Dừng</translation>
+    </message>
+    <message>
+        <source>Scanning…</source>
+        <translation>Đang quét…</translation>
+    </message>
+    <message numerus="yes">
+        <source>Scanning… %n item(s)</source>
+        <translation>
+            <numerusform>Đang quét… %n mục</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Comparing contents… %1 of %2</source>
+        <translation>Đang so sánh nội dung… %1 / %2</translation>
+    </message>
+    <message>
+        <source>Comparison cancelled</source>
+        <translation>Đã hủy so sánh</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n item(s) compared</source>
+        <translation>
+            <numerusform>Đã so sánh %n mục</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n not verified by content</source>
+        <translation>
+            <numerusform>%n mục chưa được xác minh theo nội dung</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n content check(s) failed</source>
+        <translation>
+            <numerusform>%n lần kiểm tra nội dung thất bại</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>, </source>
+        <comment>list separator in the sync status</comment>
+        <translation>, </translation>
+    </message>
+    <message>
+        <source>Click Compare to see what would change.</source>
+        <translation>Bấm So sánh để xem những gì sẽ thay đổi.</translation>
+    </message>
+    <message>
+        <source>The comparison options changed: compare again.</source>
+        <translation>Tùy chọn so sánh đã thay đổi: hãy so sánh lại.</translation>
+    </message>
+    <message>
+        <source>Copy to the &amp;Right</source>
+        <translation>Sao &amp;chép sang phải</translation>
+    </message>
+    <message>
+        <source>Copy to the &amp;Left</source>
+        <translation>Sao chép sang t&amp;rái</translation>
+    </message>
+    <message>
+        <source>Delete on the Ri&amp;ght</source>
+        <translation>&amp;Xóa bên phải</translation>
+    </message>
+    <message>
+        <source>Delete on the L&amp;eft</source>
+        <translation>Xóa bên trá&amp;i</translation>
+    </message>
+    <message>
+        <source>S&amp;kip</source>
+        <translation>Bỏ &amp;qua</translation>
+    </message>
+    <message>
+        <source>Back to the Proposed &amp;Action</source>
+        <translation>Trở về hành động được đề x&amp;uất</translation>
+    </message>
+    <message numerus="yes">
+        <source>The synchronization deletes %n item(s) (folders with everything in them). Deleted files cannot be restored unless the bucket keeps versions. Continue?</source>
+        <translation>
+            <numerusform>Việc đồng bộ sẽ xóa %n mục (thư mục cùng toàn bộ nội dung). Tệp đã xóa không thể khôi phục trừ khi bucket lưu giữ phiên bản. Tiếp tục?</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::SyncPlanModel</name>
+    <message>
+        <source>copy →</source>
+        <comment>sync action: copy from the left panel to the right one</comment>
+        <translation>sao chép →</translation>
+    </message>
+    <message>
+        <source>← copy</source>
+        <comment>sync action: copy from the right panel to the left one</comment>
+        <translation>← sao chép</translation>
+    </message>
+    <message>
+        <source>delete right</source>
+        <comment>sync action: delete in the right panel</comment>
+        <translation>xóa bên phải</translation>
+    </message>
+    <message>
+        <source>delete left</source>
+        <comment>sync action: delete in the left panel</comment>
+        <translation>xóa bên trái</translation>
+    </message>
+    <message>
+        <source>A file on one side and a folder on the other: choose what to keep.</source>
+        <translation>Một bên là tệp, bên kia là thư mục: hãy chọn cái cần giữ.</translation>
+    </message>
+    <message>
+        <source>Both sides changed and neither is newer: choose what to keep.</source>
+        <translation>Cả hai bên đều thay đổi và không bên nào mới hơn: hãy chọn cái cần giữ.</translation>
+    </message>
+    <message>
+        <source>This folder holds items left out by the filters, so it is never deleted as a whole.</source>
+        <translation>Thư mục này chứa các mục bị bộ lọc loại trừ, nên không bao giờ bị xóa toàn bộ.</translation>
+    </message>
+    <message>
+        <source>The content could not be checked.</source>
+        <translation>Không thể kiểm tra nội dung.</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Tên</translation>
+    </message>
+    <message>
+        <source>Left Size</source>
+        <translation>Kích thước trái</translation>
+    </message>
+    <message>
+        <source>Left Modified</source>
+        <translation>Sửa đổi trái</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>Hành động</translation>
+    </message>
+    <message>
+        <source>Right Modified</source>
+        <translation>Sửa đổi phải</translation>
+    </message>
+    <message>
+        <source>Right Size</source>
+        <translation>Kích thước phải</translation>
+    </message>
+    <message>
+        <source>Comparison</source>
+        <translation>So sánh</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::TargetDialog</name>
     <message>
         <source>&amp;Options</source>
@@ -4652,6 +5018,10 @@ Bắt đầu bởi: %2</translation>
         <translation>Xóa %1</translation>
     </message>
     <message>
+        <source>Synchronize %1 to %2</source>
+        <translation>Đồng bộ %1 sang %2</translation>
+    </message>
+    <message>
         <source>No provider for this location</source>
         <translation>Không có nhà cung cấp cho vị trí này</translation>
     </message>
@@ -4666,6 +5036,10 @@ Bắt đầu bởi: %2</translation>
     <message>
         <source>No free name found</source>
         <translation>Không tìm được tên trống</translation>
+    </message>
+    <message>
+        <source>Invalid synchronization job</source>
+        <translation>Tác vụ đồng bộ không hợp lệ</translation>
     </message>
     <message>
         <source>A folder with this name already exists</source>
@@ -4715,6 +5089,10 @@ Bắt đầu bởi: %2</translation>
     <message>
         <source>Moving</source>
         <translation>Đang di chuyển</translation>
+    </message>
+    <message>
+        <source>Synchronizing</source>
+        <translation>Đang đồng bộ</translation>
     </message>
     <message>
         <source>Copying</source>

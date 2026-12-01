@@ -354,6 +354,103 @@
     </message>
 </context>
 <context>
+    <name>s3fm::Sync</name>
+    <message numerus="yes">
+        <source>%n file(s) (%1) to the right</source>
+        <translation>
+            <numerusform>%n file (%1) to the right</numerusform>
+            <numerusform>%n files (%1) to the right</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) (%1) to the left</source>
+        <translation>
+            <numerusform>%n file (%1) to the left</numerusform>
+            <numerusform>%n files (%1) to the left</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new folder(s) on the right</source>
+        <translation>
+            <numerusform>%n new folder on the right</numerusform>
+            <numerusform>%n new folders on the right</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new folder(s) on the left</source>
+        <translation>
+            <numerusform>%n new folder on the left</numerusform>
+            <numerusform>%n new folders on the left</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n to delete on the right</source>
+        <translation>
+            <numerusform>%n to delete on the right</numerusform>
+            <numerusform>%n to delete on the right</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n to delete on the left</source>
+        <translation>
+            <numerusform>%n to delete on the left</numerusform>
+            <numerusform>%n to delete on the left</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conflict(s) skipped</source>
+        <translation>
+            <numerusform>%n conflict skipped</numerusform>
+            <numerusform>%n conflicts skipped</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Nothing to do: %n identical file(s)</source>
+        <translation>
+            <numerusform>Nothing to do: %n identical file</numerusform>
+            <numerusform>Nothing to do: %n identical files</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::SyncDialog</name>
+    <message numerus="yes">
+        <source>Scanning… %n item(s)</source>
+        <translation>
+            <numerusform>Scanning… %n item</numerusform>
+            <numerusform>Scanning… %n items</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n item(s) compared</source>
+        <translation>
+            <numerusform>%n item compared</numerusform>
+            <numerusform>%n items compared</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n not verified by content</source>
+        <translation>
+            <numerusform>%n not verified by content</numerusform>
+            <numerusform>%n not verified by content</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n content check(s) failed</source>
+        <translation>
+            <numerusform>%n content check failed</numerusform>
+            <numerusform>%n content checks failed</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>The synchronization deletes %n item(s) (folders with everything in them). Deleted files cannot be restored unless the bucket keeps versions. Continue?</source>
+        <translation>
+            <numerusform>The synchronization deletes %n item (folders with everything in them). Deleted files cannot be restored unless the bucket keeps versions. Continue?</numerusform>
+            <numerusform>The synchronization deletes %n items (folders with everything in them). Deleted files cannot be restored unless the bucket keeps versions. Continue?</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>s3fm::TransferJob</name>
     <message numerus="yes">
         <source>%n item(s)</source>

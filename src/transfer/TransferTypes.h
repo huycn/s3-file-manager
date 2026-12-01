@@ -16,7 +16,10 @@ enum class TransferKind
 {
     Copy,
     Move,
-    Delete
+    Delete,
+    // Folder synchronization: sources[i] goes to exactly targets[i] (folders are created, not
+    // expanded), after the removals on the destination side are deleted.
+    Sync
 };
 
 enum class JobState
@@ -81,6 +84,12 @@ struct TransferRequest
     // Treat `destination` as a directory even if it does not exist yet.
     bool destinationIsDirectory = false;
     TransferOptions options;
+    // Sync only: the folder the sources come from (for the title and the source provider),
+    // where each source goes (same length as `sources`), and what to delete on the destination
+    // side before copying. `destination` is the destination folder.
+    Location sourceRoot;
+    QList<Location> targets;
+    EntryList removals;
 
     QJsonObject toJson() const;
     static TransferRequest fromJson(const QJsonObject& json);

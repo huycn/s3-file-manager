@@ -1922,6 +1922,10 @@
         <translation>パネルを比較(&amp;C)…</translation>
     </message>
     <message>
+        <source>S&amp;ynchronize Folders…</source>
+        <translation>フォルダーを同期(&amp;Y)…</translation>
+    </message>
+    <message>
         <source>Go to &amp;Containing Folder</source>
         <translation>含まれるフォルダーへ移動(&amp;C)</translation>
     </message>
@@ -2103,6 +2107,22 @@
     <message>
         <source>Only the items loaded so far were compared (scroll down to load more).</source>
         <translation>これまでに読み込まれた項目だけを比較しました（さらに読み込むには下へスクロールしてください）。</translation>
+    </message>
+    <message>
+        <source>Both panels need to show a folder (on S3: a bucket or a folder in it).</source>
+        <translation>両方のパネルにフォルダーを表示してください（S3 ではバケットまたはその中のフォルダー）。</translation>
+    </message>
+    <message>
+        <source>Leave the versions view to synchronize the panels.</source>
+        <translation>パネルを同期するには、バージョン表示を終了してください。</translation>
+    </message>
+    <message>
+        <source>One folder is inside the other.</source>
+        <translation>一方のフォルダーがもう一方の中にあります。</translation>
+    </message>
+    <message>
+        <source>Synchronize Folders</source>
+        <translation>フォルダーの同期</translation>
     </message>
     <message numerus="yes">
         <source>Copied %n location(s) to the clipboard</source>
@@ -4474,6 +4494,352 @@ Started by: %2</source>
     </message>
 </context>
 <context>
+    <name>s3fm::Sync</name>
+    <message>
+        <source>only left</source>
+        <translation>左のみ</translation>
+    </message>
+    <message>
+        <source>only right</source>
+        <translation>右のみ</translation>
+    </message>
+    <message>
+        <source>left newer</source>
+        <translation>左が新しい</translation>
+    </message>
+    <message>
+        <source>right newer</source>
+        <translation>右が新しい</translation>
+    </message>
+    <message>
+        <source>different</source>
+        <translation>異なる</translation>
+    </message>
+    <message>
+        <source>identical</source>
+        <translation>同一</translation>
+    </message>
+    <message>
+        <source>same size and time</source>
+        <translation>サイズと日時が同じ</translation>
+    </message>
+    <message>
+        <source>folder vs. file</source>
+        <translation>フォルダー/ファイル</translation>
+    </message>
+    <message>
+        <source>file vs. folder</source>
+        <translation>ファイル/フォルダー</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) (%1) to the right</source>
+        <translation>
+            <numerusform>%n 個のファイル (%1) を右へ</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) (%1) to the left</source>
+        <translation>
+            <numerusform>%n 個のファイル (%1) を左へ</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new folder(s) on the right</source>
+        <translation>
+            <numerusform>右に新しいフォルダー %n 個</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new folder(s) on the left</source>
+        <translation>
+            <numerusform>左に新しいフォルダー %n 個</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n to delete on the right</source>
+        <translation>
+            <numerusform>右で %n 個を削除</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n to delete on the left</source>
+        <translation>
+            <numerusform>左で %n 個を削除</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conflict(s) skipped</source>
+        <translation>
+            <numerusform>競合 %n 件をスキップ</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Nothing to do: %n identical file(s)</source>
+        <translation>
+            <numerusform>何もすることはありません: 同一ファイル %n 個</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Nothing to do</source>
+        <translation>何もすることはありません</translation>
+    </message>
+    <message>
+        <source>, </source>
+        <comment>list separator in the sync summary</comment>
+        <translation>、</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::SyncDialog</name>
+    <message>
+        <source>Synchronize Folders</source>
+        <translation>フォルダーの同期</translation>
+    </message>
+    <message>
+        <source>Left:</source>
+        <translation>左：</translation>
+    </message>
+    <message>
+        <source>Right:</source>
+        <translation>右：</translation>
+    </message>
+    <message>
+        <source>Left → right (update the right folder)</source>
+        <translation>左 → 右（右のフォルダーを更新）</translation>
+    </message>
+    <message>
+        <source>Right → left (update the left folder)</source>
+        <translation>右 → 左（左のフォルダーを更新）</translation>
+    </message>
+    <message>
+        <source>Both ways (newer files win)</source>
+        <translation>双方向（新しいファイルを優先）</translation>
+    </message>
+    <message>
+        <source>&amp;Direction:</source>
+        <translation>方向(&amp;D)：</translation>
+    </message>
+    <message>
+        <source>&amp;Mirror: delete what is not in the source</source>
+        <translation>ミラー: ソースにないものを削除(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Also replaces a folder by a file of the same name, or the other way round. Two-way synchronization never deletes.</source>
+        <translation>同じ名前のフォルダーをファイルで置き換えます（逆も同様）。双方向の同期では何も削除しません。</translation>
+    </message>
+    <message>
+        <source>Compare modification &amp;times</source>
+        <translation>更新日時を比較(&amp;T)</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <comment>seconds</comment>
+        <translation> 秒</translation>
+    </message>
+    <message>
+        <source>T&amp;olerance:</source>
+        <translation>許容差(&amp;O)：</translation>
+    </message>
+    <message>
+        <source>Compare the co&amp;ntent of files with the same size</source>
+        <translation>サイズが同じファイルの内容を比較(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Local files are read; S3 objects are compared by ETag and stored checksums. S3 times are upload times, so without this check files uploaded after their local copy was changed look newer.</source>
+        <translation>ローカルファイルは読み込まれ、S3 オブジェクトは ETag と保存済みチェックサムで比較されます。S3 の日時はアップロード日時のため、このチェックがないと、ローカルのコピーを変更した後にアップロードしたファイルが新しく見えます。</translation>
+    </message>
+    <message>
+        <source>everything</source>
+        <translation>すべて</translation>
+    </message>
+    <message>
+        <source>e.g. *.tmp; .git</source>
+        <translation>例: *.tmp; .git</translation>
+    </message>
+    <message>
+        <source>Wildcards separated by &apos;;&apos;. A pattern with &apos;/&apos; matches the relative path, otherwise the name. Excluded items are neither copied nor deleted.</source>
+        <translation>&apos;;&apos; で区切ったワイルドカード。&apos;/&apos; を含むパターンは相対パスに、それ以外は名前に一致します。除外された項目はコピーも削除もされません。</translation>
+    </message>
+    <message>
+        <source>&amp;Include:</source>
+        <translation>対象(&amp;I)：</translation>
+    </message>
+    <message>
+        <source>E&amp;xclude:</source>
+        <translation>除外(&amp;X)：</translation>
+    </message>
+    <message>
+        <source>&amp;Compare</source>
+        <translation>比較(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Show &amp;unchanged items</source>
+        <translation>変更のない項目を表示(&amp;U)</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;Nothing changes until you click Synchronize: the list above is a dry run. Uncheck rows to skip them, or right-click to choose another action. The work runs in the Transfers panel.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;[同期] をクリックするまで何も変更されません。上の一覧はドライランです。行のチェックを外すとスキップされ、右クリックで別の操作を選べます。処理は転送パネルで実行されます。&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>&amp;Synchronize</source>
+        <translation>同期(&amp;S)</translation>
+    </message>
+    <message>
+        <source>No provider for this location</source>
+        <translation>この場所のプロバイダーがありません</translation>
+    </message>
+    <message>
+        <source>Sto&amp;p</source>
+        <translation>停止(&amp;P)</translation>
+    </message>
+    <message>
+        <source>Scanning…</source>
+        <translation>スキャン中…</translation>
+    </message>
+    <message numerus="yes">
+        <source>Scanning… %n item(s)</source>
+        <translation>
+            <numerusform>スキャン中… %n 項目</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Comparing contents… %1 of %2</source>
+        <translation>内容を比較しています… %1 / %2</translation>
+    </message>
+    <message>
+        <source>Comparison cancelled</source>
+        <translation>比較を取り消しました</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n item(s) compared</source>
+        <translation>
+            <numerusform>%n 項目を比較しました</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n not verified by content</source>
+        <translation>
+            <numerusform>%n 項目は内容を検証できませんでした</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n content check(s) failed</source>
+        <translation>
+            <numerusform>%n 件の内容チェックに失敗しました</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>, </source>
+        <comment>list separator in the sync status</comment>
+        <translation>、</translation>
+    </message>
+    <message>
+        <source>Click Compare to see what would change.</source>
+        <translation>[比較] をクリックすると、変更内容を確認できます。</translation>
+    </message>
+    <message>
+        <source>The comparison options changed: compare again.</source>
+        <translation>比較オプションが変更されました。もう一度比較してください。</translation>
+    </message>
+    <message>
+        <source>Copy to the &amp;Right</source>
+        <translation>右へコピー(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Copy to the &amp;Left</source>
+        <translation>左へコピー(&amp;L)</translation>
+    </message>
+    <message>
+        <source>Delete on the Ri&amp;ght</source>
+        <translation>右で削除(&amp;G)</translation>
+    </message>
+    <message>
+        <source>Delete on the L&amp;eft</source>
+        <translation>左で削除(&amp;E)</translation>
+    </message>
+    <message>
+        <source>S&amp;kip</source>
+        <translation>スキップ(&amp;K)</translation>
+    </message>
+    <message>
+        <source>Back to the Proposed &amp;Action</source>
+        <translation>提案された操作に戻す(&amp;A)</translation>
+    </message>
+    <message numerus="yes">
+        <source>The synchronization deletes %n item(s) (folders with everything in them). Deleted files cannot be restored unless the bucket keeps versions. Continue?</source>
+        <translation>
+            <numerusform>同期により %n 個の項目が削除されます（フォルダーは中身ごと）。バケットがバージョンを保持していない限り、削除したファイルは復元できません。続行しますか?</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::SyncPlanModel</name>
+    <message>
+        <source>copy →</source>
+        <comment>sync action: copy from the left panel to the right one</comment>
+        <translation>コピー →</translation>
+    </message>
+    <message>
+        <source>← copy</source>
+        <comment>sync action: copy from the right panel to the left one</comment>
+        <translation>← コピー</translation>
+    </message>
+    <message>
+        <source>delete right</source>
+        <comment>sync action: delete in the right panel</comment>
+        <translation>右で削除</translation>
+    </message>
+    <message>
+        <source>delete left</source>
+        <comment>sync action: delete in the left panel</comment>
+        <translation>左で削除</translation>
+    </message>
+    <message>
+        <source>A file on one side and a folder on the other: choose what to keep.</source>
+        <translation>一方にファイル、もう一方にフォルダーがあります。残すものを選んでください。</translation>
+    </message>
+    <message>
+        <source>Both sides changed and neither is newer: choose what to keep.</source>
+        <translation>両方が変更され、どちらも新しくありません。残すものを選んでください。</translation>
+    </message>
+    <message>
+        <source>This folder holds items left out by the filters, so it is never deleted as a whole.</source>
+        <translation>このフォルダーにはフィルターで除外された項目があるため、まとめて削除されることはありません。</translation>
+    </message>
+    <message>
+        <source>The content could not be checked.</source>
+        <translation>内容をチェックできませんでした。</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名前</translation>
+    </message>
+    <message>
+        <source>Left Size</source>
+        <translation>左のサイズ</translation>
+    </message>
+    <message>
+        <source>Left Modified</source>
+        <translation>左の更新日時</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>操作</translation>
+    </message>
+    <message>
+        <source>Right Modified</source>
+        <translation>右の更新日時</translation>
+    </message>
+    <message>
+        <source>Right Size</source>
+        <translation>右のサイズ</translation>
+    </message>
+    <message>
+        <source>Comparison</source>
+        <translation>比較</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::TargetDialog</name>
     <message>
         <source>&amp;Options</source>
@@ -4652,6 +5018,10 @@ Started by: %2</source>
         <translation>%1 を削除</translation>
     </message>
     <message>
+        <source>Synchronize %1 to %2</source>
+        <translation>%1 を %2 に同期</translation>
+    </message>
+    <message>
         <source>No provider for this location</source>
         <translation>この場所のプロバイダーがありません</translation>
     </message>
@@ -4666,6 +5036,10 @@ Started by: %2</source>
     <message>
         <source>No free name found</source>
         <translation>使用可能な名前が見つかりません</translation>
+    </message>
+    <message>
+        <source>Invalid synchronization job</source>
+        <translation>無効な同期ジョブ</translation>
     </message>
     <message>
         <source>A folder with this name already exists</source>
@@ -4715,6 +5089,10 @@ Started by: %2</source>
     <message>
         <source>Moving</source>
         <translation>移動中</translation>
+    </message>
+    <message>
+        <source>Synchronizing</source>
+        <translation>同期中</translation>
     </message>
     <message>
         <source>Copying</source>

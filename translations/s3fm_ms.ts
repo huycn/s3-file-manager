@@ -1922,6 +1922,10 @@
         <translation>Ban&amp;dingkan Panel…</translation>
     </message>
     <message>
+        <source>S&amp;ynchronize Folders…</source>
+        <translation>Segerakkan Fol&amp;der…</translation>
+    </message>
+    <message>
         <source>Go to &amp;Containing Folder</source>
         <translation>Pergi ke &amp;Folder Mengandungi</translation>
     </message>
@@ -2103,6 +2107,22 @@
     <message>
         <source>Only the items loaded so far were compared (scroll down to load more).</source>
         <translation>Hanya item yang telah dimuatkan setakat ini dibandingkan (tatal ke bawah untuk memuatkan lagi).</translation>
+    </message>
+    <message>
+        <source>Both panels need to show a folder (on S3: a bucket or a folder in it).</source>
+        <translation>Kedua-dua panel perlu memaparkan folder (di S3: baldi atau folder di dalamnya).</translation>
+    </message>
+    <message>
+        <source>Leave the versions view to synchronize the panels.</source>
+        <translation>Keluar daripada paparan versi untuk menyegerakkan panel.</translation>
+    </message>
+    <message>
+        <source>One folder is inside the other.</source>
+        <translation>Satu folder berada di dalam folder yang lain.</translation>
+    </message>
+    <message>
+        <source>Synchronize Folders</source>
+        <translation>Segerakkan Folder</translation>
     </message>
     <message numerus="yes">
         <source>Copied %n location(s) to the clipboard</source>
@@ -4474,6 +4494,352 @@ Dimulakan oleh: %2</translation>
     </message>
 </context>
 <context>
+    <name>s3fm::Sync</name>
+    <message>
+        <source>only left</source>
+        <translation>di kiri sahaja</translation>
+    </message>
+    <message>
+        <source>only right</source>
+        <translation>di kanan sahaja</translation>
+    </message>
+    <message>
+        <source>left newer</source>
+        <translation>kiri lebih baharu</translation>
+    </message>
+    <message>
+        <source>right newer</source>
+        <translation>kanan lebih baharu</translation>
+    </message>
+    <message>
+        <source>different</source>
+        <translation>berbeza</translation>
+    </message>
+    <message>
+        <source>identical</source>
+        <translation>serupa</translation>
+    </message>
+    <message>
+        <source>same size and time</source>
+        <translation>saiz dan masa sama</translation>
+    </message>
+    <message>
+        <source>folder vs. file</source>
+        <translation>folder/fail</translation>
+    </message>
+    <message>
+        <source>file vs. folder</source>
+        <translation>fail/folder</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) (%1) to the right</source>
+        <translation>
+            <numerusform>%n fail (%1) ke kanan</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) (%1) to the left</source>
+        <translation>
+            <numerusform>%n fail (%1) ke kiri</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new folder(s) on the right</source>
+        <translation>
+            <numerusform>%n folder baharu di kanan</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new folder(s) on the left</source>
+        <translation>
+            <numerusform>%n folder baharu di kiri</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n to delete on the right</source>
+        <translation>
+            <numerusform>%n untuk dipadam di kanan</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n to delete on the left</source>
+        <translation>
+            <numerusform>%n untuk dipadam di kiri</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n conflict(s) skipped</source>
+        <translation>
+            <numerusform>%n konflik dilangkau</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Nothing to do: %n identical file(s)</source>
+        <translation>
+            <numerusform>Tiada apa-apa untuk dibuat: %n fail serupa</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Nothing to do</source>
+        <translation>Tiada apa-apa untuk dibuat</translation>
+    </message>
+    <message>
+        <source>, </source>
+        <comment>list separator in the sync summary</comment>
+        <translation>, </translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::SyncDialog</name>
+    <message>
+        <source>Synchronize Folders</source>
+        <translation>Segerakkan Folder</translation>
+    </message>
+    <message>
+        <source>Left:</source>
+        <translation>Kiri:</translation>
+    </message>
+    <message>
+        <source>Right:</source>
+        <translation>Kanan:</translation>
+    </message>
+    <message>
+        <source>Left → right (update the right folder)</source>
+        <translation>Kiri → kanan (kemas kini folder kanan)</translation>
+    </message>
+    <message>
+        <source>Right → left (update the left folder)</source>
+        <translation>Kanan → kiri (kemas kini folder kiri)</translation>
+    </message>
+    <message>
+        <source>Both ways (newer files win)</source>
+        <translation>Dua hala (fail lebih baharu menang)</translation>
+    </message>
+    <message>
+        <source>&amp;Direction:</source>
+        <translation>&amp;Arah:</translation>
+    </message>
+    <message>
+        <source>&amp;Mirror: delete what is not in the source</source>
+        <translation>&amp;Cermin: padam apa yang tiada dalam sumber</translation>
+    </message>
+    <message>
+        <source>Also replaces a folder by a file of the same name, or the other way round. Two-way synchronization never deletes.</source>
+        <translation>Juga menggantikan folder dengan fail yang sama nama, atau sebaliknya. Penyegerakan dua hala tidak pernah memadam.</translation>
+    </message>
+    <message>
+        <source>Compare modification &amp;times</source>
+        <translation>Bandingkan &amp;masa pengubahsuaian</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <comment>seconds</comment>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>T&amp;olerance:</source>
+        <translation>T&amp;oleransi:</translation>
+    </message>
+    <message>
+        <source>Compare the co&amp;ntent of files with the same size</source>
+        <translation>Bandingkan &amp;kandungan fail yang sama saiz</translation>
+    </message>
+    <message>
+        <source>Local files are read; S3 objects are compared by ETag and stored checksums. S3 times are upload times, so without this check files uploaded after their local copy was changed look newer.</source>
+        <translation>Fail setempat dibaca; objek S3 dibandingkan melalui ETag dan hasil tambah semak yang disimpan. Masa S3 ialah masa muat naik, jadi tanpa semakan ini fail yang dimuat naik selepas salinan setempatnya diubah kelihatan lebih baharu.</translation>
+    </message>
+    <message>
+        <source>everything</source>
+        <translation>semua</translation>
+    </message>
+    <message>
+        <source>e.g. *.tmp; .git</source>
+        <translation>cth. *.tmp; .git</translation>
+    </message>
+    <message>
+        <source>Wildcards separated by &apos;;&apos;. A pattern with &apos;/&apos; matches the relative path, otherwise the name. Excluded items are neither copied nor deleted.</source>
+        <translation>Kad bebas dipisahkan dengan &apos;;&apos;. Corak yang mengandungi &apos;/&apos; dipadankan dengan laluan relatif, jika tidak dengan nama. Item yang dikecualikan tidak disalin dan tidak dipadam.</translation>
+    </message>
+    <message>
+        <source>&amp;Include:</source>
+        <translation>Se&amp;rtakan:</translation>
+    </message>
+    <message>
+        <source>E&amp;xclude:</source>
+        <translation>Kecual&amp;ikan:</translation>
+    </message>
+    <message>
+        <source>&amp;Compare</source>
+        <translation>&amp;Bandingkan</translation>
+    </message>
+    <message>
+        <source>Show &amp;unchanged items</source>
+        <translation>Tunjukkan item &amp;tidak berubah</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;Nothing changes until you click Synchronize: the list above is a dry run. Uncheck rows to skip them, or right-click to choose another action. The work runs in the Transfers panel.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;Tiada apa-apa berubah sehingga anda mengklik Segerakkan: senarai di atas ialah larian percubaan. Nyahtanda baris untuk melangkaunya, atau klik kanan untuk memilih tindakan lain. Kerja dijalankan dalam panel Pemindahan.&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>&amp;Synchronize</source>
+        <translation>&amp;Segerakkan</translation>
+    </message>
+    <message>
+        <source>No provider for this location</source>
+        <translation>Tiada pembekal untuk lokasi ini</translation>
+    </message>
+    <message>
+        <source>Sto&amp;p</source>
+        <translation>&amp;Henti</translation>
+    </message>
+    <message>
+        <source>Scanning…</source>
+        <translation>Mengimbas…</translation>
+    </message>
+    <message numerus="yes">
+        <source>Scanning… %n item(s)</source>
+        <translation>
+            <numerusform>Mengimbas… %n item</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Comparing contents… %1 of %2</source>
+        <translation>Membandingkan kandungan… %1 daripada %2</translation>
+    </message>
+    <message>
+        <source>Comparison cancelled</source>
+        <translation>Perbandingan dibatalkan</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n item(s) compared</source>
+        <translation>
+            <numerusform>%n item dibandingkan</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n not verified by content</source>
+        <translation>
+            <numerusform>%n tidak disahkan melalui kandungan</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n content check(s) failed</source>
+        <translation>
+            <numerusform>%n semakan kandungan gagal</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>, </source>
+        <comment>list separator in the sync status</comment>
+        <translation>, </translation>
+    </message>
+    <message>
+        <source>Click Compare to see what would change.</source>
+        <translation>Klik Bandingkan untuk melihat apa yang akan berubah.</translation>
+    </message>
+    <message>
+        <source>The comparison options changed: compare again.</source>
+        <translation>Pilihan perbandingan telah berubah: bandingkan semula.</translation>
+    </message>
+    <message>
+        <source>Copy to the &amp;Right</source>
+        <translation>Salin ke ka&amp;nan</translation>
+    </message>
+    <message>
+        <source>Copy to the &amp;Left</source>
+        <translation>Sa&amp;lin ke kiri</translation>
+    </message>
+    <message>
+        <source>Delete on the Ri&amp;ght</source>
+        <translation>&amp;Padam di kanan</translation>
+    </message>
+    <message>
+        <source>Delete on the L&amp;eft</source>
+        <translation>Pa&amp;dam di kiri</translation>
+    </message>
+    <message>
+        <source>S&amp;kip</source>
+        <translation>Lan&amp;gkau</translation>
+    </message>
+    <message>
+        <source>Back to the Proposed &amp;Action</source>
+        <translation>K&amp;embali ke tindakan yang dicadangkan</translation>
+    </message>
+    <message numerus="yes">
+        <source>The synchronization deletes %n item(s) (folders with everything in them). Deleted files cannot be restored unless the bucket keeps versions. Continue?</source>
+        <translation>
+            <numerusform>Penyegerakan ini memadam %n item (folder bersama semua kandungannya). Fail yang dipadam tidak boleh dipulihkan melainkan baldi menyimpan versi. Teruskan?</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::SyncPlanModel</name>
+    <message>
+        <source>copy →</source>
+        <comment>sync action: copy from the left panel to the right one</comment>
+        <translation>salin →</translation>
+    </message>
+    <message>
+        <source>← copy</source>
+        <comment>sync action: copy from the right panel to the left one</comment>
+        <translation>← salin</translation>
+    </message>
+    <message>
+        <source>delete right</source>
+        <comment>sync action: delete in the right panel</comment>
+        <translation>padam di kanan</translation>
+    </message>
+    <message>
+        <source>delete left</source>
+        <comment>sync action: delete in the left panel</comment>
+        <translation>padam di kiri</translation>
+    </message>
+    <message>
+        <source>A file on one side and a folder on the other: choose what to keep.</source>
+        <translation>Fail di satu sisi dan folder di sisi lain: pilih apa yang hendak disimpan.</translation>
+    </message>
+    <message>
+        <source>Both sides changed and neither is newer: choose what to keep.</source>
+        <translation>Kedua-dua sisi berubah dan tiada yang lebih baharu: pilih apa yang hendak disimpan.</translation>
+    </message>
+    <message>
+        <source>This folder holds items left out by the filters, so it is never deleted as a whole.</source>
+        <translation>Folder ini mengandungi item yang dikecualikan oleh penapis, jadi ia tidak pernah dipadam secara keseluruhan.</translation>
+    </message>
+    <message>
+        <source>The content could not be checked.</source>
+        <translation>Kandungan tidak dapat disemak.</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nama</translation>
+    </message>
+    <message>
+        <source>Left Size</source>
+        <translation>Saiz Kiri</translation>
+    </message>
+    <message>
+        <source>Left Modified</source>
+        <translation>Diubah Suai Kiri</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>Tindakan</translation>
+    </message>
+    <message>
+        <source>Right Modified</source>
+        <translation>Diubah Suai Kanan</translation>
+    </message>
+    <message>
+        <source>Right Size</source>
+        <translation>Saiz Kanan</translation>
+    </message>
+    <message>
+        <source>Comparison</source>
+        <translation>Perbandingan</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::TargetDialog</name>
     <message>
         <source>&amp;Options</source>
@@ -4652,6 +5018,10 @@ Dimulakan oleh: %2</translation>
         <translation>Padam %1</translation>
     </message>
     <message>
+        <source>Synchronize %1 to %2</source>
+        <translation>Segerakkan %1 ke %2</translation>
+    </message>
+    <message>
         <source>No provider for this location</source>
         <translation>Tiada pembekal untuk lokasi ini</translation>
     </message>
@@ -4666,6 +5036,10 @@ Dimulakan oleh: %2</translation>
     <message>
         <source>No free name found</source>
         <translation>Tiada nama bebas ditemui</translation>
+    </message>
+    <message>
+        <source>Invalid synchronization job</source>
+        <translation>Kerja penyegerakan tidak sah</translation>
     </message>
     <message>
         <source>A folder with this name already exists</source>
@@ -4715,6 +5089,10 @@ Dimulakan oleh: %2</translation>
     <message>
         <source>Moving</source>
         <translation>Mengalihkan</translation>
+    </message>
+    <message>
+        <source>Synchronizing</source>
+        <translation>Menyegerakkan</translation>
     </message>
     <message>
         <source>Copying</source>
