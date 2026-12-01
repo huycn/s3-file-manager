@@ -196,6 +196,39 @@ private slots:
         }
     }
 
+    // Quick View reads (read-only): a Range GET of the first bytes of a .png, the whole of a
+    // small object, and a range past the end.
+    void rangeReads()
+    {
+        auto s3 = provider();
+        SearchCriteria c = underPrefix();
+        c.pattern = QStringLiteral("*.png");
+        c.includeDirectories = false;
+        const Found pngs = search(*s3, root(), c);
+        QVERIFY(!pngs.entries.isEmpty());
+        const Entry png = pngs.entries.first();
+        OperationContext ctx;
+        auto head = s3->readRange(png.location, 0, 64, ctx);
+        QVERIFY2(head, head ? "" : qPrintable(head.error().toString()));
+        QCOMPARE(head->data.size(), qMin<qint64>(64, png.size));
+        QVERIFY(head->data.startsWith("\x89PNG\r\n\x1a\n"));
+        QCOMPARE(head->totalSize, png.size);
+        qInfo() << png.location.key() << png.size << "bytes," << head->contentType;
+        auto tail = s3->readRange(png.location, png.size - 10, 100, ctx);
+        QVERIFY2(tail, tail ? "" : qPrintable(tail.error().toString()));
+        QCOMPARE(tail->data.size(), 10);
+        auto past = s3->readRange(png.location, png.size + 10, 100, ctx);
+        QVERIFY2(past, past ? "" : qPrintable(past.error().toString()));
+        QVERIFY(past->data.isEmpty());
+        // Whole small object (as for an image preview).
+        const auto smallest =
+            std::min_element(pngs.entries.cbegin(), pngs.entries.cend(),
+                             [](const Entry& a, const Entry& b) { return a.size < b.size; });
+        auto whole = s3->readRange(smallest->location, 0, smallest->size, ctx);
+        QVERIFY2(whole, whole ? "" : qPrintable(whole.error().toString()));
+        QCOMPARE(whole->data.size(), smallest->size);
+    }
+
     // A connection configured for another region: the signed request is redirected (or
     // refused with AuthorizationHeaderMalformed) and retried in the bucket's region.
     void otherConnectionRegion()

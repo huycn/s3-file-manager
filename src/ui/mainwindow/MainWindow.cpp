@@ -37,6 +37,7 @@
 #include "ui/dialogs/TransferSettingsDialog.h"
 #include "ui/dialogs/VersionHistoryDialog.h"
 #include "ui/dialogs/ViewerDialog.h"
+#include "ui/docks/QuickViewDock.h"
 #include "ui/docks/TransferDock.h"
 #include "ui/panel/PanelWidget.h"
 
@@ -164,7 +165,15 @@ MainWindow::MainWindow(ProviderRegistry* registry, ConnectionStore* connections,
         });
         connect(panel, &PanelWidget::contextMenuRequested, this,
                 [this, panel](const QPoint& pos) { showContextMenu(panel, pos); });
+        connect(panel, &PanelWidget::currentChanged, this, [this, panel] {
+            if (panel == m_active && m_quickView)
+                m_quickView->setEntry(panel->currentEntry());
+        });
     }
+
+    m_quickView = new QuickViewDock(m_registry, this);
+    addDockWidget(Qt::RightDockWidgetArea, m_quickView);
+    m_quickView->hide();
 
     m_transferDock = new TransferDock(m_transfers, this);
     addDockWidget(Qt::BottomDockWidgetArea, m_transferDock);
@@ -308,6 +317,13 @@ void MainWindow::createActions()
     QMainWindow::addAction(dockToggle);
     m_actions.insert(QStringLiteral("showTransfers"), dockToggle);
     m_actionOrder.push_back(dockToggle);
+    QAction* quickView = m_quickView->toggleViewAction();
+    quickView->setObjectName(QStringLiteral("quickView"));
+    quickView->setText(tr("&Quick View"));
+    quickView->setShortcut(K(Qt::CTRL | Qt::SHIFT | Qt::Key_Q));
+    QMainWindow::addAction(quickView);
+    m_actions.insert(QStringLiteral("quickView"), quickView);
+    m_actionOrder.push_back(quickView);
     addAction(QStringLiteral("pauseAllTransfers"), tr("&Pause All"), {}, &MainWindow::pauseAllTransfers);
     addAction(QStringLiteral("resumeAllTransfers"), tr("&Resume All"), {}, &MainWindow::resumeAllTransfers);
     addAction(QStringLiteral("clearFinishedTransfers"), tr("&Clear Finished"), {},
@@ -347,6 +363,7 @@ void MainWindow::createMenus()
                                             QStringLiteral("comparePanels")});
     add(menuBar()->addMenu(tr("&View", "menu")), {QStringLiteral("refresh"),
                                                   QStringLiteral("showHidden"),
+                                                  QStringLiteral("quickView"),
                                                   {},
                                                   QStringLiteral("swapPanels"),
                                                   QStringLiteral("targetToOther")});
@@ -415,7 +432,7 @@ QWidget* MainWindow::createFunctionKeyBar()
 void MainWindow::applyHeaderColors()
 {
     m_headerColors = HeaderColors::current();
-    QList<QWidget*> widgets = {menuBar(), m_functionKeyBar, m_transferDock};
+    QList<QWidget*> widgets = {menuBar(), m_functionKeyBar, m_transferDock, m_quickView};
     widgets += m_left->chromeWidgets();
     widgets += m_right->chromeWidgets();
     for (QWidget* w : std::as_const(widgets))
@@ -433,6 +450,7 @@ void MainWindow::applyHeaderColors()
         }
     }
     m_transferDock->view()->setPalette(normal);
+    m_quickView->contentArea()->setPalette(normal);
     if (m_headerColors && !m_menuBarStyle) {
         m_menuBarStyle = new MenuBarStyle;
         m_menuBarStyle->setParent(this);
@@ -537,6 +555,8 @@ void MainWindow::setActivePanel(PanelWidget* panel)
     m_right->setActive(panel == m_right);
     if (QAction* versions = m_actions.value(QStringLiteral("showVersions")))
         versions->setChecked(panel->listOptions().versions);
+    if (m_quickView)
+        m_quickView->setEntry(panel->currentEntry());
 }
 
 void MainWindow::refreshActive()

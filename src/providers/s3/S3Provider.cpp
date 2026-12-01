@@ -1488,6 +1488,70 @@ VoidResult S3Provider::download(const Location& from, const QString& localFile, 
 }
 
 // ---------------------------------------------------------------------------
+// Partial read (quick view)
+// ---------------------------------------------------------------------------
+
+Result<ReadChunk> S3Provider::readRange(const Location& file, qint64 offset, qint64 length,
+                                        OperationContext& ctx)
+{
+    if (file.bucket().isEmpty() || file.key().isEmpty() || file.key().endsWith(u'/'))
+        return Error::make(ErrorCode::InvalidArgument, Tr::tr("Not an object: %1").arg(file.displayString()));
+    if (length <= 0 || offset < 0)
+        return ReadChunk{};
+    const QString versionId = paramsOf(ctx).sourceVersionId;
+    // Servers that ignore the Range header send the whole object: stop well before that.
+    const qint64 cap = length + qint64{1024} * 1024;
+    auto once = [&](const SseCustomerKey* key) {
+        return withClient<ReadChunk>(file.bucket(), [&](Client& client) -> Result<ReadChunk> {
+            Model::GetObjectRequest req;
+            req.SetBucket(toAws(file.bucket()));
+            payer(req, *m_session, file.bucket());
+            req.SetKey(toAws(file.key()));
+            if (!versionId.isEmpty())
+                req.SetVersionId(toAws(versionId));
+            if (key)
+                aws::setSseCustomerKey(req, *key);
+            req.SetRange(toAws(QStringLiteral("bytes=%1-%2").arg(offset).arg(offset + length - 1)));
+            qint64 received = 0;
+            req.SetDataReceivedEventHandler([&received](const Aws::Http::HttpRequest*,
+                                                        Aws::Http::HttpResponse*,
+                                                        long long n) { received += n; });
+            req.SetContinueRequestHandler(
+                [&](const Aws::Http::HttpRequest*) { return !ctx.isCancelled() && received <= cap; });
+            auto outcome = client.GetObject(req);
+            if (!outcome.IsSuccess()) {
+                if (int(outcome.GetError().GetResponseCode()) == 416) // empty object, or offset past the end
+                    return ReadChunk{{}, offset == 0 ? 0 : -1, {}};
+                if (received > cap)
+                    return Error::make(ErrorCode::Unsupported,
+                                       Tr::tr("The server does not support partial reads (Range requests)"));
+                return cancelledOr(outcome.GetError(), ctx);
+            }
+            auto& result = outcome.GetResult();
+            ReadChunk chunk;
+            chunk.contentType = fromAws(result.GetContentType());
+            const QString range = fromAws(result.GetContentRange()); // "bytes 0-99/1000"
+            const qsizetype slash = range.lastIndexOf(u'/');
+            bool ok = false;
+            const qint64 total = slash > 0 ? range.mid(slash + 1).toLongLong(&ok) : -1;
+            chunk.totalSize = ok ? total : -1;
+            auto& body = result.GetBody();
+            chunk.data.resize(qsizetype(length));
+            body.read(chunk.data.data(), std::streamsize(length));
+            chunk.data.resize(qsizetype(body.gcount()));
+            if (chunk.totalSize < 0 && range.isEmpty() && offset == 0)
+                chunk.totalSize = result.GetContentLength(); // whole object sent (no Content-Range)
+            return chunk;
+        });
+    };
+    auto result = once(nullptr);
+    const std::optional<SseCustomerKey> key = m_session->sseCustomerKey(file.bucket());
+    if (!result && key && result.error().detail.contains(QStringLiteral("HTTP 400")))
+        result = once(&*key); // SSE-C object: retry with the bucket's key
+    return result;
+}
+
+// ---------------------------------------------------------------------------
 // Upload
 // ---------------------------------------------------------------------------
 

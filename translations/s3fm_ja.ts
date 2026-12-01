@@ -1793,6 +1793,10 @@
         <source>%1 bytes written, %2 expected</source>
         <translation>書き込み：%1 バイト、想定：%2 バイト</translation>
     </message>
+    <message>
+        <source>Not a file: %1</source>
+        <translation>ファイルではありません: %1</translation>
+    </message>
 </context>
 <context>
     <name>s3fm::MainWindow</name>
@@ -1980,6 +1984,10 @@
     <message>
         <source>Show &amp;Transfers</source>
         <translation>転送を表示(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Quick View</source>
+        <translation>クイック ビュー(&amp;Q)</translation>
     </message>
     <message>
         <source>&amp;Pause All</source>
@@ -2997,6 +3005,13 @@ Started by: %2</source>
     </message>
 </context>
 <context>
+    <name>s3fm::Preview</name>
+    <message>
+        <source>%1 at line %2, column %3</source>
+        <translation>%2 行 %3 列: %1</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::PropertiesDialog</name>
     <message>
         <source>Apply</source>
@@ -3368,6 +3383,133 @@ Started by: %2</source>
     <message>
         <source>Version listings are not supported here</source>
         <translation>ここではバージョンの一覧表示はサポートされていません</translation>
+    </message>
+    <message>
+        <source>Partial reads are not supported here</source>
+        <translation>ここでは部分読み込みはサポートされていません</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::QuickViewDock</name>
+    <message>
+        <source>Quick View</source>
+        <translation>クイック ビュー</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>自動</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>テキスト</translation>
+    </message>
+    <message>
+        <source>Formatted (JSON, CSV)</source>
+        <translation>整形 (JSON、CSV)</translation>
+    </message>
+    <message>
+        <source>Hex</source>
+        <translation>16 進</translation>
+    </message>
+    <message>
+        <source>Image</source>
+        <translation>画像</translation>
+    </message>
+    <message>
+        <source>View &amp;as:</source>
+        <translation>表示形式(&amp;A):</translation>
+    </message>
+    <message>
+        <source>&amp;Wrap lines</source>
+        <translation>行を折り返す(&amp;W)</translation>
+    </message>
+    <message>
+        <source>Load &amp;More</source>
+        <translation>さらに読み込む(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Read the next %1 of the file</source>
+        <translation>ファイルの次の %1 を読み込む</translation>
+    </message>
+    <message>
+        <source>Select a file to see it here.</source>
+        <translation>ファイルを選択するとここに表示されます。</translation>
+    </message>
+    <message>
+        <source>A delete marker: this version has no content.</source>
+        <translation>削除マーカー: このバージョンには内容がありません。</translation>
+    </message>
+    <message>
+        <source>A folder. Quick View shows the content of files.</source>
+        <translation>フォルダーです。クイック ビューはファイルの内容を表示します。</translation>
+    </message>
+    <message>
+        <source>Quick View shows the content of files.</source>
+        <translation>クイック ビューはファイルの内容を表示します。</translation>
+    </message>
+    <message>
+        <source>The image is too large for Quick View (%1, the limit is %2). Press F3 to view it, or choose another view.</source>
+        <translation>画像が大きすぎてクイック ビューで表示できません (%1、上限は %2)。F3 キーで表示するか、別の表示形式を選んでください。</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>読み込み中…</translation>
+    </message>
+    <message>
+        <source>No provider for this location</source>
+        <translation>この場所のプロバイダーがありません</translation>
+    </message>
+    <message>
+        <source>Cannot read more: %1</source>
+        <translation>続きを読み込めません: %1</translation>
+    </message>
+    <message>
+        <source>Cannot show the file: %1</source>
+        <translation>ファイルを表示できません: %1</translation>
+    </message>
+    <message>
+        <source>The image is too large for Quick View (%1, the limit is %2).</source>
+        <translation>画像が大きすぎてクイック ビューで表示できません (%1、上限は %2)。</translation>
+    </message>
+    <message>
+        <source>Not an image Qt can read; shown as hex.</source>
+        <translation>Qt で読み込める画像ではないため、16 進で表示しています。</translation>
+    </message>
+    <message>
+        <source>Load the whole file to format it.</source>
+        <translation>整形するにはファイル全体を読み込んでください。</translation>
+    </message>
+    <message>
+        <source>Not valid JSON: %1</source>
+        <translation>有効な JSON ではありません: %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>first %n row(s)</source>
+        <translation>
+            <numerusform>最初の %n 行</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n row(s)</source>
+        <translation>
+            <numerusform>%n 行</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Empty file</source>
+        <translation>空のファイル</translation>
+    </message>
+    <message>
+        <source>version %1</source>
+        <translation>バージョン %1</translation>
+    </message>
+    <message>
+        <source>First %1 of %2</source>
+        <translation>%2 のうち最初の %1</translation>
+    </message>
+    <message>
+        <source>First %1</source>
+        <translation>最初の %1</translation>
     </message>
 </context>
 <context>
@@ -4077,6 +4219,14 @@ Started by: %2</source>
     <message>
         <source>Cannot write %1</source>
         <translation>%1 に書き込めません</translation>
+    </message>
+    <message>
+        <source>Not an object: %1</source>
+        <translation>オブジェクトではありません: %1</translation>
+    </message>
+    <message>
+        <source>The server does not support partial reads (Range requests)</source>
+        <translation>サーバーが部分読み込み (Range リクエスト) をサポートしていません</translation>
     </message>
     <message>
         <source>No such file: %1</source>

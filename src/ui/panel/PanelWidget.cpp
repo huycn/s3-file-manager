@@ -242,6 +242,11 @@ PanelWidget::PanelWidget(ProviderRegistry* registry, QWidget* parent)
                 updateStatus();
                 Q_EMIT selectionChanged();
             });
+    connect(m_view->selectionModel(), &QItemSelectionModel::currentChanged, this,
+            &PanelWidget::currentChanged);
+    connect(m_proxy, &QAbstractItemModel::modelReset, this, &PanelWidget::currentChanged);
+    connect(m_proxy, &QAbstractItemModel::layoutChanged, this, &PanelWidget::currentChanged);
+    connect(m_proxy, &QAbstractItemModel::dataChanged, this, &PanelWidget::currentChanged);
     m_view->setContextMenuPolicy(Qt::CustomContextMenu);
     connect(m_view, &QWidget::customContextMenuRequested, this, [this](const QPoint& pos) {
         Q_EMIT activated(this);

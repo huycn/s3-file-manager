@@ -1802,6 +1802,10 @@
         <source>%1 bytes written, %2 expected</source>
         <translation>%1 बाइट लिखे गए, %2 अपेक्षित थे</translation>
     </message>
+    <message>
+        <source>Not a file: %1</source>
+        <translation>फ़ाइल नहीं है: %1</translation>
+    </message>
 </context>
 <context>
     <name>s3fm::MainWindow</name>
@@ -1980,6 +1984,10 @@
     <message>
         <source>Show &amp;Transfers</source>
         <translation>ट्रांसफ़र दिखाएँ(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Quick View</source>
+        <translation>त्वरित दृश्य(&amp;Q)</translation>
     </message>
     <message>
         <source>&amp;Pause All</source>
@@ -3038,6 +3046,13 @@ Started by: %2</source>
     </message>
 </context>
 <context>
+    <name>s3fm::Preview</name>
+    <message>
+        <source>%1 at line %2, column %3</source>
+        <translation>पंक्ति %2, स्तंभ %3 पर %1</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::PropertiesDialog</name>
     <message>
         <source>Apply</source>
@@ -3409,6 +3424,135 @@ Started by: %2</source>
     <message>
         <source>Version listings are not supported here</source>
         <translation>यहाँ संस्करण सूचियाँ समर्थित नहीं हैं</translation>
+    </message>
+    <message>
+        <source>Partial reads are not supported here</source>
+        <translation>यहाँ आंशिक पठन समर्थित नहीं है</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::QuickViewDock</name>
+    <message>
+        <source>Quick View</source>
+        <translation>त्वरित दृश्य</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>स्वचालित</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>टेक्स्ट</translation>
+    </message>
+    <message>
+        <source>Formatted (JSON, CSV)</source>
+        <translation>स्वरूपित (JSON, CSV)</translation>
+    </message>
+    <message>
+        <source>Hex</source>
+        <translation>हेक्स</translation>
+    </message>
+    <message>
+        <source>Image</source>
+        <translation>छवि</translation>
+    </message>
+    <message>
+        <source>View &amp;as:</source>
+        <translation>इस रूप में देखें(&amp;A):</translation>
+    </message>
+    <message>
+        <source>&amp;Wrap lines</source>
+        <translation>पंक्तियाँ लपेटें(&amp;W)</translation>
+    </message>
+    <message>
+        <source>Load &amp;More</source>
+        <translation>और लोड करें(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Read the next %1 of the file</source>
+        <translation>फ़ाइल के अगले %1 पढ़ें</translation>
+    </message>
+    <message>
+        <source>Select a file to see it here.</source>
+        <translation>यहाँ देखने के लिए कोई फ़ाइल चुनें।</translation>
+    </message>
+    <message>
+        <source>A delete marker: this version has no content.</source>
+        <translation>एक डिलीट मार्कर: इस संस्करण में कोई सामग्री नहीं है।</translation>
+    </message>
+    <message>
+        <source>A folder. Quick View shows the content of files.</source>
+        <translation>एक फ़ोल्डर। त्वरित दृश्य फ़ाइलों की सामग्री दिखाता है।</translation>
+    </message>
+    <message>
+        <source>Quick View shows the content of files.</source>
+        <translation>त्वरित दृश्य फ़ाइलों की सामग्री दिखाता है।</translation>
+    </message>
+    <message>
+        <source>The image is too large for Quick View (%1, the limit is %2). Press F3 to view it, or choose another view.</source>
+        <translation>छवि त्वरित दृश्य के लिए बहुत बड़ी है (%1, सीमा %2 है)। इसे देखने के लिए F3 दबाएँ, या कोई दूसरा दृश्य चुनें।</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>लोड हो रहा है…</translation>
+    </message>
+    <message>
+        <source>No provider for this location</source>
+        <translation>इस स्थान के लिए कोई प्रदाता नहीं</translation>
+    </message>
+    <message>
+        <source>Cannot read more: %1</source>
+        <translation>और नहीं पढ़ा जा सका: %1</translation>
+    </message>
+    <message>
+        <source>Cannot show the file: %1</source>
+        <translation>फ़ाइल नहीं दिखाई जा सकी: %1</translation>
+    </message>
+    <message>
+        <source>The image is too large for Quick View (%1, the limit is %2).</source>
+        <translation>छवि त्वरित दृश्य के लिए बहुत बड़ी है (%1, सीमा %2 है)।</translation>
+    </message>
+    <message>
+        <source>Not an image Qt can read; shown as hex.</source>
+        <translation>ऐसी छवि नहीं जिसे Qt पढ़ सके; हेक्स के रूप में दिखाई गई।</translation>
+    </message>
+    <message>
+        <source>Load the whole file to format it.</source>
+        <translation>स्वरूपित करने के लिए पूरी फ़ाइल लोड करें।</translation>
+    </message>
+    <message>
+        <source>Not valid JSON: %1</source>
+        <translation>अमान्य JSON: %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>first %n row(s)</source>
+        <translation>
+            <numerusform>पहली %n पंक्ति</numerusform>
+            <numerusform>पहली %n पंक्तियाँ</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n row(s)</source>
+        <translation>
+            <numerusform>%n पंक्ति</numerusform>
+            <numerusform>%n पंक्तियाँ</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Empty file</source>
+        <translation>खाली फ़ाइल</translation>
+    </message>
+    <message>
+        <source>version %1</source>
+        <translation>संस्करण %1</translation>
+    </message>
+    <message>
+        <source>First %1 of %2</source>
+        <translation>%2 में से पहले %1</translation>
+    </message>
+    <message>
+        <source>First %1</source>
+        <translation>पहले %1</translation>
     </message>
 </context>
 <context>
@@ -4120,6 +4264,14 @@ Started by: %2</source>
     <message>
         <source>Cannot write %1</source>
         <translation>%1 लिखा नहीं जा सका</translation>
+    </message>
+    <message>
+        <source>Not an object: %1</source>
+        <translation>ऑब्जेक्ट नहीं है: %1</translation>
+    </message>
+    <message>
+        <source>The server does not support partial reads (Range requests)</source>
+        <translation>सर्वर आंशिक पठन (Range अनुरोध) का समर्थन नहीं करता</translation>
     </message>
     <message>
         <source>No such file: %1</source>

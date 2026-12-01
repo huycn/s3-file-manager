@@ -24,6 +24,7 @@ class PanelWidget;
 class RemoteFiles;
 class ProviderRegistry;
 class TransferDock;
+class QuickViewDock;
 class TransferJob;
 struct SyncPlan;
 class TransferQueue;
@@ -48,6 +49,7 @@ public:
     RemoteFiles* remoteFiles() const { return m_remote; }
     TransferQueue* transferQueue() const { return m_transfers; }
     TransferDock* transferDock() const { return m_transferDock; }
+    QuickViewDock* quickViewDock() const { return m_quickView; }
 
     // Queues a copy/move/delete job and shows the transfer dock. Exposed for tests.
     TransferJob* startTransfer(const TransferRequest& request);
@@ -163,6 +165,7 @@ private:
     ConnectionStore* m_connections;
     RemoteFiles* m_remote;
     TransferQueue* m_transfers;
+    QuickViewDock* m_quickView = nullptr;
     TransferDock* m_transferDock = nullptr;
     QList<QPair<QPointer<TransferJob>, ConflictInfo>> m_pendingConflicts;
     bool m_conflictOpen = false;

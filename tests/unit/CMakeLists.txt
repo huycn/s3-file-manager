@@ -14,3 +14,4 @@ s3fm_add_test(tst_s3credentials SOURCES tst_s3credentials.cpp LABELS unit LIBS s
 s3fm_add_test(tst_search SOURCES tst_search.cpp LABELS unit LIBS s3fm_core)
 s3fm_add_test(tst_compare SOURCES tst_compare.cpp LABELS unit LIBS s3fm_core)
 s3fm_add_test(tst_sync SOURCES tst_sync.cpp LABELS unit LIBS s3fm_core)
+s3fm_add_test(tst_preview SOURCES tst_preview.cpp LABELS unit LIBS s3fm_core)

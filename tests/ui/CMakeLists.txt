@@ -12,3 +12,4 @@ s3fm_add_test(tst_bucketdialogs SOURCES tst_bucketdialogs.cpp LABELS ui LIBS s3f
 s3fm_add_test(tst_searchpanel SOURCES tst_searchpanel.cpp LABELS ui LIBS s3fm_ui)
 s3fm_add_test(tst_comparepanel SOURCES tst_comparepanel.cpp LABELS ui LIBS s3fm_ui)
 s3fm_add_test(tst_syncdialog SOURCES tst_syncdialog.cpp LABELS ui LIBS s3fm_ui)
+s3fm_add_test(tst_quickview SOURCES tst_quickview.cpp LABELS ui LIBS s3fm_ui)

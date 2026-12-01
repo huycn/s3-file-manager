@@ -6,6 +6,7 @@
 #include "core/OperationContext.h"
 #include "core/TransferParams.h"
 
+#include <QByteArray>
 #include <QDateTime>
 #include <QFlags>
 
@@ -17,6 +18,14 @@ struct ListPage
 {
     EntryList entries;
     QString nextPageToken; // empty: no more pages
+};
+
+// Part of a file read by Provider::readRange().
+struct ReadChunk
+{
+    QByteArray data;
+    qint64 totalSize = -1; // size of the whole file, -1 if unknown
+    QString contentType;   // S3 Content-Type, empty if unknown
 };
 
 // Alternative listings of a directory (providers with Capability::Versions).
@@ -94,6 +103,12 @@ public:
     // the destination. Progress: bytes.
     virtual VoidResult download(const Location& from, const QString& localFile, OperationContext& ctx) = 0;
     virtual VoidResult upload(const QString& localFile, const Location& to, OperationContext& ctx) = 0;
+
+    // Reads up to `length` bytes of a file starting at `offset` (fewer at its end, none past
+    // it), without fetching the rest (S3: a Range GET). A specific version is read when the
+    // context carries TransferParams::sourceVersionId. The default returns Unsupported.
+    virtual Result<ReadChunk> readRange(const Location& file, qint64 offset, qint64 length,
+                                        OperationContext& ctx);
 
     // Recursively visits everything below `dir` (pre-order: a directory is visited
     // before its contents). Returning false from the visitor aborts with Cancelled.

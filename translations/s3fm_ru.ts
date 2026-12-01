@@ -1811,6 +1811,10 @@
         <source>%1 bytes written, %2 expected</source>
         <translation>Записано байт: %1, ожидалось: %2</translation>
     </message>
+    <message>
+        <source>Not a file: %1</source>
+        <translation>Не файл: %1</translation>
+    </message>
 </context>
 <context>
     <name>s3fm::MainWindow</name>
@@ -1998,6 +2002,10 @@
     <message>
         <source>Show &amp;Transfers</source>
         <translation>&amp;Показать передачи</translation>
+    </message>
+    <message>
+        <source>&amp;Quick View</source>
+        <translation>&amp;Быстрый просмотр</translation>
     </message>
     <message>
         <source>&amp;Pause All</source>
@@ -3079,6 +3087,13 @@ Started by: %2</source>
     </message>
 </context>
 <context>
+    <name>s3fm::Preview</name>
+    <message>
+        <source>%1 at line %2, column %3</source>
+        <translation>%1 в строке %2, столбце %3</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::PropertiesDialog</name>
     <message>
         <source>Apply</source>
@@ -3450,6 +3465,137 @@ Started by: %2</source>
     <message>
         <source>Version listings are not supported here</source>
         <translation>Списки версий здесь не поддерживаются</translation>
+    </message>
+    <message>
+        <source>Partial reads are not supported here</source>
+        <translation>Частичное чтение здесь не поддерживается</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::QuickViewDock</name>
+    <message>
+        <source>Quick View</source>
+        <translation>Быстрый просмотр</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Автоматически</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Текст</translation>
+    </message>
+    <message>
+        <source>Formatted (JSON, CSV)</source>
+        <translation>С форматированием (JSON, CSV)</translation>
+    </message>
+    <message>
+        <source>Hex</source>
+        <translation>Шестнадцатеричный</translation>
+    </message>
+    <message>
+        <source>Image</source>
+        <translation>Изображение</translation>
+    </message>
+    <message>
+        <source>View &amp;as:</source>
+        <translation>Показать &amp;как:</translation>
+    </message>
+    <message>
+        <source>&amp;Wrap lines</source>
+        <translation>&amp;Переносить строки</translation>
+    </message>
+    <message>
+        <source>Load &amp;More</source>
+        <translation>Загрузить &amp;ещё</translation>
+    </message>
+    <message>
+        <source>Read the next %1 of the file</source>
+        <translation>Прочитать следующие %1 файла</translation>
+    </message>
+    <message>
+        <source>Select a file to see it here.</source>
+        <translation>Выберите файл, чтобы увидеть его здесь.</translation>
+    </message>
+    <message>
+        <source>A delete marker: this version has no content.</source>
+        <translation>Маркер удаления: у этой версии нет содержимого.</translation>
+    </message>
+    <message>
+        <source>A folder. Quick View shows the content of files.</source>
+        <translation>Папка. Быстрый просмотр показывает содержимое файлов.</translation>
+    </message>
+    <message>
+        <source>Quick View shows the content of files.</source>
+        <translation>Быстрый просмотр показывает содержимое файлов.</translation>
+    </message>
+    <message>
+        <source>The image is too large for Quick View (%1, the limit is %2). Press F3 to view it, or choose another view.</source>
+        <translation>Изображение слишком велико для быстрого просмотра (%1, предел — %2). Нажмите F3, чтобы открыть его, или выберите другой вид.</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>Загрузка…</translation>
+    </message>
+    <message>
+        <source>No provider for this location</source>
+        <translation>Нет поставщика для этого расположения</translation>
+    </message>
+    <message>
+        <source>Cannot read more: %1</source>
+        <translation>Не удалось прочитать дальше: %1</translation>
+    </message>
+    <message>
+        <source>Cannot show the file: %1</source>
+        <translation>Не удалось показать файл: %1</translation>
+    </message>
+    <message>
+        <source>The image is too large for Quick View (%1, the limit is %2).</source>
+        <translation>Изображение слишком велико для быстрого просмотра (%1, предел — %2).</translation>
+    </message>
+    <message>
+        <source>Not an image Qt can read; shown as hex.</source>
+        <translation>Это не изображение, которое может прочитать Qt; показано в шестнадцатеричном виде.</translation>
+    </message>
+    <message>
+        <source>Load the whole file to format it.</source>
+        <translation>Загрузите файл целиком, чтобы отформатировать его.</translation>
+    </message>
+    <message>
+        <source>Not valid JSON: %1</source>
+        <translation>Недопустимый JSON: %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>first %n row(s)</source>
+        <translation>
+            <numerusform>первая %n строка</numerusform>
+            <numerusform>первые %n строки</numerusform>
+            <numerusform>первые %n строк</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n row(s)</source>
+        <translation>
+            <numerusform>%n строка</numerusform>
+            <numerusform>%n строки</numerusform>
+            <numerusform>%n строк</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Empty file</source>
+        <translation>Пустой файл</translation>
+    </message>
+    <message>
+        <source>version %1</source>
+        <translation>версия %1</translation>
+    </message>
+    <message>
+        <source>First %1 of %2</source>
+        <translation>Первые %1 из %2</translation>
+    </message>
+    <message>
+        <source>First %1</source>
+        <translation>Первые %1</translation>
     </message>
 </context>
 <context>
@@ -4163,6 +4309,14 @@ Started by: %2</source>
     <message>
         <source>Cannot write %1</source>
         <translation>Не удалось записать %1</translation>
+    </message>
+    <message>
+        <source>Not an object: %1</source>
+        <translation>Не объект: %1</translation>
+    </message>
+    <message>
+        <source>The server does not support partial reads (Range requests)</source>
+        <translation>Сервер не поддерживает частичное чтение (запросы Range)</translation>
     </message>
     <message>
         <source>No such file: %1</source>

@@ -50,6 +50,8 @@ public:
     VoidResult copy(const Location& from, const Location& to, OperationContext& ctx) override;
     VoidResult download(const Location& from, const QString& localFile, OperationContext& ctx) override;
     VoidResult upload(const QString& localFile, const Location& to, OperationContext& ctx) override;
+    Result<ReadChunk> readRange(const Location& file, qint64 offset, qint64 length,
+                                OperationContext& ctx) override;
     VoidResult walk(const Location& dir, const Visitor& visit, OperationContext& ctx) override;
     VoidResult walkPrefix(const Location& dir, const QString& prefix, const Visitor& visit,
                           OperationContext& ctx) override;

@@ -128,6 +128,8 @@ Q_SIGNALS:
     void searchRequested();
     // Comparison marks were dropped (listing changed or cleared).
     void compareMarksCleared();
+    // The row under the cursor changed (or the listing under it did): see currentEntry().
+    void currentChanged();
 
 protected:
     void keyPressEvent(QKeyEvent* event) override;

@@ -1793,6 +1793,10 @@
         <source>%1 bytes written, %2 expected</source>
         <translation>已写入 %1 字节，预期 %2 字节</translation>
     </message>
+    <message>
+        <source>Not a file: %1</source>
+        <translation>不是文件：%1</translation>
+    </message>
 </context>
 <context>
     <name>s3fm::MainWindow</name>
@@ -1971,6 +1975,10 @@
     <message>
         <source>Show &amp;Transfers</source>
         <translation>显示传输(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Quick View</source>
+        <translation>快速查看(&amp;Q)</translation>
     </message>
     <message>
         <source>&amp;Pause All</source>
@@ -2997,6 +3005,13 @@ Started by: %2</source>
     </message>
 </context>
 <context>
+    <name>s3fm::Preview</name>
+    <message>
+        <source>%1 at line %2, column %3</source>
+        <translation>第 %2 行第 %3 列：%1</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::PropertiesDialog</name>
     <message>
         <source>Apply</source>
@@ -3368,6 +3383,133 @@ Started by: %2</source>
     <message>
         <source>Version listings are not supported here</source>
         <translation>此处不支持列出版本</translation>
+    </message>
+    <message>
+        <source>Partial reads are not supported here</source>
+        <translation>此处不支持部分读取</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::QuickViewDock</name>
+    <message>
+        <source>Quick View</source>
+        <translation>快速查看</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>自动</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>文本</translation>
+    </message>
+    <message>
+        <source>Formatted (JSON, CSV)</source>
+        <translation>格式化（JSON、CSV）</translation>
+    </message>
+    <message>
+        <source>Hex</source>
+        <translation>十六进制</translation>
+    </message>
+    <message>
+        <source>Image</source>
+        <translation>图像</translation>
+    </message>
+    <message>
+        <source>View &amp;as:</source>
+        <translation>查看方式(&amp;A)：</translation>
+    </message>
+    <message>
+        <source>&amp;Wrap lines</source>
+        <translation>自动换行(&amp;W)</translation>
+    </message>
+    <message>
+        <source>Load &amp;More</source>
+        <translation>加载更多(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Read the next %1 of the file</source>
+        <translation>读取文件接下来的 %1</translation>
+    </message>
+    <message>
+        <source>Select a file to see it here.</source>
+        <translation>选择一个文件即可在此查看。</translation>
+    </message>
+    <message>
+        <source>A delete marker: this version has no content.</source>
+        <translation>删除标记：此版本没有内容。</translation>
+    </message>
+    <message>
+        <source>A folder. Quick View shows the content of files.</source>
+        <translation>文件夹。快速查看显示文件的内容。</translation>
+    </message>
+    <message>
+        <source>Quick View shows the content of files.</source>
+        <translation>快速查看显示文件的内容。</translation>
+    </message>
+    <message>
+        <source>The image is too large for Quick View (%1, the limit is %2). Press F3 to view it, or choose another view.</source>
+        <translation>图像太大，无法快速查看（%1，上限为 %2）。按 F3 查看，或选择其他查看方式。</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>正在加载…</translation>
+    </message>
+    <message>
+        <source>No provider for this location</source>
+        <translation>此位置没有提供程序</translation>
+    </message>
+    <message>
+        <source>Cannot read more: %1</source>
+        <translation>无法继续读取：%1</translation>
+    </message>
+    <message>
+        <source>Cannot show the file: %1</source>
+        <translation>无法显示文件：%1</translation>
+    </message>
+    <message>
+        <source>The image is too large for Quick View (%1, the limit is %2).</source>
+        <translation>图像太大，无法快速查看（%1，上限为 %2）。</translation>
+    </message>
+    <message>
+        <source>Not an image Qt can read; shown as hex.</source>
+        <translation>不是 Qt 可读取的图像；以十六进制显示。</translation>
+    </message>
+    <message>
+        <source>Load the whole file to format it.</source>
+        <translation>加载整个文件后才能格式化。</translation>
+    </message>
+    <message>
+        <source>Not valid JSON: %1</source>
+        <translation>不是有效的 JSON：%1</translation>
+    </message>
+    <message numerus="yes">
+        <source>first %n row(s)</source>
+        <translation>
+            <numerusform>前 %n 行</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n row(s)</source>
+        <translation>
+            <numerusform>%n 行</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Empty file</source>
+        <translation>空文件</translation>
+    </message>
+    <message>
+        <source>version %1</source>
+        <translation>版本 %1</translation>
+    </message>
+    <message>
+        <source>First %1 of %2</source>
+        <translation>%2 中的前 %1</translation>
+    </message>
+    <message>
+        <source>First %1</source>
+        <translation>前 %1</translation>
     </message>
 </context>
 <context>
@@ -4077,6 +4219,14 @@ Started by: %2</source>
     <message>
         <source>Cannot write %1</source>
         <translation>无法写入 %1</translation>
+    </message>
+    <message>
+        <source>Not an object: %1</source>
+        <translation>不是对象：%1</translation>
+    </message>
+    <message>
+        <source>The server does not support partial reads (Range requests)</source>
+        <translation>服务器不支持部分读取（Range 请求）</translation>
     </message>
     <message>
         <source>No such file: %1</source>

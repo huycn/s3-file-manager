@@ -1802,6 +1802,10 @@
         <source>%1 bytes written, %2 expected</source>
         <translation>%1 বাইট লেখা হয়েছে, প্রত্যাশিত %2</translation>
     </message>
+    <message>
+        <source>Not a file: %1</source>
+        <translation>ফাইল নয়: %1</translation>
+    </message>
 </context>
 <context>
     <name>s3fm::MainWindow</name>
@@ -1989,6 +1993,10 @@
     <message>
         <source>Show &amp;Transfers</source>
         <translation>স্থানান্তর দেখান(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Quick View</source>
+        <translation>দ্রুত দৃশ্য(&amp;Q)</translation>
     </message>
     <message>
         <source>&amp;Pause All</source>
@@ -3038,6 +3046,13 @@ Started by: %2</source>
     </message>
 </context>
 <context>
+    <name>s3fm::Preview</name>
+    <message>
+        <source>%1 at line %2, column %3</source>
+        <translation>লাইন %2, কলাম %3-এ %1</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::PropertiesDialog</name>
     <message>
         <source>Apply</source>
@@ -3409,6 +3424,135 @@ Started by: %2</source>
     <message>
         <source>Version listings are not supported here</source>
         <translation>এখানে সংস্করণ তালিকা সমর্থিত নয়</translation>
+    </message>
+    <message>
+        <source>Partial reads are not supported here</source>
+        <translation>এখানে আংশিক পাঠ সমর্থিত নয়</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::QuickViewDock</name>
+    <message>
+        <source>Quick View</source>
+        <translation>দ্রুত দৃশ্য</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>স্বয়ংক্রিয়</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>টেক্সট</translation>
+    </message>
+    <message>
+        <source>Formatted (JSON, CSV)</source>
+        <translation>বিন্যস্ত (JSON, CSV)</translation>
+    </message>
+    <message>
+        <source>Hex</source>
+        <translation>হেক্স</translation>
+    </message>
+    <message>
+        <source>Image</source>
+        <translation>ছবি</translation>
+    </message>
+    <message>
+        <source>View &amp;as:</source>
+        <translation>এভাবে দেখুন(&amp;A):</translation>
+    </message>
+    <message>
+        <source>&amp;Wrap lines</source>
+        <translation>লাইন মোড়ান(&amp;W)</translation>
+    </message>
+    <message>
+        <source>Load &amp;More</source>
+        <translation>আরও লোড করুন(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Read the next %1 of the file</source>
+        <translation>ফাইলের পরের %1 পড়ুন</translation>
+    </message>
+    <message>
+        <source>Select a file to see it here.</source>
+        <translation>এখানে দেখতে একটি ফাইল বেছে নিন।</translation>
+    </message>
+    <message>
+        <source>A delete marker: this version has no content.</source>
+        <translation>একটি মুছে ফেলার চিহ্ন: এই সংস্করণে কোনো বিষয়বস্তু নেই।</translation>
+    </message>
+    <message>
+        <source>A folder. Quick View shows the content of files.</source>
+        <translation>একটি ফোল্ডার। দ্রুত দৃশ্য ফাইলের বিষয়বস্তু দেখায়।</translation>
+    </message>
+    <message>
+        <source>Quick View shows the content of files.</source>
+        <translation>দ্রুত দৃশ্য ফাইলের বিষয়বস্তু দেখায়।</translation>
+    </message>
+    <message>
+        <source>The image is too large for Quick View (%1, the limit is %2). Press F3 to view it, or choose another view.</source>
+        <translation>ছবিটি দ্রুত দৃশ্যের জন্য খুব বড় (%1, সীমা %2)। দেখতে F3 চাপুন, বা অন্য দৃশ্য বেছে নিন।</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>লোড হচ্ছে…</translation>
+    </message>
+    <message>
+        <source>No provider for this location</source>
+        <translation>এই অবস্থানের জন্য কোনো প্রদানকারী নেই</translation>
+    </message>
+    <message>
+        <source>Cannot read more: %1</source>
+        <translation>আর পড়া যায়নি: %1</translation>
+    </message>
+    <message>
+        <source>Cannot show the file: %1</source>
+        <translation>ফাইলটি দেখানো যায়নি: %1</translation>
+    </message>
+    <message>
+        <source>The image is too large for Quick View (%1, the limit is %2).</source>
+        <translation>ছবিটি দ্রুত দৃশ্যের জন্য খুব বড় (%1, সীমা %2)।</translation>
+    </message>
+    <message>
+        <source>Not an image Qt can read; shown as hex.</source>
+        <translation>Qt পড়তে পারে এমন ছবি নয়; হেক্স হিসেবে দেখানো হয়েছে।</translation>
+    </message>
+    <message>
+        <source>Load the whole file to format it.</source>
+        <translation>বিন্যস্ত করতে পুরো ফাইল লোড করুন।</translation>
+    </message>
+    <message>
+        <source>Not valid JSON: %1</source>
+        <translation>অবৈধ JSON: %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>first %n row(s)</source>
+        <translation>
+            <numerusform>প্রথম %nটি সারি</numerusform>
+            <numerusform>প্রথম %nটি সারি</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n row(s)</source>
+        <translation>
+            <numerusform>%nটি সারি</numerusform>
+            <numerusform>%nটি সারি</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Empty file</source>
+        <translation>খালি ফাইল</translation>
+    </message>
+    <message>
+        <source>version %1</source>
+        <translation>সংস্করণ %1</translation>
+    </message>
+    <message>
+        <source>First %1 of %2</source>
+        <translation>%2-এর প্রথম %1</translation>
+    </message>
+    <message>
+        <source>First %1</source>
+        <translation>প্রথম %1</translation>
     </message>
 </context>
 <context>
@@ -4120,6 +4264,14 @@ Started by: %2</source>
     <message>
         <source>Cannot write %1</source>
         <translation>%1 লেখা যাচ্ছে না</translation>
+    </message>
+    <message>
+        <source>Not an object: %1</source>
+        <translation>অবজেক্ট নয়: %1</translation>
+    </message>
+    <message>
+        <source>The server does not support partial reads (Range requests)</source>
+        <translation>সার্ভার আংশিক পাঠ (Range অনুরোধ) সমর্থন করে না</translation>
     </message>
     <message>
         <source>No such file: %1</source>

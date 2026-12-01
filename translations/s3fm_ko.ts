@@ -1793,6 +1793,10 @@
         <source>%1 bytes written, %2 expected</source>
         <translation>%1바이트 기록됨, %2바이트 예상됨</translation>
     </message>
+    <message>
+        <source>Not a file: %1</source>
+        <translation>파일이 아님: %1</translation>
+    </message>
 </context>
 <context>
     <name>s3fm::MainWindow</name>
@@ -1980,6 +1984,10 @@
     <message>
         <source>Show &amp;Transfers</source>
         <translation>전송 표시(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Quick View</source>
+        <translation>빠른 보기(&amp;Q)</translation>
     </message>
     <message>
         <source>&amp;Pause All</source>
@@ -2997,6 +3005,13 @@ Started by: %2</source>
     </message>
 </context>
 <context>
+    <name>s3fm::Preview</name>
+    <message>
+        <source>%1 at line %2, column %3</source>
+        <translation>%2행 %3열: %1</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::PropertiesDialog</name>
     <message>
         <source>Apply</source>
@@ -3368,6 +3383,133 @@ Started by: %2</source>
     <message>
         <source>Version listings are not supported here</source>
         <translation>여기에서는 버전 목록이 지원되지 않습니다</translation>
+    </message>
+    <message>
+        <source>Partial reads are not supported here</source>
+        <translation>여기서는 부분 읽기가 지원되지 않습니다</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::QuickViewDock</name>
+    <message>
+        <source>Quick View</source>
+        <translation>빠른 보기</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>자동</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>텍스트</translation>
+    </message>
+    <message>
+        <source>Formatted (JSON, CSV)</source>
+        <translation>서식 적용(JSON, CSV)</translation>
+    </message>
+    <message>
+        <source>Hex</source>
+        <translation>16진수</translation>
+    </message>
+    <message>
+        <source>Image</source>
+        <translation>이미지</translation>
+    </message>
+    <message>
+        <source>View &amp;as:</source>
+        <translation>보기 형식(&amp;A):</translation>
+    </message>
+    <message>
+        <source>&amp;Wrap lines</source>
+        <translation>줄 바꿈(&amp;W)</translation>
+    </message>
+    <message>
+        <source>Load &amp;More</source>
+        <translation>더 읽기(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Read the next %1 of the file</source>
+        <translation>파일의 다음 %1 읽기</translation>
+    </message>
+    <message>
+        <source>Select a file to see it here.</source>
+        <translation>파일을 선택하면 여기에 표시됩니다.</translation>
+    </message>
+    <message>
+        <source>A delete marker: this version has no content.</source>
+        <translation>삭제 마커: 이 버전에는 내용이 없습니다.</translation>
+    </message>
+    <message>
+        <source>A folder. Quick View shows the content of files.</source>
+        <translation>폴더입니다. 빠른 보기는 파일의 내용을 표시합니다.</translation>
+    </message>
+    <message>
+        <source>Quick View shows the content of files.</source>
+        <translation>빠른 보기는 파일의 내용을 표시합니다.</translation>
+    </message>
+    <message>
+        <source>The image is too large for Quick View (%1, the limit is %2). Press F3 to view it, or choose another view.</source>
+        <translation>이미지가 너무 커서 빠른 보기로 표시할 수 없습니다(%1, 한도 %2). F3을 눌러 보거나 다른 보기를 선택하세요.</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>읽는 중…</translation>
+    </message>
+    <message>
+        <source>No provider for this location</source>
+        <translation>이 위치에 대한 공급자가 없습니다</translation>
+    </message>
+    <message>
+        <source>Cannot read more: %1</source>
+        <translation>더 읽을 수 없음: %1</translation>
+    </message>
+    <message>
+        <source>Cannot show the file: %1</source>
+        <translation>파일을 표시할 수 없음: %1</translation>
+    </message>
+    <message>
+        <source>The image is too large for Quick View (%1, the limit is %2).</source>
+        <translation>이미지가 너무 커서 빠른 보기로 표시할 수 없습니다(%1, 한도 %2).</translation>
+    </message>
+    <message>
+        <source>Not an image Qt can read; shown as hex.</source>
+        <translation>Qt가 읽을 수 있는 이미지가 아니므로 16진수로 표시합니다.</translation>
+    </message>
+    <message>
+        <source>Load the whole file to format it.</source>
+        <translation>서식을 적용하려면 파일 전체를 읽으세요.</translation>
+    </message>
+    <message>
+        <source>Not valid JSON: %1</source>
+        <translation>올바른 JSON이 아님: %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>first %n row(s)</source>
+        <translation>
+            <numerusform>처음 %n행</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n row(s)</source>
+        <translation>
+            <numerusform>%n행</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Empty file</source>
+        <translation>빈 파일</translation>
+    </message>
+    <message>
+        <source>version %1</source>
+        <translation>버전 %1</translation>
+    </message>
+    <message>
+        <source>First %1 of %2</source>
+        <translation>%2 중 처음 %1</translation>
+    </message>
+    <message>
+        <source>First %1</source>
+        <translation>처음 %1</translation>
     </message>
 </context>
 <context>
@@ -4077,6 +4219,14 @@ Started by: %2</source>
     <message>
         <source>Cannot write %1</source>
         <translation>%1에 쓸 수 없습니다</translation>
+    </message>
+    <message>
+        <source>Not an object: %1</source>
+        <translation>객체가 아님: %1</translation>
+    </message>
+    <message>
+        <source>The server does not support partial reads (Range requests)</source>
+        <translation>서버가 부분 읽기(Range 요청)를 지원하지 않습니다</translation>
     </message>
     <message>
         <source>No such file: %1</source>

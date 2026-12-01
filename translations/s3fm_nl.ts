@@ -1802,6 +1802,10 @@
         <source>%1 bytes written, %2 expected</source>
         <translation>%1 bytes geschreven, %2 verwacht</translation>
     </message>
+    <message>
+        <source>Not a file: %1</source>
+        <translation>Geen bestand: %1</translation>
+    </message>
 </context>
 <context>
     <name>s3fm::MainWindow</name>
@@ -1989,6 +1993,10 @@
     <message>
         <source>Show &amp;Transfers</source>
         <translation>&amp;Overdrachten tonen</translation>
+    </message>
+    <message>
+        <source>&amp;Quick View</source>
+        <translation>&amp;Snelweergave</translation>
     </message>
     <message>
         <source>&amp;Pause All</source>
@@ -3038,6 +3046,13 @@ Gestart door: %2</translation>
     </message>
 </context>
 <context>
+    <name>s3fm::Preview</name>
+    <message>
+        <source>%1 at line %2, column %3</source>
+        <translation>%1 op regel %2, kolom %3</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::PropertiesDialog</name>
     <message>
         <source>Apply</source>
@@ -3409,6 +3424,135 @@ Gestart door: %2</translation>
     <message>
         <source>Version listings are not supported here</source>
         <translation>Versieoverzichten worden hier niet ondersteund</translation>
+    </message>
+    <message>
+        <source>Partial reads are not supported here</source>
+        <translation>Gedeeltelijk lezen wordt hier niet ondersteund</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::QuickViewDock</name>
+    <message>
+        <source>Quick View</source>
+        <translation>Snelweergave</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automatisch</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Tekst</translation>
+    </message>
+    <message>
+        <source>Formatted (JSON, CSV)</source>
+        <translation>Opgemaakt (JSON, CSV)</translation>
+    </message>
+    <message>
+        <source>Hex</source>
+        <translation>Hex</translation>
+    </message>
+    <message>
+        <source>Image</source>
+        <translation>Afbeelding</translation>
+    </message>
+    <message>
+        <source>View &amp;as:</source>
+        <translation>Weergeven &amp;als:</translation>
+    </message>
+    <message>
+        <source>&amp;Wrap lines</source>
+        <translation>Regel&amp;terugloop</translation>
+    </message>
+    <message>
+        <source>Load &amp;More</source>
+        <translation>&amp;Meer laden</translation>
+    </message>
+    <message>
+        <source>Read the next %1 of the file</source>
+        <translation>De volgende %1 van het bestand lezen</translation>
+    </message>
+    <message>
+        <source>Select a file to see it here.</source>
+        <translation>Selecteer een bestand om het hier te zien.</translation>
+    </message>
+    <message>
+        <source>A delete marker: this version has no content.</source>
+        <translation>Een verwijdermarkering: deze versie heeft geen inhoud.</translation>
+    </message>
+    <message>
+        <source>A folder. Quick View shows the content of files.</source>
+        <translation>Een map. Snelweergave toont de inhoud van bestanden.</translation>
+    </message>
+    <message>
+        <source>Quick View shows the content of files.</source>
+        <translation>Snelweergave toont de inhoud van bestanden.</translation>
+    </message>
+    <message>
+        <source>The image is too large for Quick View (%1, the limit is %2). Press F3 to view it, or choose another view.</source>
+        <translation>De afbeelding is te groot voor snelweergave (%1, de limiet is %2). Druk op F3 om haar te bekijken, of kies een andere weergave.</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>Laden…</translation>
+    </message>
+    <message>
+        <source>No provider for this location</source>
+        <translation>Geen provider voor deze locatie</translation>
+    </message>
+    <message>
+        <source>Cannot read more: %1</source>
+        <translation>Kan niet verder lezen: %1</translation>
+    </message>
+    <message>
+        <source>Cannot show the file: %1</source>
+        <translation>Kan het bestand niet tonen: %1</translation>
+    </message>
+    <message>
+        <source>The image is too large for Quick View (%1, the limit is %2).</source>
+        <translation>De afbeelding is te groot voor snelweergave (%1, de limiet is %2).</translation>
+    </message>
+    <message>
+        <source>Not an image Qt can read; shown as hex.</source>
+        <translation>Geen afbeelding die Qt kan lezen; als hex getoond.</translation>
+    </message>
+    <message>
+        <source>Load the whole file to format it.</source>
+        <translation>Laad het hele bestand om het op te maken.</translation>
+    </message>
+    <message>
+        <source>Not valid JSON: %1</source>
+        <translation>Geen geldige JSON: %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>first %n row(s)</source>
+        <translation>
+            <numerusform>eerste %n rij</numerusform>
+            <numerusform>eerste %n rijen</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n row(s)</source>
+        <translation>
+            <numerusform>%n rij</numerusform>
+            <numerusform>%n rijen</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Empty file</source>
+        <translation>Leeg bestand</translation>
+    </message>
+    <message>
+        <source>version %1</source>
+        <translation>versie %1</translation>
+    </message>
+    <message>
+        <source>First %1 of %2</source>
+        <translation>Eerste %1 van %2</translation>
+    </message>
+    <message>
+        <source>First %1</source>
+        <translation>Eerste %1</translation>
     </message>
 </context>
 <context>
@@ -4120,6 +4264,14 @@ Gestart door: %2</translation>
     <message>
         <source>Cannot write %1</source>
         <translation>Kan %1 niet schrijven</translation>
+    </message>
+    <message>
+        <source>Not an object: %1</source>
+        <translation>Geen object: %1</translation>
+    </message>
+    <message>
+        <source>The server does not support partial reads (Range requests)</source>
+        <translation>De server ondersteunt geen gedeeltelijk lezen (Range-verzoeken)</translation>
     </message>
     <message>
         <source>No such file: %1</source>

@@ -20,6 +20,7 @@ add_library(s3fm_core STATIC
     core/Location.cpp core/Location.h
     core/Logging.cpp core/Logging.h
     core/OperationContext.h
+    core/Preview.cpp core/Preview.h
     core/Provider.cpp core/Provider.h
     core/Search.cpp core/Search.h
     core/ProviderRegistry.cpp core/ProviderRegistry.h
@@ -93,6 +94,7 @@ add_library(s3fm_ui STATIC
     ui/dialogs/TransferSettingsDialog.cpp ui/dialogs/TransferSettingsDialog.h
     ui/dialogs/VersionHistoryDialog.cpp ui/dialogs/VersionHistoryDialog.h
     ui/dialogs/ViewerDialog.cpp ui/dialogs/ViewerDialog.h
+    ui/docks/QuickViewDock.cpp ui/docks/QuickViewDock.h
     ui/docks/TransferDock.cpp ui/docks/TransferDock.h
     ui/HeaderColors.cpp ui/HeaderColors.h
     ui/I18n.cpp ui/I18n.h

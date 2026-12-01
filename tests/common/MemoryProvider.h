@@ -9,6 +9,7 @@
 #include <QCryptographicHash>
 #include <QDateTime>
 #include <QFile>
+#include <QHash>
 #include <QMap>
 #include <QMutex>
 #include <QSet>
@@ -230,6 +231,26 @@ public:
         ctx.reportProgress(data.size(), data.size());
         return {};
     }
+
+    std::atomic<int> readCount{0};    // readRange() calls
+    std::atomic<qint64> bytesRead{0}; // bytes returned by readRange()
+
+    Result<ReadChunk> readRange(const Location& file, qint64 offset, qint64 length,
+                                OperationContext&) override
+    {
+        if (!has(file.bucket(), file.key()))
+            return Error::make(ErrorCode::NotFound, QStringLiteral("NoSuchKey"));
+        const QByteArray data = get(file.bucket(), file.key());
+        ++readCount;
+        ReadChunk chunk;
+        chunk.totalSize = data.size();
+        chunk.contentType = contentTypes.value(file.key());
+        if (offset < data.size() && length > 0)
+            chunk.data = data.mid(offset, length);
+        bytesRead += chunk.data.size();
+        return chunk;
+    }
+    QHash<QString, QString> contentTypes; // by key, for readRange()
 
     VoidResult upload(const QString& localFile, const Location& to, OperationContext& ctx) override
     {

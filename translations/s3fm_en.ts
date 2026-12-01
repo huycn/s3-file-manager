@@ -307,6 +307,23 @@
     </message>
 </context>
 <context>
+    <name>s3fm::QuickViewDock</name>
+    <message numerus="yes">
+        <source>first %n row(s)</source>
+        <translation>
+            <numerusform>first row</numerusform>
+            <numerusform>first %n rows</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n row(s)</source>
+        <translation>
+            <numerusform>%n row</numerusform>
+            <numerusform>%n rows</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>s3fm::RestoreArchiveDialog</name>
     <message numerus="yes">
         <source> day(s)</source>

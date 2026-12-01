@@ -5,6 +5,7 @@
 #include <QCoreApplication>
 #include <QDir>
 #include <QDirIterator>
+#include <QFile>
 #include <QFileInfo>
 #include <QSaveFile>
 #include <QSet>
@@ -342,6 +343,36 @@ VoidResult LocalProvider::download(const Location& from, const QString& localFil
 VoidResult LocalProvider::upload(const QString& localFile, const Location& to, OperationContext& ctx)
 {
     return copyFile(localFile, to.localPath(), ctx);
+}
+
+Result<ReadChunk> LocalProvider::readRange(const Location& file, qint64 offset, qint64 length,
+                                           OperationContext& ctx)
+{
+    const QString path = file.localPath();
+    if (path.isEmpty())
+        return Error::make(ErrorCode::InvalidArgument, Tr::tr("Not a local location"));
+    if (ctx.isCancelled())
+        return Error::cancelled();
+    const QFileInfo info(path);
+    if (!info.exists())
+        return notFound(path);
+    if (info.isDir())
+        return Error::make(ErrorCode::InvalidArgument,
+                           Tr::tr("Not a file: %1").arg(QDir::toNativeSeparators(path)));
+    QFile f(path);
+    if (!f.open(QIODevice::ReadOnly))
+        return Error::make(info.isReadable() ? ErrorCode::Io : ErrorCode::AccessDenied,
+                           Tr::tr("Cannot read %1").arg(QDir::toNativeSeparators(path)), f.errorString());
+    ReadChunk chunk;
+    chunk.totalSize = f.size();
+    if (offset >= chunk.totalSize || length <= 0)
+        return chunk;
+    if (!f.seek(offset))
+        return ioError(Tr::tr("Cannot read %1"), path, f.errorString());
+    chunk.data = f.read(qMin(length, chunk.totalSize - offset));
+    if (chunk.data.isNull() && f.error() != QFileDevice::NoError)
+        return ioError(Tr::tr("Cannot read %1"), path, f.errorString());
+    return chunk;
 }
 
 VoidResult LocalProvider::walk(const Location& dir, const Visitor& visit, OperationContext& ctx)

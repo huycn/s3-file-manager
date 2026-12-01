@@ -408,6 +408,37 @@ private Q_SLOTS:
         QCOMPARE(st.error().code, ErrorCode::NotFound);
     }
 
+    void readRange()
+    {
+        S3FM_REQUIRE_S3(m_env);
+        QByteArray data;
+        for (int i = 0; i < 1000; ++i)
+            data += QByteArray::number(i % 10);
+        put(QStringLiteral("range/digits.txt"), data);
+        put(QStringLiteral("range/empty.txt"), {});
+        OperationContext ctx;
+        auto r = m_s3->readRange(loc(QStringLiteral("range/digits.txt")), 10, 25, ctx);
+        QVERIFY2(r, r ? "" : qPrintable(r.error().toString()));
+        QCOMPARE(r->data, data.mid(10, 25));
+        QCOMPARE(r->totalSize, 1000);
+        QVERIFY(!r->contentType.isEmpty()); // from the GET response
+        // Past the end: what is there, then nothing.
+        r = m_s3->readRange(loc(QStringLiteral("range/digits.txt")), 990, 100, ctx);
+        QVERIFY(r);
+        QCOMPARE(r->data, data.mid(990));
+        r = m_s3->readRange(loc(QStringLiteral("range/digits.txt")), 5000, 10, ctx);
+        QVERIFY2(r, r ? "" : qPrintable(r.error().toString()));
+        QVERIFY(r->data.isEmpty());
+        r = m_s3->readRange(loc(QStringLiteral("range/empty.txt")), 0, 100, ctx);
+        QVERIFY2(r, r ? "" : qPrintable(r.error().toString()));
+        QVERIFY(r->data.isEmpty());
+        QCOMPARE(r->totalSize, 0);
+        r = m_s3->readRange(loc(QStringLiteral("range/missing.txt")), 0, 100, ctx);
+        QVERIFY(!r);
+        QCOMPARE(r.error().code, ErrorCode::NotFound);
+        QVERIFY(!m_s3->readRange(loc(QStringLiteral("range/")), 0, 100, ctx));
+    }
+
     void cancelledDownloadLeavesNothing()
     {
         S3FM_REQUIRE_S3(m_env);

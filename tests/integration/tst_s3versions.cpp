@@ -127,6 +127,25 @@ private Q_SLOTS:
         QCOMPARE(m_versions->versioningStatus(m_env.bucket).value(), QString());
     }
 
+    void readRangeOfOldVersion()
+    {
+        S3FM_REQUIRE_S3(m_env);
+        put(QStringLiteral("rr/doc.txt"), "first version");
+        put(QStringLiteral("rr/doc.txt"), "second version");
+        OperationContext ctx;
+        auto history = m_versions->versions(loc(QStringLiteral("rr/doc.txt")), ctx);
+        QVERIFY(history && history->size() == 2);
+        TransferParams params;
+        params.sourceVersionId = history->last().versionId; // the oldest
+        ctx.setParams(&params);
+        auto r = m_s3->readRange(loc(QStringLiteral("rr/doc.txt")), 0, 5, ctx);
+        QVERIFY2(r, r ? "" : qPrintable(r.error().toString()));
+        QCOMPARE(r->data, QByteArray("first"));
+        QCOMPARE(r->totalSize, 13);
+        ctx.setParams(nullptr);
+        QCOMPARE(m_s3->readRange(loc(QStringLiteral("rr/doc.txt")), 0, 6, ctx)->data, QByteArray("second"));
+    }
+
     void historyListingsAndPointInTime()
     {
         S3FM_REQUIRE_S3(m_env);

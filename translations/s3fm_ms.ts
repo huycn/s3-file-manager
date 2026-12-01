@@ -1793,6 +1793,10 @@
         <source>%1 bytes written, %2 expected</source>
         <translation>%1 bait ditulis, %2 dijangka</translation>
     </message>
+    <message>
+        <source>Not a file: %1</source>
+        <translation>Bukan fail: %1</translation>
+    </message>
 </context>
 <context>
     <name>s3fm::MainWindow</name>
@@ -1980,6 +1984,10 @@
     <message>
         <source>Show &amp;Transfers</source>
         <translation>Tunjukkan &amp;Pemindahan</translation>
+    </message>
+    <message>
+        <source>&amp;Quick View</source>
+        <translation>P&amp;aparan Pantas</translation>
     </message>
     <message>
         <source>&amp;Pause All</source>
@@ -2997,6 +3005,13 @@ Dimulakan oleh: %2</translation>
     </message>
 </context>
 <context>
+    <name>s3fm::Preview</name>
+    <message>
+        <source>%1 at line %2, column %3</source>
+        <translation>%1 pada baris %2, lajur %3</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::PropertiesDialog</name>
     <message>
         <source>Apply</source>
@@ -3368,6 +3383,133 @@ Dimulakan oleh: %2</translation>
     <message>
         <source>Version listings are not supported here</source>
         <translation>Penyenaraian versi tidak disokong di sini</translation>
+    </message>
+    <message>
+        <source>Partial reads are not supported here</source>
+        <translation>Bacaan separa tidak disokong di sini</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::QuickViewDock</name>
+    <message>
+        <source>Quick View</source>
+        <translation>Paparan Pantas</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automatik</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Teks</translation>
+    </message>
+    <message>
+        <source>Formatted (JSON, CSV)</source>
+        <translation>Berformat (JSON, CSV)</translation>
+    </message>
+    <message>
+        <source>Hex</source>
+        <translation>Heks</translation>
+    </message>
+    <message>
+        <source>Image</source>
+        <translation>Imej</translation>
+    </message>
+    <message>
+        <source>View &amp;as:</source>
+        <translation>Papar seb&amp;agai:</translation>
+    </message>
+    <message>
+        <source>&amp;Wrap lines</source>
+        <translation>Ba&amp;lut baris</translation>
+    </message>
+    <message>
+        <source>Load &amp;More</source>
+        <translation>&amp;Muat Lagi</translation>
+    </message>
+    <message>
+        <source>Read the next %1 of the file</source>
+        <translation>Baca %1 seterusnya daripada fail</translation>
+    </message>
+    <message>
+        <source>Select a file to see it here.</source>
+        <translation>Pilih fail untuk melihatnya di sini.</translation>
+    </message>
+    <message>
+        <source>A delete marker: this version has no content.</source>
+        <translation>Penanda padam: versi ini tiada kandungan.</translation>
+    </message>
+    <message>
+        <source>A folder. Quick View shows the content of files.</source>
+        <translation>Sebuah folder. Paparan Pantas menunjukkan kandungan fail.</translation>
+    </message>
+    <message>
+        <source>Quick View shows the content of files.</source>
+        <translation>Paparan Pantas menunjukkan kandungan fail.</translation>
+    </message>
+    <message>
+        <source>The image is too large for Quick View (%1, the limit is %2). Press F3 to view it, or choose another view.</source>
+        <translation>Imej terlalu besar untuk Paparan Pantas (%1, hadnya %2). Tekan F3 untuk melihatnya, atau pilih paparan lain.</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>Memuatkan…</translation>
+    </message>
+    <message>
+        <source>No provider for this location</source>
+        <translation>Tiada pembekal untuk lokasi ini</translation>
+    </message>
+    <message>
+        <source>Cannot read more: %1</source>
+        <translation>Tidak dapat membaca lagi: %1</translation>
+    </message>
+    <message>
+        <source>Cannot show the file: %1</source>
+        <translation>Tidak dapat menunjukkan fail: %1</translation>
+    </message>
+    <message>
+        <source>The image is too large for Quick View (%1, the limit is %2).</source>
+        <translation>Imej terlalu besar untuk Paparan Pantas (%1, hadnya %2).</translation>
+    </message>
+    <message>
+        <source>Not an image Qt can read; shown as hex.</source>
+        <translation>Bukan imej yang boleh dibaca oleh Qt; ditunjukkan sebagai heks.</translation>
+    </message>
+    <message>
+        <source>Load the whole file to format it.</source>
+        <translation>Muatkan keseluruhan fail untuk memformatnya.</translation>
+    </message>
+    <message>
+        <source>Not valid JSON: %1</source>
+        <translation>JSON tidak sah: %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>first %n row(s)</source>
+        <translation>
+            <numerusform>%n baris pertama</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n row(s)</source>
+        <translation>
+            <numerusform>%n baris</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Empty file</source>
+        <translation>Fail kosong</translation>
+    </message>
+    <message>
+        <source>version %1</source>
+        <translation>versi %1</translation>
+    </message>
+    <message>
+        <source>First %1 of %2</source>
+        <translation>%1 pertama daripada %2</translation>
+    </message>
+    <message>
+        <source>First %1</source>
+        <translation>%1 pertama</translation>
     </message>
 </context>
 <context>
@@ -4077,6 +4219,14 @@ Dimulakan oleh: %2</translation>
     <message>
         <source>Cannot write %1</source>
         <translation>Tidak dapat menulis %1</translation>
+    </message>
+    <message>
+        <source>Not an object: %1</source>
+        <translation>Bukan objek: %1</translation>
+    </message>
+    <message>
+        <source>The server does not support partial reads (Range requests)</source>
+        <translation>Pelayan tidak menyokong bacaan separa (permintaan Range)</translation>
     </message>
     <message>
         <source>No such file: %1</source>

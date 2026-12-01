@@ -1838,6 +1838,10 @@
         <source>%1 bytes written, %2 expected</source>
         <translation>تمت كتابة %1 بايت، والمتوقع %2</translation>
     </message>
+    <message>
+        <source>Not a file: %1</source>
+        <translation>ليس ملفًا: %1</translation>
+    </message>
 </context>
 <context>
     <name>s3fm::MainWindow</name>
@@ -2016,6 +2020,10 @@
     <message>
         <source>Show &amp;Transfers</source>
         <translation>إظهار عمليات النقل(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Quick View</source>
+        <translation>العرض السريع(&amp;Q)</translation>
     </message>
     <message>
         <source>&amp;Pause All</source>
@@ -3202,6 +3210,13 @@ Started by: %2</source>
     </message>
 </context>
 <context>
+    <name>s3fm::Preview</name>
+    <message>
+        <source>%1 at line %2, column %3</source>
+        <translation>%1 في السطر %2، العمود %3</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::PropertiesDialog</name>
     <message>
         <source>Apply</source>
@@ -3573,6 +3588,143 @@ Started by: %2</source>
     <message>
         <source>Version listings are not supported here</source>
         <translation>سرد الإصدارات غير مدعوم هنا</translation>
+    </message>
+    <message>
+        <source>Partial reads are not supported here</source>
+        <translation>القراءة الجزئية غير مدعومة هنا</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::QuickViewDock</name>
+    <message>
+        <source>Quick View</source>
+        <translation>العرض السريع</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>تلقائي</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>نص</translation>
+    </message>
+    <message>
+        <source>Formatted (JSON, CSV)</source>
+        <translation>منسّق (JSON، CSV)</translation>
+    </message>
+    <message>
+        <source>Hex</source>
+        <translation>ست عشري</translation>
+    </message>
+    <message>
+        <source>Image</source>
+        <translation>صورة</translation>
+    </message>
+    <message>
+        <source>View &amp;as:</source>
+        <translation>العرض كـ(&amp;A):</translation>
+    </message>
+    <message>
+        <source>&amp;Wrap lines</source>
+        <translation>التفاف الأسطر(&amp;W)</translation>
+    </message>
+    <message>
+        <source>Load &amp;More</source>
+        <translation>تحميل المزيد(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Read the next %1 of the file</source>
+        <translation>قراءة %1 التالية من الملف</translation>
+    </message>
+    <message>
+        <source>Select a file to see it here.</source>
+        <translation>حدّد ملفًا لعرضه هنا.</translation>
+    </message>
+    <message>
+        <source>A delete marker: this version has no content.</source>
+        <translation>علامة حذف: لا محتوى لهذا الإصدار.</translation>
+    </message>
+    <message>
+        <source>A folder. Quick View shows the content of files.</source>
+        <translation>مجلد. يعرض العرض السريع محتوى الملفات.</translation>
+    </message>
+    <message>
+        <source>Quick View shows the content of files.</source>
+        <translation>يعرض العرض السريع محتوى الملفات.</translation>
+    </message>
+    <message>
+        <source>The image is too large for Quick View (%1, the limit is %2). Press F3 to view it, or choose another view.</source>
+        <translation>الصورة أكبر من أن تُعرض في العرض السريع (%1، والحد %2). اضغط F3 لعرضها، أو اختر طريقة عرض أخرى.</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>جارٍ التحميل…</translation>
+    </message>
+    <message>
+        <source>No provider for this location</source>
+        <translation>لا يوجد موفّر لهذا الموقع</translation>
+    </message>
+    <message>
+        <source>Cannot read more: %1</source>
+        <translation>تعذّرت قراءة المزيد: %1</translation>
+    </message>
+    <message>
+        <source>Cannot show the file: %1</source>
+        <translation>تعذّر عرض الملف: %1</translation>
+    </message>
+    <message>
+        <source>The image is too large for Quick View (%1, the limit is %2).</source>
+        <translation>الصورة أكبر من أن تُعرض في العرض السريع (%1، والحد %2).</translation>
+    </message>
+    <message>
+        <source>Not an image Qt can read; shown as hex.</source>
+        <translation>ليست صورة يمكن لـ Qt قراءتها؛ تُعرض بالنظام الست عشري.</translation>
+    </message>
+    <message>
+        <source>Load the whole file to format it.</source>
+        <translation>حمّل الملف كاملًا لتنسيقه.</translation>
+    </message>
+    <message>
+        <source>Not valid JSON: %1</source>
+        <translation>JSON غير صالح: %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>first %n row(s)</source>
+        <translation>
+            <numerusform>أول الصفوف: %n</numerusform>
+            <numerusform>أول الصفوف: %n</numerusform>
+            <numerusform>أول الصفوف: %n</numerusform>
+            <numerusform>أول الصفوف: %n</numerusform>
+            <numerusform>أول الصفوف: %n</numerusform>
+            <numerusform>أول الصفوف: %n</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n row(s)</source>
+        <translation>
+            <numerusform>لا صفوف</numerusform>
+            <numerusform>صف واحد</numerusform>
+            <numerusform>صفان</numerusform>
+            <numerusform>%n صفوف</numerusform>
+            <numerusform>%n صفًا</numerusform>
+            <numerusform>%n صف</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Empty file</source>
+        <translation>ملف فارغ</translation>
+    </message>
+    <message>
+        <source>version %1</source>
+        <translation>الإصدار %1</translation>
+    </message>
+    <message>
+        <source>First %1 of %2</source>
+        <translation>أول %1 من %2</translation>
+    </message>
+    <message>
+        <source>First %1</source>
+        <translation>أول %1</translation>
     </message>
 </context>
 <context>
@@ -4292,6 +4444,14 @@ Started by: %2</source>
     <message>
         <source>Cannot write %1</source>
         <translation>تعذّرت كتابة %1</translation>
+    </message>
+    <message>
+        <source>Not an object: %1</source>
+        <translation>ليس كائنًا: %1</translation>
+    </message>
+    <message>
+        <source>The server does not support partial reads (Range requests)</source>
+        <translation>لا يدعم الخادم القراءة الجزئية (طلبات Range)</translation>
     </message>
     <message>
         <source>No such file: %1</source>

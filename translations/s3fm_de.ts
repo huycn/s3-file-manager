@@ -1802,6 +1802,10 @@
         <source>%1 bytes written, %2 expected</source>
         <translation>%1 Byte geschrieben, %2 erwartet</translation>
     </message>
+    <message>
+        <source>Not a file: %1</source>
+        <translation>Keine Datei: %1</translation>
+    </message>
 </context>
 <context>
     <name>s3fm::MainWindow</name>
@@ -1989,6 +1993,10 @@
     <message>
         <source>Show &amp;Transfers</source>
         <translation>Übertragungen an&amp;zeigen</translation>
+    </message>
+    <message>
+        <source>&amp;Quick View</source>
+        <translation>&amp;Schnellansicht</translation>
     </message>
     <message>
         <source>&amp;Pause All</source>
@@ -3038,6 +3046,13 @@ Gestartet von: %2</translation>
     </message>
 </context>
 <context>
+    <name>s3fm::Preview</name>
+    <message>
+        <source>%1 at line %2, column %3</source>
+        <translation>%1 in Zeile %2, Spalte %3</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::PropertiesDialog</name>
     <message>
         <source>Apply</source>
@@ -3409,6 +3424,135 @@ Gestartet von: %2</translation>
     <message>
         <source>Version listings are not supported here</source>
         <translation>Versionslisten werden hier nicht unterstützt</translation>
+    </message>
+    <message>
+        <source>Partial reads are not supported here</source>
+        <translation>Teilweises Lesen wird hier nicht unterstützt</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::QuickViewDock</name>
+    <message>
+        <source>Quick View</source>
+        <translation>Schnellansicht</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automatisch</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Text</translation>
+    </message>
+    <message>
+        <source>Formatted (JSON, CSV)</source>
+        <translation>Formatiert (JSON, CSV)</translation>
+    </message>
+    <message>
+        <source>Hex</source>
+        <translation>Hex</translation>
+    </message>
+    <message>
+        <source>Image</source>
+        <translation>Bild</translation>
+    </message>
+    <message>
+        <source>View &amp;as:</source>
+        <translation>Anzeigen &amp;als:</translation>
+    </message>
+    <message>
+        <source>&amp;Wrap lines</source>
+        <translation>&amp;Zeilen umbrechen</translation>
+    </message>
+    <message>
+        <source>Load &amp;More</source>
+        <translation>&amp;Mehr laden</translation>
+    </message>
+    <message>
+        <source>Read the next %1 of the file</source>
+        <translation>Die nächsten %1 der Datei lesen</translation>
+    </message>
+    <message>
+        <source>Select a file to see it here.</source>
+        <translation>Wählen Sie eine Datei, um sie hier zu sehen.</translation>
+    </message>
+    <message>
+        <source>A delete marker: this version has no content.</source>
+        <translation>Eine Löschmarkierung: Diese Version hat keinen Inhalt.</translation>
+    </message>
+    <message>
+        <source>A folder. Quick View shows the content of files.</source>
+        <translation>Ein Ordner. Die Schnellansicht zeigt den Inhalt von Dateien.</translation>
+    </message>
+    <message>
+        <source>Quick View shows the content of files.</source>
+        <translation>Die Schnellansicht zeigt den Inhalt von Dateien.</translation>
+    </message>
+    <message>
+        <source>The image is too large for Quick View (%1, the limit is %2). Press F3 to view it, or choose another view.</source>
+        <translation>Das Bild ist für die Schnellansicht zu groß (%1, die Grenze liegt bei %2). Drücken Sie F3, um es anzusehen, oder wählen Sie eine andere Ansicht.</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation>Wird geladen…</translation>
+    </message>
+    <message>
+        <source>No provider for this location</source>
+        <translation>Kein Anbieter für diesen Ort</translation>
+    </message>
+    <message>
+        <source>Cannot read more: %1</source>
+        <translation>Weiteres Lesen nicht möglich: %1</translation>
+    </message>
+    <message>
+        <source>Cannot show the file: %1</source>
+        <translation>Die Datei kann nicht angezeigt werden: %1</translation>
+    </message>
+    <message>
+        <source>The image is too large for Quick View (%1, the limit is %2).</source>
+        <translation>Das Bild ist für die Schnellansicht zu groß (%1, die Grenze liegt bei %2).</translation>
+    </message>
+    <message>
+        <source>Not an image Qt can read; shown as hex.</source>
+        <translation>Kein Bild, das Qt lesen kann; als Hex angezeigt.</translation>
+    </message>
+    <message>
+        <source>Load the whole file to format it.</source>
+        <translation>Laden Sie die ganze Datei, um sie zu formatieren.</translation>
+    </message>
+    <message>
+        <source>Not valid JSON: %1</source>
+        <translation>Kein gültiges JSON: %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>first %n row(s)</source>
+        <translation>
+            <numerusform>erste %n Zeile</numerusform>
+            <numerusform>erste %n Zeilen</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n row(s)</source>
+        <translation>
+            <numerusform>%n Zeile</numerusform>
+            <numerusform>%n Zeilen</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Empty file</source>
+        <translation>Leere Datei</translation>
+    </message>
+    <message>
+        <source>version %1</source>
+        <translation>Version %1</translation>
+    </message>
+    <message>
+        <source>First %1 of %2</source>
+        <translation>Erste %1 von %2</translation>
+    </message>
+    <message>
+        <source>First %1</source>
+        <translation>Erste %1</translation>
     </message>
 </context>
 <context>
@@ -4120,6 +4264,14 @@ Gestartet von: %2</translation>
     <message>
         <source>Cannot write %1</source>
         <translation>%1 kann nicht geschrieben werden</translation>
+    </message>
+    <message>
+        <source>Not an object: %1</source>
+        <translation>Kein Objekt: %1</translation>
+    </message>
+    <message>
+        <source>The server does not support partial reads (Range requests)</source>
+        <translation>Der Server unterstützt kein teilweises Lesen (Range-Anfragen)</translation>
     </message>
     <message>
         <source>No such file: %1</source>

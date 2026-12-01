@@ -40,6 +40,9 @@ A dual-panel (Commander-style) file manager for Amazon S3 and S3-compatible stor
   lacks) or two-way between any two folders, local or S3. Shows a dry run first, where each
   row's action can be changed or skipped; include/exclude patterns; runs as resumable jobs
   in the transfer queue
+- Quick View (Ctrl+Shift+Q): a dock that shows the file under the cursor: text, indented
+  JSON (keys and numbers as written), CSV/TSV as a table, images and hex. Only the beginning
+  is read (an S3 Range GET; Load More reads further), images up to 16 MB whole
 
 ## Using it
 

@@ -94,6 +94,17 @@ Result<ListPage> Provider::listWithOptions(const Location& dir, const QString& p
     return list(dir, pageToken, ctx);
 }
 
+Result<ReadChunk> Provider::readRange(const Location& file, qint64 offset, qint64 length,
+                                      OperationContext& ctx)
+{
+    Q_UNUSED(file)
+    Q_UNUSED(offset)
+    Q_UNUSED(length)
+    Q_UNUSED(ctx)
+    return Error::make(ErrorCode::Unsupported,
+                       QCoreApplication::translate("s3fm::Provider", "Partial reads are not supported here"));
+}
+
 Result<EntryList> Provider::listAll(const Location& dir, OperationContext& ctx)
 {
     EntryList all;

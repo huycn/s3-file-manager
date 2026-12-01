@@ -1,6 +1,7 @@
 #include "ui/dialogs/ViewerDialog.h"
 
 #include "core/Format.h"
+#include "core/Preview.h"
 
 #include <QDesktopServices>
 #include <QDialogButtonBox>
@@ -14,7 +15,6 @@
 #include <QPlainTextEdit>
 #include <QPushButton>
 #include <QScrollArea>
-#include <QStringDecoder>
 #include <QUrl>
 #include <QVBoxLayout>
 
@@ -22,51 +22,8 @@ namespace s3fm {
 
 bool ViewerDialog::looksLikeText(const QByteArray& head)
 {
-    if (head.contains('\0'))
-        return false;
-    // Valid UTF-8 (or plain ASCII) without too many control characters.
-    QStringDecoder decoder(QStringDecoder::Utf8, QStringDecoder::Flag::Stateless);
-    const QString decoded = decoder(head);
-    if (decoder.hasError()) {
-        // Incomplete multi-byte sequence at the cut is fine; anything else is not UTF-8.
-        if (decoded.size() < head.size() / 2)
-            return false;
-    }
-    int control = 0;
-    for (char c : head) {
-        const auto u = static_cast<unsigned char>(c);
-        if (u < 0x20 && c != '\n' && c != '\r' && c != '\t' && c != '\f')
-            ++control;
-    }
-    return control <= head.size() / 100;
+    return preview::looksLikeText(head);
 }
-
-namespace {
-
-QString hexDump(const QByteArray& data)
-{
-    QString out;
-    out.reserve(data.size() * 4);
-    for (qsizetype offset = 0; offset < data.size(); offset += 16) {
-        out += QStringLiteral("%1  ").arg(offset, 8, 16, QLatin1Char('0'));
-        QString ascii;
-        for (int i = 0; i < 16; ++i) {
-            if (offset + i < data.size()) {
-                const auto b = static_cast<unsigned char>(data.at(offset + i));
-                out += QStringLiteral("%1 ").arg(b, 2, 16, QLatin1Char('0'));
-                ascii += (b >= 0x20 && b < 0x7f) ? QChar(b) : QChar(u'.');
-            } else {
-                out += QStringLiteral("   ");
-            }
-            if (i == 7)
-                out += u' ';
-        }
-        out += u' ' + ascii + u'\n';
-    }
-    return out;
-}
-
-} // namespace
 
 ViewerDialog::ViewerDialog(const QString& localFile, const QString& title, QWidget* parent)
     : QDialog(parent), m_file(localFile)
@@ -113,12 +70,12 @@ ViewerDialog::ViewerDialog(const QString& localFile, const QString& title, QWidg
         m_text->setLineWrapMode(QPlainTextEdit::NoWrap);
         if (looksLikeText(content.left(qsizetype{64} * 1024))) {
             m_mode = Mode::Text;
-            m_text->setPlainText(QString::fromUtf8(content));
+            m_text->setPlainText(preview::decodeText(content, size > kTextLimit));
             if (size > kTextLimit)
                 infoText += tr(" — showing the first %1").arg(formatSize(kTextLimit));
         } else {
             m_mode = Mode::Hex;
-            m_text->setPlainText(hexDump(content.left(kHexLimit)));
+            m_text->setPlainText(preview::hexDump(content.left(kHexLimit)));
             infoText += tr(" — binary (%1), first %2 shown as hex")
                             .arg(mime.comment(), formatSize(qMin(size, kHexLimit)));
         }
