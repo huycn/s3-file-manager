@@ -1,6 +1,7 @@
 // Main window browsing a real S3 endpoint. Set S3FM_TEST_SCREENSHOT_DIR to also
 // save screenshots of the panels.
 
+#include "app/CommandLine.h"
 #include "common/S3TestEnv.h"
 #include "connections/ConnectionStore.h"
 #include "connections/SecretStore.h"
@@ -18,6 +19,7 @@
 #include "ui/dialogs/PropertiesDialog.h"
 #include "ui/dialogs/VersionHistoryDialog.h"
 #include "ui/mainwindow/MainWindow.h"
+#include "ui/panel/PanelTabs.h"
 #include "ui/panel/PanelView.h"
 #include "ui/panel/PanelWidget.h"
 #include "ui/widgets/KeyValueEditor.h"
@@ -26,12 +28,14 @@
 #include <QLineEdit>
 #include <QPlainTextEdit>
 #include <QPushButton>
+#include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTabWidget>
 #include <QTemporaryDir>
 #include <QTest>
 
 using namespace s3fm;
+using namespace Qt::StringLiterals;
 
 class TestS3Ui : public QObject
 {
@@ -138,6 +142,40 @@ private Q_SLOTS:
         QVERIFY(waitIdle(left));
         QCOMPARE(left->location(),
                  Location::s3(QStringLiteral("minio"), m_env.bucket, QStringLiteral("docs/")));
+    }
+
+    void startupLocations()
+    {
+        S3FM_REQUIRE_S3(m_env);
+        // Task 10.9: s3://bucket/prefix (no trailing '/') opens the prefix, an object opens
+        // its folder with the object selected.
+        const QList<ConnectionProfile> profiles = m_store->profiles();
+        const auto prefix = resolveStartupLocation(u"s3://"_s + m_env.bucket + u"/docs"_s, u"Local MinIO"_s,
+                                                   profiles, QDir::currentPath());
+        QVERIFY(prefix);
+        QCOMPARE(prefix.value(), Location::s3(u"minio"_s, m_env.bucket, u"docs"_s));
+        const auto object = resolveStartupLocation(u"s3://"_s + m_env.bucket + u"/readme.txt"_s, u"minio"_s,
+                                                   profiles, QDir::currentPath());
+        QVERIFY(object);
+
+        MainWindow window(&m_registry, m_store.get());
+        window.show();
+        QSignalSpy opened(&window, &MainWindow::startupLocationsOpened);
+        window.openStartupLocations(prefix.value(), object.value(), false);
+        QVERIFY(opened.wait(15000));
+        QVERIFY(waitIdle(window.leftPanel()));
+        QVERIFY(waitIdle(window.rightPanel()));
+        QCOMPARE(window.leftPanel()->location(), Location::s3(u"minio"_s, m_env.bucket, u"docs/"_s));
+        QCOMPARE(window.rightPanel()->location(), Location::s3(u"minio"_s, m_env.bucket));
+        QTRY_COMPARE(window.rightPanel()->currentEntry()->name, u"readme.txt"_s);
+        QCOMPARE(window.activePanel(), window.leftPanel());
+
+        // A prefix that does not exist opens as an (empty) folder, not as an error.
+        window.openStartupLocations(Location::s3(u"minio"_s, m_env.bucket, u"no-such-prefix"_s), {}, true);
+        QVERIFY(opened.wait(15000));
+        QCOMPARE(window.leftTabs()->count(), 2);
+        QVERIFY(waitIdle(window.leftPanel()));
+        QCOMPARE(window.leftPanel()->location(), Location::s3(u"minio"_s, m_env.bucket, u"no-such-prefix/"_s));
     }
 
     void objectPropertiesEditing()

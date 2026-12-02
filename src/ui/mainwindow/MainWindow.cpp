@@ -16,9 +16,12 @@
 #include "transfer/Sync.h"
 #include "transfer/TransferJob.h"
 #include "transfer/TransferQueue.h"
+#include "ui/CommandPalette.h"
 #include "ui/HeaderColors.h"
 #include "ui/I18n.h"
 #include "ui/RemoteFiles.h"
+#include "core/Places.h"
+#include "ui/dialogs/BookmarksDialog.h"
 #include "ui/dialogs/BucketPropertiesDialog.h"
 #include "ui/dialogs/CompareDialog.h"
 #include "ui/dialogs/ConflictDialog.h"
@@ -32,6 +35,7 @@
 #include "ui/dialogs/RestoreArchiveDialog.h"
 #include "ui/dialogs/SearchDialog.h"
 #include "ui/dialogs/SettingsDialog.h"
+#include "ui/dialogs/ShortcutsDialog.h"
 #include "ui/dialogs/SyncDialog.h"
 #include "ui/dialogs/TargetDialog.h"
 #include "ui/dialogs/TransferSettingsDialog.h"
@@ -39,6 +43,7 @@
 #include "ui/dialogs/ViewerDialog.h"
 #include "ui/docks/QuickViewDock.h"
 #include "ui/docks/TransferDock.h"
+#include "ui/panel/PanelTabs.h"
 #include "ui/panel/PanelWidget.h"
 
 #include <QApplication>
@@ -70,6 +75,8 @@
 #include <QTreeView>
 #include <QUrl>
 #include <QVBoxLayout>
+
+#include <utility>
 
 namespace s3fm {
 
@@ -132,52 +139,36 @@ MainWindow::MainWindow(ProviderRegistry* registry, ConnectionStore* connections,
     layout->setContentsMargins(4, 4, 4, 0);
     layout->setSpacing(4);
 
+    m_places = new PlacesStore(this);
+    {
+        QSettings settings;
+        settings.beginGroup(QStringLiteral("places"));
+        m_places->load(settings);
+    }
+    connect(m_places, &PlacesStore::bookmarksChanged, this, &MainWindow::savePlaces);
+    connect(m_places, &PlacesStore::recentChanged, this, &MainWindow::savePlaces);
+
     m_splitter = new BlankSplitter(Qt::Horizontal, central);
     m_splitter->setChildrenCollapsible(false);
-    m_left = new PanelWidget(registry, m_splitter);
-    m_right = new PanelWidget(registry, m_splitter);
-    m_left->setObjectName(QStringLiteral("leftPanel"));
-    m_right->setObjectName(QStringLiteral("rightPanel"));
-    m_splitter->addWidget(m_left);
-    m_splitter->addWidget(m_right);
+    const PanelTabs::Factory factory = [this](QWidget* stack) { return createPanel(stack); };
+    m_leftTabs = new PanelTabs(factory, m_splitter);
+    m_rightTabs = new PanelTabs(factory, m_splitter);
+    m_leftTabs->setObjectName(QStringLiteral("leftTabs"));
+    m_rightTabs->setObjectName(QStringLiteral("rightTabs"));
+    m_splitter->addWidget(m_leftTabs);
+    m_splitter->addWidget(m_rightTabs);
     layout->addWidget(m_splitter, 1);
     setCentralWidget(central);
-
-    for (PanelWidget* panel : {m_left, m_right}) {
-        panel->setPlacesMenuBuilder([this](QMenu* menu, PanelWidget* p) { buildPlacesMenu(menu, p); });
-        panel->setAddressResolver([this](const QString& text, const Location& current) {
-            return resolveAddress(text, current,
-                                  m_connections ? m_connections->profiles() : QList<ConnectionProfile>{});
-        });
-        connect(panel, &PanelWidget::activated, this, &MainWindow::setActivePanel);
-        connect(panel, &PanelWidget::switchPanelRequested, this, [this] {
-            setActivePanel(otherPanel());
-            m_active->focusView();
-        });
-        connect(panel, &PanelWidget::openFileRequested, this, &MainWindow::openEntry);
-        connect(panel, &PanelWidget::searchRequested, this, [this, panel] {
-            setActivePanel(panel);
-            findFiles();
-        });
-        // Marks describe both panels together: when one side's listing changes, both go.
-        connect(panel, &PanelWidget::compareMarksCleared, this, [this, panel] {
-            (panel == m_left ? m_right : m_left)->clearCompareMarks();
-        });
-        connect(panel, &PanelWidget::contextMenuRequested, this,
-                [this, panel](const QPoint& pos) { showContextMenu(panel, pos); });
-        connect(panel, &PanelWidget::dropRequested, this,
-                [this, panel](const EntryList& sources, const Location& sourceDir, const Location& target,
-                              bool move) {
-                    setActivePanel(panel);
-                    copyOrMoveItems(sources, sourceDir, target, move);
+    for (PanelTabs* tabs : {m_leftTabs, m_rightTabs}) {
+        connect(tabs, &PanelTabs::currentChanged, this,
+                [this, tabs](PanelWidget* current, PanelWidget* previous) {
+                    onTabChanged(tabs, current, previous);
                 });
-        connect(panel, &PanelWidget::dragExportFailed, this, [this](const QString& message) {
-            QMessageBox::warning(this, tr("Drag and Drop"), tr("The items could not be dropped: %1").arg(message));
+        connect(tabs, &PanelTabs::tabBarActivated, this, [this, tabs] {
+            setActivePanel(tabs->current());
+            tabs->current()->focusView();
         });
-        connect(panel, &PanelWidget::currentChanged, this, [this, panel] {
-            if (panel == m_active && m_quickView)
-                m_quickView->setEntry(panel->currentEntry());
-        });
+        tabs->addTab();
     }
 
     m_quickView = new QuickViewDock(m_registry, this);
@@ -195,13 +186,19 @@ MainWindow::MainWindow(ProviderRegistry* registry, ConnectionStore* connections,
     createMenus();
     m_functionKeyBar = createFunctionKeyBar();
     layout->addWidget(m_functionKeyBar);
+    {
+        QSettings settings;
+        applyShortcuts(resolveShortcuts(m_defaultShortcuts, loadShortcutOverrides(settings)));
+        m_paletteRecent = settings.value(QStringLiteral("commandPalette/recent")).toStringList();
+    }
     applyHeaderColors();
 
     connect(m_remote, &RemoteFiles::uploaded, this, [this](const Location& location) {
         statusBar()->showMessage(tr("Uploaded %1").arg(location.displayString()), 4000);
-        for (PanelWidget* p : {m_left, m_right}) {
+        const QList<PanelWidget*> panels = allPanels();
+        for (PanelWidget* p : panels) {
             if (p->location() == location.parent())
-                p->refresh();
+                p->refreshWhenShown();
         }
     });
 
@@ -230,6 +227,7 @@ QAction* MainWindow::addAction(const QString& name, const QString& text, const Q
     QMainWindow::addAction(a);
     m_actions.insert(name, a);
     m_actionOrder.push_back(a);
+    m_defaultShortcuts.insert(name, shortcuts);
     return a;
 }
 
@@ -306,6 +304,13 @@ void MainWindow::createActions()
               &MainWindow::swapPanels);
     addAction(QStringLiteral("targetToOther"), tr("Open in &Other Panel"), {K(Qt::CTRL | Qt::Key_Right)},
               &MainWindow::targetToOther);
+    addAction(QStringLiteral("newTab"), tr("New &Tab"), {K(Qt::CTRL | Qt::Key_T)}, &MainWindow::newTab);
+    addAction(QStringLiteral("openInNewTab"), tr("Open in New Ta&b"), {K(Qt::CTRL | Qt::Key_Up)},
+              &MainWindow::openInNewTab);
+    addAction(QStringLiteral("closeTab"), tr("&Close Tab"), {K(Qt::CTRL | Qt::Key_W)}, &MainWindow::closeTab);
+    addAction(QStringLiteral("nextTab"), tr("Ne&xt Tab"), {K(Qt::CTRL | Qt::Key_Tab)}, &MainWindow::nextTab);
+    addAction(QStringLiteral("previousTab"), tr("Pre&vious Tab"), {K(Qt::CTRL | Qt::SHIFT | Qt::Key_Tab)},
+              &MainWindow::previousTab);
 
     addAction(QStringLiteral("back"), tr("&Back"), {K(Qt::ALT | Qt::Key_Left)}, &MainWindow::goBack);
     addAction(QStringLiteral("forward"), tr("&Forward"), {K(Qt::ALT | Qt::Key_Right)},
@@ -318,6 +323,12 @@ void MainWindow::createActions()
               &MainWindow::leftPlaces);
     addAction(QStringLiteral("rightPlaces"), tr("R&ight Panel Places…"), {K(Qt::ALT | Qt::Key_F2)},
               &MainWindow::rightPlaces);
+    addAction(QStringLiteral("recentLocations"), tr("Rece&nt Locations…"), {K(Qt::ALT | Qt::Key_Down)},
+              &MainWindow::showRecentLocations);
+    addAction(QStringLiteral("addBookmark"), tr("&Add Bookmark…"), {K(Qt::CTRL | Qt::Key_D)},
+              &MainWindow::addBookmark);
+    addAction(QStringLiteral("manageBookmarks"), tr("&Manage Bookmarks…"), {K(Qt::CTRL | Qt::SHIFT | Qt::Key_D)},
+              &MainWindow::manageBookmarks);
 
     addAction(QStringLiteral("connections"), tr("&Manage Connections…"), {K(Qt::CTRL | Qt::Key_K)},
               &MainWindow::manageConnections);
@@ -329,6 +340,7 @@ void MainWindow::createActions()
     QMainWindow::addAction(dockToggle);
     m_actions.insert(QStringLiteral("showTransfers"), dockToggle);
     m_actionOrder.push_back(dockToggle);
+    m_defaultShortcuts.insert(QStringLiteral("showTransfers"), dockToggle->shortcuts());
     QAction* quickView = m_quickView->toggleViewAction();
     quickView->setObjectName(QStringLiteral("quickView"));
     quickView->setText(tr("&Quick View"));
@@ -336,6 +348,7 @@ void MainWindow::createActions()
     QMainWindow::addAction(quickView);
     m_actions.insert(QStringLiteral("quickView"), quickView);
     m_actionOrder.push_back(quickView);
+    m_defaultShortcuts.insert(QStringLiteral("quickView"), quickView->shortcuts());
     addAction(QStringLiteral("pauseAllTransfers"), tr("&Pause All"), {}, &MainWindow::pauseAllTransfers);
     addAction(QStringLiteral("resumeAllTransfers"), tr("&Resume All"), {}, &MainWindow::resumeAllTransfers);
     addAction(QStringLiteral("clearFinishedTransfers"), tr("&Clear Finished"), {},
@@ -343,7 +356,9 @@ void MainWindow::createActions()
     addAction(QStringLiteral("transferSettings"), tr("Transfer &Settings…"), {},
               &MainWindow::transferSettings);
 
-    addAction(QStringLiteral("shortcuts"), tr("&Keyboard Shortcuts"), {K(Qt::Key_F1)},
+    addAction(QStringLiteral("commandPalette"), tr("Command &Palette…"), {K(Qt::CTRL | Qt::SHIFT | Qt::Key_P)},
+              &MainWindow::showCommandPalette);
+    addAction(QStringLiteral("shortcuts"), tr("&Keyboard Shortcuts…"), {K(Qt::Key_F1)},
               &MainWindow::showShortcuts);
     addAction(QStringLiteral("about"), tr("&About"), {}, &MainWindow::showAbout);
 }
@@ -373,13 +388,21 @@ void MainWindow::createMenus()
                                             {},
                                             QStringLiteral("quickFilter"),
                                             QStringLiteral("comparePanels")});
-    add(menuBar()->addMenu(tr("&View", "menu")), {QStringLiteral("refresh"),
+    add(menuBar()->addMenu(tr("&View", "menu")), {QStringLiteral("commandPalette"),
+                                                  {},
+                                                  QStringLiteral("refresh"),
                                                   QStringLiteral("showHidden"),
                                                   QStringLiteral("quickView"),
                                                   QStringLiteral("folderSizes"),
                                                   {},
                                                   QStringLiteral("swapPanels"),
-                                                  QStringLiteral("targetToOther")});
+                                                  QStringLiteral("targetToOther"),
+                                                  {},
+                                                  QStringLiteral("newTab"),
+                                                  QStringLiteral("openInNewTab"),
+                                                  QStringLiteral("closeTab"),
+                                                  QStringLiteral("nextTab"),
+                                                  QStringLiteral("previousTab")});
     add(menuBar()->addMenu(tr("&Go")), {QStringLiteral("back"),
                                         QStringLiteral("forward"),
                                         QStringLiteral("home"),
@@ -388,7 +411,12 @@ void MainWindow::createMenus()
                                         {},
                                         QStringLiteral("address"),
                                         QStringLiteral("leftPlaces"),
-                                        QStringLiteral("rightPlaces")});
+                                        QStringLiteral("rightPlaces"),
+                                        QStringLiteral("recentLocations")});
+    QMenu* bookmarksMenu = menuBar()->addMenu(tr("&Bookmarks"));
+    connect(bookmarksMenu, &QMenu::aboutToShow, this,
+            [this, bookmarksMenu] { populateBookmarksMenu(bookmarksMenu); });
+    populateBookmarksMenu(bookmarksMenu);
     add(menuBar()->addMenu(tr("&Transfers")), {QStringLiteral("showTransfers"),
                                                {},
                                                QStringLiteral("pauseAllTransfers"),
@@ -413,6 +441,22 @@ void MainWindow::createMenus()
             [this, connectionsMenu] { populateConnectionsMenu(connectionsMenu); });
     populateConnectionsMenu(connectionsMenu);
     add(menuBar()->addMenu(tr("&Help")), {QStringLiteral("shortcuts"), QStringLiteral("about")});
+
+    // Where each action lives, for the command palette and the shortcuts dialog (the first
+    // menu wins: some actions are in two).
+    const auto menus = menuBar()->actions();
+    for (const QAction* menuAction : menus) {
+        const QMenu* menu = menuAction->menu();
+        if (!menu)
+            continue;
+        QString title = menu->title();
+        title.remove(u'&');
+        const auto items = menu->actions();
+        for (const QAction* a : items) {
+            if (!a->objectName().isEmpty() && !m_actionMenus.contains(a->objectName()))
+                m_actionMenus.insert(a->objectName(), title);
+        }
+    }
 }
 
 QWidget* MainWindow::createFunctionKeyBar()
@@ -430,24 +474,197 @@ QWidget* MainWindow::createFunctionKeyBar()
     };
     for (const auto& [key, name] : keys) {
         QAction* a = m_actions.value(name);
-        QString label = a->text();
-        label.remove(u'&');
-        label.remove(QStringLiteral("…"));
-        auto* button = new QPushButton(QStringLiteral("%1 %2").arg(key, label), bar);
+        auto* button = new QPushButton(bar);
         button->setFocusPolicy(Qt::NoFocus);
         button->setFlat(true);
         connect(button, &QPushButton::clicked, a, &QAction::trigger);
         layout->addWidget(button, 1);
+        m_functionKeys.push_back({button, name});
     }
+    updateFunctionKeyBar();
     return bar;
+}
+
+void MainWindow::updateFunctionKeyBar()
+{
+    for (const auto& [button, name] : std::as_const(m_functionKeys)) {
+        const QAction* a = m_actions.value(name);
+        QString label = a->text();
+        label.remove(u'&');
+        label.remove(QStringLiteral("…"));
+        // The function key if the command has one (the bar is about F-keys), else its first key.
+        const QList<QKeySequence> shortcuts = a->shortcuts();
+        QKeySequence key = shortcuts.value(0);
+        for (const QKeySequence& k : shortcuts) {
+            const Qt::Key code = k[0].key();
+            if (k.count() == 1 && code >= Qt::Key_F1 && code <= Qt::Key_F35 &&
+                k[0].keyboardModifiers() == Qt::NoModifier) {
+                key = k;
+                break;
+            }
+        }
+        button->setText(key.isEmpty() ? label
+                                      : QStringLiteral("%1 %2").arg(key.toString(QKeySequence::NativeText), label));
+    }
+}
+
+ShortcutMap MainWindow::currentShortcuts() const
+{
+    ShortcutMap out;
+    for (auto it = m_actions.cbegin(); it != m_actions.cend(); ++it)
+        out.insert(it.key(), it.value()->shortcuts());
+    return out;
+}
+
+void MainWindow::applyShortcuts(const ShortcutMap& shortcuts)
+{
+    for (auto it = m_actions.cbegin(); it != m_actions.cend(); ++it)
+        it.value()->setShortcuts(shortcuts.value(it.key(), m_defaultShortcuts.value(it.key())));
+    updateFunctionKeyBar();
+}
+
+void MainWindow::setShortcuts(const ShortcutMap& shortcuts)
+{
+    QSettings settings;
+    saveShortcutOverrides(settings, shortcuts, m_defaultShortcuts);
+    applyShortcuts(resolveShortcuts(m_defaultShortcuts, loadShortcutOverrides(settings)));
+}
+
+void MainWindow::openStartupLocations(const Location& left, const Location& right, bool newTab)
+{
+    struct State
+    {
+        int pending = 0;
+        QPointer<PanelTabs> activate; // side of the first location
+    };
+    auto state = std::make_shared<State>();
+    auto finish = [this, state] {
+        if (--state->pending > 0)
+            return;
+        // At the end: opening a tab activates its side, and the folders open in any order.
+        if (PanelTabs* tabs = state->activate.data()) {
+            setActivePanel(tabs->current());
+            tabs->current()->focusView();
+        }
+        Q_EMIT startupLocationsOpened();
+    };
+    auto show = [newTab, finish](PanelTabs* tabs, const Location& folder, const Location& select) {
+        PanelWidget* panel = newTab ? tabs->addTab(folder) : tabs->current();
+        if (newTab)
+            panel->selectLocationWhenLoaded(select);
+        else
+            panel->setLocation(folder, select);
+        finish();
+    };
+    const QList<std::pair<PanelTabs*, Location>> requests = {{m_leftTabs, left}, {m_rightTabs, right}};
+    ++state->pending; // released below, after every request has started
+    for (const auto& [tabs, location] : requests) {
+        if (!location.isValid())
+            continue;
+        ++state->pending;
+        if (!state->activate)
+            state->activate = tabs;
+        auto provider = m_registry->providerFor(location);
+        if (location.isDirectoryLike() || !provider) {
+            show(tabs, location, {});
+            continue;
+        }
+        // A file or object: open its folder and select it. Otherwise (an S3 prefix written
+        // without the trailing '/', or nothing there yet) open the location as a folder.
+        runIo([provider, location] {
+            OperationContext ctx;
+            return provider->stat(location, ctx);
+        }).then(this, [show, tabs, location](const Result<Entry>& entry) {
+            if (entry && !entry.value().isDirectory())
+                show(tabs, location.parent(), location);
+            else
+                show(tabs, location.asDirectory(), {});
+        });
+    }
+    finish();
+}
+
+void MainWindow::showCommandPalette()
+{
+    QList<CommandPalette::Item> items;
+    for (QAction* a : std::as_const(m_actionOrder)) {
+        if (a->objectName() == u"commandPalette")
+            continue;
+        CommandPalette::Item item;
+        item.id = QStringLiteral("action:") + a->objectName();
+        item.text = a->text().remove(u'&');
+        item.category = m_actionMenus.value(a->objectName());
+        if (!a->shortcuts().isEmpty())
+            item.shortcut = a->shortcuts().first().toString(QKeySequence::NativeText);
+        item.icon = a->icon();
+        item.enabled = a->isEnabled();
+        item.checkable = a->isCheckable();
+        item.checked = a->isChecked();
+        item.run = [guard = QPointer<QAction>(a)] {
+            if (guard)
+                guard->trigger();
+        };
+        items.push_back(item);
+    }
+    auto openHere = [this](const Location& l) {
+        return [this, l] {
+            m_active->setLocation(l);
+            m_active->focusView();
+        };
+    };
+    for (const Bookmark& b : m_places->bookmarks()) {
+        CommandPalette::Item item;
+        item.id = QStringLiteral("bookmark:") + b.location.toString();
+        item.text = b.name;
+        item.category = tr("Bookmark");
+        item.shortcut = placeLabel(b.location);
+        item.icon = b.location.isS3() ? QIcon(QStringLiteral(":/icons/cloud.svg"))
+                                      : QIcon::fromTheme(QStringLiteral("folder"));
+        item.run = openHere(b.location);
+        items.push_back(item);
+    }
+    if (m_connections) {
+        const QList<ConnectionProfile> profiles = m_connections->profiles();
+        for (const ConnectionProfile& p : profiles) {
+            CommandPalette::Item item;
+            item.id = QStringLiteral("connection:") + p.id;
+            item.text = p.name;
+            item.category = tr("Connection");
+            item.icon = QIcon(QStringLiteral(":/icons/cloud.svg"));
+            item.run = openHere(Location::s3(p.id));
+            items.push_back(item);
+        }
+    }
+    for (const Location& l : m_places->recent()) {
+        CommandPalette::Item item;
+        item.id = QStringLiteral("recent:") + l.toString();
+        item.text = placeLabel(l);
+        item.category = tr("Recent location");
+        item.run = openHere(l);
+        items.push_back(item);
+    }
+    if (!m_palette) {
+        m_palette = new CommandPalette(this);
+        connect(m_palette, &CommandPalette::itemRun, this, [this](const QString& id) {
+            m_paletteRecent.removeAll(id);
+            m_paletteRecent.prepend(id);
+            while (m_paletteRecent.size() > 10)
+                m_paletteRecent.removeLast();
+            QSettings().setValue(QStringLiteral("commandPalette/recent"), m_paletteRecent);
+        });
+    }
+    m_palette->open(items, m_paletteRecent);
 }
 
 void MainWindow::applyHeaderColors()
 {
     m_headerColors = HeaderColors::current();
     QList<QWidget*> widgets = {menuBar(), m_functionKeyBar, m_transferDock, m_quickView};
-    widgets += m_left->chromeWidgets();
-    widgets += m_right->chromeWidgets();
+    widgets += m_leftTabs->tabBar();
+    widgets += m_rightTabs->tabBar();
+    const QList<PanelWidget*> panels = allPanels();
+    for (const PanelWidget* p : panels)
+        widgets += p->chromeWidgets();
     for (QWidget* w : std::as_const(widgets))
         applyHeaderPalette(w);
     // The status bar is created on its first message; childEvent() styles it then.
@@ -509,6 +726,254 @@ void MainWindow::changeEvent(QEvent* event)
     QMainWindow::changeEvent(event);
 }
 
+PanelWidget* MainWindow::createPanel(QWidget* parent)
+{
+    auto* panel = new PanelWidget(m_registry, parent);
+    panel->setPlacesMenuBuilder([this](QMenu* menu, PanelWidget* p) { buildPlacesMenu(menu, p); });
+    panel->setAddressResolver([this](const QString& text, const Location& current) {
+        return resolveAddress(text, current, m_connections ? m_connections->profiles() : QList<ConnectionProfile>{});
+    });
+    connect(panel, &PanelWidget::activated, this, &MainWindow::setActivePanel);
+    connect(panel, &PanelWidget::switchPanelRequested, this, [this] {
+        setActivePanel(otherPanel());
+        m_active->focusView();
+    });
+    connect(panel, &PanelWidget::openFileRequested, this, &MainWindow::openEntry);
+    connect(panel, &PanelWidget::searchRequested, this, [this, panel] {
+        setActivePanel(panel);
+        findFiles();
+    });
+    // Marks describe both panels together: when one side's listing changes, both go.
+    connect(panel, &PanelWidget::compareMarksCleared, this, [this, panel] {
+        if (PanelWidget* other = otherSide(panel))
+            other->clearCompareMarks();
+    });
+    connect(panel, &PanelWidget::contextMenuRequested, this,
+            [this, panel](const QPoint& pos) { showContextMenu(panel, pos); });
+    connect(panel, &PanelWidget::dropRequested, this,
+            [this, panel](const EntryList& sources, const Location& sourceDir, const Location& target, bool move) {
+                setActivePanel(panel);
+                copyOrMoveItems(sources, sourceDir, target, move);
+            });
+    connect(panel, &PanelWidget::dragExportFailed, this, [this](const QString& message) {
+        QMessageBox::warning(this, tr("Drag and Drop"), tr("The items could not be dropped: %1").arg(message));
+    });
+    connect(panel, &PanelWidget::currentChanged, this, [this, panel] {
+        if (panel == m_active && m_quickView)
+            m_quickView->setEntry(panel->currentEntry());
+    });
+    connect(panel, &PanelWidget::locationChanged, this, [this, panel](const Location& location) {
+        if (!panel->isSearchResults())
+            m_places->addRecent(location);
+    });
+    for (QWidget* w : panel->chromeWidgets())
+        applyHeaderPalette(w);
+    return panel;
+}
+
+PanelTabs* MainWindow::tabsOf(const PanelWidget* panel) const
+{
+    if (m_leftTabs && m_leftTabs->indexOf(panel) >= 0)
+        return m_leftTabs;
+    if (m_rightTabs && m_rightTabs->indexOf(panel) >= 0)
+        return m_rightTabs;
+    return nullptr;
+}
+
+PanelWidget* MainWindow::otherSide(const PanelWidget* panel) const
+{
+    PanelTabs* tabs = tabsOf(panel);
+    if (!tabs)
+        return nullptr;
+    return tabs == m_leftTabs ? m_right : m_left;
+}
+
+QList<PanelWidget*> MainWindow::allPanels() const
+{
+    QList<PanelWidget*> panels;
+    if (m_leftTabs)
+        panels += m_leftTabs->panels();
+    if (m_rightTabs)
+        panels += m_rightTabs->panels();
+    return panels;
+}
+
+void MainWindow::onTabChanged(PanelTabs* tabs, PanelWidget* current, PanelWidget* previous)
+{
+    if (tabs == m_leftTabs)
+        m_left = current;
+    else
+        m_right = current;
+    // Comparison marks describe the two panels shown together.
+    if (previous)
+        previous->clearCompareMarks();
+    if (!m_active)
+        return; // still constructing
+    // Switching tabs works on that side, like a click into it.
+    setActivePanel(current);
+    current->focusView();
+}
+
+void MainWindow::newTab()
+{
+    PanelTabs* tabs = tabsOf(m_active);
+    if (!tabs)
+        return;
+    tabs->addTab();
+}
+
+void MainWindow::closeTab()
+{
+    PanelTabs* tabs = tabsOf(m_active);
+    if (!tabs)
+        return;
+    if (tabs->count() <= 1) {
+        statusBar()->showMessage(tr("The last tab of a panel cannot be closed"), 3000);
+        return;
+    }
+    tabs->closeTab(tabs->currentIndex());
+}
+
+void MainWindow::nextTab()
+{
+    if (PanelTabs* tabs = tabsOf(m_active))
+        tabs->nextTab();
+}
+
+void MainWindow::previousTab()
+{
+    if (PanelTabs* tabs = tabsOf(m_active))
+        tabs->previousTab();
+}
+
+void MainWindow::openInNewTab()
+{
+    PanelTabs* tabs = tabsOf(m_active);
+    if (!tabs)
+        return;
+    // The folder under the cursor (else this one), in the background like Total Commander.
+    const auto current = m_active->currentEntry();
+    const Location target = current && current->isDirectory() ? current->location : m_active->location();
+    if (!target.isValid())
+        return;
+    tabs->addTab(target, false);
+    statusBar()->showMessage(tr("Opened %1 in a new tab").arg(target.displayString()), 3000);
+}
+
+QString MainWindow::placeLabel(const Location& location) const
+{
+    // S3 addresses name the connection by id; show its name where it differs.
+    QString text = location.displayString();
+    if (location.isS3() && !location.connectionId().isEmpty() && m_connections) {
+        if (auto profile = m_connections->profile(location.connectionId());
+            profile && profile->name != location.connectionId()) {
+            text = QStringLiteral("%1  (%2)").arg(text, profile->name);
+        }
+    }
+    return text;
+}
+
+void MainWindow::addBookmarkActions(QMenu* menu, PanelWidget* panel, bool numbered)
+{
+    const QList<Bookmark>& bookmarks = m_places->bookmarks();
+    QPointer<PanelWidget> guard(panel);
+    for (qsizetype i = 0; i < bookmarks.size(); ++i) {
+        const Bookmark& b = bookmarks[i];
+        QString text = b.name;
+        text.replace(u'&', QStringLiteral("&&"));
+        if (numbered && i < 9)
+            text = QStringLiteral("&%1  %2").arg(i + 1).arg(text);
+        QAction* a = menu->addAction(b.location.isS3() ? QIcon(QStringLiteral(":/icons/cloud.svg"))
+                                                       : QIcon::fromTheme(QStringLiteral("folder")),
+                                     text, this, [guard, location = b.location] {
+                                         if (guard)
+                                             guard->setLocation(location);
+                                     });
+        a->setToolTip(placeLabel(b.location));
+        a->setStatusTip(placeLabel(b.location));
+    }
+}
+
+void MainWindow::addRecentActions(QMenu* menu, PanelWidget* panel)
+{
+    QPointer<PanelWidget> guard(panel);
+    const QList<Location>& recent = m_places->recent();
+    for (const Location& l : recent) {
+        QString text = placeLabel(l);
+        text.replace(u'&', QStringLiteral("&&"));
+        menu->addAction(text, this, [guard, l] {
+            if (guard)
+                guard->setLocation(l);
+        });
+    }
+    if (recent.isEmpty()) {
+        menu->addAction(tr("No recent locations"))->setEnabled(false);
+        return;
+    }
+    menu->addSeparator();
+    menu->addAction(tr("Clear Recent Locations"), m_places, &PlacesStore::clearRecent);
+}
+
+void MainWindow::populateBookmarksMenu(QMenu* menu)
+{
+    menu->clear();
+    menu->addAction(m_actions.value(QStringLiteral("addBookmark")));
+    menu->addAction(m_actions.value(QStringLiteral("manageBookmarks")));
+    if (m_places->bookmarks().isEmpty())
+        return;
+    menu->addSeparator();
+    addBookmarkActions(menu, m_active, true);
+}
+
+void MainWindow::addBookmark()
+{
+    const Location here = m_active->location();
+    if (!here.isValid())
+        return;
+    if (const int index = m_places->bookmarkIndex(here); index >= 0) {
+        statusBar()->showMessage(
+            tr("%1 is bookmarked already as \"%2\"").arg(here.displayString(), m_places->bookmarks()[index].name),
+            5000);
+        return;
+    }
+    QString proposal = PlacesStore::defaultName(here);
+    if (here.isS3Connection() && m_connections) {
+        if (auto profile = m_connections->profile(here.connectionId()))
+            proposal = profile->name;
+    }
+    bool ok = false;
+    const QString name = QInputDialog::getText(this, tr("Add Bookmark"),
+                                               tr("Bookmark %1 as:").arg(here.displayString()), QLineEdit::Normal,
+                                               proposal, &ok);
+    if (!ok)
+        return;
+    m_places->addBookmark(Bookmark{name, here});
+    statusBar()->showMessage(tr("Bookmarked %1").arg(here.displayString()), 3000);
+}
+
+void MainWindow::manageBookmarks()
+{
+    BookmarksDialog dialog(m_places->bookmarks(), this);
+    if (dialog.exec() == QDialog::Accepted)
+        m_places->setBookmarks(dialog.bookmarks());
+}
+
+void MainWindow::showRecentLocations()
+{
+    QMenu menu(this);
+    addRecentActions(&menu, m_active);
+    // Below the address row of the active panel.
+    const QWidget* anchor = m_active->chromeWidgets().value(0, m_active);
+    menu.exec(anchor->mapToGlobal(QPoint(0, anchor->height())));
+}
+
+void MainWindow::savePlaces() const
+{
+    QSettings settings;
+    settings.beginGroup(QStringLiteral("places"));
+    m_places->save(settings);
+}
+
 void MainWindow::buildPlacesMenu(QMenu* menu, PanelWidget* panel)
 {
     auto go = [panel](const Location& l) { return [panel, l] { panel->setLocation(l); }; };
@@ -550,9 +1015,14 @@ void MainWindow::buildPlacesMenu(QMenu* menu, PanelWidget* panel)
         menu->addAction(tr("All Connections"), panel, go(Location::s3Root()));
         menu->addAction(m_actions.value(QStringLiteral("connections")));
     }
+    if (!m_places->bookmarks().isEmpty()) {
+        menu->addSection(tr("Bookmarks"));
+        addBookmarkActions(menu, panel, false);
+    }
     menu->addSeparator();
-    PanelWidget* other = panel == m_left ? m_right : m_left;
-    menu->addAction(tr("Same as Other Panel"), panel, go(other->location()));
+    addRecentActions(menu->addMenu(tr("Recent Locations")), panel);
+    if (PanelWidget* other = otherSide(panel))
+        menu->addAction(tr("Same as Other Panel"), panel, go(other->location()));
 }
 
 // ---------------------------------------------------------------------------
@@ -564,8 +1034,9 @@ void MainWindow::setActivePanel(PanelWidget* panel)
     if (!panel || panel == m_active)
         return;
     m_active = panel;
-    m_left->setActive(panel == m_left);
-    m_right->setActive(panel == m_right);
+    const QList<PanelWidget*> panels = allPanels();
+    for (PanelWidget* p : panels)
+        p->setActive(p == panel);
     if (QAction* versions = m_actions.value(QStringLiteral("showVersions")))
         versions->setChecked(panel->listOptions().versions);
     if (m_quickView)
@@ -588,8 +1059,9 @@ void MainWindow::calculateFolderSizes()
 void MainWindow::toggleHidden()
 {
     const bool show = m_actions.value(QStringLiteral("showHidden"))->isChecked();
-    m_left->setShowHidden(show);
-    m_right->setShowHidden(show);
+    const QList<PanelWidget*> panels = allPanels();
+    for (PanelWidget* p : panels)
+        p->setShowHidden(show);
 }
 
 void MainWindow::swapPanels()
@@ -630,10 +1102,11 @@ bool MainWindow::eventFilter(QObject* watched, QEvent* event)
     if (button != Qt::BackButton && button != Qt::ForwardButton)
         return QMainWindow::eventFilter(watched, event);
     // Act on the panel under the cursor, making it active as a click would.
+    const QList<PanelWidget*> panels = allPanels();
     for (QObject* o = watched; o; o = o->parent()) {
-        if (o != m_left && o != m_right)
+        auto* panel = qobject_cast<PanelWidget*>(o);
+        if (!panel || !panels.contains(panel))
             continue;
-        auto* panel = static_cast<PanelWidget*>(o);
         setActivePanel(panel);
         panel->focusView();
         if (button == Qt::BackButton)
@@ -751,7 +1224,8 @@ void MainWindow::comparePanelsWith(const CompareOptions& requested)
     connect(progress, &QProgressDialog::canceled, this, [ctx] { ctx->cancel(); });
     runIo([leftItems, rightItems, options, ctx, comparer = makeContentComparer(m_registry)] {
         return compareListings(leftItems, rightItems, options, comparer, *ctx);
-    }).then(this, [this, progress, left, right, partial](const Result<CompareResult>& result) {
+    }).then(this, [this, progress, left, right, partial, leftPanel = QPointer<PanelWidget>(m_left),
+                   rightPanel = QPointer<PanelWidget>(m_right)](const Result<CompareResult>& result) {
         progress->reset();
         progress->deleteLater();
         if (!result) {
@@ -761,7 +1235,8 @@ void MainWindow::comparePanelsWith(const CompareOptions& requested)
             Q_EMIT compareFinished();
             return;
         }
-        if (m_left->location() != left || m_right->location() != right) {
+        if (leftPanel != m_left || rightPanel != m_right || m_left->location() != left ||
+            m_right->location() != right) {
             statusBar()->showMessage(tr("A panel changed during the comparison; compare again."), 5000);
             Q_EMIT compareFinished();
             return;
@@ -847,7 +1322,8 @@ void MainWindow::pruneSearchResults(const TransferJob* job)
                    (source.isDirectory() && source.location.asDirectory().isAncestorOf(e.location));
         });
     };
-    for (PanelWidget* panel : {m_left, m_right}) {
+    const QList<PanelWidget*> panels = allPanels();
+    for (PanelWidget* panel : panels) {
         if (!panel->isSearchResults())
             continue;
         if (job->state() == JobState::Done) {
@@ -973,8 +1449,9 @@ int MainWindow::restoreTransfers()
 
 void MainWindow::onTransferFinished(TransferJob* job)
 {
-    m_left->refresh();
-    m_right->refresh();
+    const QList<PanelWidget*> panels = allPanels();
+    for (PanelWidget* p : panels)
+        p->refreshWhenShown();
     pruneSearchResults(job);
     const QList<TransferFailure> failures = job->failures();
     switch (job->state()) {
@@ -1184,7 +1661,7 @@ void MainWindow::makeDirectory()
     while (firstLevel.parent().isValid() && firstLevel.parent() != dir &&
            firstLevel.parent().asDirectory() != dir)
         firstLevel = firstLevel.parent();
-    PanelWidget* panel = m_active;
+    QPointer<PanelWidget> panel = m_active; // a tab may be closed meanwhile
     runIo([provider, target] {
         OperationContext ctx;
         return provider->makeDirectory(target, ctx);
@@ -1193,8 +1670,10 @@ void MainWindow::makeDirectory()
             QMessageBox::warning(this, tr("New Folder"), result.error().toString());
             return;
         }
-        panel->selectLocationWhenLoaded(firstLevel);
-        panel->refresh();
+        if (PanelWidget* p = panel.data()) {
+            p->selectLocationWhenLoaded(firstLevel);
+            p->refresh();
+        }
     });
 }
 
@@ -1322,9 +1801,10 @@ void MainWindow::showProperties()
     PropertiesDialog dialog(m_registry, *entry, profile, this);
     dialog.setConnectionStore(m_connections);
     connect(&dialog, &PropertiesDialog::objectChanged, this, [this](const Location& changed) {
-        for (PanelWidget* p : {m_left, m_right}) {
+        const QList<PanelWidget*> panels = allPanels();
+        for (PanelWidget* p : panels) {
             if (p->location().isAncestorOf(changed))
-                p->refresh();
+                p->refreshWhenShown();
         }
     });
     dialog.exec();
@@ -1483,8 +1963,9 @@ void MainWindow::versionHistory()
     VersionHistoryDialog dialog(service, current->location, this);
     dialog.setViewer([this](const Entry& version) { m_remote->fetch(version, RemoteFiles::Purpose::View); });
     connect(&dialog, &VersionHistoryDialog::objectChanged, this, [this] {
-        m_left->refresh();
-        m_right->refresh();
+        const QList<PanelWidget*> panels = allPanels();
+        for (PanelWidget* p : panels)
+            p->refreshWhenShown();
     });
     dialog.exec();
 }
@@ -1502,13 +1983,14 @@ void MainWindow::deleteVersions(const EntryList& versions)
     if (box.exec() != QMessageBox::Yes)
         return;
     m_active->deselectAll();
-    PanelWidget* panel = m_active;
+    QPointer<PanelWidget> panel = m_active;
     const int n = int(versions.size());
     runIo([service, versions] {
         OperationContext ctx;
         return service->deleteVersions(versions, false, ctx);
     }).then(this, [this, panel, n](const VoidResult& r) {
-        panel->refresh();
+        if (PanelWidget* p = panel.data())
+            p->refresh();
         if (!r)
             QMessageBox::warning(this, tr("Delete Versions"), r.error().toString());
         else
@@ -1627,9 +2109,10 @@ void MainWindow::bucketProperties()
     }
     BucketPropertiesDialog dialog(service, bucket.bucket(), this);
     connect(&dialog, &BucketPropertiesDialog::bucketChanged, this, [this, bucket] {
-        for (PanelWidget* p : {m_left, m_right}) {
+        const QList<PanelWidget*> panels = allPanels();
+        for (PanelWidget* p : panels) {
             if (bucket.isAncestorOf(p->location()) || p->location() == bucket)
-                p->refresh();
+                p->refreshWhenShown();
         }
     });
     dialog.exec();
@@ -1728,13 +2211,14 @@ void MainWindow::deleteBucket(const Entry& entry)
 void MainWindow::bucketListChanged(const QString& connectionId, const QString& removedBucket)
 {
     const Location list = Location::s3(connectionId);
-    for (PanelWidget* p : {m_left, m_right}) {
+    const QList<PanelWidget*> panels = allPanels();
+    for (PanelWidget* p : panels) {
         const Location here = p->location();
         if (!removedBucket.isEmpty() && here.isS3() && here.connectionId() == connectionId &&
             here.bucket() == removedBucket)
             p->setLocation(list);
         else if (here == list)
-            p->refresh();
+            p->refreshWhenShown();
     }
 }
 
@@ -1768,6 +2252,8 @@ void MainWindow::showContextMenu(PanelWidget* panel, const QPoint& globalPos)
                                    openEntry(*c);
                            }
                        });
+        if (current->isDirectory())
+            menu.addAction(m_actions.value(QStringLiteral("openInNewTab")));
         if (!current->isDirectory()) {
             menu.addAction(m_actions.value(QStringLiteral("view")));
             menu.addAction(m_actions.value(QStringLiteral("edit")));
@@ -1816,8 +2302,9 @@ void MainWindow::showContextMenu(PanelWidget* panel, const QPoint& globalPos)
                 runIo([service, version] {
                     OperationContext ctx;
                     return service->restoreVersion(version.location, version.versionId, ctx);
-                }).then(this, [this, panel](const VoidResult& r) {
-                    panel->refresh();
+                }).then(this, [this, guard = QPointer<PanelWidget>(panel)](const VoidResult& r) {
+                    if (PanelWidget* p = guard.data())
+                        p->refresh();
                     if (!r)
                         QMessageBox::warning(this, tr("Restore Version"), r.error().toString());
                 });
@@ -1830,8 +2317,9 @@ void MainWindow::showContextMenu(PanelWidget* panel, const QPoint& globalPos)
                 runIo([service, location] {
                     OperationContext ctx;
                     return service->undelete(location, ctx);
-                }).then(this, [this, panel](const VoidResult& r) {
-                    panel->refresh();
+                }).then(this, [this, guard = QPointer<PanelWidget>(panel)](const VoidResult& r) {
+                    if (PanelWidget* p = guard.data())
+                        p->refresh();
                     if (!r)
                         QMessageBox::warning(this, tr("Undelete"), r.error().toString());
                 });
@@ -1926,32 +2414,25 @@ void MainWindow::manageConnections()
 
 void MainWindow::showShortcuts()
 {
-    QString html = QStringLiteral("<table cellspacing=4>");
-    auto row = [&html](const QString& key, const QString& what) {
-        html += QStringLiteral("<tr><td><b>%1</b></td><td>%2</td></tr>")
-                    .arg(key.toHtmlEscaped(), what.toHtmlEscaped());
-    };
-    row(tr("Tab"), tr("Switch panel"));
-    row(tr("Enter / Backspace"), tr("Open / parent folder"));
-    row(tr("Insert / Space"),
-        tr("Toggle selection (and move down) / toggle selection and calculate the size of a folder"));
-    row(tr("Shift+Arrows"), tr("Extend selection"));
-    row(tr("Type letters"), tr("Jump to name"));
-    for (QAction* a : std::as_const(m_actionOrder)) {
-        const QList<QKeySequence> shortcuts = a->shortcuts();
-        if (shortcuts.isEmpty())
-            continue;
-        QStringList keys;
-        for (const QKeySequence& k : shortcuts)
-            keys.push_back(k.toString(QKeySequence::NativeText));
+    QList<ShortcutsDialog::Command> commands;
+    for (const QAction* a : std::as_const(m_actionOrder)) {
         QString text = a->text();
         text.remove(u'&');
-        row(keys.join(QStringLiteral(", ")), text);
+        text.remove(QStringLiteral("…"));
+        commands.push_back({a->objectName(), text, m_actionMenus.value(a->objectName()), a->icon(),
+                            m_defaultShortcuts.value(a->objectName())});
     }
-    html += QStringLiteral("</table>");
-    QMessageBox box(QMessageBox::NoIcon, tr("Keyboard Shortcuts"), html, QMessageBox::Close, this);
-    box.setTextFormat(Qt::RichText);
-    box.exec();
+    const QList<ShortcutsDialog::FixedKey> fixed = {
+        {tr("Tab"), tr("Switch panel")},
+        {tr("Enter / Backspace"), tr("Open / parent folder")},
+        {tr("Insert / Space"),
+         tr("Toggle selection (and move down) / toggle selection and calculate the size of a folder")},
+        {tr("Shift+Arrows"), tr("Extend selection")},
+        {tr("Type letters"), tr("Jump to name")},
+    };
+    ShortcutsDialog dialog(commands, currentShortcuts(), fixed, this);
+    if (dialog.exec() == QDialog::Accepted)
+        setShortcuts(dialog.shortcuts());
 }
 
 void MainWindow::showAbout()
@@ -2000,13 +2481,12 @@ void MainWindow::restoreWindowState()
     m_left->setShowHidden(hidden);
     m_right->setShowHidden(hidden);
     settings.beginGroup(QStringLiteral("panels/left"));
-    m_left->restoreState(settings);
+    m_leftTabs->restoreState(settings);
     settings.endGroup();
     settings.beginGroup(QStringLiteral("panels/right"));
-    m_right->restoreState(settings);
+    m_rightTabs->restoreState(settings);
     settings.endGroup();
-    if (settings.value(QStringLiteral("panels/active")).toString() == u"right")
-        setActivePanel(m_right);
+    setActivePanel(settings.value(QStringLiteral("panels/active")).toString() == u"right" ? m_right : m_left);
 }
 
 void MainWindow::saveWindowState() const
@@ -2019,10 +2499,10 @@ void MainWindow::saveWindowState() const
     settings.setValue(QStringLiteral("panels/active"),
                       m_active == m_right ? QStringLiteral("right") : QStringLiteral("left"));
     settings.beginGroup(QStringLiteral("panels/left"));
-    m_left->saveState(settings);
+    m_leftTabs->saveState(settings);
     settings.endGroup();
     settings.beginGroup(QStringLiteral("panels/right"));
-    m_right->saveState(settings);
+    m_rightTabs->saveState(settings);
     settings.endGroup();
 }
 

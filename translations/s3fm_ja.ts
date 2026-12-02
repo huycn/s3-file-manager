@@ -16,6 +16,41 @@
     </message>
 </context>
 <context>
+    <name>s3fm::BookmarksDialog</name>
+    <message>
+        <source>Manage Bookmarks</source>
+        <translation>ブックマークの管理</translation>
+    </message>
+    <message>
+        <source>Double-click a name or an address to change it.</source>
+        <translation>名前またはアドレスをダブルクリックすると変更できます。</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名前</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>アドレス</translation>
+    </message>
+    <message>
+        <source>Move &amp;Up</source>
+        <translation>上へ(&amp;U)</translation>
+    </message>
+    <message>
+        <source>Move &amp;Down</source>
+        <translation>下へ(&amp;D)</translation>
+    </message>
+    <message>
+        <source>&amp;Remove</source>
+        <translation>削除(&amp;R)</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is not a valid address. Use a local path or an s3:// address.</source>
+        <translation>「%1」は有効なアドレスではありません。ローカル パスか s3:// アドレスを指定してください。</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::BucketCorsTab</name>
     <message>
         <source>Allowed origins</source>
@@ -708,6 +743,76 @@
     <message>
         <source>Website hosting disabled</source>
         <translation>ウェブサイトホスティングを無効にしました</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::CommandLine</name>
+    <message>
+        <source>Dual-panel file manager for Amazon S3 and S3-compatible storage.</source>
+        <translation>Amazon S3 および S3 互換ストレージ用の 2 画面ファイル マネージャー。</translation>
+    </message>
+    <message>
+        <source>Open &lt;location&gt; in the left panel.</source>
+        <translation>&lt;location&gt; を左パネルで開きます。</translation>
+    </message>
+    <message>
+        <source>Open &lt;location&gt; in the right panel.</source>
+        <translation>&lt;location&gt; を右パネルで開きます。</translation>
+    </message>
+    <message>
+        <source>Open the locations in new tabs, keeping the tabs of the last session.</source>
+        <translation>前回のセッションのタブを残したまま、新しいタブで場所を開きます。</translation>
+    </message>
+    <message>
+        <source>Connection (name or id) for s3://bucket/… addresses that do not name one.</source>
+        <translation>接続を指定していない s3://bucket/… アドレスに使う接続 (名前または ID)。</translation>
+    </message>
+    <message>
+        <source>Location for the left panel: a local folder or file, s3://bucket/prefix, s3://&lt;connection&gt;/&lt;bucket&gt;/&lt;prefix&gt;, or an https:// URL of an S3 bucket or object.</source>
+        <translation>左パネルの場所: ローカルのフォルダーまたはファイル、s3://bucket/prefix、s3://&lt;connection&gt;/&lt;bucket&gt;/&lt;prefix&gt;、または S3 バケットやオブジェクトの https:// URL。</translation>
+    </message>
+    <message>
+        <source>Location for the right panel.</source>
+        <translation>右パネルの場所。</translation>
+    </message>
+    <message>
+        <source>Too many locations: %1</source>
+        <translation>場所が多すぎます: %1</translation>
+    </message>
+    <message>
+        <source>Empty location</source>
+        <translation>場所が空です</translation>
+    </message>
+    <message>
+        <source>No connection named &quot;%1&quot;</source>
+        <translation>「%1」という名前の接続はありません</translation>
+    </message>
+    <message>
+        <source>%1 needs an S3 connection; add one in Connections &gt; Manage Connections.</source>
+        <translation>%1 には S3 接続が必要です。[接続] &gt; [接続の管理] で追加してください。</translation>
+    </message>
+    <message>
+        <source>Not an S3 address: %1</source>
+        <translation>S3 アドレスではありません: %1</translation>
+    </message>
+    <message>
+        <source>Not a local file URL: %1</source>
+        <translation>ローカル ファイルの URL ではありません: %1</translation>
+    </message>
+    <message>
+        <source>Invalid location: %1</source>
+        <translation>無効な場所: %1</translation>
+    </message>
+    <message>
+        <source>No such file or folder: %1</source>
+        <translation>ファイルまたはフォルダーがありません: %1</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::CommandPalette</name>
+    <message>
+        <source>Type a command, bookmark or folder</source>
+        <translation>コマンド、ブックマーク、フォルダーを入力</translation>
     </message>
 </context>
 <context>
@@ -2105,10 +2210,6 @@
         <translation>転送の設定(&amp;S)…</translation>
     </message>
     <message>
-        <source>&amp;Keyboard Shortcuts</source>
-        <translation>キーボードショートカット(&amp;K)</translation>
-    </message>
-    <message>
         <source>&amp;About</source>
         <translation>バージョン情報(&amp;A)</translation>
     </message>
@@ -2130,6 +2231,10 @@
         <translation>移動(&amp;G)</translation>
     </message>
     <message>
+        <source>&amp;Bookmarks</source>
+        <translation>ブックマーク(&amp;B)</translation>
+    </message>
+    <message>
         <source>&amp;Transfers</source>
         <translation>転送(&amp;T)</translation>
     </message>
@@ -2146,6 +2251,50 @@
         <translation>ヘルプ(&amp;H)</translation>
     </message>
     <message>
+        <source>Bookmark</source>
+        <translation>ブックマーク</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>接続</translation>
+    </message>
+    <message>
+        <source>Recent location</source>
+        <translation>最近の場所</translation>
+    </message>
+    <message>
+        <source>The last tab of a panel cannot be closed</source>
+        <translation>パネルの最後のタブは閉じられません</translation>
+    </message>
+    <message>
+        <source>Opened %1 in a new tab</source>
+        <translation>%1 を新しいタブで開きました</translation>
+    </message>
+    <message>
+        <source>No recent locations</source>
+        <translation>最近の場所はありません</translation>
+    </message>
+    <message>
+        <source>Clear Recent Locations</source>
+        <translation>最近の場所を消去</translation>
+    </message>
+    <message>
+        <source>%1 is bookmarked already as &quot;%2&quot;</source>
+        <translation>%1 はすでにブックマーク「%2」として登録されています</translation>
+    </message>
+    <message>
+        <source>Add Bookmark</source>
+        <translation>ブックマークの追加</translation>
+    </message>
+    <message>
+        <source>Bookmark %1 as:</source>
+        <translation>%1 のブックマーク名:</translation>
+    </message>
+    <message>
+        <source>Bookmarked %1</source>
+        <translation>%1 をブックマークしました</translation>
+    </message>
+    <message>
         <source>Home</source>
         <translation>ホーム</translation>
     </message>
@@ -2160,6 +2309,14 @@
     <message>
         <source>All Connections</source>
         <translation>すべての接続</translation>
+    </message>
+    <message>
+        <source>Bookmarks</source>
+        <translation>ブックマーク</translation>
+    </message>
+    <message>
+        <source>Recent Locations</source>
+        <translation>最近の場所</translation>
     </message>
     <message>
         <source>Same as Other Panel</source>
@@ -2412,6 +2569,46 @@
     <message>
         <source>Cancel</source>
         <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>New &amp;Tab</source>
+        <translation>新しいタブ(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Open in New Ta&amp;b</source>
+        <translation>新しいタブで開く(&amp;B)</translation>
+    </message>
+    <message>
+        <source>&amp;Close Tab</source>
+        <translation>タブを閉じる(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Ne&amp;xt Tab</source>
+        <translation>次のタブ(&amp;X)</translation>
+    </message>
+    <message>
+        <source>Pre&amp;vious Tab</source>
+        <translation>前のタブ(&amp;V)</translation>
+    </message>
+    <message>
+        <source>Rece&amp;nt Locations…</source>
+        <translation>最近の場所(&amp;N)…</translation>
+    </message>
+    <message>
+        <source>&amp;Add Bookmark…</source>
+        <translation>ブックマークの追加(&amp;A)…</translation>
+    </message>
+    <message>
+        <source>&amp;Manage Bookmarks…</source>
+        <translation>ブックマークの管理(&amp;M)…</translation>
+    </message>
+    <message>
+        <source>Command &amp;Palette…</source>
+        <translation>コマンド パレット(&amp;P)…</translation>
+    </message>
+    <message>
+        <source>&amp;Keyboard Shortcuts…</source>
+        <translation>キーボードショートカット(&amp;K)…</translation>
     </message>
     <message numerus="yes">
         <source>Cancelled after %n object(s)</source>
@@ -2680,10 +2877,6 @@
         <translation>名前にジャンプ</translation>
     </message>
     <message>
-        <source>Keyboard Shortcuts</source>
-        <translation>キーボードショートカット</translation>
-    </message>
-    <message>
         <source>About S3 File Manager</source>
         <translation>S3 File Manager について</translation>
     </message>
@@ -2924,6 +3117,30 @@ Started by: %2</source>
     <message>
         <source>Invalid metadata key &quot;%1&quot;: use letters, digits, &apos;-&apos;, &apos;_&apos; and &apos;.&apos;</source>
         <translation>無効なメタデータキー「%1」：英字、数字、「-」、「_」、「.」を使用してください</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::PanelTabs</name>
+    <message>
+        <source>Computer</source>
+        <translation>コンピューター</translation>
+    </message>
+    <message>
+        <source>%1 (search)</source>
+        <comment>tab title of search results; %1 is the folder searched</comment>
+        <translation>%1 (検索)</translation>
+    </message>
+    <message>
+        <source>New Tab</source>
+        <translation>新しいタブ</translation>
+    </message>
+    <message>
+        <source>Close Tab</source>
+        <translation>タブを閉じる</translation>
+    </message>
+    <message>
+        <source>Close Other Tabs</source>
+        <translation>他のタブを閉じる</translation>
     </message>
 </context>
 <context>
@@ -4701,6 +4918,92 @@ Started by: %2</source>
     <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>
         <translation>&lt;small&gt;新しい言語は S3 File Manager の再起動後に使用されます。&lt;/small&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::Shortcuts</name>
+    <message>
+        <source>Use a single key combination.</source>
+        <translation>単一のキーの組み合わせを使ってください。</translation>
+    </message>
+    <message>
+        <source>Press a key together with the modifiers.</source>
+        <translation>修飾キーと一緒にキーを押してください。</translation>
+    </message>
+    <message>
+        <source>Ctrl+PgUp and Ctrl+PgDown open the parent and the current folder in the file list.</source>
+        <translation>Ctrl+PgUp と Ctrl+PgDown は、ファイル一覧で親フォルダーと現在のフォルダーを開きます。</translation>
+    </message>
+    <message>
+        <source>Keys without Ctrl, Alt or Meta belong to the file list (typing a name jumps to it). Use a function key or add a modifier.</source>
+        <translation>Ctrl、Alt、Meta なしのキーはファイル一覧用です (名前を入力するとその項目へ移動します)。ファンクション キーを使うか、修飾キーを追加してください。</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ShortcutsDialog</name>
+    <message>
+        <source>Keyboard Shortcuts</source>
+        <translation>キーボードショートカット</translation>
+    </message>
+    <message>
+        <source>Search commands or keys</source>
+        <translation>コマンドまたはキーを検索</translation>
+    </message>
+    <message>
+        <source>Command</source>
+        <translation>コマンド</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>メニュー</translation>
+    </message>
+    <message>
+        <source>Shortcuts</source>
+        <translation>ショートカット</translation>
+    </message>
+    <message>
+        <source>&amp;Shortcut:</source>
+        <translation>ショートカット(&amp;S):</translation>
+    </message>
+    <message>
+        <source>&amp;Alternative:</source>
+        <translation>代替(&amp;A):</translation>
+    </message>
+    <message>
+        <source>&amp;Default</source>
+        <translation>既定(&amp;D)</translation>
+    </message>
+    <message>
+        <source>Use the default shortcuts of this command</source>
+        <translation>このコマンドの既定のショートカットを使う</translation>
+    </message>
+    <message>
+        <source>&amp;Reset All</source>
+        <translation>すべてリセット(&amp;R)</translation>
+    </message>
+    <message>
+        <source>File list</source>
+        <translation>ファイル一覧</translation>
+    </message>
+    <message>
+        <source>Built into the file list; cannot be changed</source>
+        <translation>ファイル一覧に組み込み済み。変更できません</translation>
+    </message>
+    <message>
+        <source>Default: %1</source>
+        <translation>既定: %1</translation>
+    </message>
+    <message>
+        <source>Select a command to change its shortcuts.</source>
+        <translation>ショートカットを変更するコマンドを選択してください。</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used: %2</source>
+        <translation>%1 は使えません: %2</translation>
+    </message>
+    <message>
+        <source>%1 is used by &quot;%2&quot;. Use it for &quot;%3&quot; instead?</source>
+        <translation>%1 は「%2」で使われています。代わりに「%3」に使いますか?</translation>
     </message>
 </context>
 <context>

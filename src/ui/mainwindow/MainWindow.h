@@ -5,6 +5,7 @@
 #include "core/Search.h"
 #include "transfer/TransferTypes.h"
 #include "ui/HeaderColors.h"
+#include "ui/Shortcuts.h"
 
 #include <QHash>
 #include <QList>
@@ -14,13 +15,17 @@
 #include <optional>
 
 class QMenu;
+class QPushButton;
 class QSplitter;
 class QStyle;
 
 namespace s3fm {
 
+class CommandPalette;
 class ConnectionStore;
+class PanelTabs;
 class PanelWidget;
+class PlacesStore;
 class RemoteFiles;
 class ProviderRegistry;
 class TransferDock;
@@ -39,11 +44,35 @@ public:
                         TransferQueue* transfers = nullptr, QWidget* parent = nullptr);
     ~MainWindow() override;
 
+    // The panel shown on each side (the current tab).
     PanelWidget* leftPanel() const { return m_left; }
     PanelWidget* rightPanel() const { return m_right; }
     PanelWidget* activePanel() const { return m_active; }
     PanelWidget* otherPanel() const { return m_active == m_left ? m_right : m_left; }
     void setActivePanel(PanelWidget* panel);
+    // Tabs of each side (task 10.5), and every panel of both sides.
+    PanelTabs* leftTabs() const { return m_leftTabs; }
+    PanelTabs* rightTabs() const { return m_rightTabs; }
+    PanelTabs* tabsOf(const PanelWidget* panel) const;
+    QList<PanelWidget*> allPanels() const;
+    // Bookmarks and recent locations (saved in the settings as they change).
+    PlacesStore* places() const { return m_places; }
+
+    // Shortcuts (task 10.8): the built-in ones, the ones in use, and changing them (saved
+    // as overrides of the defaults).
+    const ShortcutMap& defaultShortcuts() const { return m_defaultShortcuts; }
+    ShortcutMap currentShortcuts() const;
+    void setShortcuts(const ShortcutMap& shortcuts);
+    // The menu an action is in (without '&'), for the palette and the shortcuts dialog.
+    QString menuOf(const QString& actionName) const { return m_actionMenus.value(actionName); }
+    // Command-line locations (task 10.9): opens `left`/`right` (invalid: keep the restored
+    // one) in the current tabs or, with `newTab`, in new tabs; the side of the first one becomes
+    // active. A file or S3 object opens its folder with it selected; emits startupLocationsOpened()
+    // once every location was handed to its panel.
+    void openStartupLocations(const Location& left, const Location& right, bool newTab);
+    // Opens the command palette (Ctrl+Shift+P).
+    void showCommandPalette();
+    CommandPalette* commandPalette() const { return m_palette; }
 
     QAction* action(const QString& name) const { return m_actions.value(name); }
     RemoteFiles* remoteFiles() const { return m_remote; }
@@ -72,6 +101,7 @@ public:
 Q_SIGNALS:
     void transferFinished(s3fm::TransferJob* job);
     void compareFinished();
+    void startupLocationsOpened();
 
 protected:
     void closeEvent(QCloseEvent* event) override;
@@ -84,6 +114,8 @@ private:
     void createActions();
     void createMenus();
     QWidget* createFunctionKeyBar();
+    void updateFunctionKeyBar();
+    void applyShortcuts(const ShortcutMap& shortcuts);
     // Paints everything but the file and transfer lists (menu bar, address rows, status lines,
     // function-key bar, Transfers dock frame and toolbar, status bar) in the title bar's colours.
     void applyHeaderColors();
@@ -91,6 +123,25 @@ private:
     QAction* addAction(const QString& name, const QString& text, const QList<QKeySequence>& shortcuts,
                        void (MainWindow::*slot)());
     void buildPlacesMenu(QMenu* menu, PanelWidget* panel);
+    // Creates and wires a panel for a new tab.
+    PanelWidget* createPanel(QWidget* parent);
+    void onTabChanged(PanelTabs* tabs, PanelWidget* current, PanelWidget* previous);
+    // The current panel of the side `panel` is not on.
+    PanelWidget* otherSide(const PanelWidget* panel) const;
+    void newTab();
+    void closeTab();
+    void nextTab();
+    void previousTab();
+    void openInNewTab();
+    void addBookmark();
+    void manageBookmarks();
+    void showRecentLocations();
+    void populateBookmarksMenu(QMenu* menu);
+    // Bookmarks and recent locations as menu entries that open in `panel`.
+    void addBookmarkActions(QMenu* menu, PanelWidget* panel, bool numbered);
+    void addRecentActions(QMenu* menu, PanelWidget* panel);
+    QString placeLabel(const Location& location) const;
+    void savePlaces() const;
     void restoreWindowState();
     void saveWindowState() const;
 
@@ -178,11 +229,19 @@ private:
     QWidget* m_functionKeyBar = nullptr;
     QStyle* m_menuBarStyle = nullptr;
     QSplitter* m_splitter;
-    PanelWidget* m_left;
-    PanelWidget* m_right;
+    PlacesStore* m_places;
+    PanelTabs* m_leftTabs = nullptr;
+    PanelTabs* m_rightTabs = nullptr;
+    PanelWidget* m_left = nullptr;
+    PanelWidget* m_right = nullptr;
     PanelWidget* m_active = nullptr;
     QHash<QString, QAction*> m_actions;
     QList<QAction*> m_actionOrder;
+    ShortcutMap m_defaultShortcuts;
+    QHash<QString, QString> m_actionMenus;
+    QList<QPair<QPushButton*, QString>> m_functionKeys;
+    CommandPalette* m_palette = nullptr;
+    QStringList m_paletteRecent;
 };
 
 } // namespace s3fm

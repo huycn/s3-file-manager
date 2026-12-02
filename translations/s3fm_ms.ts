@@ -16,6 +16,41 @@
     </message>
 </context>
 <context>
+    <name>s3fm::BookmarksDialog</name>
+    <message>
+        <source>Manage Bookmarks</source>
+        <translation>Urus Penanda Buku</translation>
+    </message>
+    <message>
+        <source>Double-click a name or an address to change it.</source>
+        <translation>Dwiklik nama atau alamat untuk mengubahnya.</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nama</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Alamat</translation>
+    </message>
+    <message>
+        <source>Move &amp;Up</source>
+        <translation>Alih ke &amp;Atas</translation>
+    </message>
+    <message>
+        <source>Move &amp;Down</source>
+        <translation>Alih ke &amp;Bawah</translation>
+    </message>
+    <message>
+        <source>&amp;Remove</source>
+        <translation>B&amp;uang</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is not a valid address. Use a local path or an s3:// address.</source>
+        <translation>&quot;%1&quot; bukan alamat yang sah. Gunakan laluan setempat atau alamat s3://.</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::BucketCorsTab</name>
     <message>
         <source>Allowed origins</source>
@@ -708,6 +743,76 @@
     <message>
         <source>Website hosting disabled</source>
         <translation>Pengehosan laman web dinyahdayakan</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::CommandLine</name>
+    <message>
+        <source>Dual-panel file manager for Amazon S3 and S3-compatible storage.</source>
+        <translation>Pengurus fail dwi-panel untuk Amazon S3 dan storan serasi S3.</translation>
+    </message>
+    <message>
+        <source>Open &lt;location&gt; in the left panel.</source>
+        <translation>Buka &lt;location&gt; dalam panel kiri.</translation>
+    </message>
+    <message>
+        <source>Open &lt;location&gt; in the right panel.</source>
+        <translation>Buka &lt;location&gt; dalam panel kanan.</translation>
+    </message>
+    <message>
+        <source>Open the locations in new tabs, keeping the tabs of the last session.</source>
+        <translation>Buka lokasi dalam tab baharu dan kekalkan tab sesi lepas.</translation>
+    </message>
+    <message>
+        <source>Connection (name or id) for s3://bucket/… addresses that do not name one.</source>
+        <translation>Sambungan (nama atau id) untuk alamat s3://bucket/… yang tidak menyebut sambungan.</translation>
+    </message>
+    <message>
+        <source>Location for the left panel: a local folder or file, s3://bucket/prefix, s3://&lt;connection&gt;/&lt;bucket&gt;/&lt;prefix&gt;, or an https:// URL of an S3 bucket or object.</source>
+        <translation>Lokasi untuk panel kiri: folder atau fail setempat, s3://bucket/prefix, s3://&lt;connection&gt;/&lt;bucket&gt;/&lt;prefix&gt;, atau URL https:// bagi baldi atau objek S3.</translation>
+    </message>
+    <message>
+        <source>Location for the right panel.</source>
+        <translation>Lokasi untuk panel kanan.</translation>
+    </message>
+    <message>
+        <source>Too many locations: %1</source>
+        <translation>Terlalu banyak lokasi: %1</translation>
+    </message>
+    <message>
+        <source>Empty location</source>
+        <translation>Lokasi kosong</translation>
+    </message>
+    <message>
+        <source>No connection named &quot;%1&quot;</source>
+        <translation>Tiada sambungan bernama &quot;%1&quot;</translation>
+    </message>
+    <message>
+        <source>%1 needs an S3 connection; add one in Connections &gt; Manage Connections.</source>
+        <translation>%1 memerlukan sambungan S3; tambah satu dalam Sambungan &gt; Urus Sambungan.</translation>
+    </message>
+    <message>
+        <source>Not an S3 address: %1</source>
+        <translation>Bukan alamat S3: %1</translation>
+    </message>
+    <message>
+        <source>Not a local file URL: %1</source>
+        <translation>Bukan URL fail setempat: %1</translation>
+    </message>
+    <message>
+        <source>Invalid location: %1</source>
+        <translation>Lokasi tidak sah: %1</translation>
+    </message>
+    <message>
+        <source>No such file or folder: %1</source>
+        <translation>Tiada fail atau folder sedemikian: %1</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::CommandPalette</name>
+    <message>
+        <source>Type a command, bookmark or folder</source>
+        <translation>Taip arahan, penanda buku atau folder</translation>
     </message>
 </context>
 <context>
@@ -2105,10 +2210,6 @@
         <translation>&amp;Tetapan Pemindahan…</translation>
     </message>
     <message>
-        <source>&amp;Keyboard Shortcuts</source>
-        <translation>Pintasan &amp;Papan Kekunci</translation>
-    </message>
-    <message>
         <source>&amp;About</source>
         <translation>Perih&amp;al</translation>
     </message>
@@ -2130,6 +2231,10 @@
         <translation>Pe&amp;rgi</translation>
     </message>
     <message>
+        <source>&amp;Bookmarks</source>
+        <translation>Pena&amp;nda Buku</translation>
+    </message>
+    <message>
         <source>&amp;Transfers</source>
         <translation>Pe&amp;mindahan</translation>
     </message>
@@ -2146,6 +2251,50 @@
         <translation>&amp;Bantuan</translation>
     </message>
     <message>
+        <source>Bookmark</source>
+        <translation>Penanda buku</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>Sambungan</translation>
+    </message>
+    <message>
+        <source>Recent location</source>
+        <translation>Lokasi terkini</translation>
+    </message>
+    <message>
+        <source>The last tab of a panel cannot be closed</source>
+        <translation>Tab terakhir sesebuah panel tidak boleh ditutup</translation>
+    </message>
+    <message>
+        <source>Opened %1 in a new tab</source>
+        <translation>%1 dibuka dalam tab baharu</translation>
+    </message>
+    <message>
+        <source>No recent locations</source>
+        <translation>Tiada lokasi terkini</translation>
+    </message>
+    <message>
+        <source>Clear Recent Locations</source>
+        <translation>Kosongkan Lokasi Terkini</translation>
+    </message>
+    <message>
+        <source>%1 is bookmarked already as &quot;%2&quot;</source>
+        <translation>%1 sudah ditanda sebagai &quot;%2&quot;</translation>
+    </message>
+    <message>
+        <source>Add Bookmark</source>
+        <translation>Tambah Penanda Buku</translation>
+    </message>
+    <message>
+        <source>Bookmark %1 as:</source>
+        <translation>Tanda %1 sebagai:</translation>
+    </message>
+    <message>
+        <source>Bookmarked %1</source>
+        <translation>%1 ditanda</translation>
+    </message>
+    <message>
         <source>Home</source>
         <translation>Rumah</translation>
     </message>
@@ -2160,6 +2309,14 @@
     <message>
         <source>All Connections</source>
         <translation>Semua Sambungan</translation>
+    </message>
+    <message>
+        <source>Bookmarks</source>
+        <translation>Penanda Buku</translation>
+    </message>
+    <message>
+        <source>Recent Locations</source>
+        <translation>Lokasi Terkini</translation>
     </message>
     <message>
         <source>Same as Other Panel</source>
@@ -2412,6 +2569,46 @@
     <message>
         <source>Cancel</source>
         <translation>Batal</translation>
+    </message>
+    <message>
+        <source>New &amp;Tab</source>
+        <translation>Tab &amp;Baharu</translation>
+    </message>
+    <message>
+        <source>Open in New Ta&amp;b</source>
+        <translation>Buka dalam Tab Ba&amp;haru</translation>
+    </message>
+    <message>
+        <source>&amp;Close Tab</source>
+        <translation>T&amp;utup Tab</translation>
+    </message>
+    <message>
+        <source>Ne&amp;xt Tab</source>
+        <translation>Tab &amp;Seterusnya</translation>
+    </message>
+    <message>
+        <source>Pre&amp;vious Tab</source>
+        <translation>Tab Sebelumn&amp;ya</translation>
+    </message>
+    <message>
+        <source>Rece&amp;nt Locations…</source>
+        <translation>Lokasi &amp;Terkini…</translation>
+    </message>
+    <message>
+        <source>&amp;Add Bookmark…</source>
+        <translation>&amp;Tambah Penanda Buku…</translation>
+    </message>
+    <message>
+        <source>&amp;Manage Bookmarks…</source>
+        <translation>&amp;Urus Penanda Buku…</translation>
+    </message>
+    <message>
+        <source>Command &amp;Palette…</source>
+        <translation>Palet A&amp;rahan…</translation>
+    </message>
+    <message>
+        <source>&amp;Keyboard Shortcuts…</source>
+        <translation>Pintasan &amp;Papan Kekunci…</translation>
     </message>
     <message numerus="yes">
         <source>Cancelled after %n object(s)</source>
@@ -2680,10 +2877,6 @@
         <translation>Lompat ke nama</translation>
     </message>
     <message>
-        <source>Keyboard Shortcuts</source>
-        <translation>Pintasan Papan Kekunci</translation>
-    </message>
-    <message>
         <source>About S3 File Manager</source>
         <translation>Perihal S3 File Manager</translation>
     </message>
@@ -2924,6 +3117,30 @@ Dimulakan oleh: %2</translation>
     <message>
         <source>Invalid metadata key &quot;%1&quot;: use letters, digits, &apos;-&apos;, &apos;_&apos; and &apos;.&apos;</source>
         <translation>Kunci metadata tidak sah &quot;%1&quot;: gunakan huruf, digit, &apos;-&apos;, &apos;_&apos; dan &apos;.&apos;</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::PanelTabs</name>
+    <message>
+        <source>Computer</source>
+        <translation>Komputer</translation>
+    </message>
+    <message>
+        <source>%1 (search)</source>
+        <comment>tab title of search results; %1 is the folder searched</comment>
+        <translation>%1 (carian)</translation>
+    </message>
+    <message>
+        <source>New Tab</source>
+        <translation>Tab Baharu</translation>
+    </message>
+    <message>
+        <source>Close Tab</source>
+        <translation>Tutup Tab</translation>
+    </message>
+    <message>
+        <source>Close Other Tabs</source>
+        <translation>Tutup Tab Lain</translation>
     </message>
 </context>
 <context>
@@ -4701,6 +4918,92 @@ Dimulakan oleh: %2</translation>
     <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>
         <translation>&lt;small&gt;Bahasa baharu digunakan selepas S3 File Manager dimulakan semula.&lt;/small&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::Shortcuts</name>
+    <message>
+        <source>Use a single key combination.</source>
+        <translation>Gunakan satu gabungan kekunci sahaja.</translation>
+    </message>
+    <message>
+        <source>Press a key together with the modifiers.</source>
+        <translation>Tekan kekunci bersama pengubah suai.</translation>
+    </message>
+    <message>
+        <source>Ctrl+PgUp and Ctrl+PgDown open the parent and the current folder in the file list.</source>
+        <translation>Ctrl+PgUp dan Ctrl+PgDown membuka folder induk dan folder semasa dalam senarai fail.</translation>
+    </message>
+    <message>
+        <source>Keys without Ctrl, Alt or Meta belong to the file list (typing a name jumps to it). Use a function key or add a modifier.</source>
+        <translation>Kekunci tanpa Ctrl, Alt atau Meta adalah milik senarai fail (menaip nama melompat kepadanya). Gunakan kekunci fungsi atau tambah pengubah suai.</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ShortcutsDialog</name>
+    <message>
+        <source>Keyboard Shortcuts</source>
+        <translation>Pintasan Papan Kekunci</translation>
+    </message>
+    <message>
+        <source>Search commands or keys</source>
+        <translation>Cari arahan atau kekunci</translation>
+    </message>
+    <message>
+        <source>Command</source>
+        <translation>Arahan</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Menu</translation>
+    </message>
+    <message>
+        <source>Shortcuts</source>
+        <translation>Pintasan</translation>
+    </message>
+    <message>
+        <source>&amp;Shortcut:</source>
+        <translation>&amp;Pintasan:</translation>
+    </message>
+    <message>
+        <source>&amp;Alternative:</source>
+        <translation>&amp;Alternatif:</translation>
+    </message>
+    <message>
+        <source>&amp;Default</source>
+        <translation>&amp;Lalai</translation>
+    </message>
+    <message>
+        <source>Use the default shortcuts of this command</source>
+        <translation>Gunakan pintasan lalai arahan ini</translation>
+    </message>
+    <message>
+        <source>&amp;Reset All</source>
+        <translation>&amp;Tetap Semula Semua</translation>
+    </message>
+    <message>
+        <source>File list</source>
+        <translation>Senarai fail</translation>
+    </message>
+    <message>
+        <source>Built into the file list; cannot be changed</source>
+        <translation>Terbina dalam senarai fail; tidak boleh diubah</translation>
+    </message>
+    <message>
+        <source>Default: %1</source>
+        <translation>Lalai: %1</translation>
+    </message>
+    <message>
+        <source>Select a command to change its shortcuts.</source>
+        <translation>Pilih arahan untuk mengubah pintasannya.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used: %2</source>
+        <translation>%1 tidak boleh digunakan: %2</translation>
+    </message>
+    <message>
+        <source>%1 is used by &quot;%2&quot;. Use it for &quot;%3&quot; instead?</source>
+        <translation>%1 digunakan oleh &quot;%2&quot;. Gunakan untuk &quot;%3&quot; sebaliknya?</translation>
     </message>
 </context>
 <context>

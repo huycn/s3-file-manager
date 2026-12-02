@@ -48,6 +48,8 @@ public:
     // Navigates; once loaded, the row whose location equals `select` becomes current.
     void setLocation(const Location& location, const Location& select = {});
     void refresh();
+    // refresh() now if the panel is shown, else when it is next shown (a background tab).
+    void refreshWhenShown();
     // Versions / point-in-time view of S3 locations (see ListOptions).
     void setListOptions(const ListOptions& options);
     const ListOptions& listOptions() const;
@@ -138,6 +140,8 @@ public:
 
     void saveState(QSettings& settings) const;
     void restoreState(QSettings& settings);
+    // Column layout, sort order and the hidden-files setting of `other` (a new tab).
+    void copyViewSettings(const PanelWidget& other);
 
 Q_SIGNALS:
     void activated(s3fm::PanelWidget* panel);
@@ -160,6 +164,7 @@ Q_SIGNALS:
 
 protected:
     void keyPressEvent(QKeyEvent* event) override;
+    void showEvent(QShowEvent* event) override;
 
 private:
     struct SearchRun;
@@ -232,6 +237,7 @@ private:
     Location m_pendingSelect;
     Location m_lastFailed;
     bool m_active = false;
+    bool m_refreshWhenShown = false;
     QString m_compareSummary;
 };
 

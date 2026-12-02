@@ -3,6 +3,8 @@
 # connections, file operations). Unit tests link against this.
 # ---------------------------------------------------------------------------
 add_library(s3fm_core STATIC
+    app/CommandLine.cpp app/CommandLine.h
+
     connections/AddressResolver.cpp connections/AddressResolver.h
     connections/AwsConfig.cpp connections/AwsConfig.h
     connections/ConnectionProfile.cpp connections/ConnectionProfile.h
@@ -15,12 +17,14 @@ add_library(s3fm_core STATIC
     core/Compare.cpp core/Compare.h
     core/Entry.h
     core/FolderSize.cpp core/FolderSize.h
+    core/FuzzyMatch.cpp core/FuzzyMatch.h
     core/Format.cpp core/Format.h
     core/NaturalSort.cpp core/NaturalSort.h
     core/Error.cpp core/Error.h
     core/Location.cpp core/Location.h
     core/Logging.cpp core/Logging.h
     core/OperationContext.h
+    core/Places.cpp core/Places.h
     core/Preview.cpp core/Preview.h
     core/Provider.cpp core/Provider.h
     core/Search.cpp core/Search.h
@@ -74,6 +78,7 @@ add_library(s3fm_ui STATIC
     models/SyncPlanModel.cpp models/SyncPlanModel.h
     models/TransferModel.cpp models/TransferModel.h
 
+    ui/dialogs/BookmarksDialog.cpp ui/dialogs/BookmarksDialog.h
     ui/dialogs/BucketPropertiesDialog.cpp ui/dialogs/BucketPropertiesDialog.h
     ui/dialogs/BucketRuleTabs.cpp
     ui/dialogs/BucketTabs.cpp ui/dialogs/BucketTabs.h
@@ -90,6 +95,7 @@ add_library(s3fm_ui STATIC
     ui/dialogs/CompareDialog.cpp ui/dialogs/CompareDialog.h
     ui/dialogs/SearchDialog.cpp ui/dialogs/SearchDialog.h
     ui/dialogs/SettingsDialog.cpp ui/dialogs/SettingsDialog.h
+    ui/dialogs/ShortcutsDialog.cpp ui/dialogs/ShortcutsDialog.h
     ui/dialogs/SseKeyDialog.cpp ui/dialogs/SseKeyDialog.h
     ui/dialogs/SyncDialog.cpp ui/dialogs/SyncDialog.h
     ui/dialogs/TargetDialog.cpp ui/dialogs/TargetDialog.h
@@ -98,14 +104,17 @@ add_library(s3fm_ui STATIC
     ui/dialogs/ViewerDialog.cpp ui/dialogs/ViewerDialog.h
     ui/docks/QuickViewDock.cpp ui/docks/QuickViewDock.h
     ui/docks/TransferDock.cpp ui/docks/TransferDock.h
+    ui/CommandPalette.cpp ui/CommandPalette.h
     ui/HeaderColors.cpp ui/HeaderColors.h
     ui/I18n.cpp ui/I18n.h
     ui/mainwindow/MainWindow.cpp ui/mainwindow/MainWindow.h
     ui/panel/AddressBar.cpp ui/panel/AddressBar.h
     ui/panel/EntryMimeData.cpp ui/panel/EntryMimeData.h
+    ui/panel/PanelTabs.cpp ui/panel/PanelTabs.h
     ui/panel/PanelView.cpp ui/panel/PanelView.h
     ui/panel/PanelWidget.cpp ui/panel/PanelWidget.h
     ui/RemoteFiles.cpp ui/RemoteFiles.h
+    ui/Shortcuts.cpp ui/Shortcuts.h
     ui/widgets/EncryptionPicker.cpp ui/widgets/EncryptionPicker.h
     ui/widgets/JsonEditor.cpp ui/widgets/JsonEditor.h
     ui/widgets/KeyValueEditor.cpp ui/widgets/KeyValueEditor.h

@@ -16,6 +16,41 @@
     </message>
 </context>
 <context>
+    <name>s3fm::BookmarksDialog</name>
+    <message>
+        <source>Manage Bookmarks</source>
+        <translation>Управление закладками</translation>
+    </message>
+    <message>
+        <source>Double-click a name or an address to change it.</source>
+        <translation>Дважды щёлкните имя или адрес, чтобы изменить его.</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Имя</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Адрес</translation>
+    </message>
+    <message>
+        <source>Move &amp;Up</source>
+        <translation>&amp;Вверх</translation>
+    </message>
+    <message>
+        <source>Move &amp;Down</source>
+        <translation>В&amp;низ</translation>
+    </message>
+    <message>
+        <source>&amp;Remove</source>
+        <translation>&amp;Удалить</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is not a valid address. Use a local path or an s3:// address.</source>
+        <translation>«%1» — недопустимый адрес. Укажите локальный путь или адрес s3://.</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::BucketCorsTab</name>
     <message>
         <source>Allowed origins</source>
@@ -712,6 +747,76 @@
     <message>
         <source>Website hosting disabled</source>
         <translation>Хостинг веб-сайта отключён</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::CommandLine</name>
+    <message>
+        <source>Dual-panel file manager for Amazon S3 and S3-compatible storage.</source>
+        <translation>Двухпанельный файловый менеджер для Amazon S3 и S3-совместимых хранилищ.</translation>
+    </message>
+    <message>
+        <source>Open &lt;location&gt; in the left panel.</source>
+        <translation>Открыть &lt;location&gt; в левой панели.</translation>
+    </message>
+    <message>
+        <source>Open &lt;location&gt; in the right panel.</source>
+        <translation>Открыть &lt;location&gt; в правой панели.</translation>
+    </message>
+    <message>
+        <source>Open the locations in new tabs, keeping the tabs of the last session.</source>
+        <translation>Открыть расположения в новых вкладках, сохранив вкладки прошлого сеанса.</translation>
+    </message>
+    <message>
+        <source>Connection (name or id) for s3://bucket/… addresses that do not name one.</source>
+        <translation>Подключение (имя или id) для адресов s3://bucket/…, в которых оно не указано.</translation>
+    </message>
+    <message>
+        <source>Location for the left panel: a local folder or file, s3://bucket/prefix, s3://&lt;connection&gt;/&lt;bucket&gt;/&lt;prefix&gt;, or an https:// URL of an S3 bucket or object.</source>
+        <translation>Расположение для левой панели: локальная папка или файл, s3://bucket/prefix, s3://&lt;connection&gt;/&lt;bucket&gt;/&lt;prefix&gt; или https://-адрес бакета или объекта S3.</translation>
+    </message>
+    <message>
+        <source>Location for the right panel.</source>
+        <translation>Расположение для правой панели.</translation>
+    </message>
+    <message>
+        <source>Too many locations: %1</source>
+        <translation>Слишком много расположений: %1</translation>
+    </message>
+    <message>
+        <source>Empty location</source>
+        <translation>Пустое расположение</translation>
+    </message>
+    <message>
+        <source>No connection named &quot;%1&quot;</source>
+        <translation>Нет подключения с именем «%1»</translation>
+    </message>
+    <message>
+        <source>%1 needs an S3 connection; add one in Connections &gt; Manage Connections.</source>
+        <translation>Для %1 нужно подключение S3; добавьте его в меню Подключения &gt; Управление подключениями.</translation>
+    </message>
+    <message>
+        <source>Not an S3 address: %1</source>
+        <translation>Не адрес S3: %1</translation>
+    </message>
+    <message>
+        <source>Not a local file URL: %1</source>
+        <translation>Не URL локального файла: %1</translation>
+    </message>
+    <message>
+        <source>Invalid location: %1</source>
+        <translation>Недопустимое расположение: %1</translation>
+    </message>
+    <message>
+        <source>No such file or folder: %1</source>
+        <translation>Нет такого файла или папки: %1</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::CommandPalette</name>
+    <message>
+        <source>Type a command, bookmark or folder</source>
+        <translation>Введите команду, закладку или папку</translation>
     </message>
 </context>
 <context>
@@ -2127,10 +2232,6 @@
         <translation>&amp;Настройки передачи…</translation>
     </message>
     <message>
-        <source>&amp;Keyboard Shortcuts</source>
-        <translation>&amp;Сочетания клавиш</translation>
-    </message>
-    <message>
         <source>&amp;About</source>
         <translation>&amp;О программе</translation>
     </message>
@@ -2152,6 +2253,10 @@
         <translation>П&amp;ереход</translation>
     </message>
     <message>
+        <source>&amp;Bookmarks</source>
+        <translation>&amp;Закладки</translation>
+    </message>
+    <message>
         <source>&amp;Transfers</source>
         <translation>Пе&amp;редачи</translation>
     </message>
@@ -2168,6 +2273,50 @@
         <translation>&amp;Справка</translation>
     </message>
     <message>
+        <source>Bookmark</source>
+        <translation>Закладка</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>Подключение</translation>
+    </message>
+    <message>
+        <source>Recent location</source>
+        <translation>Недавнее расположение</translation>
+    </message>
+    <message>
+        <source>The last tab of a panel cannot be closed</source>
+        <translation>Последнюю вкладку панели закрыть нельзя</translation>
+    </message>
+    <message>
+        <source>Opened %1 in a new tab</source>
+        <translation>%1 открыто в новой вкладке</translation>
+    </message>
+    <message>
+        <source>No recent locations</source>
+        <translation>Нет недавних расположений</translation>
+    </message>
+    <message>
+        <source>Clear Recent Locations</source>
+        <translation>Очистить недавние расположения</translation>
+    </message>
+    <message>
+        <source>%1 is bookmarked already as &quot;%2&quot;</source>
+        <translation>Для %1 уже есть закладка «%2»</translation>
+    </message>
+    <message>
+        <source>Add Bookmark</source>
+        <translation>Добавить закладку</translation>
+    </message>
+    <message>
+        <source>Bookmark %1 as:</source>
+        <translation>Имя закладки для %1:</translation>
+    </message>
+    <message>
+        <source>Bookmarked %1</source>
+        <translation>Добавлена закладка: %1</translation>
+    </message>
+    <message>
         <source>Home</source>
         <translation>Домашняя папка</translation>
     </message>
@@ -2182,6 +2331,14 @@
     <message>
         <source>All Connections</source>
         <translation>Все подключения</translation>
+    </message>
+    <message>
+        <source>Bookmarks</source>
+        <translation>Закладки</translation>
+    </message>
+    <message>
+        <source>Recent Locations</source>
+        <translation>Недавние расположения</translation>
     </message>
     <message>
         <source>Same as Other Panel</source>
@@ -2450,6 +2607,46 @@
     <message>
         <source>Cancel</source>
         <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>New &amp;Tab</source>
+        <translation>&amp;Новая вкладка</translation>
+    </message>
+    <message>
+        <source>Open in New Ta&amp;b</source>
+        <translation>Открыть в новой в&amp;кладке</translation>
+    </message>
+    <message>
+        <source>&amp;Close Tab</source>
+        <translation>&amp;Закрыть вкладку</translation>
+    </message>
+    <message>
+        <source>Ne&amp;xt Tab</source>
+        <translation>Сл&amp;едующая вкладка</translation>
+    </message>
+    <message>
+        <source>Pre&amp;vious Tab</source>
+        <translation>П&amp;редыдущая вкладка</translation>
+    </message>
+    <message>
+        <source>Rece&amp;nt Locations…</source>
+        <translation>Н&amp;едавние расположения…</translation>
+    </message>
+    <message>
+        <source>&amp;Add Bookmark…</source>
+        <translation>&amp;Добавить закладку…</translation>
+    </message>
+    <message>
+        <source>&amp;Manage Bookmarks…</source>
+        <translation>&amp;Управление закладками…</translation>
+    </message>
+    <message>
+        <source>Command &amp;Palette…</source>
+        <translation>&amp;Палитра команд…</translation>
+    </message>
+    <message>
+        <source>&amp;Keyboard Shortcuts…</source>
+        <translation>&amp;Сочетания клавиш…</translation>
     </message>
     <message numerus="yes">
         <source>Cancelled after %n object(s)</source>
@@ -2746,10 +2943,6 @@
         <translation>Переход к имени</translation>
     </message>
     <message>
-        <source>Keyboard Shortcuts</source>
-        <translation>Сочетания клавиш</translation>
-    </message>
-    <message>
         <source>About S3 File Manager</source>
         <translation>О программе S3 File Manager</translation>
     </message>
@@ -3004,6 +3197,30 @@ Started by: %2</source>
     <message>
         <source>Invalid metadata key &quot;%1&quot;: use letters, digits, &apos;-&apos;, &apos;_&apos; and &apos;.&apos;</source>
         <translation>Недопустимый ключ метаданных «%1»: используйте латинские буквы, цифры, «-», «_» и «.»</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::PanelTabs</name>
+    <message>
+        <source>Computer</source>
+        <translation>Компьютер</translation>
+    </message>
+    <message>
+        <source>%1 (search)</source>
+        <comment>tab title of search results; %1 is the folder searched</comment>
+        <translation>%1 (поиск)</translation>
+    </message>
+    <message>
+        <source>New Tab</source>
+        <translation>Новая вкладка</translation>
+    </message>
+    <message>
+        <source>Close Tab</source>
+        <translation>Закрыть вкладку</translation>
+    </message>
+    <message>
+        <source>Close Other Tabs</source>
+        <translation>Закрыть другие вкладки</translation>
     </message>
 </context>
 <context>
@@ -4801,6 +5018,92 @@ Started by: %2</source>
     <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>
         <translation>&lt;small&gt;Новый язык будет применён после перезапуска S3 File Manager.&lt;/small&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::Shortcuts</name>
+    <message>
+        <source>Use a single key combination.</source>
+        <translation>Используйте одно сочетание клавиш.</translation>
+    </message>
+    <message>
+        <source>Press a key together with the modifiers.</source>
+        <translation>Нажмите клавишу вместе с модификаторами.</translation>
+    </message>
+    <message>
+        <source>Ctrl+PgUp and Ctrl+PgDown open the parent and the current folder in the file list.</source>
+        <translation>Ctrl+PgUp и Ctrl+PgDown открывают в списке файлов родительскую и текущую папку.</translation>
+    </message>
+    <message>
+        <source>Keys without Ctrl, Alt or Meta belong to the file list (typing a name jumps to it). Use a function key or add a modifier.</source>
+        <translation>Клавиши без Ctrl, Alt или Meta принадлежат списку файлов (ввод имени переходит к нему). Используйте функциональную клавишу или добавьте модификатор.</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ShortcutsDialog</name>
+    <message>
+        <source>Keyboard Shortcuts</source>
+        <translation>Сочетания клавиш</translation>
+    </message>
+    <message>
+        <source>Search commands or keys</source>
+        <translation>Поиск команд или клавиш</translation>
+    </message>
+    <message>
+        <source>Command</source>
+        <translation>Команда</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Меню</translation>
+    </message>
+    <message>
+        <source>Shortcuts</source>
+        <translation>Сочетания</translation>
+    </message>
+    <message>
+        <source>&amp;Shortcut:</source>
+        <translation>&amp;Сочетание:</translation>
+    </message>
+    <message>
+        <source>&amp;Alternative:</source>
+        <translation>&amp;Альтернативное:</translation>
+    </message>
+    <message>
+        <source>&amp;Default</source>
+        <translation>По &amp;умолчанию</translation>
+    </message>
+    <message>
+        <source>Use the default shortcuts of this command</source>
+        <translation>Использовать сочетания этой команды по умолчанию</translation>
+    </message>
+    <message>
+        <source>&amp;Reset All</source>
+        <translation>С&amp;бросить все</translation>
+    </message>
+    <message>
+        <source>File list</source>
+        <translation>Список файлов</translation>
+    </message>
+    <message>
+        <source>Built into the file list; cannot be changed</source>
+        <translation>Встроено в список файлов; изменить нельзя</translation>
+    </message>
+    <message>
+        <source>Default: %1</source>
+        <translation>По умолчанию: %1</translation>
+    </message>
+    <message>
+        <source>Select a command to change its shortcuts.</source>
+        <translation>Выберите команду, чтобы изменить её сочетания клавиш.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used: %2</source>
+        <translation>Нельзя использовать %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 is used by &quot;%2&quot;. Use it for &quot;%3&quot; instead?</source>
+        <translation>%1 используется командой «%2». Назначить его команде «%3»?</translation>
     </message>
 </context>
 <context>

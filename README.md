@@ -8,7 +8,8 @@ A dual-panel (Commander-style) file manager for Amazon S3 and S3-compatible stor
 ## Features so far
 
 - Two panels, Commander-style keyboard workflow (F3 view, F4 edit, F5 copy, F6 move,
-  F7 new folder, F8 delete, Tab to switch panels, Insert/Space to select; F1 lists all keys)
+  F7 new folder, F8 delete, Tab to switch panels, Insert/Space to select; F1 lists the keys
+  and lets you change them)
 - Local disk and S3 in either panel; copy and move in any direction
   (local ↔ S3, S3 ↔ S3 server-side or across connections)
 - Transfer queue (Ctrl+J): several jobs and files in parallel, pause/resume/cancel,
@@ -49,6 +50,15 @@ A dual-panel (Commander-style) file manager for Amazon S3 and S3-compatible stor
 - Drag and drop between panels (Shift moves) and from the desktop file manager; dragging
   S3 items to another application downloads them to a private temporary folder first
   (up to 1 GB; only when the drag leaves the window)
+- Tabs on each side (Ctrl+T new, Ctrl+W close, Ctrl+Tab next, Ctrl+Up opens the folder under
+  the cursor in a new tab), restored at the next start
+- Bookmarks (Ctrl+D to add, Ctrl+Shift+D to manage) and recent locations (Alt+Down), also in
+  the Alt+F1 / Alt+F2 places menus
+- Command palette (Ctrl+Shift+P): type part of any command, bookmark, connection or recent
+  folder to run or open it
+- Command line: `s3fm [left] [right]` opens local folders or files, `s3://bucket/prefix` or
+  S3 URLs in the panels (`s3fm --help` for the options); a file or object opens its folder
+  with it selected
 
 ## Using it
 

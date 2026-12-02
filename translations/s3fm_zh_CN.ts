@@ -16,6 +16,41 @@
     </message>
 </context>
 <context>
+    <name>s3fm::BookmarksDialog</name>
+    <message>
+        <source>Manage Bookmarks</source>
+        <translation>管理书签</translation>
+    </message>
+    <message>
+        <source>Double-click a name or an address to change it.</source>
+        <translation>双击名称或地址即可修改。</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>地址</translation>
+    </message>
+    <message>
+        <source>Move &amp;Up</source>
+        <translation>上移(&amp;U)</translation>
+    </message>
+    <message>
+        <source>Move &amp;Down</source>
+        <translation>下移(&amp;D)</translation>
+    </message>
+    <message>
+        <source>&amp;Remove</source>
+        <translation>删除(&amp;R)</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is not a valid address. Use a local path or an s3:// address.</source>
+        <translation>“%1”不是有效的地址。请使用本地路径或 s3:// 地址。</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::BucketCorsTab</name>
     <message>
         <source>Allowed origins</source>
@@ -708,6 +743,76 @@
     <message>
         <source>Website hosting disabled</source>
         <translation>已禁用网站托管</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::CommandLine</name>
+    <message>
+        <source>Dual-panel file manager for Amazon S3 and S3-compatible storage.</source>
+        <translation>用于 Amazon S3 及 S3 兼容存储的双面板文件管理器。</translation>
+    </message>
+    <message>
+        <source>Open &lt;location&gt; in the left panel.</source>
+        <translation>在左侧面板中打开 &lt;location&gt;。</translation>
+    </message>
+    <message>
+        <source>Open &lt;location&gt; in the right panel.</source>
+        <translation>在右侧面板中打开 &lt;location&gt;。</translation>
+    </message>
+    <message>
+        <source>Open the locations in new tabs, keeping the tabs of the last session.</source>
+        <translation>在新标签页中打开这些位置，并保留上次会话的标签页。</translation>
+    </message>
+    <message>
+        <source>Connection (name or id) for s3://bucket/… addresses that do not name one.</source>
+        <translation>未指明连接的 s3://bucket/… 地址所使用的连接（名称或 ID）。</translation>
+    </message>
+    <message>
+        <source>Location for the left panel: a local folder or file, s3://bucket/prefix, s3://&lt;connection&gt;/&lt;bucket&gt;/&lt;prefix&gt;, or an https:// URL of an S3 bucket or object.</source>
+        <translation>左侧面板的位置：本地文件夹或文件、s3://bucket/prefix、s3://&lt;connection&gt;/&lt;bucket&gt;/&lt;prefix&gt;，或 S3 存储桶或对象的 https:// URL。</translation>
+    </message>
+    <message>
+        <source>Location for the right panel.</source>
+        <translation>右侧面板的位置。</translation>
+    </message>
+    <message>
+        <source>Too many locations: %1</source>
+        <translation>位置过多：%1</translation>
+    </message>
+    <message>
+        <source>Empty location</source>
+        <translation>位置为空</translation>
+    </message>
+    <message>
+        <source>No connection named &quot;%1&quot;</source>
+        <translation>没有名为“%1”的连接</translation>
+    </message>
+    <message>
+        <source>%1 needs an S3 connection; add one in Connections &gt; Manage Connections.</source>
+        <translation>%1 需要一个 S3 连接；请在“连接 &gt; 管理连接”中添加。</translation>
+    </message>
+    <message>
+        <source>Not an S3 address: %1</source>
+        <translation>不是 S3 地址：%1</translation>
+    </message>
+    <message>
+        <source>Not a local file URL: %1</source>
+        <translation>不是本地文件 URL：%1</translation>
+    </message>
+    <message>
+        <source>Invalid location: %1</source>
+        <translation>无效的位置：%1</translation>
+    </message>
+    <message>
+        <source>No such file or folder: %1</source>
+        <translation>文件或文件夹不存在：%1</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::CommandPalette</name>
+    <message>
+        <source>Type a command, bookmark or folder</source>
+        <translation>输入命令、书签或文件夹</translation>
     </message>
 </context>
 <context>
@@ -2096,10 +2201,6 @@
         <translation>传输设置(&amp;S)…</translation>
     </message>
     <message>
-        <source>&amp;Keyboard Shortcuts</source>
-        <translation>键盘快捷键(&amp;K)</translation>
-    </message>
-    <message>
         <source>&amp;About</source>
         <translation>关于(&amp;A)</translation>
     </message>
@@ -2121,6 +2222,10 @@
         <translation>转到(&amp;G)</translation>
     </message>
     <message>
+        <source>&amp;Bookmarks</source>
+        <translation>书签(&amp;B)</translation>
+    </message>
+    <message>
         <source>&amp;Transfers</source>
         <translation>传输(&amp;T)</translation>
     </message>
@@ -2137,6 +2242,50 @@
         <translation>帮助(&amp;H)</translation>
     </message>
     <message>
+        <source>Bookmark</source>
+        <translation>书签</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>连接</translation>
+    </message>
+    <message>
+        <source>Recent location</source>
+        <translation>最近位置</translation>
+    </message>
+    <message>
+        <source>The last tab of a panel cannot be closed</source>
+        <translation>面板的最后一个标签页无法关闭</translation>
+    </message>
+    <message>
+        <source>Opened %1 in a new tab</source>
+        <translation>已在新标签页中打开 %1</translation>
+    </message>
+    <message>
+        <source>No recent locations</source>
+        <translation>没有最近位置</translation>
+    </message>
+    <message>
+        <source>Clear Recent Locations</source>
+        <translation>清除最近位置</translation>
+    </message>
+    <message>
+        <source>%1 is bookmarked already as &quot;%2&quot;</source>
+        <translation>%1 已添加为书签“%2”</translation>
+    </message>
+    <message>
+        <source>Add Bookmark</source>
+        <translation>添加书签</translation>
+    </message>
+    <message>
+        <source>Bookmark %1 as:</source>
+        <translation>将 %1 添加为书签，名称：</translation>
+    </message>
+    <message>
+        <source>Bookmarked %1</source>
+        <translation>已添加书签：%1</translation>
+    </message>
+    <message>
         <source>Home</source>
         <translation>主目录</translation>
     </message>
@@ -2151,6 +2300,14 @@
     <message>
         <source>All Connections</source>
         <translation>所有连接</translation>
+    </message>
+    <message>
+        <source>Bookmarks</source>
+        <translation>书签</translation>
+    </message>
+    <message>
+        <source>Recent Locations</source>
+        <translation>最近位置</translation>
     </message>
     <message>
         <source>Same as Other Panel</source>
@@ -2467,6 +2624,46 @@
         <translation>编辑元数据、标签、存储(&amp;T)…</translation>
     </message>
     <message>
+        <source>New &amp;Tab</source>
+        <translation>新建标签页(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Open in New Ta&amp;b</source>
+        <translation>在新标签页中打开(&amp;B)</translation>
+    </message>
+    <message>
+        <source>&amp;Close Tab</source>
+        <translation>关闭标签页(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Ne&amp;xt Tab</source>
+        <translation>下一个标签页(&amp;X)</translation>
+    </message>
+    <message>
+        <source>Pre&amp;vious Tab</source>
+        <translation>上一个标签页(&amp;V)</translation>
+    </message>
+    <message>
+        <source>Rece&amp;nt Locations…</source>
+        <translation>最近位置(&amp;N)…</translation>
+    </message>
+    <message>
+        <source>&amp;Add Bookmark…</source>
+        <translation>添加书签(&amp;A)…</translation>
+    </message>
+    <message>
+        <source>&amp;Manage Bookmarks…</source>
+        <translation>管理书签(&amp;M)…</translation>
+    </message>
+    <message>
+        <source>Command &amp;Palette…</source>
+        <translation>命令面板(&amp;P)…</translation>
+    </message>
+    <message>
+        <source>&amp;Keyboard Shortcuts…</source>
+        <translation>键盘快捷键(&amp;K)…</translation>
+    </message>
+    <message>
         <source>Versioning has never been enabled on %1: each object has one version</source>
         <translation>%1 从未启用版本控制：每个对象只有一个版本</translation>
     </message>
@@ -2678,10 +2875,6 @@
     <message>
         <source>Jump to name</source>
         <translation>跳转到名称</translation>
-    </message>
-    <message>
-        <source>Keyboard Shortcuts</source>
-        <translation>键盘快捷键</translation>
     </message>
     <message>
         <source>About S3 File Manager</source>
@@ -2924,6 +3117,30 @@ Started by: %2</source>
     <message>
         <source>Invalid metadata key &quot;%1&quot;: use letters, digits, &apos;-&apos;, &apos;_&apos; and &apos;.&apos;</source>
         <translation>无效的元数据键“%1”：请使用字母、数字、“-”、“_”和“.”</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::PanelTabs</name>
+    <message>
+        <source>Computer</source>
+        <translation>计算机</translation>
+    </message>
+    <message>
+        <source>%1 (search)</source>
+        <comment>tab title of search results; %1 is the folder searched</comment>
+        <translation>%1（搜索）</translation>
+    </message>
+    <message>
+        <source>New Tab</source>
+        <translation>新建标签页</translation>
+    </message>
+    <message>
+        <source>Close Tab</source>
+        <translation>关闭标签页</translation>
+    </message>
+    <message>
+        <source>Close Other Tabs</source>
+        <translation>关闭其他标签页</translation>
     </message>
 </context>
 <context>
@@ -4701,6 +4918,92 @@ Started by: %2</source>
     <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>
         <translation>&lt;small&gt;重启 S3 File Manager 后将使用新语言。&lt;/small&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::Shortcuts</name>
+    <message>
+        <source>Use a single key combination.</source>
+        <translation>请使用单个组合键。</translation>
+    </message>
+    <message>
+        <source>Press a key together with the modifiers.</source>
+        <translation>请同时按下按键和修饰键。</translation>
+    </message>
+    <message>
+        <source>Ctrl+PgUp and Ctrl+PgDown open the parent and the current folder in the file list.</source>
+        <translation>Ctrl+PgUp 和 Ctrl+PgDown 在文件列表中用于打开上级文件夹和当前文件夹。</translation>
+    </message>
+    <message>
+        <source>Keys without Ctrl, Alt or Meta belong to the file list (typing a name jumps to it). Use a function key or add a modifier.</source>
+        <translation>不带 Ctrl、Alt 或 Meta 的按键属于文件列表（输入名称可跳转到该项）。请使用功能键或添加修饰键。</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ShortcutsDialog</name>
+    <message>
+        <source>Keyboard Shortcuts</source>
+        <translation>键盘快捷键</translation>
+    </message>
+    <message>
+        <source>Search commands or keys</source>
+        <translation>搜索命令或按键</translation>
+    </message>
+    <message>
+        <source>Command</source>
+        <translation>命令</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>菜单</translation>
+    </message>
+    <message>
+        <source>Shortcuts</source>
+        <translation>快捷键</translation>
+    </message>
+    <message>
+        <source>&amp;Shortcut:</source>
+        <translation>快捷键(&amp;S)：</translation>
+    </message>
+    <message>
+        <source>&amp;Alternative:</source>
+        <translation>备用(&amp;A)：</translation>
+    </message>
+    <message>
+        <source>&amp;Default</source>
+        <translation>默认(&amp;D)</translation>
+    </message>
+    <message>
+        <source>Use the default shortcuts of this command</source>
+        <translation>使用此命令的默认快捷键</translation>
+    </message>
+    <message>
+        <source>&amp;Reset All</source>
+        <translation>全部重置(&amp;R)</translation>
+    </message>
+    <message>
+        <source>File list</source>
+        <translation>文件列表</translation>
+    </message>
+    <message>
+        <source>Built into the file list; cannot be changed</source>
+        <translation>文件列表内置；无法更改</translation>
+    </message>
+    <message>
+        <source>Default: %1</source>
+        <translation>默认：%1</translation>
+    </message>
+    <message>
+        <source>Select a command to change its shortcuts.</source>
+        <translation>选择一个命令以更改其快捷键。</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used: %2</source>
+        <translation>无法使用 %1：%2</translation>
+    </message>
+    <message>
+        <source>%1 is used by &quot;%2&quot;. Use it for &quot;%3&quot; instead?</source>
+        <translation>%1 已被“%2”使用。改为用于“%3”吗？</translation>
     </message>
 </context>
 <context>

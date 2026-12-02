@@ -322,11 +322,27 @@ void PanelWidget::navigate(const Location& location, const Location& select, boo
 
 void PanelWidget::refresh()
 {
-    if (isSearchResults())
+    m_refreshWhenShown = false;
+    if (isSearchResults() || !location().isValid())
         return; // rerunSearch() searches again
     hideError();
     m_model->clearFolderSizes(); // they may be out of date
     m_model->refresh();
+}
+
+void PanelWidget::refreshWhenShown()
+{
+    if (isHidden())
+        m_refreshWhenShown = true; // a background tab (QStackedWidget hides them)
+    else
+        refresh();
+}
+
+void PanelWidget::showEvent(QShowEvent* event)
+{
+    QWidget::showEvent(event);
+    if (m_refreshWhenShown)
+        refresh();
 }
 
 void PanelWidget::goUp()
@@ -1079,6 +1095,13 @@ void PanelWidget::saveState(QSettings& settings) const
 {
     settings.setValue(QStringLiteral("location"), location().toString());
     settings.setValue(QStringLiteral("header"), m_view->header()->saveState());
+}
+
+void PanelWidget::copyViewSettings(const PanelWidget& other)
+{
+    m_view->header()->restoreState(other.m_view->header()->saveState());
+    m_view->setColumnHidden(EntryListModel::CompareColumn, true);
+    setShowHidden(other.showHidden());
 }
 
 void PanelWidget::restoreState(QSettings& settings)

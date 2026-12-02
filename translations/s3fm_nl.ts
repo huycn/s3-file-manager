@@ -16,6 +16,41 @@
     </message>
 </context>
 <context>
+    <name>s3fm::BookmarksDialog</name>
+    <message>
+        <source>Manage Bookmarks</source>
+        <translation>Bladwijzers beheren</translation>
+    </message>
+    <message>
+        <source>Double-click a name or an address to change it.</source>
+        <translation>Dubbelklik op een naam of adres om het te wijzigen.</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Naam</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adres</translation>
+    </message>
+    <message>
+        <source>Move &amp;Up</source>
+        <translation>Om&amp;hoog</translation>
+    </message>
+    <message>
+        <source>Move &amp;Down</source>
+        <translation>Om&amp;laag</translation>
+    </message>
+    <message>
+        <source>&amp;Remove</source>
+        <translation>&amp;Verwijderen</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is not a valid address. Use a local path or an s3:// address.</source>
+        <translation>&quot;%1&quot; is geen geldig adres. Gebruik een lokaal pad of een s3://-adres.</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::BucketCorsTab</name>
     <message>
         <source>Allowed origins</source>
@@ -710,6 +745,76 @@
     <message>
         <source>Website hosting disabled</source>
         <translation>Websitehosting uitgeschakeld</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::CommandLine</name>
+    <message>
+        <source>Dual-panel file manager for Amazon S3 and S3-compatible storage.</source>
+        <translation>Bestandsbeheerder met twee panelen voor Amazon S3 en S3-compatibele opslag.</translation>
+    </message>
+    <message>
+        <source>Open &lt;location&gt; in the left panel.</source>
+        <translation>&lt;location&gt; openen in het linkerpaneel.</translation>
+    </message>
+    <message>
+        <source>Open &lt;location&gt; in the right panel.</source>
+        <translation>&lt;location&gt; openen in het rechterpaneel.</translation>
+    </message>
+    <message>
+        <source>Open the locations in new tabs, keeping the tabs of the last session.</source>
+        <translation>De locaties openen in nieuwe tabbladen en de tabbladen van de vorige sessie behouden.</translation>
+    </message>
+    <message>
+        <source>Connection (name or id) for s3://bucket/… addresses that do not name one.</source>
+        <translation>Verbinding (naam of id) voor s3://bucket/…-adressen die er geen noemen.</translation>
+    </message>
+    <message>
+        <source>Location for the left panel: a local folder or file, s3://bucket/prefix, s3://&lt;connection&gt;/&lt;bucket&gt;/&lt;prefix&gt;, or an https:// URL of an S3 bucket or object.</source>
+        <translation>Locatie voor het linkerpaneel: een lokale map of een lokaal bestand, s3://bucket/prefix, s3://&lt;connection&gt;/&lt;bucket&gt;/&lt;prefix&gt;, of een https://-URL van een S3-bucket of -object.</translation>
+    </message>
+    <message>
+        <source>Location for the right panel.</source>
+        <translation>Locatie voor het rechterpaneel.</translation>
+    </message>
+    <message>
+        <source>Too many locations: %1</source>
+        <translation>Te veel locaties: %1</translation>
+    </message>
+    <message>
+        <source>Empty location</source>
+        <translation>Lege locatie</translation>
+    </message>
+    <message>
+        <source>No connection named &quot;%1&quot;</source>
+        <translation>Geen verbinding met de naam &quot;%1&quot;</translation>
+    </message>
+    <message>
+        <source>%1 needs an S3 connection; add one in Connections &gt; Manage Connections.</source>
+        <translation>%1 heeft een S3-verbinding nodig; voeg er een toe via Verbindingen &gt; Verbindingen beheren.</translation>
+    </message>
+    <message>
+        <source>Not an S3 address: %1</source>
+        <translation>Geen S3-adres: %1</translation>
+    </message>
+    <message>
+        <source>Not a local file URL: %1</source>
+        <translation>Geen URL van een lokaal bestand: %1</translation>
+    </message>
+    <message>
+        <source>Invalid location: %1</source>
+        <translation>Ongeldige locatie: %1</translation>
+    </message>
+    <message>
+        <source>No such file or folder: %1</source>
+        <translation>Bestand of map bestaat niet: %1</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::CommandPalette</name>
+    <message>
+        <source>Type a command, bookmark or folder</source>
+        <translation>Typ een opdracht, bladwijzer of map</translation>
     </message>
 </context>
 <context>
@@ -2116,10 +2221,6 @@
         <translation>Overdracht&amp;instellingen…</translation>
     </message>
     <message>
-        <source>&amp;Keyboard Shortcuts</source>
-        <translation>&amp;Sneltoetsen</translation>
-    </message>
-    <message>
         <source>&amp;About</source>
         <translation>&amp;Over</translation>
     </message>
@@ -2141,6 +2242,10 @@
         <translation>&amp;Ga</translation>
     </message>
     <message>
+        <source>&amp;Bookmarks</source>
+        <translation>Blad&amp;wijzers</translation>
+    </message>
+    <message>
         <source>&amp;Transfers</source>
         <translation>&amp;Overdrachten</translation>
     </message>
@@ -2157,6 +2262,50 @@
         <translation>&amp;Help</translation>
     </message>
     <message>
+        <source>Bookmark</source>
+        <translation>Bladwijzer</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>Verbinding</translation>
+    </message>
+    <message>
+        <source>Recent location</source>
+        <translation>Recente locatie</translation>
+    </message>
+    <message>
+        <source>The last tab of a panel cannot be closed</source>
+        <translation>Het laatste tabblad van een paneel kan niet worden gesloten</translation>
+    </message>
+    <message>
+        <source>Opened %1 in a new tab</source>
+        <translation>%1 geopend in een nieuw tabblad</translation>
+    </message>
+    <message>
+        <source>No recent locations</source>
+        <translation>Geen recente locaties</translation>
+    </message>
+    <message>
+        <source>Clear Recent Locations</source>
+        <translation>Recente locaties wissen</translation>
+    </message>
+    <message>
+        <source>%1 is bookmarked already as &quot;%2&quot;</source>
+        <translation>%1 heeft al de bladwijzer &quot;%2&quot;</translation>
+    </message>
+    <message>
+        <source>Add Bookmark</source>
+        <translation>Bladwijzer toevoegen</translation>
+    </message>
+    <message>
+        <source>Bookmark %1 as:</source>
+        <translation>Bladwijzer voor %1 met de naam:</translation>
+    </message>
+    <message>
+        <source>Bookmarked %1</source>
+        <translation>Bladwijzer toegevoegd: %1</translation>
+    </message>
+    <message>
         <source>Home</source>
         <translation>Persoonlijke map</translation>
     </message>
@@ -2171,6 +2320,14 @@
     <message>
         <source>All Connections</source>
         <translation>Alle verbindingen</translation>
+    </message>
+    <message>
+        <source>Bookmarks</source>
+        <translation>Bladwijzers</translation>
+    </message>
+    <message>
+        <source>Recent Locations</source>
+        <translation>Recente locaties</translation>
     </message>
     <message>
         <source>Same as Other Panel</source>
@@ -2431,6 +2588,46 @@
     <message>
         <source>Cancel</source>
         <translation>Annuleren</translation>
+    </message>
+    <message>
+        <source>New &amp;Tab</source>
+        <translation>&amp;Nieuw tabblad</translation>
+    </message>
+    <message>
+        <source>Open in New Ta&amp;b</source>
+        <translation>Openen in nieuw ta&amp;bblad</translation>
+    </message>
+    <message>
+        <source>&amp;Close Tab</source>
+        <translation>Tabblad s&amp;luiten</translation>
+    </message>
+    <message>
+        <source>Ne&amp;xt Tab</source>
+        <translation>Volgen&amp;d tabblad</translation>
+    </message>
+    <message>
+        <source>Pre&amp;vious Tab</source>
+        <translation>Vor&amp;ig tabblad</translation>
+    </message>
+    <message>
+        <source>Rece&amp;nt Locations…</source>
+        <translation>Recente l&amp;ocaties…</translation>
+    </message>
+    <message>
+        <source>&amp;Add Bookmark…</source>
+        <translation>Bladwijzer &amp;toevoegen…</translation>
+    </message>
+    <message>
+        <source>&amp;Manage Bookmarks…</source>
+        <translation>Bladwijzers &amp;beheren…</translation>
+    </message>
+    <message>
+        <source>Command &amp;Palette…</source>
+        <translation>&amp;Opdrachtpalet…</translation>
+    </message>
+    <message>
+        <source>&amp;Keyboard Shortcuts…</source>
+        <translation>&amp;Sneltoetsen…</translation>
     </message>
     <message numerus="yes">
         <source>Cancelled after %n object(s)</source>
@@ -2713,10 +2910,6 @@
         <translation>Naar naam springen</translation>
     </message>
     <message>
-        <source>Keyboard Shortcuts</source>
-        <translation>Sneltoetsen</translation>
-    </message>
-    <message>
         <source>About S3 File Manager</source>
         <translation>Over S3 File Manager</translation>
     </message>
@@ -2964,6 +3157,30 @@ Gestart door: %2</translation>
     <message>
         <source>Invalid metadata key &quot;%1&quot;: use letters, digits, &apos;-&apos;, &apos;_&apos; and &apos;.&apos;</source>
         <translation>Ongeldige metadatasleutel &quot;%1&quot;: gebruik letters, cijfers, &apos;-&apos;, &apos;_&apos; en &apos;.&apos;</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::PanelTabs</name>
+    <message>
+        <source>Computer</source>
+        <translation>Computer</translation>
+    </message>
+    <message>
+        <source>%1 (search)</source>
+        <comment>tab title of search results; %1 is the folder searched</comment>
+        <translation>%1 (zoeken)</translation>
+    </message>
+    <message>
+        <source>New Tab</source>
+        <translation>Nieuw tabblad</translation>
+    </message>
+    <message>
+        <source>Close Tab</source>
+        <translation>Tabblad sluiten</translation>
+    </message>
+    <message>
+        <source>Close Other Tabs</source>
+        <translation>Andere tabbladen sluiten</translation>
     </message>
 </context>
 <context>
@@ -4751,6 +4968,92 @@ Gestart door: %2</translation>
     <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>
         <translation>&lt;small&gt;De nieuwe taal wordt gebruikt na het herstarten van S3 File Manager.&lt;/small&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::Shortcuts</name>
+    <message>
+        <source>Use a single key combination.</source>
+        <translation>Gebruik één toetscombinatie.</translation>
+    </message>
+    <message>
+        <source>Press a key together with the modifiers.</source>
+        <translation>Druk op een toets samen met de modificatietoetsen.</translation>
+    </message>
+    <message>
+        <source>Ctrl+PgUp and Ctrl+PgDown open the parent and the current folder in the file list.</source>
+        <translation>Ctrl+PgUp en Ctrl+PgDown openen in de bestandslijst de bovenliggende en de huidige map.</translation>
+    </message>
+    <message>
+        <source>Keys without Ctrl, Alt or Meta belong to the file list (typing a name jumps to it). Use a function key or add a modifier.</source>
+        <translation>Toetsen zonder Ctrl, Alt of Meta zijn voor de bestandslijst (een naam typen springt ernaartoe). Gebruik een functietoets of voeg een modificatietoets toe.</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ShortcutsDialog</name>
+    <message>
+        <source>Keyboard Shortcuts</source>
+        <translation>Sneltoetsen</translation>
+    </message>
+    <message>
+        <source>Search commands or keys</source>
+        <translation>Opdrachten of toetsen zoeken</translation>
+    </message>
+    <message>
+        <source>Command</source>
+        <translation>Opdracht</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Menu</translation>
+    </message>
+    <message>
+        <source>Shortcuts</source>
+        <translation>Sneltoetsen</translation>
+    </message>
+    <message>
+        <source>&amp;Shortcut:</source>
+        <translation>&amp;Sneltoets:</translation>
+    </message>
+    <message>
+        <source>&amp;Alternative:</source>
+        <translation>&amp;Alternatief:</translation>
+    </message>
+    <message>
+        <source>&amp;Default</source>
+        <translation>S&amp;tandaard</translation>
+    </message>
+    <message>
+        <source>Use the default shortcuts of this command</source>
+        <translation>De standaardsneltoetsen van deze opdracht gebruiken</translation>
+    </message>
+    <message>
+        <source>&amp;Reset All</source>
+        <translation>Alles he&amp;rstellen</translation>
+    </message>
+    <message>
+        <source>File list</source>
+        <translation>Bestandslijst</translation>
+    </message>
+    <message>
+        <source>Built into the file list; cannot be changed</source>
+        <translation>Ingebouwd in de bestandslijst; kan niet worden gewijzigd</translation>
+    </message>
+    <message>
+        <source>Default: %1</source>
+        <translation>Standaard: %1</translation>
+    </message>
+    <message>
+        <source>Select a command to change its shortcuts.</source>
+        <translation>Selecteer een opdracht om de sneltoetsen ervan te wijzigen.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used: %2</source>
+        <translation>%1 kan niet worden gebruikt: %2</translation>
+    </message>
+    <message>
+        <source>%1 is used by &quot;%2&quot;. Use it for &quot;%3&quot; instead?</source>
+        <translation>%1 wordt gebruikt door &quot;%2&quot;. In plaats daarvan gebruiken voor &quot;%3&quot;?</translation>
     </message>
 </context>
 <context>

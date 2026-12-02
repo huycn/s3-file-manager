@@ -16,6 +16,41 @@
     </message>
 </context>
 <context>
+    <name>s3fm::BookmarksDialog</name>
+    <message>
+        <source>Manage Bookmarks</source>
+        <translation>Quản lý dấu trang</translation>
+    </message>
+    <message>
+        <source>Double-click a name or an address to change it.</source>
+        <translation>Nhấp đúp vào tên hoặc địa chỉ để thay đổi.</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Tên</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Địa chỉ</translation>
+    </message>
+    <message>
+        <source>Move &amp;Up</source>
+        <translation>Chuyển &amp;lên</translation>
+    </message>
+    <message>
+        <source>Move &amp;Down</source>
+        <translation>Chuyển &amp;xuống</translation>
+    </message>
+    <message>
+        <source>&amp;Remove</source>
+        <translation>Xó&amp;a</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is not a valid address. Use a local path or an s3:// address.</source>
+        <translation>&quot;%1&quot; không phải là địa chỉ hợp lệ. Hãy dùng đường dẫn cục bộ hoặc địa chỉ s3://.</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::BucketCorsTab</name>
     <message>
         <source>Allowed origins</source>
@@ -708,6 +743,76 @@
     <message>
         <source>Website hosting disabled</source>
         <translation>Đã tắt lưu trữ trang web</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::CommandLine</name>
+    <message>
+        <source>Dual-panel file manager for Amazon S3 and S3-compatible storage.</source>
+        <translation>Trình quản lý tệp hai bảng cho Amazon S3 và bộ lưu trữ tương thích S3.</translation>
+    </message>
+    <message>
+        <source>Open &lt;location&gt; in the left panel.</source>
+        <translation>Mở &lt;location&gt; ở bảng trái.</translation>
+    </message>
+    <message>
+        <source>Open &lt;location&gt; in the right panel.</source>
+        <translation>Mở &lt;location&gt; ở bảng phải.</translation>
+    </message>
+    <message>
+        <source>Open the locations in new tabs, keeping the tabs of the last session.</source>
+        <translation>Mở các vị trí trong thẻ mới, giữ lại các thẻ của phiên trước.</translation>
+    </message>
+    <message>
+        <source>Connection (name or id) for s3://bucket/… addresses that do not name one.</source>
+        <translation>Kết nối (tên hoặc id) cho các địa chỉ s3://bucket/… không chỉ rõ kết nối.</translation>
+    </message>
+    <message>
+        <source>Location for the left panel: a local folder or file, s3://bucket/prefix, s3://&lt;connection&gt;/&lt;bucket&gt;/&lt;prefix&gt;, or an https:// URL of an S3 bucket or object.</source>
+        <translation>Vị trí cho bảng trái: một thư mục hoặc tệp cục bộ, s3://bucket/prefix, s3://&lt;connection&gt;/&lt;bucket&gt;/&lt;prefix&gt;, hoặc URL https:// của một bucket hay đối tượng S3.</translation>
+    </message>
+    <message>
+        <source>Location for the right panel.</source>
+        <translation>Vị trí cho bảng phải.</translation>
+    </message>
+    <message>
+        <source>Too many locations: %1</source>
+        <translation>Quá nhiều vị trí: %1</translation>
+    </message>
+    <message>
+        <source>Empty location</source>
+        <translation>Vị trí trống</translation>
+    </message>
+    <message>
+        <source>No connection named &quot;%1&quot;</source>
+        <translation>Không có kết nối nào tên &quot;%1&quot;</translation>
+    </message>
+    <message>
+        <source>%1 needs an S3 connection; add one in Connections &gt; Manage Connections.</source>
+        <translation>%1 cần một kết nối S3; hãy thêm trong Kết nối &gt; Quản lý kết nối.</translation>
+    </message>
+    <message>
+        <source>Not an S3 address: %1</source>
+        <translation>Không phải địa chỉ S3: %1</translation>
+    </message>
+    <message>
+        <source>Not a local file URL: %1</source>
+        <translation>Không phải URL của tệp cục bộ: %1</translation>
+    </message>
+    <message>
+        <source>Invalid location: %1</source>
+        <translation>Vị trí không hợp lệ: %1</translation>
+    </message>
+    <message>
+        <source>No such file or folder: %1</source>
+        <translation>Không có tệp hoặc thư mục: %1</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::CommandPalette</name>
+    <message>
+        <source>Type a command, bookmark or folder</source>
+        <translation>Nhập lệnh, dấu trang hoặc thư mục</translation>
     </message>
 </context>
 <context>
@@ -2105,10 +2210,6 @@
         <translation>&amp;Cài đặt truyền…</translation>
     </message>
     <message>
-        <source>&amp;Keyboard Shortcuts</source>
-        <translation>&amp;Phím tắt</translation>
-    </message>
-    <message>
         <source>&amp;About</source>
         <translation>&amp;Giới thiệu</translation>
     </message>
@@ -2130,6 +2231,10 @@
         <translation>Đ&amp;i đến</translation>
     </message>
     <message>
+        <source>&amp;Bookmarks</source>
+        <translation>&amp;Dấu trang</translation>
+    </message>
+    <message>
         <source>&amp;Transfers</source>
         <translation>T&amp;ruyền</translation>
     </message>
@@ -2146,6 +2251,50 @@
         <translation>Trợ &amp;giúp</translation>
     </message>
     <message>
+        <source>Bookmark</source>
+        <translation>Dấu trang</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>Kết nối</translation>
+    </message>
+    <message>
+        <source>Recent location</source>
+        <translation>Vị trí gần đây</translation>
+    </message>
+    <message>
+        <source>The last tab of a panel cannot be closed</source>
+        <translation>Không thể đóng thẻ cuối cùng của một bảng</translation>
+    </message>
+    <message>
+        <source>Opened %1 in a new tab</source>
+        <translation>Đã mở %1 trong thẻ mới</translation>
+    </message>
+    <message>
+        <source>No recent locations</source>
+        <translation>Không có vị trí gần đây</translation>
+    </message>
+    <message>
+        <source>Clear Recent Locations</source>
+        <translation>Xóa danh sách vị trí gần đây</translation>
+    </message>
+    <message>
+        <source>%1 is bookmarked already as &quot;%2&quot;</source>
+        <translation>%1 đã có dấu trang &quot;%2&quot;</translation>
+    </message>
+    <message>
+        <source>Add Bookmark</source>
+        <translation>Thêm dấu trang</translation>
+    </message>
+    <message>
+        <source>Bookmark %1 as:</source>
+        <translation>Lưu %1 thành dấu trang với tên:</translation>
+    </message>
+    <message>
+        <source>Bookmarked %1</source>
+        <translation>Đã thêm dấu trang: %1</translation>
+    </message>
+    <message>
         <source>Home</source>
         <translation>Thư mục chính</translation>
     </message>
@@ -2160,6 +2309,14 @@
     <message>
         <source>All Connections</source>
         <translation>Tất cả kết nối</translation>
+    </message>
+    <message>
+        <source>Bookmarks</source>
+        <translation>Dấu trang</translation>
+    </message>
+    <message>
+        <source>Recent Locations</source>
+        <translation>Vị trí gần đây</translation>
     </message>
     <message>
         <source>Same as Other Panel</source>
@@ -2412,6 +2569,46 @@
     <message>
         <source>Cancel</source>
         <translation>Hủy</translation>
+    </message>
+    <message>
+        <source>New &amp;Tab</source>
+        <translation>Thẻ &amp;mới</translation>
+    </message>
+    <message>
+        <source>Open in New Ta&amp;b</source>
+        <translation>Mở trong thẻ mớ&amp;i</translation>
+    </message>
+    <message>
+        <source>&amp;Close Tab</source>
+        <translation>Đón&amp;g thẻ</translation>
+    </message>
+    <message>
+        <source>Ne&amp;xt Tab</source>
+        <translation>Thẻ &amp;sau</translation>
+    </message>
+    <message>
+        <source>Pre&amp;vious Tab</source>
+        <translation>Thẻ t&amp;rước</translation>
+    </message>
+    <message>
+        <source>Rece&amp;nt Locations…</source>
+        <translation>Vị trí gầ&amp;n đây…</translation>
+    </message>
+    <message>
+        <source>&amp;Add Bookmark…</source>
+        <translation>&amp;Thêm dấu trang…</translation>
+    </message>
+    <message>
+        <source>&amp;Manage Bookmarks…</source>
+        <translation>&amp;Quản lý dấu trang…</translation>
+    </message>
+    <message>
+        <source>Command &amp;Palette…</source>
+        <translation>Bảng lệ&amp;nh…</translation>
+    </message>
+    <message>
+        <source>&amp;Keyboard Shortcuts…</source>
+        <translation>&amp;Phím tắt…</translation>
     </message>
     <message numerus="yes">
         <source>Cancelled after %n object(s)</source>
@@ -2680,10 +2877,6 @@
         <translation>Nhảy đến tên</translation>
     </message>
     <message>
-        <source>Keyboard Shortcuts</source>
-        <translation>Phím tắt</translation>
-    </message>
-    <message>
         <source>About S3 File Manager</source>
         <translation>Giới thiệu S3 File Manager</translation>
     </message>
@@ -2924,6 +3117,30 @@ Bắt đầu bởi: %2</translation>
     <message>
         <source>Invalid metadata key &quot;%1&quot;: use letters, digits, &apos;-&apos;, &apos;_&apos; and &apos;.&apos;</source>
         <translation>Khóa siêu dữ liệu không hợp lệ &quot;%1&quot;: hãy dùng chữ cái, chữ số, &apos;-&apos;, &apos;_&apos; và &apos;.&apos;</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::PanelTabs</name>
+    <message>
+        <source>Computer</source>
+        <translation>Máy tính</translation>
+    </message>
+    <message>
+        <source>%1 (search)</source>
+        <comment>tab title of search results; %1 is the folder searched</comment>
+        <translation>%1 (tìm kiếm)</translation>
+    </message>
+    <message>
+        <source>New Tab</source>
+        <translation>Thẻ mới</translation>
+    </message>
+    <message>
+        <source>Close Tab</source>
+        <translation>Đóng thẻ</translation>
+    </message>
+    <message>
+        <source>Close Other Tabs</source>
+        <translation>Đóng các thẻ khác</translation>
     </message>
 </context>
 <context>
@@ -4701,6 +4918,92 @@ Bắt đầu bởi: %2</translation>
     <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>
         <translation>&lt;small&gt;Ngôn ngữ mới sẽ được dùng sau khi khởi động lại S3 File Manager.&lt;/small&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::Shortcuts</name>
+    <message>
+        <source>Use a single key combination.</source>
+        <translation>Hãy dùng một tổ hợp phím duy nhất.</translation>
+    </message>
+    <message>
+        <source>Press a key together with the modifiers.</source>
+        <translation>Nhấn một phím cùng với các phím bổ trợ.</translation>
+    </message>
+    <message>
+        <source>Ctrl+PgUp and Ctrl+PgDown open the parent and the current folder in the file list.</source>
+        <translation>Ctrl+PgUp và Ctrl+PgDown mở thư mục cha và thư mục hiện tại trong danh sách tệp.</translation>
+    </message>
+    <message>
+        <source>Keys without Ctrl, Alt or Meta belong to the file list (typing a name jumps to it). Use a function key or add a modifier.</source>
+        <translation>Các phím không có Ctrl, Alt hoặc Meta dành cho danh sách tệp (gõ tên sẽ nhảy đến tệp đó). Hãy dùng phím chức năng hoặc thêm phím bổ trợ.</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ShortcutsDialog</name>
+    <message>
+        <source>Keyboard Shortcuts</source>
+        <translation>Phím tắt</translation>
+    </message>
+    <message>
+        <source>Search commands or keys</source>
+        <translation>Tìm lệnh hoặc phím</translation>
+    </message>
+    <message>
+        <source>Command</source>
+        <translation>Lệnh</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Menu</translation>
+    </message>
+    <message>
+        <source>Shortcuts</source>
+        <translation>Phím tắt</translation>
+    </message>
+    <message>
+        <source>&amp;Shortcut:</source>
+        <translation>&amp;Phím tắt:</translation>
+    </message>
+    <message>
+        <source>&amp;Alternative:</source>
+        <translation>Phím th&amp;ay thế:</translation>
+    </message>
+    <message>
+        <source>&amp;Default</source>
+        <translation>&amp;Mặc định</translation>
+    </message>
+    <message>
+        <source>Use the default shortcuts of this command</source>
+        <translation>Dùng các phím tắt mặc định của lệnh này</translation>
+    </message>
+    <message>
+        <source>&amp;Reset All</source>
+        <translation>Đặt &amp;lại tất cả</translation>
+    </message>
+    <message>
+        <source>File list</source>
+        <translation>Danh sách tệp</translation>
+    </message>
+    <message>
+        <source>Built into the file list; cannot be changed</source>
+        <translation>Có sẵn trong danh sách tệp; không thể thay đổi</translation>
+    </message>
+    <message>
+        <source>Default: %1</source>
+        <translation>Mặc định: %1</translation>
+    </message>
+    <message>
+        <source>Select a command to change its shortcuts.</source>
+        <translation>Chọn một lệnh để thay đổi phím tắt của nó.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used: %2</source>
+        <translation>Không thể dùng %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 is used by &quot;%2&quot;. Use it for &quot;%3&quot; instead?</source>
+        <translation>%1 đang được &quot;%2&quot; dùng. Dùng nó cho &quot;%3&quot; thay thế?</translation>
     </message>
 </context>
 <context>

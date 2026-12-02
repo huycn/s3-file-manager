@@ -16,6 +16,41 @@
     </message>
 </context>
 <context>
+    <name>s3fm::BookmarksDialog</name>
+    <message>
+        <source>Manage Bookmarks</source>
+        <translation>إدارة الإشارات المرجعية</translation>
+    </message>
+    <message>
+        <source>Double-click a name or an address to change it.</source>
+        <translation>انقر نقرًا مزدوجًا على اسم أو عنوان لتغييره.</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>الاسم</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>العنوان</translation>
+    </message>
+    <message>
+        <source>Move &amp;Up</source>
+        <translation>نقل لأعلى(&amp;U)</translation>
+    </message>
+    <message>
+        <source>Move &amp;Down</source>
+        <translation>نقل لأسفل(&amp;D)</translation>
+    </message>
+    <message>
+        <source>&amp;Remove</source>
+        <translation>إزالة(&amp;R)</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is not a valid address. Use a local path or an s3:// address.</source>
+        <translation>&quot;%1&quot; ليس عنوانًا صالحًا. استخدم مسارًا محليًا أو عنوان s3://.</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::BucketCorsTab</name>
     <message>
         <source>Allowed origins</source>
@@ -718,6 +753,76 @@
     <message>
         <source>Website hosting disabled</source>
         <translation>تم تعطيل استضافة موقع الويب</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::CommandLine</name>
+    <message>
+        <source>Dual-panel file manager for Amazon S3 and S3-compatible storage.</source>
+        <translation>مدير ملفات بلوحتين لخدمة Amazon S3 والتخزين المتوافق مع S3.</translation>
+    </message>
+    <message>
+        <source>Open &lt;location&gt; in the left panel.</source>
+        <translation>فتح &lt;location&gt; في اللوحة اليسرى.</translation>
+    </message>
+    <message>
+        <source>Open &lt;location&gt; in the right panel.</source>
+        <translation>فتح &lt;location&gt; في اللوحة اليمنى.</translation>
+    </message>
+    <message>
+        <source>Open the locations in new tabs, keeping the tabs of the last session.</source>
+        <translation>فتح المواقع في علامات تبويب جديدة مع الإبقاء على علامات تبويب الجلسة السابقة.</translation>
+    </message>
+    <message>
+        <source>Connection (name or id) for s3://bucket/… addresses that do not name one.</source>
+        <translation>الاتصال (الاسم أو المعرّف) لعناوين s3://bucket/… التي لا تحدد اتصالًا.</translation>
+    </message>
+    <message>
+        <source>Location for the left panel: a local folder or file, s3://bucket/prefix, s3://&lt;connection&gt;/&lt;bucket&gt;/&lt;prefix&gt;, or an https:// URL of an S3 bucket or object.</source>
+        <translation>موقع اللوحة اليسرى: مجلد أو ملف محلي، أو s3://bucket/prefix، أو s3://&lt;connection&gt;/&lt;bucket&gt;/&lt;prefix&gt;، أو عنوان URL من نوع https:// لحاوية S3 أو كائن فيها.</translation>
+    </message>
+    <message>
+        <source>Location for the right panel.</source>
+        <translation>موقع اللوحة اليمنى.</translation>
+    </message>
+    <message>
+        <source>Too many locations: %1</source>
+        <translation>مواقع كثيرة جدًا: %1</translation>
+    </message>
+    <message>
+        <source>Empty location</source>
+        <translation>موقع فارغ</translation>
+    </message>
+    <message>
+        <source>No connection named &quot;%1&quot;</source>
+        <translation>لا يوجد اتصال باسم &quot;%1&quot;</translation>
+    </message>
+    <message>
+        <source>%1 needs an S3 connection; add one in Connections &gt; Manage Connections.</source>
+        <translation>يحتاج %1 إلى اتصال S3؛ أضف اتصالًا من الاتصالات &gt; إدارة الاتصالات.</translation>
+    </message>
+    <message>
+        <source>Not an S3 address: %1</source>
+        <translation>ليس عنوان S3: %1</translation>
+    </message>
+    <message>
+        <source>Not a local file URL: %1</source>
+        <translation>ليس عنوان URL لملف محلي: %1</translation>
+    </message>
+    <message>
+        <source>Invalid location: %1</source>
+        <translation>موقع غير صالح: %1</translation>
+    </message>
+    <message>
+        <source>No such file or folder: %1</source>
+        <translation>لا يوجد ملف أو مجلد بهذا الاسم: %1</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::CommandPalette</name>
+    <message>
+        <source>Type a command, bookmark or folder</source>
+        <translation>اكتب أمرًا أو إشارة مرجعية أو مجلدًا</translation>
     </message>
 </context>
 <context>
@@ -2151,10 +2256,6 @@
         <translation>إعدادات النقل(&amp;S)…</translation>
     </message>
     <message>
-        <source>&amp;Keyboard Shortcuts</source>
-        <translation>اختصارات لوحة المفاتيح(&amp;K)</translation>
-    </message>
-    <message>
         <source>&amp;About</source>
         <translation>حول(&amp;A)</translation>
     </message>
@@ -2176,6 +2277,10 @@
         <translation>انتقال(&amp;G)</translation>
     </message>
     <message>
+        <source>&amp;Bookmarks</source>
+        <translation>الإشارات المرجعية(&amp;B)</translation>
+    </message>
+    <message>
         <source>&amp;Transfers</source>
         <translation>عمليات النقل(&amp;T)</translation>
     </message>
@@ -2192,6 +2297,50 @@
         <translation>تعليمات(&amp;H)</translation>
     </message>
     <message>
+        <source>Bookmark</source>
+        <translation>إشارة مرجعية</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>اتصال</translation>
+    </message>
+    <message>
+        <source>Recent location</source>
+        <translation>موقع حديث</translation>
+    </message>
+    <message>
+        <source>The last tab of a panel cannot be closed</source>
+        <translation>لا يمكن إغلاق آخر علامة تبويب في اللوحة</translation>
+    </message>
+    <message>
+        <source>Opened %1 in a new tab</source>
+        <translation>تم فتح %1 في علامة تبويب جديدة</translation>
+    </message>
+    <message>
+        <source>No recent locations</source>
+        <translation>لا توجد مواقع حديثة</translation>
+    </message>
+    <message>
+        <source>Clear Recent Locations</source>
+        <translation>مسح المواقع الحديثة</translation>
+    </message>
+    <message>
+        <source>%1 is bookmarked already as &quot;%2&quot;</source>
+        <translation>%1 محفوظ بالفعل كإشارة مرجعية باسم &quot;%2&quot;</translation>
+    </message>
+    <message>
+        <source>Add Bookmark</source>
+        <translation>إضافة إشارة مرجعية</translation>
+    </message>
+    <message>
+        <source>Bookmark %1 as:</source>
+        <translation>حفظ %1 كإشارة مرجعية باسم:</translation>
+    </message>
+    <message>
+        <source>Bookmarked %1</source>
+        <translation>تمت إضافة إشارة مرجعية إلى %1</translation>
+    </message>
+    <message>
         <source>Home</source>
         <translation>المجلد الرئيسي</translation>
     </message>
@@ -2206,6 +2355,14 @@
     <message>
         <source>All Connections</source>
         <translation>كل الاتصالات</translation>
+    </message>
+    <message>
+        <source>Bookmarks</source>
+        <translation>الإشارات المرجعية</translation>
+    </message>
+    <message>
+        <source>Recent Locations</source>
+        <translation>المواقع الحديثة</translation>
     </message>
     <message>
         <source>Same as Other Panel</source>
@@ -2592,6 +2749,46 @@
         <translation>تحرير البيانات الوصفية وعلامات التصنيف والتخزين(&amp;T)…</translation>
     </message>
     <message>
+        <source>New &amp;Tab</source>
+        <translation>علامة تبويب جديدة(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Open in New Ta&amp;b</source>
+        <translation>فتح في علامة تبويب جديدة(&amp;B)</translation>
+    </message>
+    <message>
+        <source>&amp;Close Tab</source>
+        <translation>إغلاق علامة التبويب(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Ne&amp;xt Tab</source>
+        <translation>علامة التبويب التالية(&amp;X)</translation>
+    </message>
+    <message>
+        <source>Pre&amp;vious Tab</source>
+        <translation>علامة التبويب السابقة(&amp;V)</translation>
+    </message>
+    <message>
+        <source>Rece&amp;nt Locations…</source>
+        <translation>المواقع الحديثة(&amp;N)…</translation>
+    </message>
+    <message>
+        <source>&amp;Add Bookmark…</source>
+        <translation>إضافة إشارة مرجعية(&amp;A)…</translation>
+    </message>
+    <message>
+        <source>&amp;Manage Bookmarks…</source>
+        <translation>إدارة الإشارات المرجعية(&amp;M)…</translation>
+    </message>
+    <message>
+        <source>Command &amp;Palette…</source>
+        <translation>لوحة الأوامر(&amp;P)…</translation>
+    </message>
+    <message>
+        <source>&amp;Keyboard Shortcuts…</source>
+        <translation>اختصارات لوحة المفاتيح(&amp;K)…</translation>
+    </message>
+    <message>
         <source>Versioning has never been enabled on %1: each object has one version</source>
         <translation>لم يتم تمكين تعيين الإصدارات قط على %1: لكل كائن إصدار واحد</translation>
     </message>
@@ -2843,10 +3040,6 @@
     <message>
         <source>Jump to name</source>
         <translation>الانتقال إلى الاسم</translation>
-    </message>
-    <message>
-        <source>Keyboard Shortcuts</source>
-        <translation>اختصارات لوحة المفاتيح</translation>
     </message>
     <message>
         <source>About S3 File Manager</source>
@@ -3124,6 +3317,30 @@ Started by: %2</source>
     <message>
         <source>Invalid metadata key &quot;%1&quot;: use letters, digits, &apos;-&apos;, &apos;_&apos; and &apos;.&apos;</source>
         <translation>مفتاح بيانات وصفية غير صالح &quot;%1&quot;: استخدم أحرفًا وأرقامًا و&apos;-&apos; و&apos;_&apos; و&apos;.&apos;</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::PanelTabs</name>
+    <message>
+        <source>Computer</source>
+        <translation>الكمبيوتر</translation>
+    </message>
+    <message>
+        <source>%1 (search)</source>
+        <comment>tab title of search results; %1 is the folder searched</comment>
+        <translation>%1 (بحث)</translation>
+    </message>
+    <message>
+        <source>New Tab</source>
+        <translation>علامة تبويب جديدة</translation>
+    </message>
+    <message>
+        <source>Close Tab</source>
+        <translation>إغلاق علامة التبويب</translation>
+    </message>
+    <message>
+        <source>Close Other Tabs</source>
+        <translation>إغلاق علامات التبويب الأخرى</translation>
     </message>
 </context>
 <context>
@@ -4951,6 +5168,92 @@ Started by: %2</source>
     <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>
         <translation>&lt;small&gt;تُستخدم اللغة الجديدة بعد إعادة تشغيل S3 File Manager.&lt;/small&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::Shortcuts</name>
+    <message>
+        <source>Use a single key combination.</source>
+        <translation>استخدم مجموعة مفاتيح واحدة.</translation>
+    </message>
+    <message>
+        <source>Press a key together with the modifiers.</source>
+        <translation>اضغط مفتاحًا مع مفاتيح التعديل.</translation>
+    </message>
+    <message>
+        <source>Ctrl+PgUp and Ctrl+PgDown open the parent and the current folder in the file list.</source>
+        <translation>يفتح Ctrl+PgUp وCtrl+PgDown المجلد الأصل والمجلد الحالي في قائمة الملفات.</translation>
+    </message>
+    <message>
+        <source>Keys without Ctrl, Alt or Meta belong to the file list (typing a name jumps to it). Use a function key or add a modifier.</source>
+        <translation>المفاتيح دون Ctrl أو Alt أو Meta مخصصة لقائمة الملفات (كتابة اسم تنتقل إليه). استخدم مفتاح وظيفة أو أضف مفتاح تعديل.</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ShortcutsDialog</name>
+    <message>
+        <source>Keyboard Shortcuts</source>
+        <translation>اختصارات لوحة المفاتيح</translation>
+    </message>
+    <message>
+        <source>Search commands or keys</source>
+        <translation>البحث عن أوامر أو مفاتيح</translation>
+    </message>
+    <message>
+        <source>Command</source>
+        <translation>الأمر</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>القائمة</translation>
+    </message>
+    <message>
+        <source>Shortcuts</source>
+        <translation>الاختصارات</translation>
+    </message>
+    <message>
+        <source>&amp;Shortcut:</source>
+        <translation>الاختصار(&amp;S):</translation>
+    </message>
+    <message>
+        <source>&amp;Alternative:</source>
+        <translation>البديل(&amp;A):</translation>
+    </message>
+    <message>
+        <source>&amp;Default</source>
+        <translation>الافتراضي(&amp;D)</translation>
+    </message>
+    <message>
+        <source>Use the default shortcuts of this command</source>
+        <translation>استخدام الاختصارات الافتراضية لهذا الأمر</translation>
+    </message>
+    <message>
+        <source>&amp;Reset All</source>
+        <translation>إعادة تعيين الكل(&amp;R)</translation>
+    </message>
+    <message>
+        <source>File list</source>
+        <translation>قائمة الملفات</translation>
+    </message>
+    <message>
+        <source>Built into the file list; cannot be changed</source>
+        <translation>مضمّن في قائمة الملفات؛ لا يمكن تغييره</translation>
+    </message>
+    <message>
+        <source>Default: %1</source>
+        <translation>الافتراضي: %1</translation>
+    </message>
+    <message>
+        <source>Select a command to change its shortcuts.</source>
+        <translation>اختر أمرًا لتغيير اختصاراته.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used: %2</source>
+        <translation>لا يمكن استخدام %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 is used by &quot;%2&quot;. Use it for &quot;%3&quot; instead?</source>
+        <translation>يستخدم &quot;%2&quot; الاختصار %1. هل تريد استخدامه لـ &quot;%3&quot; بدلًا من ذلك؟</translation>
     </message>
 </context>
 <context>

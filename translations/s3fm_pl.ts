@@ -16,6 +16,41 @@
     </message>
 </context>
 <context>
+    <name>s3fm::BookmarksDialog</name>
+    <message>
+        <source>Manage Bookmarks</source>
+        <translation>Zarządzaj zakładkami</translation>
+    </message>
+    <message>
+        <source>Double-click a name or an address to change it.</source>
+        <translation>Kliknij dwukrotnie nazwę lub adres, aby je zmienić.</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nazwa</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adres</translation>
+    </message>
+    <message>
+        <source>Move &amp;Up</source>
+        <translation>Przesuń w &amp;górę</translation>
+    </message>
+    <message>
+        <source>Move &amp;Down</source>
+        <translation>Przesuń w &amp;dół</translation>
+    </message>
+    <message>
+        <source>&amp;Remove</source>
+        <translation>&amp;Usuń</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is not a valid address. Use a local path or an s3:// address.</source>
+        <translation>„%1” nie jest prawidłowym adresem. Użyj ścieżki lokalnej lub adresu s3://.</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::BucketCorsTab</name>
     <message>
         <source>Allowed origins</source>
@@ -712,6 +747,76 @@
     <message>
         <source>Website hosting disabled</source>
         <translation>Wyłączono hosting witryny</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::CommandLine</name>
+    <message>
+        <source>Dual-panel file manager for Amazon S3 and S3-compatible storage.</source>
+        <translation>Dwupanelowy menedżer plików dla Amazon S3 i magazynów zgodnych z S3.</translation>
+    </message>
+    <message>
+        <source>Open &lt;location&gt; in the left panel.</source>
+        <translation>Otwórz &lt;location&gt; w lewym panelu.</translation>
+    </message>
+    <message>
+        <source>Open &lt;location&gt; in the right panel.</source>
+        <translation>Otwórz &lt;location&gt; w prawym panelu.</translation>
+    </message>
+    <message>
+        <source>Open the locations in new tabs, keeping the tabs of the last session.</source>
+        <translation>Otwórz lokalizacje w nowych kartach, zachowując karty z poprzedniej sesji.</translation>
+    </message>
+    <message>
+        <source>Connection (name or id) for s3://bucket/… addresses that do not name one.</source>
+        <translation>Połączenie (nazwa lub id) dla adresów s3://bucket/…, które go nie wskazują.</translation>
+    </message>
+    <message>
+        <source>Location for the left panel: a local folder or file, s3://bucket/prefix, s3://&lt;connection&gt;/&lt;bucket&gt;/&lt;prefix&gt;, or an https:// URL of an S3 bucket or object.</source>
+        <translation>Lokalizacja dla lewego panelu: lokalny folder lub plik, s3://bucket/prefix, s3://&lt;connection&gt;/&lt;bucket&gt;/&lt;prefix&gt; albo adres URL https:// zasobnika lub obiektu S3.</translation>
+    </message>
+    <message>
+        <source>Location for the right panel.</source>
+        <translation>Lokalizacja dla prawego panelu.</translation>
+    </message>
+    <message>
+        <source>Too many locations: %1</source>
+        <translation>Za dużo lokalizacji: %1</translation>
+    </message>
+    <message>
+        <source>Empty location</source>
+        <translation>Pusta lokalizacja</translation>
+    </message>
+    <message>
+        <source>No connection named &quot;%1&quot;</source>
+        <translation>Brak połączenia o nazwie „%1”</translation>
+    </message>
+    <message>
+        <source>%1 needs an S3 connection; add one in Connections &gt; Manage Connections.</source>
+        <translation>%1 wymaga połączenia S3; dodaj je w menu Połączenia &gt; Zarządzaj połączeniami.</translation>
+    </message>
+    <message>
+        <source>Not an S3 address: %1</source>
+        <translation>To nie jest adres S3: %1</translation>
+    </message>
+    <message>
+        <source>Not a local file URL: %1</source>
+        <translation>To nie jest adres URL pliku lokalnego: %1</translation>
+    </message>
+    <message>
+        <source>Invalid location: %1</source>
+        <translation>Nieprawidłowa lokalizacja: %1</translation>
+    </message>
+    <message>
+        <source>No such file or folder: %1</source>
+        <translation>Nie ma takiego pliku ani folderu: %1</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::CommandPalette</name>
+    <message>
+        <source>Type a command, bookmark or folder</source>
+        <translation>Wpisz polecenie, zakładkę lub folder</translation>
     </message>
 </context>
 <context>
@@ -2127,10 +2232,6 @@
         <translation>&amp;Ustawienia transferów…</translation>
     </message>
     <message>
-        <source>&amp;Keyboard Shortcuts</source>
-        <translation>&amp;Skróty klawiaturowe</translation>
-    </message>
-    <message>
         <source>&amp;About</source>
         <translation>&amp;O programie</translation>
     </message>
@@ -2152,6 +2253,10 @@
         <translation>Prz&amp;ejdź</translation>
     </message>
     <message>
+        <source>&amp;Bookmarks</source>
+        <translation>Za&amp;kładki</translation>
+    </message>
+    <message>
         <source>&amp;Transfers</source>
         <translation>&amp;Transfery</translation>
     </message>
@@ -2168,6 +2273,50 @@
         <translation>Pomo&amp;c</translation>
     </message>
     <message>
+        <source>Bookmark</source>
+        <translation>Zakładka</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>Połączenie</translation>
+    </message>
+    <message>
+        <source>Recent location</source>
+        <translation>Ostatnia lokalizacja</translation>
+    </message>
+    <message>
+        <source>The last tab of a panel cannot be closed</source>
+        <translation>Nie można zamknąć ostatniej karty panelu</translation>
+    </message>
+    <message>
+        <source>Opened %1 in a new tab</source>
+        <translation>Otwarto %1 w nowej karcie</translation>
+    </message>
+    <message>
+        <source>No recent locations</source>
+        <translation>Brak ostatnich lokalizacji</translation>
+    </message>
+    <message>
+        <source>Clear Recent Locations</source>
+        <translation>Wyczyść ostatnie lokalizacje</translation>
+    </message>
+    <message>
+        <source>%1 is bookmarked already as &quot;%2&quot;</source>
+        <translation>%1 ma już zakładkę „%2”</translation>
+    </message>
+    <message>
+        <source>Add Bookmark</source>
+        <translation>Dodaj zakładkę</translation>
+    </message>
+    <message>
+        <source>Bookmark %1 as:</source>
+        <translation>Nazwa zakładki dla %1:</translation>
+    </message>
+    <message>
+        <source>Bookmarked %1</source>
+        <translation>Dodano zakładkę: %1</translation>
+    </message>
+    <message>
         <source>Home</source>
         <translation>Folder domowy</translation>
     </message>
@@ -2182,6 +2331,14 @@
     <message>
         <source>All Connections</source>
         <translation>Wszystkie połączenia</translation>
+    </message>
+    <message>
+        <source>Bookmarks</source>
+        <translation>Zakładki</translation>
+    </message>
+    <message>
+        <source>Recent Locations</source>
+        <translation>Ostatnie lokalizacje</translation>
     </message>
     <message>
         <source>Same as Other Panel</source>
@@ -2450,6 +2607,46 @@
     <message>
         <source>Cancel</source>
         <translation>Anuluj</translation>
+    </message>
+    <message>
+        <source>New &amp;Tab</source>
+        <translation>&amp;Nowa karta</translation>
+    </message>
+    <message>
+        <source>Open in New Ta&amp;b</source>
+        <translation>Otwórz w nowej &amp;karcie</translation>
+    </message>
+    <message>
+        <source>&amp;Close Tab</source>
+        <translation>&amp;Zamknij kartę</translation>
+    </message>
+    <message>
+        <source>Ne&amp;xt Tab</source>
+        <translation>Następna kar&amp;ta</translation>
+    </message>
+    <message>
+        <source>Pre&amp;vious Tab</source>
+        <translation>Poprzednia kart&amp;a</translation>
+    </message>
+    <message>
+        <source>Rece&amp;nt Locations…</source>
+        <translation>Ostatnie lokali&amp;zacje…</translation>
+    </message>
+    <message>
+        <source>&amp;Add Bookmark…</source>
+        <translation>&amp;Dodaj zakładkę…</translation>
+    </message>
+    <message>
+        <source>&amp;Manage Bookmarks…</source>
+        <translation>&amp;Zarządzaj zakładkami…</translation>
+    </message>
+    <message>
+        <source>Command &amp;Palette…</source>
+        <translation>Paleta pole&amp;ceń…</translation>
+    </message>
+    <message>
+        <source>&amp;Keyboard Shortcuts…</source>
+        <translation>&amp;Skróty klawiaturowe…</translation>
     </message>
     <message numerus="yes">
         <source>Cancelled after %n object(s)</source>
@@ -2746,10 +2943,6 @@
         <translation>Przejdź do nazwy</translation>
     </message>
     <message>
-        <source>Keyboard Shortcuts</source>
-        <translation>Skróty klawiaturowe</translation>
-    </message>
-    <message>
         <source>About S3 File Manager</source>
         <translation>O programie S3 File Manager</translation>
     </message>
@@ -3004,6 +3197,30 @@ Rozpoczęte przez: %2</translation>
     <message>
         <source>Invalid metadata key &quot;%1&quot;: use letters, digits, &apos;-&apos;, &apos;_&apos; and &apos;.&apos;</source>
         <translation>Nieprawidłowy klucz metadanych „%1”: użyj liter, cyfr oraz znaków „-”, „_” i „.”</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::PanelTabs</name>
+    <message>
+        <source>Computer</source>
+        <translation>Komputer</translation>
+    </message>
+    <message>
+        <source>%1 (search)</source>
+        <comment>tab title of search results; %1 is the folder searched</comment>
+        <translation>%1 (wyszukiwanie)</translation>
+    </message>
+    <message>
+        <source>New Tab</source>
+        <translation>Nowa karta</translation>
+    </message>
+    <message>
+        <source>Close Tab</source>
+        <translation>Zamknij kartę</translation>
+    </message>
+    <message>
+        <source>Close Other Tabs</source>
+        <translation>Zamknij pozostałe karty</translation>
     </message>
 </context>
 <context>
@@ -4801,6 +5018,92 @@ Rozpoczęte przez: %2</translation>
     <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>
         <translation>&lt;small&gt;Nowy język zostanie użyty po ponownym uruchomieniu programu S3 File Manager.&lt;/small&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::Shortcuts</name>
+    <message>
+        <source>Use a single key combination.</source>
+        <translation>Użyj jednej kombinacji klawiszy.</translation>
+    </message>
+    <message>
+        <source>Press a key together with the modifiers.</source>
+        <translation>Naciśnij klawisz razem z modyfikatorami.</translation>
+    </message>
+    <message>
+        <source>Ctrl+PgUp and Ctrl+PgDown open the parent and the current folder in the file list.</source>
+        <translation>Ctrl+PgUp i Ctrl+PgDown otwierają na liście plików folder nadrzędny i bieżący.</translation>
+    </message>
+    <message>
+        <source>Keys without Ctrl, Alt or Meta belong to the file list (typing a name jumps to it). Use a function key or add a modifier.</source>
+        <translation>Klawisze bez Ctrl, Alt lub Meta należą do listy plików (wpisanie nazwy przechodzi do niej). Użyj klawisza funkcyjnego lub dodaj modyfikator.</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ShortcutsDialog</name>
+    <message>
+        <source>Keyboard Shortcuts</source>
+        <translation>Skróty klawiaturowe</translation>
+    </message>
+    <message>
+        <source>Search commands or keys</source>
+        <translation>Szukaj poleceń lub klawiszy</translation>
+    </message>
+    <message>
+        <source>Command</source>
+        <translation>Polecenie</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Menu</translation>
+    </message>
+    <message>
+        <source>Shortcuts</source>
+        <translation>Skróty</translation>
+    </message>
+    <message>
+        <source>&amp;Shortcut:</source>
+        <translation>&amp;Skrót:</translation>
+    </message>
+    <message>
+        <source>&amp;Alternative:</source>
+        <translation>&amp;Alternatywny:</translation>
+    </message>
+    <message>
+        <source>&amp;Default</source>
+        <translation>&amp;Domyślne</translation>
+    </message>
+    <message>
+        <source>Use the default shortcuts of this command</source>
+        <translation>Użyj domyślnych skrótów tego polecenia</translation>
+    </message>
+    <message>
+        <source>&amp;Reset All</source>
+        <translation>&amp;Przywróć wszystkie</translation>
+    </message>
+    <message>
+        <source>File list</source>
+        <translation>Lista plików</translation>
+    </message>
+    <message>
+        <source>Built into the file list; cannot be changed</source>
+        <translation>Wbudowane w listę plików; nie można zmienić</translation>
+    </message>
+    <message>
+        <source>Default: %1</source>
+        <translation>Domyślnie: %1</translation>
+    </message>
+    <message>
+        <source>Select a command to change its shortcuts.</source>
+        <translation>Wybierz polecenie, aby zmienić jego skróty.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used: %2</source>
+        <translation>Nie można użyć %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 is used by &quot;%2&quot;. Use it for &quot;%3&quot; instead?</source>
+        <translation>%1 jest używany przez „%2”. Użyć go zamiast tego dla „%3”?</translation>
     </message>
 </context>
 <context>

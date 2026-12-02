@@ -16,6 +16,41 @@
     </message>
 </context>
 <context>
+    <name>s3fm::BookmarksDialog</name>
+    <message>
+        <source>Manage Bookmarks</source>
+        <translation>बुकमार्क प्रबंधित करें</translation>
+    </message>
+    <message>
+        <source>Double-click a name or an address to change it.</source>
+        <translation>बदलने के लिए किसी नाम या पते पर डबल-क्लिक करें।</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>नाम</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>पता</translation>
+    </message>
+    <message>
+        <source>Move &amp;Up</source>
+        <translation>ऊपर ले जाएँ(&amp;U)</translation>
+    </message>
+    <message>
+        <source>Move &amp;Down</source>
+        <translation>नीचे ले जाएँ(&amp;D)</translation>
+    </message>
+    <message>
+        <source>&amp;Remove</source>
+        <translation>हटाएँ(&amp;R)</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is not a valid address. Use a local path or an s3:// address.</source>
+        <translation>&quot;%1&quot; मान्य पता नहीं है। स्थानीय पथ या s3:// पता उपयोग करें।</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::BucketCorsTab</name>
     <message>
         <source>Allowed origins</source>
@@ -710,6 +745,76 @@
     <message>
         <source>Website hosting disabled</source>
         <translation>वेबसाइट होस्टिंग अक्षम की गई</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::CommandLine</name>
+    <message>
+        <source>Dual-panel file manager for Amazon S3 and S3-compatible storage.</source>
+        <translation>Amazon S3 और S3-संगत स्टोरेज के लिए दो-पैनल फ़ाइल मैनेजर।</translation>
+    </message>
+    <message>
+        <source>Open &lt;location&gt; in the left panel.</source>
+        <translation>&lt;location&gt; को बाएँ पैनल में खोलें।</translation>
+    </message>
+    <message>
+        <source>Open &lt;location&gt; in the right panel.</source>
+        <translation>&lt;location&gt; को दाएँ पैनल में खोलें।</translation>
+    </message>
+    <message>
+        <source>Open the locations in new tabs, keeping the tabs of the last session.</source>
+        <translation>स्थानों को नए टैब में खोलें और पिछले सत्र के टैब रखें।</translation>
+    </message>
+    <message>
+        <source>Connection (name or id) for s3://bucket/… addresses that do not name one.</source>
+        <translation>उन s3://bucket/… पतों के लिए कनेक्शन (नाम या id) जिनमें कोई कनेक्शन नहीं दिया गया है।</translation>
+    </message>
+    <message>
+        <source>Location for the left panel: a local folder or file, s3://bucket/prefix, s3://&lt;connection&gt;/&lt;bucket&gt;/&lt;prefix&gt;, or an https:// URL of an S3 bucket or object.</source>
+        <translation>बाएँ पैनल का स्थान: कोई स्थानीय फ़ोल्डर या फ़ाइल, s3://bucket/prefix, s3://&lt;connection&gt;/&lt;bucket&gt;/&lt;prefix&gt;, या किसी S3 बकेट या ऑब्जेक्ट का https:// URL।</translation>
+    </message>
+    <message>
+        <source>Location for the right panel.</source>
+        <translation>दाएँ पैनल का स्थान।</translation>
+    </message>
+    <message>
+        <source>Too many locations: %1</source>
+        <translation>बहुत अधिक स्थान: %1</translation>
+    </message>
+    <message>
+        <source>Empty location</source>
+        <translation>खाली स्थान</translation>
+    </message>
+    <message>
+        <source>No connection named &quot;%1&quot;</source>
+        <translation>&quot;%1&quot; नाम का कोई कनेक्शन नहीं है</translation>
+    </message>
+    <message>
+        <source>%1 needs an S3 connection; add one in Connections &gt; Manage Connections.</source>
+        <translation>%1 के लिए S3 कनेक्शन चाहिए; कनेक्शन &gt; कनेक्शन प्रबंधित करें में एक जोड़ें।</translation>
+    </message>
+    <message>
+        <source>Not an S3 address: %1</source>
+        <translation>S3 पता नहीं है: %1</translation>
+    </message>
+    <message>
+        <source>Not a local file URL: %1</source>
+        <translation>स्थानीय फ़ाइल का URL नहीं है: %1</translation>
+    </message>
+    <message>
+        <source>Invalid location: %1</source>
+        <translation>अमान्य स्थान: %1</translation>
+    </message>
+    <message>
+        <source>No such file or folder: %1</source>
+        <translation>ऐसी कोई फ़ाइल या फ़ोल्डर नहीं: %1</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::CommandPalette</name>
+    <message>
+        <source>Type a command, bookmark or folder</source>
+        <translation>कोई कमांड, बुकमार्क या फ़ोल्डर लिखें</translation>
     </message>
 </context>
 <context>
@@ -2107,10 +2212,6 @@
         <translation>ट्रांसफ़र सेटिंग्स(&amp;S)…</translation>
     </message>
     <message>
-        <source>&amp;Keyboard Shortcuts</source>
-        <translation>कीबोर्ड शॉर्टकट(&amp;K)</translation>
-    </message>
-    <message>
         <source>&amp;About</source>
         <translation>परिचय(&amp;A)</translation>
     </message>
@@ -2132,6 +2233,10 @@
         <translation>जाएँ(&amp;G)</translation>
     </message>
     <message>
+        <source>&amp;Bookmarks</source>
+        <translation>बुकमार्क(&amp;B)</translation>
+    </message>
+    <message>
         <source>&amp;Transfers</source>
         <translation>ट्रांसफ़र(&amp;T)</translation>
     </message>
@@ -2148,6 +2253,50 @@
         <translation>सहायता(&amp;H)</translation>
     </message>
     <message>
+        <source>Bookmark</source>
+        <translation>बुकमार्क</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>कनेक्शन</translation>
+    </message>
+    <message>
+        <source>Recent location</source>
+        <translation>हाल का स्थान</translation>
+    </message>
+    <message>
+        <source>The last tab of a panel cannot be closed</source>
+        <translation>पैनल का अंतिम टैब बंद नहीं किया जा सकता</translation>
+    </message>
+    <message>
+        <source>Opened %1 in a new tab</source>
+        <translation>%1 नए टैब में खोला गया</translation>
+    </message>
+    <message>
+        <source>No recent locations</source>
+        <translation>कोई हाल का स्थान नहीं</translation>
+    </message>
+    <message>
+        <source>Clear Recent Locations</source>
+        <translation>हाल के स्थान साफ़ करें</translation>
+    </message>
+    <message>
+        <source>%1 is bookmarked already as &quot;%2&quot;</source>
+        <translation>%1 पहले से &quot;%2&quot; नाम से बुकमार्क है</translation>
+    </message>
+    <message>
+        <source>Add Bookmark</source>
+        <translation>बुकमार्क जोड़ें</translation>
+    </message>
+    <message>
+        <source>Bookmark %1 as:</source>
+        <translation>%1 को इस नाम से बुकमार्क करें:</translation>
+    </message>
+    <message>
+        <source>Bookmarked %1</source>
+        <translation>%1 बुकमार्क किया गया</translation>
+    </message>
+    <message>
         <source>Home</source>
         <translation>होम</translation>
     </message>
@@ -2162,6 +2311,14 @@
     <message>
         <source>All Connections</source>
         <translation>सभी कनेक्शन</translation>
+    </message>
+    <message>
+        <source>Bookmarks</source>
+        <translation>बुकमार्क</translation>
+    </message>
+    <message>
+        <source>Recent Locations</source>
+        <translation>हाल के स्थान</translation>
     </message>
     <message>
         <source>Same as Other Panel</source>
@@ -2492,6 +2649,46 @@
         <translation>मेटाडेटा, टैग, स्टोरेज संपादित करें(&amp;T)…</translation>
     </message>
     <message>
+        <source>New &amp;Tab</source>
+        <translation>नया टैब(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Open in New Ta&amp;b</source>
+        <translation>नए टैब में खोलें(&amp;B)</translation>
+    </message>
+    <message>
+        <source>&amp;Close Tab</source>
+        <translation>टैब बंद करें(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Ne&amp;xt Tab</source>
+        <translation>अगला टैब(&amp;X)</translation>
+    </message>
+    <message>
+        <source>Pre&amp;vious Tab</source>
+        <translation>पिछला टैब(&amp;V)</translation>
+    </message>
+    <message>
+        <source>Rece&amp;nt Locations…</source>
+        <translation>हाल के स्थान(&amp;N)…</translation>
+    </message>
+    <message>
+        <source>&amp;Add Bookmark…</source>
+        <translation>बुकमार्क जोड़ें(&amp;A)…</translation>
+    </message>
+    <message>
+        <source>&amp;Manage Bookmarks…</source>
+        <translation>बुकमार्क प्रबंधित करें(&amp;M)…</translation>
+    </message>
+    <message>
+        <source>Command &amp;Palette…</source>
+        <translation>कमांड पैलेट(&amp;P)…</translation>
+    </message>
+    <message>
+        <source>&amp;Keyboard Shortcuts…</source>
+        <translation>कीबोर्ड शॉर्टकट(&amp;K)…</translation>
+    </message>
+    <message>
         <source>Versioning has never been enabled on %1: each object has one version</source>
         <translation>%1 पर वर्शनिंग कभी सक्षम नहीं की गई: हर ऑब्जेक्ट का एक ही संस्करण है</translation>
     </message>
@@ -2711,10 +2908,6 @@
     <message>
         <source>Jump to name</source>
         <translation>नाम पर जाएँ</translation>
-    </message>
-    <message>
-        <source>Keyboard Shortcuts</source>
-        <translation>कीबोर्ड शॉर्टकट</translation>
     </message>
     <message>
         <source>About S3 File Manager</source>
@@ -2964,6 +3157,30 @@ Started by: %2</source>
     <message>
         <source>Invalid metadata key &quot;%1&quot;: use letters, digits, &apos;-&apos;, &apos;_&apos; and &apos;.&apos;</source>
         <translation>अमान्य मेटाडेटा कुंजी &quot;%1&quot;: अक्षर, अंक, &apos;-&apos;, &apos;_&apos; और &apos;.&apos; का उपयोग करें</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::PanelTabs</name>
+    <message>
+        <source>Computer</source>
+        <translation>कंप्यूटर</translation>
+    </message>
+    <message>
+        <source>%1 (search)</source>
+        <comment>tab title of search results; %1 is the folder searched</comment>
+        <translation>%1 (खोज)</translation>
+    </message>
+    <message>
+        <source>New Tab</source>
+        <translation>नया टैब</translation>
+    </message>
+    <message>
+        <source>Close Tab</source>
+        <translation>टैब बंद करें</translation>
+    </message>
+    <message>
+        <source>Close Other Tabs</source>
+        <translation>अन्य टैब बंद करें</translation>
     </message>
 </context>
 <context>
@@ -4751,6 +4968,92 @@ Started by: %2</source>
     <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>
         <translation>&lt;small&gt;नई भाषा S3 फ़ाइल मैनेजर को पुनः आरंभ करने के बाद लागू होगी।&lt;/small&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::Shortcuts</name>
+    <message>
+        <source>Use a single key combination.</source>
+        <translation>एक ही कुंजी संयोजन उपयोग करें।</translation>
+    </message>
+    <message>
+        <source>Press a key together with the modifiers.</source>
+        <translation>संशोधक कुंजियों के साथ कोई कुंजी दबाएँ।</translation>
+    </message>
+    <message>
+        <source>Ctrl+PgUp and Ctrl+PgDown open the parent and the current folder in the file list.</source>
+        <translation>Ctrl+PgUp और Ctrl+PgDown फ़ाइल सूची में मूल फ़ोल्डर और वर्तमान फ़ोल्डर खोलते हैं।</translation>
+    </message>
+    <message>
+        <source>Keys without Ctrl, Alt or Meta belong to the file list (typing a name jumps to it). Use a function key or add a modifier.</source>
+        <translation>Ctrl, Alt या Meta के बिना कुंजियाँ फ़ाइल सूची के लिए हैं (नाम लिखने पर वहाँ पहुँचते हैं)। कोई फ़ंक्शन कुंजी उपयोग करें या संशोधक जोड़ें।</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ShortcutsDialog</name>
+    <message>
+        <source>Keyboard Shortcuts</source>
+        <translation>कीबोर्ड शॉर्टकट</translation>
+    </message>
+    <message>
+        <source>Search commands or keys</source>
+        <translation>कमांड या कुंजियाँ खोजें</translation>
+    </message>
+    <message>
+        <source>Command</source>
+        <translation>कमांड</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>मेनू</translation>
+    </message>
+    <message>
+        <source>Shortcuts</source>
+        <translation>शॉर्टकट</translation>
+    </message>
+    <message>
+        <source>&amp;Shortcut:</source>
+        <translation>शॉर्टकट(&amp;S):</translation>
+    </message>
+    <message>
+        <source>&amp;Alternative:</source>
+        <translation>वैकल्पिक(&amp;A):</translation>
+    </message>
+    <message>
+        <source>&amp;Default</source>
+        <translation>डिफ़ॉल्ट(&amp;D)</translation>
+    </message>
+    <message>
+        <source>Use the default shortcuts of this command</source>
+        <translation>इस कमांड के डिफ़ॉल्ट शॉर्टकट उपयोग करें</translation>
+    </message>
+    <message>
+        <source>&amp;Reset All</source>
+        <translation>सभी रीसेट करें(&amp;R)</translation>
+    </message>
+    <message>
+        <source>File list</source>
+        <translation>फ़ाइल सूची</translation>
+    </message>
+    <message>
+        <source>Built into the file list; cannot be changed</source>
+        <translation>फ़ाइल सूची में अंतर्निहित; बदला नहीं जा सकता</translation>
+    </message>
+    <message>
+        <source>Default: %1</source>
+        <translation>डिफ़ॉल्ट: %1</translation>
+    </message>
+    <message>
+        <source>Select a command to change its shortcuts.</source>
+        <translation>शॉर्टकट बदलने के लिए कोई कमांड चुनें।</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used: %2</source>
+        <translation>%1 उपयोग नहीं किया जा सकता: %2</translation>
+    </message>
+    <message>
+        <source>%1 is used by &quot;%2&quot;. Use it for &quot;%3&quot; instead?</source>
+        <translation>%1 का उपयोग &quot;%2&quot; करता है। इसके बजाय &quot;%3&quot; के लिए उपयोग करें?</translation>
     </message>
 </context>
 <context>

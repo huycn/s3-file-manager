@@ -1,3 +1,4 @@
+#include "app/CommandLine.h"
 #include "connections/ConnectionStore.h"
 #include "connections/SecretStore.h"
 #include "core/Async.h"
@@ -14,11 +15,31 @@
 
 #include <QAction>
 #include <QApplication>
+#include <QDir>
 #include <QIcon>
+#include <QMessageBox>
 #include <QSettings>
 #include <QStandardPaths>
 #include <QThreadPool>
 #include <QTimer>
+
+#include <cstdio>
+
+namespace {
+
+// stdout/stderr, and a message box on Windows (a GUI program has no console there).
+void report(const QString& text, bool error)
+{
+    std::fputs(qPrintable(text + u'\n'), error ? stderr : stdout);
+#ifdef Q_OS_WIN
+    if (error)
+        QMessageBox::critical(nullptr, QApplication::applicationName(), text);
+    else
+        QMessageBox::information(nullptr, QApplication::applicationName(), text);
+#endif
+}
+
+} // namespace
 
 int main(int argc, char* argv[])
 {
@@ -33,6 +54,13 @@ int main(int argc, char* argv[])
     QApplication::setWindowIcon(QIcon(QStringLiteral(":/icons/app.svg")));
     s3fm::installTranslations(app, s3fm::uiLocale()); // before any widget or string is created
 
+    const s3fm::CommandLine commandLine = s3fm::parseCommandLine(QApplication::arguments());
+    if (commandLine.outcome != s3fm::CommandLine::Outcome::Run) {
+        const bool error = commandLine.outcome == s3fm::CommandLine::Outcome::Error;
+        report(commandLine.message.trimmed(), error);
+        return error ? 2 : 0;
+    }
+
     s3fm::ProviderRegistry registry;
     registry.setLocalProvider(std::make_shared<s3fm::LocalProvider>());
 
@@ -40,6 +68,21 @@ int main(int argc, char* argv[])
     connections.load();
     QObject::connect(&connections, &s3fm::ConnectionStore::profileInvalidated, &app,
                      [&registry](const QString& id) { registry.invalidateConnection(id); });
+    // Locations given on the command line (task 10.9).
+    s3fm::Location startLeft;
+    s3fm::Location startRight;
+    for (const auto& [argument, target] :
+         {std::pair{commandLine.left, &startLeft}, std::pair{commandLine.right, &startRight}}) {
+        if (argument.isEmpty())
+            continue;
+        const auto resolved =
+            s3fm::resolveStartupLocation(argument, commandLine.connection, connections.profiles(), QDir::currentPath());
+        if (!resolved) {
+            report(resolved.error().message, true);
+            return 2;
+        }
+        *target = resolved.value();
+    }
     registry.setS3RootProvider(std::make_shared<s3fm::S3RootProvider>(&connections));
     registry.setS3Factory([&connections](const QString& id) -> std::shared_ptr<s3fm::Provider> {
         auto profile = connections.profile(id);
@@ -67,6 +110,7 @@ int main(int argc, char* argv[])
     {
         s3fm::MainWindow window(&registry, &connections, &transfers);
         window.show();
+        window.openStartupLocations(startLeft, startRight, commandLine.newTab);
         window.restoreTransfers();
         // Developer aid: S3FM_SCREENSHOT=<file.png> saves a screenshot after startup and quits.
         const QString screenshot = qEnvironmentVariable("S3FM_SCREENSHOT");
