@@ -3,6 +3,7 @@
 #include "core/Async.h"
 #include "core/Format.h"
 #include "providers/s3/S3ObjectService.h"
+#include "ui/ErrorMessage.h"
 
 #include <QApplication>
 #include <QClipboard>
@@ -120,7 +121,7 @@ void PresignDialog::generate()
         self->m_busy = false;
         if (!result) {
             self->m_url->setPlainText(QString());
-            self->m_expires->setText(result.error().toString());
+            self->m_expires->setText(inlineErrorText(self->windowTitle(), result.error()));
             return;
         }
         self->m_url->setPlainText(result->url);

@@ -6,6 +6,7 @@
 #include "core/Provider.h"
 #include "core/ProviderRegistry.h"
 #include "core/TransferParams.h"
+#include "ui/ErrorMessage.h"
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -285,8 +286,9 @@ void QuickViewDock::onRead(const Result<ReadChunk>& result, qint64 offset)
             updateStatus(tr("Cannot read more: %1").arg(result.error().message));
             return;
         }
+        logError(tr("Cannot show the file: %1").arg(result.error().message), result.error());
         showMessage(tr("Cannot show the file: %1").arg(result.error().message));
-        m_details->setToolTip(result.error().toString());
+        m_details->setToolTip(errorLabelText(result.error()));
         Q_EMIT shownChanged();
         return;
     }

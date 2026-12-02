@@ -2,6 +2,8 @@
 
 #include <QSettings>
 
+#include <utility>
+
 namespace s3fm {
 
 PlacesStore::PlacesStore(QObject* parent) : QObject(parent) {}

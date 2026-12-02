@@ -185,6 +185,10 @@ QJsonObject errorToJson(const Error& e)
         o.insert(QStringLiteral("detail"), e.detail);
     if (!e.requestId.isEmpty())
         o.insert(QStringLiteral("requestId"), e.requestId);
+    if (!e.extendedRequestId.isEmpty())
+        o.insert(QStringLiteral("extendedRequestId"), e.extendedRequestId);
+    if (!e.hint.isEmpty())
+        o.insert(QStringLiteral("hint"), e.hint);
     return o;
 }
 
@@ -199,6 +203,8 @@ Error errorFromJson(const QJsonObject& o)
     Error e = Error::make(code, o.value(QStringLiteral("message")).toString(),
                           o.value(QStringLiteral("detail")).toString());
     e.requestId = o.value(QStringLiteral("requestId")).toString();
+    e.extendedRequestId = o.value(QStringLiteral("extendedRequestId")).toString();
+    e.hint = o.value(QStringLiteral("hint")).toString();
     return e;
 }
 

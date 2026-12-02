@@ -22,6 +22,7 @@ add_library(s3fm_core STATIC
     core/NaturalSort.cpp core/NaturalSort.h
     core/Error.cpp core/Error.h
     core/Location.cpp core/Location.h
+    core/LogBuffer.cpp core/LogBuffer.h
     core/Logging.cpp core/Logging.h
     core/OperationContext.h
     core/Places.cpp core/Places.h
@@ -102,9 +103,11 @@ add_library(s3fm_ui STATIC
     ui/dialogs/TransferSettingsDialog.cpp ui/dialogs/TransferSettingsDialog.h
     ui/dialogs/VersionHistoryDialog.cpp ui/dialogs/VersionHistoryDialog.h
     ui/dialogs/ViewerDialog.cpp ui/dialogs/ViewerDialog.h
+    ui/docks/LogDock.cpp ui/docks/LogDock.h
     ui/docks/QuickViewDock.cpp ui/docks/QuickViewDock.h
     ui/docks/TransferDock.cpp ui/docks/TransferDock.h
     ui/CommandPalette.cpp ui/CommandPalette.h
+    ui/ErrorMessage.cpp ui/ErrorMessage.h
     ui/HeaderColors.cpp ui/HeaderColors.h
     ui/I18n.cpp ui/I18n.h
     ui/mainwindow/MainWindow.cpp ui/mainwindow/MainWindow.h

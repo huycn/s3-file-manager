@@ -193,7 +193,9 @@ private:
     void navigate(const Location& location, const Location& select, bool recordHistory);
     void applyPendingSelection();
     void updateStatus();
-    void showError(const QString& text);
+    // The error banner: `text`, the error's hint below it, and Details… for the technical
+    // details (request ids) when `error` is given. Errors are also logged.
+    void showError(const QString& text, const std::optional<Error>& error = std::nullopt);
     void hideError();
     void resolveTypedAddress(const QString& text);
     void goTo(const HistoryItem& item);
@@ -214,6 +216,8 @@ private:
     QLabel* m_status;
     QFrame* m_errorFrame;
     QLabel* m_errorLabel;
+    QPushButton* m_errorDetails;
+    std::optional<Error> m_shownError;
     QLineEdit* m_filterEdit;
     PlacesMenuBuilder m_placesBuilder;
     AddressResolver m_addressResolver;

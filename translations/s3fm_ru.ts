@@ -1734,6 +1734,69 @@
         <source>Operation cancelled</source>
         <translation>Операция отменена</translation>
     </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>Ошибка: %1</translation>
+    </message>
+    <message>
+        <source>Details: %1</source>
+        <translation>Подробности: %1</translation>
+    </message>
+    <message>
+        <source>Request ID: %1</source>
+        <translation>ID запроса: %1</translation>
+    </message>
+    <message>
+        <source>Extended request ID: %1</source>
+        <translation>Расширенный ID запроса: %1</translation>
+    </message>
+    <message>
+        <source>It may have been moved or deleted. Refresh the panel (Ctrl+R) and try again.</source>
+        <translation>Возможно, объект перемещён или удалён. Обновите панель (Ctrl+R) и повторите попытку.</translation>
+    </message>
+    <message>
+        <source>Check the permissions of the file or folder, or of the connection&apos;s credentials.</source>
+        <translation>Проверьте права доступа к файлу или папке либо учётные данные подключения.</translation>
+    </message>
+    <message>
+        <source>Choose another name, or delete or rename the existing item first.</source>
+        <translation>Выберите другое имя либо сначала удалите или переименуйте существующий элемент.</translation>
+    </message>
+    <message>
+        <source>Delete or move its contents first.</source>
+        <translation>Сначала удалите или переместите содержимое.</translation>
+    </message>
+    <message>
+        <source>Check the network connection, the endpoint address of the connection and any proxy, then try again.</source>
+        <translation>Проверьте сетевое подключение, адрес конечной точки подключения и прокси, если он есть, затем повторите попытку.</translation>
+    </message>
+    <message>
+        <source>The network or the server is slow. Try again; for large files lower the number of parallel transfers in Transfers &gt; Transfer Settings.</source>
+        <translation>Сеть или сервер работают медленно. Повторите попытку; для больших файлов уменьшите число параллельных передач в меню Передачи &gt; Настройки передачи.</translation>
+    </message>
+    <message>
+        <source>Check that the disk is available, not full and writable.</source>
+        <translation>Проверьте, что диск доступен, не заполнен и доступен для записи.</translation>
+    </message>
+    <message>
+        <source>Check the credentials in Connections &gt; Manage Connections.</source>
+        <translation>Проверьте учётные данные в меню Подключения &gt; Управление подключениями.</translation>
+    </message>
+    <message>
+        <source>Wait a moment and try again, or lower the number of parallel transfers in Transfers &gt; Transfer Settings.</source>
+        <translation>Подождите немного и повторите попытку или уменьшите число параллельных передач в меню Передачи &gt; Настройки передачи.</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ErrorMessage</name>
+    <message>
+        <source>&amp;Copy Details</source>
+        <translation>&amp;Копировать сведения</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Скопировано</translation>
+    </message>
 </context>
 <context>
     <name>s3fm::Format</name>
@@ -2013,6 +2076,123 @@
     </message>
 </context>
 <context>
+    <name>s3fm::LogBuffer</name>
+    <message>
+        <source>Debug</source>
+        <translation>Отладка</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>Информация</translation>
+    </message>
+    <message>
+        <source>Warning</source>
+        <translation>Предупреждение</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Ошибка</translation>
+    </message>
+    <message>
+        <source>Fatal</source>
+        <translation>Критическая ошибка</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::LogDock</name>
+    <message>
+        <source>Log</source>
+        <translation>Журнал</translation>
+    </message>
+    <message>
+        <source>Lowest level shown</source>
+        <translation>Минимальный показываемый уровень</translation>
+    </message>
+    <message>
+        <source>All levels</source>
+        <translation>Все уровни</translation>
+    </message>
+    <message>
+        <source>Info and above</source>
+        <translation>Информация и выше</translation>
+    </message>
+    <message>
+        <source>Warnings and errors</source>
+        <translation>Предупреждения и ошибки</translation>
+    </message>
+    <message>
+        <source>Errors only</source>
+        <translation>Только ошибки</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>Категория</translation>
+    </message>
+    <message>
+        <source>All categories</source>
+        <translation>Все категории</translation>
+    </message>
+    <message>
+        <source>Filter messages</source>
+        <translation>Фильтр сообщений</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Копировать</translation>
+    </message>
+    <message>
+        <source>Copy the selected messages, or all shown ones</source>
+        <translation>Копировать выбранные сообщения или все показанные</translation>
+    </message>
+    <message>
+        <source>Save…</source>
+        <translation>Сохранить…</translation>
+    </message>
+    <message>
+        <source>Save the shown messages to a file</source>
+        <translation>Сохранить показанные сообщения в файл</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Очистить</translation>
+    </message>
+    <message>
+        <source>Remove all messages</source>
+        <translation>Удалить все сообщения</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>Сохранить журнал</translation>
+    </message>
+    <message>
+        <source>Log files (*.log *.txt)</source>
+        <translation>Файлы журнала (*.log *.txt)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>Не удалось записать %1</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::LogModel</name>
+    <message>
+        <source>Time</source>
+        <translation>Время</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>Уровень</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>Категория</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Сообщение</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::MainWindow</name>
     <message>
         <source>S3 File Manager</source>
@@ -2214,6 +2394,10 @@
     <message>
         <source>&amp;Quick View</source>
         <translation>&amp;Быстрый просмотр</translation>
+    </message>
+    <message>
+        <source>&amp;Log</source>
+        <translation>&amp;Журнал</translation>
     </message>
     <message>
         <source>&amp;Pause All</source>
@@ -3236,6 +3420,10 @@ Started by: %2</source>
     <message>
         <source>Root</source>
         <translation>Корень</translation>
+    </message>
+    <message>
+        <source>Details…</source>
+        <translation>Подробности…</translation>
     </message>
     <message>
         <source>Retry</source>
@@ -4477,12 +4665,28 @@ Started by: %2</source>
 <context>
     <name>s3fm::S3Errors</name>
     <message>
+        <source>The session credentials have expired</source>
+        <translation>Срок действия учётных данных сеанса истёк</translation>
+    </message>
+    <message>
+        <source>For an AWS SSO profile sign in again (aws sso login --profile &lt;name&gt;); otherwise renew the session token in Connections &gt; Manage Connections. Then refresh.</source>
+        <translation>Для профиля AWS SSO войдите снова (aws sso login --profile &lt;name&gt;); иначе обновите токен сеанса в меню Подключения &gt; Управление подключениями. Затем обновите панель.</translation>
+    </message>
+    <message>
         <source>Authentication failed: check the access key and secret</source>
         <translation>Ошибка аутентификации: проверьте ключ доступа и секретный ключ</translation>
     </message>
     <message>
+        <source>Correct the access key and secret in Connections &gt; Manage Connections; Test Connection there checks them.</source>
+        <translation>Исправьте ключ доступа и секретный ключ в меню Подключения &gt; Управление подключениями; кнопка «Проверить подключение» там их проверит.</translation>
+    </message>
+    <message>
         <source>The computer&apos;s clock differs too much from the server&apos;s time</source>
         <translation>Часы компьютера слишком сильно расходятся со временем сервера</translation>
+    </message>
+    <message>
+        <source>Set the system clock to the correct time (turn on automatic time synchronization).</source>
+        <translation>Установите правильное время системных часов (включите автоматическую синхронизацию времени).</translation>
     </message>
     <message>
         <source>The object does not exist</source>
@@ -4491,6 +4695,10 @@ Started by: %2</source>
     <message>
         <source>The bucket does not exist</source>
         <translation>Бакет не существует</translation>
+    </message>
+    <message>
+        <source>Check the bucket name; the bucket may have been deleted. Refresh the bucket list.</source>
+        <translation>Проверьте имя бакета; возможно, он удалён. Обновите список бакетов.</translation>
     </message>
     <message>
         <source>The multipart upload does not exist</source>
@@ -4505,8 +4713,20 @@ Started by: %2</source>
         <translation>Доступ запрещён</translation>
     </message>
     <message>
+        <source>The object is encrypted with a KMS key these credentials may not use. Ask for kms:Decrypt (and kms:GenerateDataKey for uploads) on that key.</source>
+        <translation>Объект зашифрован ключом KMS, который эти учётные данные, возможно, не могут использовать. Запросите kms:Decrypt (и kms:GenerateDataKey для загрузки) для этого ключа.</translation>
+    </message>
+    <message>
+        <source>These credentials lack a permission for this action, or a bucket policy denies it. Ask the bucket owner and give them the request ID below.</source>
+        <translation>У этих учётных данных нет нужного разрешения для этого действия, или его запрещает политика бакета. Обратитесь к владельцу бакета и сообщите ему ID запроса ниже.</translation>
+    </message>
+    <message>
         <source>The bucket already exists</source>
         <translation>Бакет уже существует</translation>
+    </message>
+    <message>
+        <source>Bucket names are global on AWS: choose another name.</source>
+        <translation>Имена бакетов в AWS глобальны: выберите другое имя.</translation>
     </message>
     <message>
         <source>The bucket is not empty</source>
@@ -4529,8 +4749,20 @@ Started by: %2</source>
         <translation>Бакет находится в другом регионе, чем указан в настройках</translation>
     </message>
     <message>
+        <source>Set the bucket&apos;s region in Connections &gt; Manage Connections.</source>
+        <translation>Укажите регион бакета в меню Подключения &gt; Управление подключениями.</translation>
+    </message>
+    <message>
+        <source>The bucket is in %1. Set that region in Connections &gt; Manage Connections.</source>
+        <translation>Бакет находится в регионе %1. Укажите этот регион в меню Подключения &gt; Управление подключениями.</translation>
+    </message>
+    <message>
         <source>The service does not support this operation</source>
         <translation>Сервис не поддерживает эту операцию</translation>
+    </message>
+    <message>
+        <source>This S3-compatible service does not offer the feature.</source>
+        <translation>Эта S3-совместимая служба не поддерживает эту функцию.</translation>
     </message>
     <message>
         <source>Not found</source>
@@ -5661,10 +5893,6 @@ Started by: %2</source>
     <message>
         <source>Transfer Error</source>
         <translation>Ошибка передачи</translation>
-    </message>
-    <message>
-        <source>Request ID: %1</source>
-        <translation>ID запроса: %1</translation>
     </message>
     <message>
         <source>Cancel Transfer</source>

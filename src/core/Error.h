@@ -28,6 +28,11 @@ enum class ErrorCode
 
 QString errorCodeName(ErrorCode code);
 
+struct Error;
+// What the user can do about `error`: its own hint, else general advice for its code
+// (empty when there is nothing useful to say, e.g. for a cancellation).
+QString errorHint(const Error& error);
+
 // A failure reported by a provider or operation. `message` is meant for users;
 // `detail` carries technical information (OS error text, S3 error code, failed keys).
 struct Error
@@ -35,14 +40,19 @@ struct Error
     ErrorCode code = ErrorCode::Unknown;
     QString message;
     QString detail;
-    QString requestId; // S3 request id, when available
+    QString requestId;         // S3 request id (x-amz-request-id), when available
+    QString extendedRequestId; // S3 host id (x-amz-id-2), when available
+    QString hint;              // what the user can do about it; see errorHint()
     bool retryable = false;
 
     static Error make(ErrorCode code, QString message, QString detail = {});
     static Error cancelled();
 
     bool isCancelled() const { return code == ErrorCode::Cancelled; }
+    // One line: message (detail) [request id].
     QString toString() const;
+    // Several lines for support requests and the log: code, detail, both request ids.
+    QString technicalDetails() const;
 };
 
 // Holds either a value or an Error. Minimal stand-in for std::expected (C++23).

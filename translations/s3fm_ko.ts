@@ -1714,6 +1714,69 @@
         <source>Operation cancelled</source>
         <translation>작업이 취소되었습니다</translation>
     </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>오류: %1</translation>
+    </message>
+    <message>
+        <source>Details: %1</source>
+        <translation>세부 정보: %1</translation>
+    </message>
+    <message>
+        <source>Request ID: %1</source>
+        <translation>요청 ID: %1</translation>
+    </message>
+    <message>
+        <source>Extended request ID: %1</source>
+        <translation>확장 요청 ID: %1</translation>
+    </message>
+    <message>
+        <source>It may have been moved or deleted. Refresh the panel (Ctrl+R) and try again.</source>
+        <translation>이동되었거나 삭제되었을 수 있습니다. 패널을 새로 고친(Ctrl+R) 후 다시 시도하세요.</translation>
+    </message>
+    <message>
+        <source>Check the permissions of the file or folder, or of the connection&apos;s credentials.</source>
+        <translation>파일이나 폴더의 권한 또는 연결의 자격 증명을 확인하세요.</translation>
+    </message>
+    <message>
+        <source>Choose another name, or delete or rename the existing item first.</source>
+        <translation>다른 이름을 고르거나, 기존 항목을 먼저 삭제하거나 이름을 바꾸세요.</translation>
+    </message>
+    <message>
+        <source>Delete or move its contents first.</source>
+        <translation>먼저 내용을 삭제하거나 옮기세요.</translation>
+    </message>
+    <message>
+        <source>Check the network connection, the endpoint address of the connection and any proxy, then try again.</source>
+        <translation>네트워크 연결, 연결의 엔드포인트 주소, 프록시(사용하는 경우)를 확인한 후 다시 시도하세요.</translation>
+    </message>
+    <message>
+        <source>The network or the server is slow. Try again; for large files lower the number of parallel transfers in Transfers &gt; Transfer Settings.</source>
+        <translation>네트워크나 서버가 느립니다. 다시 시도하세요. 큰 파일은 전송 &gt; 전송 설정에서 병렬 전송 수를 줄이세요.</translation>
+    </message>
+    <message>
+        <source>Check that the disk is available, not full and writable.</source>
+        <translation>디스크를 사용할 수 있고, 가득 차지 않았으며, 쓸 수 있는지 확인하세요.</translation>
+    </message>
+    <message>
+        <source>Check the credentials in Connections &gt; Manage Connections.</source>
+        <translation>연결 &gt; 연결 관리에서 자격 증명을 확인하세요.</translation>
+    </message>
+    <message>
+        <source>Wait a moment and try again, or lower the number of parallel transfers in Transfers &gt; Transfer Settings.</source>
+        <translation>잠시 기다린 후 다시 시도하거나, 전송 &gt; 전송 설정에서 병렬 전송 수를 줄이세요.</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ErrorMessage</name>
+    <message>
+        <source>&amp;Copy Details</source>
+        <translation>세부 정보 복사(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>복사했습니다</translation>
+    </message>
 </context>
 <context>
     <name>s3fm::Format</name>
@@ -1991,6 +2054,123 @@
     </message>
 </context>
 <context>
+    <name>s3fm::LogBuffer</name>
+    <message>
+        <source>Debug</source>
+        <translation>디버그</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>정보</translation>
+    </message>
+    <message>
+        <source>Warning</source>
+        <translation>경고</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>오류</translation>
+    </message>
+    <message>
+        <source>Fatal</source>
+        <translation>치명적</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::LogDock</name>
+    <message>
+        <source>Log</source>
+        <translation>로그</translation>
+    </message>
+    <message>
+        <source>Lowest level shown</source>
+        <translation>표시할 최저 수준</translation>
+    </message>
+    <message>
+        <source>All levels</source>
+        <translation>모든 수준</translation>
+    </message>
+    <message>
+        <source>Info and above</source>
+        <translation>정보 이상</translation>
+    </message>
+    <message>
+        <source>Warnings and errors</source>
+        <translation>경고 및 오류</translation>
+    </message>
+    <message>
+        <source>Errors only</source>
+        <translation>오류만</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>범주</translation>
+    </message>
+    <message>
+        <source>All categories</source>
+        <translation>모든 범주</translation>
+    </message>
+    <message>
+        <source>Filter messages</source>
+        <translation>메시지 필터</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>복사</translation>
+    </message>
+    <message>
+        <source>Copy the selected messages, or all shown ones</source>
+        <translation>선택한 메시지를 복사(선택이 없으면 표시된 모든 메시지)</translation>
+    </message>
+    <message>
+        <source>Save…</source>
+        <translation>저장…</translation>
+    </message>
+    <message>
+        <source>Save the shown messages to a file</source>
+        <translation>표시된 메시지를 파일로 저장</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>지우기</translation>
+    </message>
+    <message>
+        <source>Remove all messages</source>
+        <translation>모든 메시지 제거</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>로그 저장</translation>
+    </message>
+    <message>
+        <source>Log files (*.log *.txt)</source>
+        <translation>로그 파일 (*.log *.txt)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>%1에 쓸 수 없습니다</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::LogModel</name>
+    <message>
+        <source>Time</source>
+        <translation>시간</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>수준</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>범주</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>메시지</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::MainWindow</name>
     <message>
         <source>S3 File Manager</source>
@@ -2192,6 +2372,10 @@
     <message>
         <source>&amp;Quick View</source>
         <translation>빠른 보기(&amp;Q)</translation>
+    </message>
+    <message>
+        <source>&amp;Log</source>
+        <translation>로그(&amp;L)</translation>
     </message>
     <message>
         <source>&amp;Pause All</source>
@@ -3156,6 +3340,10 @@ Started by: %2</source>
     <message>
         <source>Root</source>
         <translation>루트</translation>
+    </message>
+    <message>
+        <source>Details…</source>
+        <translation>세부 정보…</translation>
     </message>
     <message>
         <source>Retry</source>
@@ -4385,12 +4573,28 @@ Started by: %2</source>
 <context>
     <name>s3fm::S3Errors</name>
     <message>
+        <source>The session credentials have expired</source>
+        <translation>세션 자격 증명이 만료되었습니다</translation>
+    </message>
+    <message>
+        <source>For an AWS SSO profile sign in again (aws sso login --profile &lt;name&gt;); otherwise renew the session token in Connections &gt; Manage Connections. Then refresh.</source>
+        <translation>AWS SSO 프로필이면 다시 로그인하세요(aws sso login --profile &lt;name&gt;). 그렇지 않으면 연결 &gt; 연결 관리에서 세션 토큰을 갱신하세요. 그런 다음 새로 고치세요.</translation>
+    </message>
+    <message>
         <source>Authentication failed: check the access key and secret</source>
         <translation>인증에 실패했습니다. 액세스 키와 시크릿을 확인하십시오</translation>
     </message>
     <message>
+        <source>Correct the access key and secret in Connections &gt; Manage Connections; Test Connection there checks them.</source>
+        <translation>연결 &gt; 연결 관리에서 액세스 키와 비밀 키를 수정하세요. 그곳의 연결 테스트로 확인할 수 있습니다.</translation>
+    </message>
+    <message>
         <source>The computer&apos;s clock differs too much from the server&apos;s time</source>
         <translation>컴퓨터 시계가 서버 시간과 너무 많이 다릅니다</translation>
+    </message>
+    <message>
+        <source>Set the system clock to the correct time (turn on automatic time synchronization).</source>
+        <translation>시스템 시계를 올바른 시간으로 맞추세요(자동 시간 동기화를 켜세요).</translation>
     </message>
     <message>
         <source>The object does not exist</source>
@@ -4399,6 +4603,10 @@ Started by: %2</source>
     <message>
         <source>The bucket does not exist</source>
         <translation>버킷이 없습니다</translation>
+    </message>
+    <message>
+        <source>Check the bucket name; the bucket may have been deleted. Refresh the bucket list.</source>
+        <translation>버킷 이름을 확인하세요. 버킷이 삭제되었을 수 있습니다. 버킷 목록을 새로 고치세요.</translation>
     </message>
     <message>
         <source>The multipart upload does not exist</source>
@@ -4413,8 +4621,20 @@ Started by: %2</source>
         <translation>액세스가 거부되었습니다</translation>
     </message>
     <message>
+        <source>The object is encrypted with a KMS key these credentials may not use. Ask for kms:Decrypt (and kms:GenerateDataKey for uploads) on that key.</source>
+        <translation>이 개체는 이 자격 증명으로 사용할 수 없을 수도 있는 KMS 키로 암호화되어 있습니다. 해당 키에 대한 kms:Decrypt(업로드에는 kms:GenerateDataKey도) 권한을 요청하세요.</translation>
+    </message>
+    <message>
+        <source>These credentials lack a permission for this action, or a bucket policy denies it. Ask the bucket owner and give them the request ID below.</source>
+        <translation>이 자격 증명에 이 작업의 권한이 없거나 버킷 정책이 거부했습니다. 버킷 소유자에게 문의하고 아래 요청 ID를 전달하세요.</translation>
+    </message>
+    <message>
         <source>The bucket already exists</source>
         <translation>버킷이 이미 있습니다</translation>
+    </message>
+    <message>
+        <source>Bucket names are global on AWS: choose another name.</source>
+        <translation>AWS의 버킷 이름은 전역적으로 고유합니다. 다른 이름을 고르세요.</translation>
     </message>
     <message>
         <source>The bucket is not empty</source>
@@ -4437,8 +4657,20 @@ Started by: %2</source>
         <translation>버킷이 구성된 리전과 다른 리전에 있습니다</translation>
     </message>
     <message>
+        <source>Set the bucket&apos;s region in Connections &gt; Manage Connections.</source>
+        <translation>연결 &gt; 연결 관리에서 버킷의 리전을 설정하세요.</translation>
+    </message>
+    <message>
+        <source>The bucket is in %1. Set that region in Connections &gt; Manage Connections.</source>
+        <translation>버킷이 %1에 있습니다. 연결 &gt; 연결 관리에서 그 리전을 설정하세요.</translation>
+    </message>
+    <message>
         <source>The service does not support this operation</source>
         <translation>서비스에서 이 작업을 지원하지 않습니다</translation>
+    </message>
+    <message>
+        <source>This S3-compatible service does not offer the feature.</source>
+        <translation>이 S3 호환 서비스는 이 기능을 제공하지 않습니다.</translation>
     </message>
     <message>
         <source>Not found</source>
@@ -5535,10 +5767,6 @@ Started by: %2</source>
     <message>
         <source>Transfer Error</source>
         <translation>전송 오류</translation>
-    </message>
-    <message>
-        <source>Request ID: %1</source>
-        <translation>요청 ID: %1</translation>
     </message>
     <message>
         <source>Cancel Transfer</source>

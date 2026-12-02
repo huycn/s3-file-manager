@@ -3,6 +3,7 @@
 #include "core/Async.h"
 #include "core/Format.h"
 #include "providers/s3/S3VersionService.h"
+#include "ui/ErrorMessage.h"
 
 #include <QCheckBox>
 #include <QDialogButtonBox>
@@ -136,7 +137,7 @@ void VersionHistoryDialog::reload()
             return;
         self->m_busy = false;
         if (!result) {
-            self->m_status->setText(result.error().toString());
+            self->m_status->setText(inlineErrorText(self->windowTitle(), result.error()));
             self->updateButtons();
             return;
         }
@@ -178,7 +179,7 @@ void VersionHistoryDialog::run(const QString& done, std::function<VoidResult()> 
             return;
         self->m_busy = false;
         if (!result) {
-            self->m_status->setText(result.error().toString());
+            self->m_status->setText(inlineErrorText(self->windowTitle(), result.error()));
             self->updateButtons();
             return;
         }

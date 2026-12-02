@@ -322,6 +322,52 @@ private Q_SLOTS:
         QVERIFY(!e.retryable);
     }
 
+    void errorHintsAndRequestIds()
+    {
+        using Err = Aws::Client::AWSError<Aws::S3::S3Errors>;
+        Err denied(Aws::S3::S3Errors::ACCESS_DENIED, "AccessDenied", "Access Denied", false);
+        denied.SetResponseCode(Aws::Http::HttpResponseCode::FORBIDDEN);
+        denied.SetRequestId("REQ123");
+        denied.SetResponseHeaders({{"x-amz-id-2", "HOSTID=="}, {"x-amz-request-id", "REQ123"}});
+        Error e = aws::toError(denied);
+        QCOMPARE(e.code, ErrorCode::AccessDenied);
+        QCOMPARE(e.requestId, QStringLiteral("REQ123"));
+        QCOMPARE(e.extendedRequestId, QStringLiteral("HOSTID=="));
+        QVERIFY(e.hint.contains(QStringLiteral("request ID")));
+        QVERIFY(e.technicalDetails().contains(QStringLiteral("HOSTID==")));
+
+        Err kms(Aws::S3::S3Errors::ACCESS_DENIED, "AccessDenied",
+                "User is not authorized to perform: kms:Decrypt on resource", false);
+        kms.SetResponseCode(Aws::Http::HttpResponseCode::FORBIDDEN);
+        QVERIFY(aws::toError(kms).hint.contains(QStringLiteral("kms:Decrypt")));
+
+        Err expired(Aws::S3::S3Errors::UNKNOWN, "ExpiredToken", "The provided token has expired.", false);
+        expired.SetResponseCode(Aws::Http::HttpResponseCode::BAD_REQUEST);
+        e = aws::toError(expired);
+        QCOMPARE(e.code, ErrorCode::Authentication);
+        QVERIFY(e.hint.contains(QStringLiteral("aws sso login")));
+
+        Err redirect(Aws::S3::S3Errors::UNKNOWN, "PermanentRedirect", "use the specified endpoint", false);
+        redirect.SetResponseCode(Aws::Http::HttpResponseCode::MOVED_PERMANENTLY);
+        redirect.SetResponseHeaders({{"x-amz-bucket-region", "eu-west-3"}});
+        QVERIFY(aws::toError(redirect).hint.contains(QStringLiteral("eu-west-3")));
+
+        // Only the x-amz-request-id header: still found.
+        Err headerOnly(Aws::S3::S3Errors::UNKNOWN, "InternalError", "boom", true);
+        headerOnly.SetResponseCode(Aws::Http::HttpResponseCode::INTERNAL_SERVER_ERROR);
+        headerOnly.SetResponseHeaders({{"x-amz-request-id", "FROMHEADER"}});
+        e = aws::toError(headerOnly);
+        QCOMPARE(e.requestId, QStringLiteral("FROMHEADER"));
+        QVERIFY(e.extendedRequestId.isEmpty());
+
+        // No hint of its own: errorHint() falls back to advice for the code.
+        Err slow(Aws::S3::S3Errors::SLOW_DOWN, "SlowDown", "Please reduce your request rate.", true);
+        slow.SetResponseCode(Aws::Http::HttpResponseCode::SERVICE_UNAVAILABLE);
+        e = aws::toError(slow);
+        QVERIFY(e.hint.isEmpty());
+        QVERIFY(!errorHint(e).isEmpty());
+    }
+
     void restoreRequestValidation()
     {
         AwsSdkGuard sdk;

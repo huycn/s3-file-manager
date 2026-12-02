@@ -1714,6 +1714,69 @@
         <source>Operation cancelled</source>
         <translation>操作已取消</translation>
     </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>错误：%1</translation>
+    </message>
+    <message>
+        <source>Details: %1</source>
+        <translation>详细信息：%1</translation>
+    </message>
+    <message>
+        <source>Request ID: %1</source>
+        <translation>请求 ID：%1</translation>
+    </message>
+    <message>
+        <source>Extended request ID: %1</source>
+        <translation>扩展请求 ID：%1</translation>
+    </message>
+    <message>
+        <source>It may have been moved or deleted. Refresh the panel (Ctrl+R) and try again.</source>
+        <translation>它可能已被移动或删除。请刷新面板（Ctrl+R）后重试。</translation>
+    </message>
+    <message>
+        <source>Check the permissions of the file or folder, or of the connection&apos;s credentials.</source>
+        <translation>请检查文件或文件夹的权限，或连接的凭据。</translation>
+    </message>
+    <message>
+        <source>Choose another name, or delete or rename the existing item first.</source>
+        <translation>请换一个名称，或先删除或重命名现有项目。</translation>
+    </message>
+    <message>
+        <source>Delete or move its contents first.</source>
+        <translation>请先删除或移走其中的内容。</translation>
+    </message>
+    <message>
+        <source>Check the network connection, the endpoint address of the connection and any proxy, then try again.</source>
+        <translation>请检查网络连接、连接的终端节点地址以及代理（如有），然后重试。</translation>
+    </message>
+    <message>
+        <source>The network or the server is slow. Try again; for large files lower the number of parallel transfers in Transfers &gt; Transfer Settings.</source>
+        <translation>网络或服务器较慢。请重试；对于大文件，请在“传输 &gt; 传输设置”中减少并行传输数。</translation>
+    </message>
+    <message>
+        <source>Check that the disk is available, not full and writable.</source>
+        <translation>请检查磁盘是否可用、未满且可写。</translation>
+    </message>
+    <message>
+        <source>Check the credentials in Connections &gt; Manage Connections.</source>
+        <translation>请在“连接 &gt; 管理连接”中检查凭据。</translation>
+    </message>
+    <message>
+        <source>Wait a moment and try again, or lower the number of parallel transfers in Transfers &gt; Transfer Settings.</source>
+        <translation>请稍候再试，或在“传输 &gt; 传输设置”中减少并行传输数。</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ErrorMessage</name>
+    <message>
+        <source>&amp;Copy Details</source>
+        <translation>复制详细信息(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>已复制</translation>
+    </message>
 </context>
 <context>
     <name>s3fm::Format</name>
@@ -1991,6 +2054,123 @@
     </message>
 </context>
 <context>
+    <name>s3fm::LogBuffer</name>
+    <message>
+        <source>Debug</source>
+        <translation>调试</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>信息</translation>
+    </message>
+    <message>
+        <source>Warning</source>
+        <translation>警告</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>错误</translation>
+    </message>
+    <message>
+        <source>Fatal</source>
+        <translation>致命</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::LogDock</name>
+    <message>
+        <source>Log</source>
+        <translation>日志</translation>
+    </message>
+    <message>
+        <source>Lowest level shown</source>
+        <translation>显示的最低级别</translation>
+    </message>
+    <message>
+        <source>All levels</source>
+        <translation>所有级别</translation>
+    </message>
+    <message>
+        <source>Info and above</source>
+        <translation>信息及以上</translation>
+    </message>
+    <message>
+        <source>Warnings and errors</source>
+        <translation>警告和错误</translation>
+    </message>
+    <message>
+        <source>Errors only</source>
+        <translation>仅错误</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>类别</translation>
+    </message>
+    <message>
+        <source>All categories</source>
+        <translation>所有类别</translation>
+    </message>
+    <message>
+        <source>Filter messages</source>
+        <translation>筛选消息</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Copy the selected messages, or all shown ones</source>
+        <translation>复制所选消息，未选择时复制所有显示的消息</translation>
+    </message>
+    <message>
+        <source>Save…</source>
+        <translation>保存…</translation>
+    </message>
+    <message>
+        <source>Save the shown messages to a file</source>
+        <translation>将显示的消息保存到文件</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>清空</translation>
+    </message>
+    <message>
+        <source>Remove all messages</source>
+        <translation>删除所有消息</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>保存日志</translation>
+    </message>
+    <message>
+        <source>Log files (*.log *.txt)</source>
+        <translation>日志文件 (*.log *.txt)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>无法写入 %1</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::LogModel</name>
+    <message>
+        <source>Time</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>级别</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>类别</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>消息</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::MainWindow</name>
     <message>
         <source>S3 File Manager</source>
@@ -2183,6 +2363,10 @@
     <message>
         <source>&amp;Quick View</source>
         <translation>快速查看(&amp;Q)</translation>
+    </message>
+    <message>
+        <source>&amp;Log</source>
+        <translation>日志(&amp;L)</translation>
     </message>
     <message>
         <source>&amp;Pause All</source>
@@ -3156,6 +3340,10 @@ Started by: %2</source>
     <message>
         <source>Root</source>
         <translation>根目录</translation>
+    </message>
+    <message>
+        <source>Details…</source>
+        <translation>详细信息…</translation>
     </message>
     <message>
         <source>Retry</source>
@@ -4385,12 +4573,28 @@ Started by: %2</source>
 <context>
     <name>s3fm::S3Errors</name>
     <message>
+        <source>The session credentials have expired</source>
+        <translation>会话凭据已过期</translation>
+    </message>
+    <message>
+        <source>For an AWS SSO profile sign in again (aws sso login --profile &lt;name&gt;); otherwise renew the session token in Connections &gt; Manage Connections. Then refresh.</source>
+        <translation>对于 AWS SSO 配置文件，请重新登录（aws sso login --profile &lt;name&gt;）；否则请在“连接 &gt; 管理连接”中更新会话令牌。然后刷新。</translation>
+    </message>
+    <message>
         <source>Authentication failed: check the access key and secret</source>
         <translation>身份验证失败：请检查访问密钥和私有密钥</translation>
     </message>
     <message>
+        <source>Correct the access key and secret in Connections &gt; Manage Connections; Test Connection there checks them.</source>
+        <translation>请在“连接 &gt; 管理连接”中更正访问密钥和私有密钥；那里的“测试连接”会检查它们。</translation>
+    </message>
+    <message>
         <source>The computer&apos;s clock differs too much from the server&apos;s time</source>
         <translation>计算机时钟与服务器时间相差过大</translation>
+    </message>
+    <message>
+        <source>Set the system clock to the correct time (turn on automatic time synchronization).</source>
+        <translation>请将系统时钟设为正确时间（开启自动时间同步）。</translation>
     </message>
     <message>
         <source>The object does not exist</source>
@@ -4399,6 +4603,10 @@ Started by: %2</source>
     <message>
         <source>The bucket does not exist</source>
         <translation>存储桶不存在</translation>
+    </message>
+    <message>
+        <source>Check the bucket name; the bucket may have been deleted. Refresh the bucket list.</source>
+        <translation>请检查存储桶名称；该存储桶可能已被删除。请刷新存储桶列表。</translation>
     </message>
     <message>
         <source>The multipart upload does not exist</source>
@@ -4413,8 +4621,20 @@ Started by: %2</source>
         <translation>访问被拒绝</translation>
     </message>
     <message>
+        <source>The object is encrypted with a KMS key these credentials may not use. Ask for kms:Decrypt (and kms:GenerateDataKey for uploads) on that key.</source>
+        <translation>该对象使用 KMS 密钥加密，这些凭据可能无权使用该密钥。请申请该密钥的 kms:Decrypt 权限（上传还需要 kms:GenerateDataKey）。</translation>
+    </message>
+    <message>
+        <source>These credentials lack a permission for this action, or a bucket policy denies it. Ask the bucket owner and give them the request ID below.</source>
+        <translation>这些凭据缺少执行此操作的权限，或存储桶策略拒绝了该操作。请联系存储桶所有者，并提供下方的请求 ID。</translation>
+    </message>
+    <message>
         <source>The bucket already exists</source>
         <translation>存储桶已存在</translation>
+    </message>
+    <message>
+        <source>Bucket names are global on AWS: choose another name.</source>
+        <translation>AWS 上的存储桶名称是全局唯一的：请换一个名称。</translation>
     </message>
     <message>
         <source>The bucket is not empty</source>
@@ -4437,8 +4657,20 @@ Started by: %2</source>
         <translation>存储桶所在区域与配置的区域不同</translation>
     </message>
     <message>
+        <source>Set the bucket&apos;s region in Connections &gt; Manage Connections.</source>
+        <translation>请在“连接 &gt; 管理连接”中设置存储桶所在的区域。</translation>
+    </message>
+    <message>
+        <source>The bucket is in %1. Set that region in Connections &gt; Manage Connections.</source>
+        <translation>该存储桶位于 %1。请在“连接 &gt; 管理连接”中设置该区域。</translation>
+    </message>
+    <message>
         <source>The service does not support this operation</source>
         <translation>服务不支持此操作</translation>
+    </message>
+    <message>
+        <source>This S3-compatible service does not offer the feature.</source>
+        <translation>此 S3 兼容服务不提供该功能。</translation>
     </message>
     <message>
         <source>Not found</source>
@@ -5535,10 +5767,6 @@ Started by: %2</source>
     <message>
         <source>Transfer Error</source>
         <translation>传输错误</translation>
-    </message>
-    <message>
-        <source>Request ID: %1</source>
-        <translation>请求 ID：%1</translation>
     </message>
     <message>
         <source>Cancel Transfer</source>

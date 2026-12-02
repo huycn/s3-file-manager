@@ -6,6 +6,7 @@
 #include "core/OperationContext.h"
 #include "core/Provider.h" // IWYU pragma: keep (Provider via shared_ptr, TransferParams; include-cleaner misses both)
 #include "core/ProviderRegistry.h"
+#include "ui/ErrorMessage.h"
 #include "ui/dialogs/ViewerDialog.h"
 
 #include <QDesktopServices>
@@ -88,10 +89,12 @@ QString RemoteFiles::localPathFor(const Entry& entry) const
 void RemoteFiles::reportFailure(const QString& what, const Error& error)
 {
     const QString message = QStringLiteral("%1: %2").arg(what, error.toString());
-    qCWarning(lcUi) << message;
     Q_EMIT failed(message);
     if (m_window && m_showViewer)
-        QMessageBox::warning(m_window, tr("S3 File Manager"), message);
+        showErrorMessage(m_window, tr("S3 File Manager"), QStringLiteral("%1: %2").arg(what, error.message),
+                         error);
+    else
+        logError(what, error);
 }
 
 void RemoteFiles::fetch(const Entry& entry, Purpose purpose)

@@ -7,6 +7,7 @@
 #include "models/SyncPlanModel.h"
 #include "providers/ContentCompare.h"
 #include "transfer/TransferMath.h"
+#include "ui/ErrorMessage.h"
 
 #include <QApplication>
 #include <QCheckBox>
@@ -305,7 +306,7 @@ void SyncDialog::onPlanned(const Result<SyncPlan>& result)
     m_tolerance->setEnabled(m_time->isChecked());
     if (!result) {
         m_status->setText(result.error().isCancelled() ? tr("Comparison cancelled")
-                                                       : result.error().toString());
+                                                       : inlineErrorText(windowTitle(), result.error()));
         updateState();
         Q_EMIT compareFinished();
         return;

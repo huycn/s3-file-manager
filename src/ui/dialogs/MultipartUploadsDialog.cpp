@@ -2,6 +2,7 @@
 
 #include "core/Async.h"
 #include "core/Format.h"
+#include "ui/ErrorMessage.h"
 
 #include <QDialogButtonBox>
 #include <QHBoxLayout>
@@ -149,7 +150,7 @@ void MultipartUploadsDialog::reload()
         if (!result) {
             self->m_uploads.clear();
             self->fill();
-            self->m_status->setText(result.error().toString());
+            self->m_status->setText(inlineErrorText(self->windowTitle(), result.error()));
             return;
         }
         self->m_uploads = result.value();

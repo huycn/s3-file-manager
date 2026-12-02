@@ -1724,6 +1724,69 @@
         <source>Operation cancelled</source>
         <translation>অপারেশন বাতিল করা হয়েছে</translation>
     </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>ত্রুটি: %1</translation>
+    </message>
+    <message>
+        <source>Details: %1</source>
+        <translation>বিস্তারিত: %1</translation>
+    </message>
+    <message>
+        <source>Request ID: %1</source>
+        <translation>অনুরোধ ID: %1</translation>
+    </message>
+    <message>
+        <source>Extended request ID: %1</source>
+        <translation>বর্ধিত অনুরোধ ID: %1</translation>
+    </message>
+    <message>
+        <source>It may have been moved or deleted. Refresh the panel (Ctrl+R) and try again.</source>
+        <translation>এটি সরানো বা মুছে ফেলা হয়ে থাকতে পারে। প্যানেল রিফ্রেশ করুন (Ctrl+R) এবং আবার চেষ্টা করুন।</translation>
+    </message>
+    <message>
+        <source>Check the permissions of the file or folder, or of the connection&apos;s credentials.</source>
+        <translation>ফাইল বা ফোল্ডারের অনুমতি, অথবা সংযোগের শংসাপত্র পরীক্ষা করুন।</translation>
+    </message>
+    <message>
+        <source>Choose another name, or delete or rename the existing item first.</source>
+        <translation>অন্য নাম বেছে নিন, অথবা আগে বিদ্যমান আইটেমটি মুছুন বা তার নাম বদলান।</translation>
+    </message>
+    <message>
+        <source>Delete or move its contents first.</source>
+        <translation>আগে এর বিষয়বস্তু মুছুন বা সরান।</translation>
+    </message>
+    <message>
+        <source>Check the network connection, the endpoint address of the connection and any proxy, then try again.</source>
+        <translation>নেটওয়ার্ক সংযোগ, সংযোগের এন্ডপয়েন্ট ঠিকানা ও প্রক্সি (যদি থাকে) পরীক্ষা করুন, তারপর আবার চেষ্টা করুন।</translation>
+    </message>
+    <message>
+        <source>The network or the server is slow. Try again; for large files lower the number of parallel transfers in Transfers &gt; Transfer Settings.</source>
+        <translation>নেটওয়ার্ক বা সার্ভার ধীর। আবার চেষ্টা করুন; বড় ফাইলের জন্য স্থানান্তর &gt; স্থানান্তর সেটিংসে সমান্তরাল স্থানান্তরের সংখ্যা কমান।</translation>
+    </message>
+    <message>
+        <source>Check that the disk is available, not full and writable.</source>
+        <translation>ডিস্কটি উপলব্ধ, পূর্ণ নয় এবং লেখার যোগ্য কি না পরীক্ষা করুন।</translation>
+    </message>
+    <message>
+        <source>Check the credentials in Connections &gt; Manage Connections.</source>
+        <translation>সংযোগ &gt; সংযোগ পরিচালনা করুন-এ শংসাপত্র পরীক্ষা করুন।</translation>
+    </message>
+    <message>
+        <source>Wait a moment and try again, or lower the number of parallel transfers in Transfers &gt; Transfer Settings.</source>
+        <translation>একটু অপেক্ষা করে আবার চেষ্টা করুন, অথবা স্থানান্তর &gt; স্থানান্তর সেটিংসে সমান্তরাল স্থানান্তরের সংখ্যা কমান।</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ErrorMessage</name>
+    <message>
+        <source>&amp;Copy Details</source>
+        <translation>বিস্তারিত কপি করুন(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>কপি করা হয়েছে</translation>
+    </message>
 </context>
 <context>
     <name>s3fm::Format</name>
@@ -2002,6 +2065,123 @@
     </message>
 </context>
 <context>
+    <name>s3fm::LogBuffer</name>
+    <message>
+        <source>Debug</source>
+        <translation>ডিবাগ</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>তথ্য</translation>
+    </message>
+    <message>
+        <source>Warning</source>
+        <translation>সতর্কতা</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>ত্রুটি</translation>
+    </message>
+    <message>
+        <source>Fatal</source>
+        <translation>গুরুতর</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::LogDock</name>
+    <message>
+        <source>Log</source>
+        <translation>লগ</translation>
+    </message>
+    <message>
+        <source>Lowest level shown</source>
+        <translation>দেখানো সর্বনিম্ন স্তর</translation>
+    </message>
+    <message>
+        <source>All levels</source>
+        <translation>সব স্তর</translation>
+    </message>
+    <message>
+        <source>Info and above</source>
+        <translation>তথ্য ও তার উপরে</translation>
+    </message>
+    <message>
+        <source>Warnings and errors</source>
+        <translation>সতর্কতা ও ত্রুটি</translation>
+    </message>
+    <message>
+        <source>Errors only</source>
+        <translation>শুধু ত্রুটি</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>বিভাগ</translation>
+    </message>
+    <message>
+        <source>All categories</source>
+        <translation>সব বিভাগ</translation>
+    </message>
+    <message>
+        <source>Filter messages</source>
+        <translation>বার্তা ফিল্টার করুন</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>কপি করুন</translation>
+    </message>
+    <message>
+        <source>Copy the selected messages, or all shown ones</source>
+        <translation>নির্বাচিত বার্তাগুলো কপি করুন, অথবা দেখানো সবগুলো</translation>
+    </message>
+    <message>
+        <source>Save…</source>
+        <translation>সংরক্ষণ করুন…</translation>
+    </message>
+    <message>
+        <source>Save the shown messages to a file</source>
+        <translation>দেখানো বার্তাগুলো একটি ফাইলে সংরক্ষণ করুন</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>খালি করুন</translation>
+    </message>
+    <message>
+        <source>Remove all messages</source>
+        <translation>সব বার্তা সরান</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>লগ সংরক্ষণ করুন</translation>
+    </message>
+    <message>
+        <source>Log files (*.log *.txt)</source>
+        <translation>লগ ফাইল (*.log *.txt)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>%1 লেখা যায়নি</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::LogModel</name>
+    <message>
+        <source>Time</source>
+        <translation>সময়</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>স্তর</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>বিভাগ</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>বার্তা</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::MainWindow</name>
     <message>
         <source>S3 File Manager</source>
@@ -2203,6 +2383,10 @@
     <message>
         <source>&amp;Quick View</source>
         <translation>দ্রুত দৃশ্য(&amp;Q)</translation>
+    </message>
+    <message>
+        <source>&amp;Log</source>
+        <translation>লগ(&amp;L)</translation>
     </message>
     <message>
         <source>&amp;Pause All</source>
@@ -3196,6 +3380,10 @@ Started by: %2</source>
     <message>
         <source>Root</source>
         <translation>রুট</translation>
+    </message>
+    <message>
+        <source>Details…</source>
+        <translation>বিস্তারিত…</translation>
     </message>
     <message>
         <source>Retry</source>
@@ -4431,12 +4619,28 @@ Started by: %2</source>
 <context>
     <name>s3fm::S3Errors</name>
     <message>
+        <source>The session credentials have expired</source>
+        <translation>সেশনের শংসাপত্রের মেয়াদ শেষ হয়েছে</translation>
+    </message>
+    <message>
+        <source>For an AWS SSO profile sign in again (aws sso login --profile &lt;name&gt;); otherwise renew the session token in Connections &gt; Manage Connections. Then refresh.</source>
+        <translation>AWS SSO প্রোফাইলের জন্য আবার সাইন ইন করুন (aws sso login --profile &lt;name&gt;); নইলে সংযোগ &gt; সংযোগ পরিচালনা করুন-এ সেশন টোকেন নবায়ন করুন। তারপর রিফ্রেশ করুন।</translation>
+    </message>
+    <message>
         <source>Authentication failed: check the access key and secret</source>
         <translation>প্রমাণীকরণ ব্যর্থ হয়েছে: অ্যাক্সেস কী ও সিক্রেট যাচাই করুন</translation>
     </message>
     <message>
+        <source>Correct the access key and secret in Connections &gt; Manage Connections; Test Connection there checks them.</source>
+        <translation>সংযোগ &gt; সংযোগ পরিচালনা করুন-এ অ্যাক্সেস কী ও সিক্রেট ঠিক করুন; সেখানে &quot;সংযোগ পরীক্ষা করুন&quot; সেগুলো যাচাই করে।</translation>
+    </message>
+    <message>
         <source>The computer&apos;s clock differs too much from the server&apos;s time</source>
         <translation>কম্পিউটারের ঘড়ি সার্ভারের সময় থেকে অনেক বেশি ভিন্ন</translation>
+    </message>
+    <message>
+        <source>Set the system clock to the correct time (turn on automatic time synchronization).</source>
+        <translation>সিস্টেম ঘড়ি সঠিক সময়ে সেট করুন (স্বয়ংক্রিয় সময় সিঙ্ক্রোনাইজেশন চালু করুন)।</translation>
     </message>
     <message>
         <source>The object does not exist</source>
@@ -4445,6 +4649,10 @@ Started by: %2</source>
     <message>
         <source>The bucket does not exist</source>
         <translation>বাকেটটি বিদ্যমান নেই</translation>
+    </message>
+    <message>
+        <source>Check the bucket name; the bucket may have been deleted. Refresh the bucket list.</source>
+        <translation>বাকেটের নাম পরীক্ষা করুন; বাকেটটি মুছে ফেলা হয়ে থাকতে পারে। বাকেট তালিকা রিফ্রেশ করুন।</translation>
     </message>
     <message>
         <source>The multipart upload does not exist</source>
@@ -4459,8 +4667,20 @@ Started by: %2</source>
         <translation>অ্যাক্সেস অস্বীকৃত</translation>
     </message>
     <message>
+        <source>The object is encrypted with a KMS key these credentials may not use. Ask for kms:Decrypt (and kms:GenerateDataKey for uploads) on that key.</source>
+        <translation>অবজেক্টটি এমন একটি KMS কী দিয়ে এনক্রিপ্ট করা যা এই শংসাপত্রগুলো হয়তো ব্যবহার করতে পারে না। সেই কী-তে kms:Decrypt (আর আপলোডের জন্য kms:GenerateDataKey) অনুমতি চান।</translation>
+    </message>
+    <message>
+        <source>These credentials lack a permission for this action, or a bucket policy denies it. Ask the bucket owner and give them the request ID below.</source>
+        <translation>এই শংসাপত্রগুলোর এই কাজের অনুমতি নেই, অথবা কোনো বাকেট নীতি এটি নিষেধ করে। বাকেটের মালিককে জিজ্ঞাসা করুন এবং তাঁকে নিচের অনুরোধ ID দিন।</translation>
+    </message>
+    <message>
         <source>The bucket already exists</source>
         <translation>বাকেটটি আগে থেকেই আছে</translation>
+    </message>
+    <message>
+        <source>Bucket names are global on AWS: choose another name.</source>
+        <translation>AWS-এ বাকেটের নাম বৈশ্বিক: অন্য একটি নাম বেছে নিন।</translation>
     </message>
     <message>
         <source>The bucket is not empty</source>
@@ -4483,8 +4703,20 @@ Started by: %2</source>
         <translation>বাকেটটি কনফিগার করা অঞ্চলের চেয়ে ভিন্ন অঞ্চলে আছে</translation>
     </message>
     <message>
+        <source>Set the bucket&apos;s region in Connections &gt; Manage Connections.</source>
+        <translation>সংযোগ &gt; সংযোগ পরিচালনা করুন-এ বাকেটের অঞ্চল সেট করুন।</translation>
+    </message>
+    <message>
+        <source>The bucket is in %1. Set that region in Connections &gt; Manage Connections.</source>
+        <translation>বাকেটটি %1-এ আছে। সংযোগ &gt; সংযোগ পরিচালনা করুন-এ সেই অঞ্চল সেট করুন।</translation>
+    </message>
+    <message>
         <source>The service does not support this operation</source>
         <translation>সার্ভিসটি এই অপারেশন সমর্থন করে না</translation>
+    </message>
+    <message>
+        <source>This S3-compatible service does not offer the feature.</source>
+        <translation>এই S3-সামঞ্জস্যপূর্ণ পরিষেবা বৈশিষ্ট্যটি দেয় না।</translation>
     </message>
     <message>
         <source>Not found</source>
@@ -5598,10 +5830,6 @@ Started by: %2</source>
     <message>
         <source>Transfer Error</source>
         <translation>স্থানান্তর ত্রুটি</translation>
-    </message>
-    <message>
-        <source>Request ID: %1</source>
-        <translation>অনুরোধ ID: %1</translation>
     </message>
     <message>
         <source>Cancel Transfer</source>

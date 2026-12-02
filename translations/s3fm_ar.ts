@@ -1764,6 +1764,69 @@
         <source>Operation cancelled</source>
         <translation>تم إلغاء العملية</translation>
     </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>خطأ: %1</translation>
+    </message>
+    <message>
+        <source>Details: %1</source>
+        <translation>التفاصيل: %1</translation>
+    </message>
+    <message>
+        <source>Request ID: %1</source>
+        <translation>معرّف الطلب: %1</translation>
+    </message>
+    <message>
+        <source>Extended request ID: %1</source>
+        <translation>معرّف الطلب الموسّع: %1</translation>
+    </message>
+    <message>
+        <source>It may have been moved or deleted. Refresh the panel (Ctrl+R) and try again.</source>
+        <translation>ربما نُقل أو حُذف. حدّث اللوحة (Ctrl+R) ثم أعد المحاولة.</translation>
+    </message>
+    <message>
+        <source>Check the permissions of the file or folder, or of the connection&apos;s credentials.</source>
+        <translation>تحقق من أذونات الملف أو المجلد، أو من بيانات اعتماد الاتصال.</translation>
+    </message>
+    <message>
+        <source>Choose another name, or delete or rename the existing item first.</source>
+        <translation>اختر اسمًا آخر، أو احذف العنصر الموجود أو أعد تسميته أولًا.</translation>
+    </message>
+    <message>
+        <source>Delete or move its contents first.</source>
+        <translation>احذف محتوياته أو انقلها أولًا.</translation>
+    </message>
+    <message>
+        <source>Check the network connection, the endpoint address of the connection and any proxy, then try again.</source>
+        <translation>تحقق من اتصال الشبكة وعنوان نقطة النهاية للاتصال والوكيل إن وُجد، ثم أعد المحاولة.</translation>
+    </message>
+    <message>
+        <source>The network or the server is slow. Try again; for large files lower the number of parallel transfers in Transfers &gt; Transfer Settings.</source>
+        <translation>الشبكة أو الخادم بطيء. أعد المحاولة؛ وللملفات الكبيرة قلّل عدد عمليات النقل المتوازية من عمليات النقل &gt; إعدادات النقل.</translation>
+    </message>
+    <message>
+        <source>Check that the disk is available, not full and writable.</source>
+        <translation>تحقق من أن القرص متاح وغير ممتلئ وقابل للكتابة.</translation>
+    </message>
+    <message>
+        <source>Check the credentials in Connections &gt; Manage Connections.</source>
+        <translation>تحقق من بيانات الاعتماد في الاتصالات &gt; إدارة الاتصالات.</translation>
+    </message>
+    <message>
+        <source>Wait a moment and try again, or lower the number of parallel transfers in Transfers &gt; Transfer Settings.</source>
+        <translation>انتظر قليلًا ثم أعد المحاولة، أو قلّل عدد عمليات النقل المتوازية من عمليات النقل &gt; إعدادات النقل.</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ErrorMessage</name>
+    <message>
+        <source>&amp;Copy Details</source>
+        <translation>نسخ التفاصيل(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>تم النسخ</translation>
+    </message>
 </context>
 <context>
     <name>s3fm::Format</name>
@@ -2046,6 +2109,123 @@
     </message>
 </context>
 <context>
+    <name>s3fm::LogBuffer</name>
+    <message>
+        <source>Debug</source>
+        <translation>تصحيح</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>معلومات</translation>
+    </message>
+    <message>
+        <source>Warning</source>
+        <translation>تحذير</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>خطأ</translation>
+    </message>
+    <message>
+        <source>Fatal</source>
+        <translation>فادح</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::LogDock</name>
+    <message>
+        <source>Log</source>
+        <translation>السجل</translation>
+    </message>
+    <message>
+        <source>Lowest level shown</source>
+        <translation>أدنى مستوى معروض</translation>
+    </message>
+    <message>
+        <source>All levels</source>
+        <translation>كل المستويات</translation>
+    </message>
+    <message>
+        <source>Info and above</source>
+        <translation>المعلومات فما فوق</translation>
+    </message>
+    <message>
+        <source>Warnings and errors</source>
+        <translation>التحذيرات والأخطاء</translation>
+    </message>
+    <message>
+        <source>Errors only</source>
+        <translation>الأخطاء فقط</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>الفئة</translation>
+    </message>
+    <message>
+        <source>All categories</source>
+        <translation>كل الفئات</translation>
+    </message>
+    <message>
+        <source>Filter messages</source>
+        <translation>تصفية الرسائل</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>نسخ</translation>
+    </message>
+    <message>
+        <source>Copy the selected messages, or all shown ones</source>
+        <translation>نسخ الرسائل المحددة، أو كل الرسائل المعروضة</translation>
+    </message>
+    <message>
+        <source>Save…</source>
+        <translation>حفظ…</translation>
+    </message>
+    <message>
+        <source>Save the shown messages to a file</source>
+        <translation>حفظ الرسائل المعروضة في ملف</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>مسح</translation>
+    </message>
+    <message>
+        <source>Remove all messages</source>
+        <translation>إزالة كل الرسائل</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>حفظ السجل</translation>
+    </message>
+    <message>
+        <source>Log files (*.log *.txt)</source>
+        <translation>ملفات السجل (*.log *.txt)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>تعذّرت الكتابة إلى %1</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::LogModel</name>
+    <message>
+        <source>Time</source>
+        <translation>الوقت</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>المستوى</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>الفئة</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>الرسالة</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::MainWindow</name>
     <message>
         <source>S3 File Manager</source>
@@ -2238,6 +2418,10 @@
     <message>
         <source>&amp;Quick View</source>
         <translation>العرض السريع(&amp;Q)</translation>
+    </message>
+    <message>
+        <source>&amp;Log</source>
+        <translation>السجل(&amp;L)</translation>
     </message>
     <message>
         <source>&amp;Pause All</source>
@@ -3356,6 +3540,10 @@ Started by: %2</source>
     <message>
         <source>Root</source>
         <translation>الجذر</translation>
+    </message>
+    <message>
+        <source>Details…</source>
+        <translation>التفاصيل…</translation>
     </message>
     <message>
         <source>Retry</source>
@@ -4615,12 +4803,28 @@ Started by: %2</source>
 <context>
     <name>s3fm::S3Errors</name>
     <message>
+        <source>The session credentials have expired</source>
+        <translation>انتهت صلاحية بيانات اعتماد الجلسة</translation>
+    </message>
+    <message>
+        <source>For an AWS SSO profile sign in again (aws sso login --profile &lt;name&gt;); otherwise renew the session token in Connections &gt; Manage Connections. Then refresh.</source>
+        <translation>لملف تعريف AWS SSO سجّل الدخول من جديد (aws sso login --profile &lt;name&gt;)؛ وإلا فجدّد رمز الجلسة من الاتصالات &gt; إدارة الاتصالات. ثم حدّث.</translation>
+    </message>
+    <message>
         <source>Authentication failed: check the access key and secret</source>
         <translation>فشلت المصادقة: تحقق من مفتاح الوصول والسر</translation>
     </message>
     <message>
+        <source>Correct the access key and secret in Connections &gt; Manage Connections; Test Connection there checks them.</source>
+        <translation>صحّح مفتاح الوصول والمفتاح السري في الاتصالات &gt; إدارة الاتصالات؛ ويتحقق منهما زر &quot;اختبار الاتصال&quot; هناك.</translation>
+    </message>
+    <message>
         <source>The computer&apos;s clock differs too much from the server&apos;s time</source>
         <translation>تختلف ساعة الكمبيوتر كثيرًا عن وقت الخادم</translation>
+    </message>
+    <message>
+        <source>Set the system clock to the correct time (turn on automatic time synchronization).</source>
+        <translation>اضبط ساعة النظام على الوقت الصحيح (فعّل المزامنة التلقائية للوقت).</translation>
     </message>
     <message>
         <source>The object does not exist</source>
@@ -4629,6 +4833,10 @@ Started by: %2</source>
     <message>
         <source>The bucket does not exist</source>
         <translation>الحاوية غير موجودة</translation>
+    </message>
+    <message>
+        <source>Check the bucket name; the bucket may have been deleted. Refresh the bucket list.</source>
+        <translation>تحقق من اسم الحاوية؛ ربما حُذفت. حدّث قائمة الحاويات.</translation>
     </message>
     <message>
         <source>The multipart upload does not exist</source>
@@ -4643,8 +4851,20 @@ Started by: %2</source>
         <translation>تم رفض الوصول</translation>
     </message>
     <message>
+        <source>The object is encrypted with a KMS key these credentials may not use. Ask for kms:Decrypt (and kms:GenerateDataKey for uploads) on that key.</source>
+        <translation>الكائن مشفّر بمفتاح KMS قد لا يُسمح لبيانات الاعتماد هذه باستخدامه. اطلب kms:Decrypt (وkms:GenerateDataKey للرفع) على ذلك المفتاح.</translation>
+    </message>
+    <message>
+        <source>These credentials lack a permission for this action, or a bucket policy denies it. Ask the bucket owner and give them the request ID below.</source>
+        <translation>تفتقر بيانات الاعتماد هذه إلى إذن لهذا الإجراء، أو أن سياسة الحاوية ترفضه. راجع مالك الحاوية وأعطه معرّف الطلب أدناه.</translation>
+    </message>
+    <message>
         <source>The bucket already exists</source>
         <translation>الحاوية موجودة بالفعل</translation>
+    </message>
+    <message>
+        <source>Bucket names are global on AWS: choose another name.</source>
+        <translation>أسماء الحاويات في AWS عامة على مستوى العالم: اختر اسمًا آخر.</translation>
     </message>
     <message>
         <source>The bucket is not empty</source>
@@ -4667,8 +4887,20 @@ Started by: %2</source>
         <translation>الحاوية في منطقة مختلفة عن المنطقة المكوّنة</translation>
     </message>
     <message>
+        <source>Set the bucket&apos;s region in Connections &gt; Manage Connections.</source>
+        <translation>اضبط منطقة الحاوية في الاتصالات &gt; إدارة الاتصالات.</translation>
+    </message>
+    <message>
+        <source>The bucket is in %1. Set that region in Connections &gt; Manage Connections.</source>
+        <translation>الحاوية في %1. اضبط تلك المنطقة في الاتصالات &gt; إدارة الاتصالات.</translation>
+    </message>
+    <message>
         <source>The service does not support this operation</source>
         <translation>لا تدعم الخدمة هذه العملية</translation>
+    </message>
+    <message>
+        <source>This S3-compatible service does not offer the feature.</source>
+        <translation>خدمة S3 المتوافقة هذه لا توفر هذه الميزة.</translation>
     </message>
     <message>
         <source>Not found</source>
@@ -5850,10 +6082,6 @@ Started by: %2</source>
     <message>
         <source>Transfer Error</source>
         <translation>خطأ في النقل</translation>
-    </message>
-    <message>
-        <source>Request ID: %1</source>
-        <translation>معرّف الطلب: %1</translation>
     </message>
     <message>
         <source>Cancel Transfer</source>

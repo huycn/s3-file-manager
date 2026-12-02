@@ -133,7 +133,9 @@ void JobRunner::jobFail(const Location& item, const Error& error)
 {
     if (error.isCancelled())
         return;
-    qCWarning(lcTransfer) << "transfer failed for" << item.displayString() << error.toString();
+    qCWarning(lcTransfer).noquote()
+        << "transfer failed for" << item.displayString() << ":" << error.message << "|"
+        << QString(error.technicalDetails()).replace(u'\n', QStringLiteral(" | "));
     QMutexLocker lock(&c.mutex);
     c.jobFailures.push_back({item.displayString(), error});
 }
@@ -600,7 +602,9 @@ void JobRunner::markTask(int index, TaskState state, const Error& error)
             c.store->removeCheckpoint(c.id, index);
     }
     if (state == TaskState::Failed)
-        qCWarning(lcTransfer) << "task" << index << "failed:" << error.toString();
+        qCWarning(lcTransfer).noquote()
+            << "task" << index << "failed:" << error.message << "|"
+            << QString(error.technicalDetails()).replace(u'\n', QStringLiteral(" | "));
     {
         QMutexLocker lock(&m_progressMutex);
         m_inflight.remove(index);

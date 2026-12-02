@@ -20,3 +20,4 @@ s3fm_add_test(tst_localexport SOURCES tst_localexport.cpp LABELS unit LIBS s3fm_
 s3fm_add_test(tst_places SOURCES tst_places.cpp LABELS unit LIBS s3fm_core)
 s3fm_add_test(tst_fuzzymatch SOURCES tst_fuzzymatch.cpp LABELS unit LIBS s3fm_core)
 s3fm_add_test(tst_commandline SOURCES tst_commandline.cpp LABELS unit LIBS s3fm_core)
+s3fm_add_test(tst_logbuffer SOURCES tst_logbuffer.cpp LABELS unit LIBS s3fm_core)

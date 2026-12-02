@@ -1724,6 +1724,69 @@
         <source>Operation cancelled</source>
         <translation>Bewerking geannuleerd</translation>
     </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>Fout: %1</translation>
+    </message>
+    <message>
+        <source>Details: %1</source>
+        <translation>Details: %1</translation>
+    </message>
+    <message>
+        <source>Request ID: %1</source>
+        <translation>Aanvraag-ID: %1</translation>
+    </message>
+    <message>
+        <source>Extended request ID: %1</source>
+        <translation>Uitgebreide aanvraag-ID: %1</translation>
+    </message>
+    <message>
+        <source>It may have been moved or deleted. Refresh the panel (Ctrl+R) and try again.</source>
+        <translation>Het is misschien verplaatst of verwijderd. Vernieuw het paneel (Ctrl+R) en probeer het opnieuw.</translation>
+    </message>
+    <message>
+        <source>Check the permissions of the file or folder, or of the connection&apos;s credentials.</source>
+        <translation>Controleer de rechten van het bestand of de map, of de referenties van de verbinding.</translation>
+    </message>
+    <message>
+        <source>Choose another name, or delete or rename the existing item first.</source>
+        <translation>Kies een andere naam, of verwijder of hernoem eerst het bestaande item.</translation>
+    </message>
+    <message>
+        <source>Delete or move its contents first.</source>
+        <translation>Verwijder of verplaats eerst de inhoud.</translation>
+    </message>
+    <message>
+        <source>Check the network connection, the endpoint address of the connection and any proxy, then try again.</source>
+        <translation>Controleer de netwerkverbinding, het eindpuntadres van de verbinding en een eventuele proxy, en probeer het opnieuw.</translation>
+    </message>
+    <message>
+        <source>The network or the server is slow. Try again; for large files lower the number of parallel transfers in Transfers &gt; Transfer Settings.</source>
+        <translation>Het netwerk of de server is traag. Probeer het opnieuw; verlaag voor grote bestanden het aantal parallelle overdrachten via Overdrachten &gt; Overdrachtinstellingen.</translation>
+    </message>
+    <message>
+        <source>Check that the disk is available, not full and writable.</source>
+        <translation>Controleer of de schijf beschikbaar is, niet vol is en beschrijfbaar is.</translation>
+    </message>
+    <message>
+        <source>Check the credentials in Connections &gt; Manage Connections.</source>
+        <translation>Controleer de referenties via Verbindingen &gt; Verbindingen beheren.</translation>
+    </message>
+    <message>
+        <source>Wait a moment and try again, or lower the number of parallel transfers in Transfers &gt; Transfer Settings.</source>
+        <translation>Wacht even en probeer het opnieuw, of verlaag het aantal parallelle overdrachten via Overdrachten &gt; Overdrachtinstellingen.</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ErrorMessage</name>
+    <message>
+        <source>&amp;Copy Details</source>
+        <translation>Details &amp;kopiëren</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Gekopieerd</translation>
+    </message>
 </context>
 <context>
     <name>s3fm::Format</name>
@@ -2002,6 +2065,123 @@
     </message>
 </context>
 <context>
+    <name>s3fm::LogBuffer</name>
+    <message>
+        <source>Debug</source>
+        <translation>Debug</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>Info</translation>
+    </message>
+    <message>
+        <source>Warning</source>
+        <translation>Waarschuwing</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Fout</translation>
+    </message>
+    <message>
+        <source>Fatal</source>
+        <translation>Fataal</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::LogDock</name>
+    <message>
+        <source>Log</source>
+        <translation>Logboek</translation>
+    </message>
+    <message>
+        <source>Lowest level shown</source>
+        <translation>Laagste getoonde niveau</translation>
+    </message>
+    <message>
+        <source>All levels</source>
+        <translation>Alle niveaus</translation>
+    </message>
+    <message>
+        <source>Info and above</source>
+        <translation>Info en hoger</translation>
+    </message>
+    <message>
+        <source>Warnings and errors</source>
+        <translation>Waarschuwingen en fouten</translation>
+    </message>
+    <message>
+        <source>Errors only</source>
+        <translation>Alleen fouten</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>Categorie</translation>
+    </message>
+    <message>
+        <source>All categories</source>
+        <translation>Alle categorieën</translation>
+    </message>
+    <message>
+        <source>Filter messages</source>
+        <translation>Berichten filteren</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Kopiëren</translation>
+    </message>
+    <message>
+        <source>Copy the selected messages, or all shown ones</source>
+        <translation>De geselecteerde berichten kopiëren, anders alle getoonde</translation>
+    </message>
+    <message>
+        <source>Save…</source>
+        <translation>Opslaan…</translation>
+    </message>
+    <message>
+        <source>Save the shown messages to a file</source>
+        <translation>De getoonde berichten in een bestand opslaan</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Wissen</translation>
+    </message>
+    <message>
+        <source>Remove all messages</source>
+        <translation>Alle berichten verwijderen</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>Logboek opslaan</translation>
+    </message>
+    <message>
+        <source>Log files (*.log *.txt)</source>
+        <translation>Logbestanden (*.log *.txt)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>Kan %1 niet schrijven</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::LogModel</name>
+    <message>
+        <source>Time</source>
+        <translation>Tijd</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>Niveau</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>Categorie</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Bericht</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::MainWindow</name>
     <message>
         <source>S3 File Manager</source>
@@ -2203,6 +2383,10 @@
     <message>
         <source>&amp;Quick View</source>
         <translation>&amp;Snelweergave</translation>
+    </message>
+    <message>
+        <source>&amp;Log</source>
+        <translation>Lo&amp;gboek</translation>
     </message>
     <message>
         <source>&amp;Pause All</source>
@@ -3196,6 +3380,10 @@ Gestart door: %2</translation>
     <message>
         <source>Root</source>
         <translation>Hoofdmap</translation>
+    </message>
+    <message>
+        <source>Details…</source>
+        <translation>Details…</translation>
     </message>
     <message>
         <source>Retry</source>
@@ -4431,12 +4619,28 @@ Gestart door: %2</translation>
 <context>
     <name>s3fm::S3Errors</name>
     <message>
+        <source>The session credentials have expired</source>
+        <translation>De sessiereferenties zijn verlopen</translation>
+    </message>
+    <message>
+        <source>For an AWS SSO profile sign in again (aws sso login --profile &lt;name&gt;); otherwise renew the session token in Connections &gt; Manage Connections. Then refresh.</source>
+        <translation>Meld u bij een AWS SSO-profiel opnieuw aan (aws sso login --profile &lt;name&gt;); vernieuw anders het sessietoken via Verbindingen &gt; Verbindingen beheren. Vernieuw daarna.</translation>
+    </message>
+    <message>
         <source>Authentication failed: check the access key and secret</source>
         <translation>Verificatie mislukt: controleer de toegangssleutel en het geheim</translation>
     </message>
     <message>
+        <source>Correct the access key and secret in Connections &gt; Manage Connections; Test Connection there checks them.</source>
+        <translation>Corrigeer de toegangssleutel en het geheim via Verbindingen &gt; Verbindingen beheren; &apos;Verbinding testen&apos; controleert ze daar.</translation>
+    </message>
+    <message>
         <source>The computer&apos;s clock differs too much from the server&apos;s time</source>
         <translation>De klok van de computer wijkt te veel af van de tijd van de server</translation>
+    </message>
+    <message>
+        <source>Set the system clock to the correct time (turn on automatic time synchronization).</source>
+        <translation>Zet de systeemklok op de juiste tijd (schakel automatische tijdsynchronisatie in).</translation>
     </message>
     <message>
         <source>The object does not exist</source>
@@ -4445,6 +4649,10 @@ Gestart door: %2</translation>
     <message>
         <source>The bucket does not exist</source>
         <translation>De bucket bestaat niet</translation>
+    </message>
+    <message>
+        <source>Check the bucket name; the bucket may have been deleted. Refresh the bucket list.</source>
+        <translation>Controleer de bucketnaam; de bucket is misschien verwijderd. Vernieuw de bucketlijst.</translation>
     </message>
     <message>
         <source>The multipart upload does not exist</source>
@@ -4459,8 +4667,20 @@ Gestart door: %2</translation>
         <translation>Toegang geweigerd</translation>
     </message>
     <message>
+        <source>The object is encrypted with a KMS key these credentials may not use. Ask for kms:Decrypt (and kms:GenerateDataKey for uploads) on that key.</source>
+        <translation>Het object is versleuteld met een KMS-sleutel die deze referenties mogelijk niet mogen gebruiken. Vraag kms:Decrypt (en kms:GenerateDataKey voor uploads) aan voor die sleutel.</translation>
+    </message>
+    <message>
+        <source>These credentials lack a permission for this action, or a bucket policy denies it. Ask the bucket owner and give them the request ID below.</source>
+        <translation>Deze referenties missen een recht voor deze actie, of een bucketbeleid weigert die. Vraag het de eigenaar van de bucket en geef de aanvraag-ID hieronder door.</translation>
+    </message>
+    <message>
         <source>The bucket already exists</source>
         <translation>De bucket bestaat al</translation>
+    </message>
+    <message>
+        <source>Bucket names are global on AWS: choose another name.</source>
+        <translation>Bucketnamen zijn bij AWS wereldwijd uniek: kies een andere naam.</translation>
     </message>
     <message>
         <source>The bucket is not empty</source>
@@ -4483,8 +4703,20 @@ Gestart door: %2</translation>
         <translation>De bucket bevindt zich in een andere regio dan de geconfigureerde</translation>
     </message>
     <message>
+        <source>Set the bucket&apos;s region in Connections &gt; Manage Connections.</source>
+        <translation>Stel de regio van de bucket in via Verbindingen &gt; Verbindingen beheren.</translation>
+    </message>
+    <message>
+        <source>The bucket is in %1. Set that region in Connections &gt; Manage Connections.</source>
+        <translation>De bucket staat in %1. Stel die regio in via Verbindingen &gt; Verbindingen beheren.</translation>
+    </message>
+    <message>
         <source>The service does not support this operation</source>
         <translation>De service ondersteunt deze bewerking niet</translation>
+    </message>
+    <message>
+        <source>This S3-compatible service does not offer the feature.</source>
+        <translation>Deze S3-compatibele dienst biedt deze functie niet.</translation>
     </message>
     <message>
         <source>Not found</source>
@@ -5598,10 +5830,6 @@ Gestart door: %2</translation>
     <message>
         <source>Transfer Error</source>
         <translation>Overdrachtsfout</translation>
-    </message>
-    <message>
-        <source>Request ID: %1</source>
-        <translation>Aanvraag-ID: %1</translation>
     </message>
     <message>
         <source>Cancel Transfer</source>

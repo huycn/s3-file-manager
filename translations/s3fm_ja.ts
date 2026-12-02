@@ -1714,6 +1714,69 @@
         <source>Operation cancelled</source>
         <translation>操作はキャンセルされました</translation>
     </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>エラー: %1</translation>
+    </message>
+    <message>
+        <source>Details: %1</source>
+        <translation>詳細: %1</translation>
+    </message>
+    <message>
+        <source>Request ID: %1</source>
+        <translation>リクエスト ID: %1</translation>
+    </message>
+    <message>
+        <source>Extended request ID: %1</source>
+        <translation>拡張リクエスト ID: %1</translation>
+    </message>
+    <message>
+        <source>It may have been moved or deleted. Refresh the panel (Ctrl+R) and try again.</source>
+        <translation>移動または削除された可能性があります。パネルを更新 (Ctrl+R) してから再試行してください。</translation>
+    </message>
+    <message>
+        <source>Check the permissions of the file or folder, or of the connection&apos;s credentials.</source>
+        <translation>ファイルまたはフォルダーのアクセス許可、あるいは接続の資格情報を確認してください。</translation>
+    </message>
+    <message>
+        <source>Choose another name, or delete or rename the existing item first.</source>
+        <translation>別の名前を選ぶか、先に既存の項目を削除するか名前を変更してください。</translation>
+    </message>
+    <message>
+        <source>Delete or move its contents first.</source>
+        <translation>先に中身を削除するか移動してください。</translation>
+    </message>
+    <message>
+        <source>Check the network connection, the endpoint address of the connection and any proxy, then try again.</source>
+        <translation>ネットワーク接続、接続のエンドポイント アドレス、プロキシ (使用している場合) を確認してから再試行してください。</translation>
+    </message>
+    <message>
+        <source>The network or the server is slow. Try again; for large files lower the number of parallel transfers in Transfers &gt; Transfer Settings.</source>
+        <translation>ネットワークまたはサーバーが遅くなっています。再試行してください。大きなファイルでは [転送] &gt; [転送の設定] で並列転送数を減らしてください。</translation>
+    </message>
+    <message>
+        <source>Check that the disk is available, not full and writable.</source>
+        <translation>ディスクが使用可能で、空きがあり、書き込み可能か確認してください。</translation>
+    </message>
+    <message>
+        <source>Check the credentials in Connections &gt; Manage Connections.</source>
+        <translation>[接続] &gt; [接続の管理] で資格情報を確認してください。</translation>
+    </message>
+    <message>
+        <source>Wait a moment and try again, or lower the number of parallel transfers in Transfers &gt; Transfer Settings.</source>
+        <translation>しばらく待ってから再試行するか、[転送] &gt; [転送の設定] で並列転送数を減らしてください。</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ErrorMessage</name>
+    <message>
+        <source>&amp;Copy Details</source>
+        <translation>詳細をコピー(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>コピーしました</translation>
+    </message>
 </context>
 <context>
     <name>s3fm::Format</name>
@@ -1991,6 +2054,123 @@
     </message>
 </context>
 <context>
+    <name>s3fm::LogBuffer</name>
+    <message>
+        <source>Debug</source>
+        <translation>デバッグ</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>情報</translation>
+    </message>
+    <message>
+        <source>Warning</source>
+        <translation>警告</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>エラー</translation>
+    </message>
+    <message>
+        <source>Fatal</source>
+        <translation>致命的</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::LogDock</name>
+    <message>
+        <source>Log</source>
+        <translation>ログ</translation>
+    </message>
+    <message>
+        <source>Lowest level shown</source>
+        <translation>表示する最低レベル</translation>
+    </message>
+    <message>
+        <source>All levels</source>
+        <translation>すべてのレベル</translation>
+    </message>
+    <message>
+        <source>Info and above</source>
+        <translation>情報以上</translation>
+    </message>
+    <message>
+        <source>Warnings and errors</source>
+        <translation>警告とエラー</translation>
+    </message>
+    <message>
+        <source>Errors only</source>
+        <translation>エラーのみ</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>カテゴリ</translation>
+    </message>
+    <message>
+        <source>All categories</source>
+        <translation>すべてのカテゴリ</translation>
+    </message>
+    <message>
+        <source>Filter messages</source>
+        <translation>メッセージを絞り込む</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>コピー</translation>
+    </message>
+    <message>
+        <source>Copy the selected messages, or all shown ones</source>
+        <translation>選択したメッセージ (選択がなければ表示中のすべて) をコピー</translation>
+    </message>
+    <message>
+        <source>Save…</source>
+        <translation>保存…</translation>
+    </message>
+    <message>
+        <source>Save the shown messages to a file</source>
+        <translation>表示中のメッセージをファイルに保存</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>消去</translation>
+    </message>
+    <message>
+        <source>Remove all messages</source>
+        <translation>すべてのメッセージを削除</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>ログの保存</translation>
+    </message>
+    <message>
+        <source>Log files (*.log *.txt)</source>
+        <translation>ログ ファイル (*.log *.txt)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>%1 に書き込めませんでした</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::LogModel</name>
+    <message>
+        <source>Time</source>
+        <translation>時刻</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>レベル</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>カテゴリ</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>メッセージ</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::MainWindow</name>
     <message>
         <source>S3 File Manager</source>
@@ -2192,6 +2372,10 @@
     <message>
         <source>&amp;Quick View</source>
         <translation>クイック ビュー(&amp;Q)</translation>
+    </message>
+    <message>
+        <source>&amp;Log</source>
+        <translation>ログ(&amp;L)</translation>
     </message>
     <message>
         <source>&amp;Pause All</source>
@@ -3156,6 +3340,10 @@ Started by: %2</source>
     <message>
         <source>Root</source>
         <translation>ルート</translation>
+    </message>
+    <message>
+        <source>Details…</source>
+        <translation>詳細…</translation>
     </message>
     <message>
         <source>Retry</source>
@@ -4385,12 +4573,28 @@ Started by: %2</source>
 <context>
     <name>s3fm::S3Errors</name>
     <message>
+        <source>The session credentials have expired</source>
+        <translation>セッションの資格情報の有効期限が切れました</translation>
+    </message>
+    <message>
+        <source>For an AWS SSO profile sign in again (aws sso login --profile &lt;name&gt;); otherwise renew the session token in Connections &gt; Manage Connections. Then refresh.</source>
+        <translation>AWS SSO プロファイルの場合はサインインし直してください (aws sso login --profile &lt;name&gt;)。それ以外の場合は [接続] &gt; [接続の管理] でセッション トークンを更新してください。その後で最新の情報に更新してください。</translation>
+    </message>
+    <message>
         <source>Authentication failed: check the access key and secret</source>
         <translation>認証に失敗しました：アクセスキーとシークレットを確認してください</translation>
     </message>
     <message>
+        <source>Correct the access key and secret in Connections &gt; Manage Connections; Test Connection there checks them.</source>
+        <translation>[接続] &gt; [接続の管理] でアクセス キーとシークレットを修正してください。そこにある [接続テスト] で確認できます。</translation>
+    </message>
+    <message>
         <source>The computer&apos;s clock differs too much from the server&apos;s time</source>
         <translation>コンピューターの時計がサーバーの時刻と大きくずれています</translation>
+    </message>
+    <message>
+        <source>Set the system clock to the correct time (turn on automatic time synchronization).</source>
+        <translation>システムの時計を正しい時刻に合わせてください (自動時刻同期をオンにしてください)。</translation>
     </message>
     <message>
         <source>The object does not exist</source>
@@ -4399,6 +4603,10 @@ Started by: %2</source>
     <message>
         <source>The bucket does not exist</source>
         <translation>バケットが存在しません</translation>
+    </message>
+    <message>
+        <source>Check the bucket name; the bucket may have been deleted. Refresh the bucket list.</source>
+        <translation>バケット名を確認してください。バケットが削除された可能性があります。バケットの一覧を更新してください。</translation>
     </message>
     <message>
         <source>The multipart upload does not exist</source>
@@ -4413,8 +4621,20 @@ Started by: %2</source>
         <translation>アクセスが拒否されました</translation>
     </message>
     <message>
+        <source>The object is encrypted with a KMS key these credentials may not use. Ask for kms:Decrypt (and kms:GenerateDataKey for uploads) on that key.</source>
+        <translation>このオブジェクトは、これらの資格情報では使えない可能性のある KMS キーで暗号化されています。そのキーに対する kms:Decrypt (アップロードには kms:GenerateDataKey も) を依頼してください。</translation>
+    </message>
+    <message>
+        <source>These credentials lack a permission for this action, or a bucket policy denies it. Ask the bucket owner and give them the request ID below.</source>
+        <translation>これらの資格情報にはこの操作のアクセス許可がないか、バケット ポリシーで拒否されています。バケットの所有者に連絡し、下のリクエスト ID を伝えてください。</translation>
+    </message>
+    <message>
         <source>The bucket already exists</source>
         <translation>バケットは既に存在します</translation>
+    </message>
+    <message>
+        <source>Bucket names are global on AWS: choose another name.</source>
+        <translation>AWS のバケット名はグローバルです。別の名前を選んでください。</translation>
     </message>
     <message>
         <source>The bucket is not empty</source>
@@ -4437,8 +4657,20 @@ Started by: %2</source>
         <translation>バケットは、設定されているリージョンとは異なるリージョンにあります</translation>
     </message>
     <message>
+        <source>Set the bucket&apos;s region in Connections &gt; Manage Connections.</source>
+        <translation>[接続] &gt; [接続の管理] でバケットのリージョンを設定してください。</translation>
+    </message>
+    <message>
+        <source>The bucket is in %1. Set that region in Connections &gt; Manage Connections.</source>
+        <translation>バケットは %1 にあります。[接続] &gt; [接続の管理] でそのリージョンを設定してください。</translation>
+    </message>
+    <message>
         <source>The service does not support this operation</source>
         <translation>サービスはこの操作をサポートしていません</translation>
+    </message>
+    <message>
+        <source>This S3-compatible service does not offer the feature.</source>
+        <translation>この S3 互換サービスはこの機能を提供していません。</translation>
     </message>
     <message>
         <source>Not found</source>
@@ -5535,10 +5767,6 @@ Started by: %2</source>
     <message>
         <source>Transfer Error</source>
         <translation>転送エラー</translation>
-    </message>
-    <message>
-        <source>Request ID: %1</source>
-        <translation>リクエスト ID：%1</translation>
     </message>
     <message>
         <source>Cancel Transfer</source>

@@ -4,6 +4,7 @@
 #include "connections/ConnectionStore.h"
 #include "core/Async.h"
 #include "providers/s3/S3Session.h"
+#include "ui/ErrorMessage.h"
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -480,7 +481,7 @@ void ConnectionDialog::deleteCurrent()
         QMessageBox::Yes)
         return;
     if (const VoidResult r = m_store->remove(m_currentId); !r) {
-        QMessageBox::warning(this, tr("Delete Connection"), r.error().toString());
+        showErrorMessage(this, tr("Delete Connection"), r.error());
         return;
     }
     setDirty(false);
@@ -610,7 +611,7 @@ bool ConnectionDialog::save()
     }
     const VoidResult r = m_store->save(p, editedSecret());
     if (!r) {
-        QMessageBox::warning(this, tr("Save Connection"), r.error().toString());
+        showErrorMessage(this, tr("Save Connection"), r.error());
         return false;
     }
     m_isNew = false;

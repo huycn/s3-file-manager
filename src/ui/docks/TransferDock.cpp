@@ -3,6 +3,7 @@
 #include "models/TransferModel.h"
 #include "transfer/TransferJob.h"
 #include "transfer/TransferQueue.h"
+#include "ui/ErrorMessage.h"
 
 #include <QAction>
 #include <QApplication>
@@ -194,15 +195,7 @@ void TransferDock::showDetails()
         return;
     if (index.data(TransferModel::FailureRole).toBool()) {
         const TransferFailure f = m_model->failureAt(index);
-        QMessageBox box(QMessageBox::Warning, tr("Transfer Error"), f.item, QMessageBox::Close, this);
-        box.setInformativeText(f.error.message);
-        QString detail = f.error.detail;
-        if (!f.error.requestId.isEmpty())
-            detail += (detail.isEmpty() ? QString() : QStringLiteral("\n")) +
-                      tr("Request ID: %1").arg(f.error.requestId);
-        if (!detail.isEmpty())
-            box.setDetailedText(detail);
-        box.exec();
+        createErrorBox(this, tr("Transfer Error"), f.item, f.error)->exec();
         return;
     }
     m_view->setExpanded(index.siblingAtColumn(0), !m_view->isExpanded(index.siblingAtColumn(0)));

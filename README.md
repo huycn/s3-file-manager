@@ -54,6 +54,9 @@ A dual-panel (Commander-style) file manager for Amazon S3 and S3-compatible stor
   the cursor in a new tab), restored at the next start
 - Bookmarks (Ctrl+D to add, Ctrl+Shift+D to manage) and recent locations (Alt+Down), also in
   the Alt+F1 / Alt+F2 places menus
+- Errors say what to do next (expired SSO session, missing permission or KMS access, wrong
+  region, clock skew…) and keep the S3 request ids: "Copy Details" in any error box, and
+  View > Log (Ctrl+Alt+L) lists recent messages with filters, copy and save
 - Command palette (Ctrl+Shift+P): type part of any command, bookmark, connection or recent
   folder to run or open it
 - Command line: `s3fm [left] [right]` opens local folders or files, `s3://bucket/prefix` or

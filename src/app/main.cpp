@@ -2,6 +2,7 @@
 #include "connections/ConnectionStore.h"
 #include "connections/SecretStore.h"
 #include "core/Async.h"
+#include "core/LogBuffer.h"
 #include "core/ProviderRegistry.h"
 #include "providers/local/LocalProvider.h"
 #include "providers/s3/AwsSdk.h"
@@ -47,6 +48,9 @@ int main(int argc, char* argv[])
     s3fm::AwsSdkGuard awsSdk;
 
     QApplication app(argc, argv);
+    // Keeps recent log messages for View > Log; stderr still gets them all.
+    s3fm::LogBuffer log;
+    log.install();
     QApplication::setOrganizationName(QStringLiteral("s3fm"));
     QApplication::setApplicationName(QStringLiteral("S3 File Manager"));
     QApplication::setApplicationVersion(QStringLiteral(S3FM_VERSION));

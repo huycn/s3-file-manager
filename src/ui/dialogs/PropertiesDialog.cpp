@@ -7,6 +7,7 @@
 #include "core/ProviderRegistry.h"
 #include "models/IconCache.h"
 #include "providers/s3/S3ObjectService.h"
+#include "ui/ErrorMessage.h"
 #include "ui/dialogs/SseKeyDialog.h"
 #include "ui/widgets/EncryptionPicker.h"
 #include "ui/widgets/KeyValueEditor.h"
@@ -345,7 +346,9 @@ void PropertiesDialog::reload()
                 return;
             self->m_loading = false;
             if (!result) {
-                self->setStatus(tr("Could not load the object: %1").arg(result.error().toString()), true);
+                self->setStatus(tr("Could not load the object: %1")
+                                    .arg(inlineErrorText(self->windowTitle(), result.error())),
+                                true);
                 return;
             }
             self->setStatus({});
@@ -368,7 +371,9 @@ void PropertiesDialog::reload()
             return;
         self->m_loading = false;
         if (!result) {
-            self->setStatus(tr("Could not load metadata: %1").arg(result.error().toString()), true);
+            self->setStatus(
+                tr("Could not load metadata: %1").arg(inlineErrorText(self->windowTitle(), result.error())),
+                true);
             return;
         }
         self->setStatus({});
@@ -552,7 +557,7 @@ void PropertiesDialog::runAction(const QString& done, std::function<VoidResult()
         self->m_tabs->setEnabled(true);
         if (!result) {
             self->m_loading = false;
-            self->setStatus(result.error().toString(), true);
+            self->setStatus(inlineErrorText(self->windowTitle(), result.error()), true);
             return;
         }
         Q_EMIT self->objectChanged(location);
@@ -673,7 +678,7 @@ void PropertiesDialog::compareChecksums()
             return;
         self->m_loading = false;
         if (!result) {
-            self->setStatus(result.error().toString(), true);
+            self->setStatus(inlineErrorText(self->windowTitle(), result.error()), true);
             return;
         }
         self->m_checksums->setRowCount(0);

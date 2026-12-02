@@ -1724,6 +1724,69 @@
         <source>Operation cancelled</source>
         <translation>कार्रवाई रद्द की गई</translation>
     </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>त्रुटि: %1</translation>
+    </message>
+    <message>
+        <source>Details: %1</source>
+        <translation>विवरण: %1</translation>
+    </message>
+    <message>
+        <source>Request ID: %1</source>
+        <translation>अनुरोध ID: %1</translation>
+    </message>
+    <message>
+        <source>Extended request ID: %1</source>
+        <translation>विस्तारित अनुरोध ID: %1</translation>
+    </message>
+    <message>
+        <source>It may have been moved or deleted. Refresh the panel (Ctrl+R) and try again.</source>
+        <translation>हो सकता है यह स्थानांतरित या हटा दिया गया हो। पैनल रीफ़्रेश करें (Ctrl+R) और फिर से प्रयास करें।</translation>
+    </message>
+    <message>
+        <source>Check the permissions of the file or folder, or of the connection&apos;s credentials.</source>
+        <translation>फ़ाइल या फ़ोल्डर की अनुमतियाँ, या कनेक्शन के क्रेडेंशियल जाँचें।</translation>
+    </message>
+    <message>
+        <source>Choose another name, or delete or rename the existing item first.</source>
+        <translation>कोई दूसरा नाम चुनें, या पहले मौजूदा आइटम को हटाएँ या उसका नाम बदलें।</translation>
+    </message>
+    <message>
+        <source>Delete or move its contents first.</source>
+        <translation>पहले इसकी सामग्री हटाएँ या स्थानांतरित करें।</translation>
+    </message>
+    <message>
+        <source>Check the network connection, the endpoint address of the connection and any proxy, then try again.</source>
+        <translation>नेटवर्क कनेक्शन, कनेक्शन का एंडपॉइंट पता और प्रॉक्सी (यदि हो) जाँचें, फिर से प्रयास करें।</translation>
+    </message>
+    <message>
+        <source>The network or the server is slow. Try again; for large files lower the number of parallel transfers in Transfers &gt; Transfer Settings.</source>
+        <translation>नेटवर्क या सर्वर धीमा है। फिर से प्रयास करें; बड़ी फ़ाइलों के लिए ट्रांसफ़र &gt; ट्रांसफ़र सेटिंग्स में समानांतर ट्रांसफ़र की संख्या घटाएँ।</translation>
+    </message>
+    <message>
+        <source>Check that the disk is available, not full and writable.</source>
+        <translation>जाँचें कि डिस्क उपलब्ध है, भरी नहीं है और उस पर लिखा जा सकता है।</translation>
+    </message>
+    <message>
+        <source>Check the credentials in Connections &gt; Manage Connections.</source>
+        <translation>कनेक्शन &gt; कनेक्शन प्रबंधित करें में क्रेडेंशियल जाँचें।</translation>
+    </message>
+    <message>
+        <source>Wait a moment and try again, or lower the number of parallel transfers in Transfers &gt; Transfer Settings.</source>
+        <translation>थोड़ी देर रुककर फिर से प्रयास करें, या ट्रांसफ़र &gt; ट्रांसफ़र सेटिंग्स में समानांतर ट्रांसफ़र की संख्या घटाएँ।</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ErrorMessage</name>
+    <message>
+        <source>&amp;Copy Details</source>
+        <translation>विवरण कॉपी करें(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>कॉपी किया गया</translation>
+    </message>
 </context>
 <context>
     <name>s3fm::Format</name>
@@ -2002,6 +2065,123 @@
     </message>
 </context>
 <context>
+    <name>s3fm::LogBuffer</name>
+    <message>
+        <source>Debug</source>
+        <translation>डीबग</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>जानकारी</translation>
+    </message>
+    <message>
+        <source>Warning</source>
+        <translation>चेतावनी</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>त्रुटि</translation>
+    </message>
+    <message>
+        <source>Fatal</source>
+        <translation>घातक</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::LogDock</name>
+    <message>
+        <source>Log</source>
+        <translation>लॉग</translation>
+    </message>
+    <message>
+        <source>Lowest level shown</source>
+        <translation>दिखाया जाने वाला न्यूनतम स्तर</translation>
+    </message>
+    <message>
+        <source>All levels</source>
+        <translation>सभी स्तर</translation>
+    </message>
+    <message>
+        <source>Info and above</source>
+        <translation>जानकारी और ऊपर</translation>
+    </message>
+    <message>
+        <source>Warnings and errors</source>
+        <translation>चेतावनियाँ और त्रुटियाँ</translation>
+    </message>
+    <message>
+        <source>Errors only</source>
+        <translation>केवल त्रुटियाँ</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>श्रेणी</translation>
+    </message>
+    <message>
+        <source>All categories</source>
+        <translation>सभी श्रेणियाँ</translation>
+    </message>
+    <message>
+        <source>Filter messages</source>
+        <translation>संदेश फ़िल्टर करें</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>कॉपी करें</translation>
+    </message>
+    <message>
+        <source>Copy the selected messages, or all shown ones</source>
+        <translation>चुने गए संदेश कॉपी करें, या सभी दिखाए गए</translation>
+    </message>
+    <message>
+        <source>Save…</source>
+        <translation>सहेजें…</translation>
+    </message>
+    <message>
+        <source>Save the shown messages to a file</source>
+        <translation>दिखाए गए संदेश फ़ाइल में सहेजें</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>साफ़ करें</translation>
+    </message>
+    <message>
+        <source>Remove all messages</source>
+        <translation>सभी संदेश हटाएँ</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>लॉग सहेजें</translation>
+    </message>
+    <message>
+        <source>Log files (*.log *.txt)</source>
+        <translation>लॉग फ़ाइलें (*.log *.txt)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>%1 में लिखा नहीं जा सका</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::LogModel</name>
+    <message>
+        <source>Time</source>
+        <translation>समय</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>स्तर</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>श्रेणी</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>संदेश</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::MainWindow</name>
     <message>
         <source>S3 File Manager</source>
@@ -2194,6 +2374,10 @@
     <message>
         <source>&amp;Quick View</source>
         <translation>त्वरित दृश्य(&amp;Q)</translation>
+    </message>
+    <message>
+        <source>&amp;Log</source>
+        <translation>लॉग(&amp;L)</translation>
     </message>
     <message>
         <source>&amp;Pause All</source>
@@ -3196,6 +3380,10 @@ Started by: %2</source>
     <message>
         <source>Root</source>
         <translation>रूट</translation>
+    </message>
+    <message>
+        <source>Details…</source>
+        <translation>विवरण…</translation>
     </message>
     <message>
         <source>Retry</source>
@@ -4431,12 +4619,28 @@ Started by: %2</source>
 <context>
     <name>s3fm::S3Errors</name>
     <message>
+        <source>The session credentials have expired</source>
+        <translation>सत्र क्रेडेंशियल की अवधि समाप्त हो गई है</translation>
+    </message>
+    <message>
+        <source>For an AWS SSO profile sign in again (aws sso login --profile &lt;name&gt;); otherwise renew the session token in Connections &gt; Manage Connections. Then refresh.</source>
+        <translation>AWS SSO प्रोफ़ाइल के लिए फिर से साइन इन करें (aws sso login --profile &lt;name&gt;); अन्यथा कनेक्शन &gt; कनेक्शन प्रबंधित करें में सत्र टोकन नवीनीकृत करें। फिर रीफ़्रेश करें।</translation>
+    </message>
+    <message>
         <source>Authentication failed: check the access key and secret</source>
         <translation>प्रमाणीकरण विफल: एक्सेस कुंजी और सीक्रेट जाँचें</translation>
     </message>
     <message>
+        <source>Correct the access key and secret in Connections &gt; Manage Connections; Test Connection there checks them.</source>
+        <translation>कनेक्शन &gt; कनेक्शन प्रबंधित करें में एक्सेस कुंजी और सीक्रेट ठीक करें; वहाँ &quot;कनेक्शन जाँचें&quot; उन्हें जाँचता है।</translation>
+    </message>
+    <message>
         <source>The computer&apos;s clock differs too much from the server&apos;s time</source>
         <translation>कंप्यूटर की घड़ी सर्वर के समय से बहुत अलग है</translation>
+    </message>
+    <message>
+        <source>Set the system clock to the correct time (turn on automatic time synchronization).</source>
+        <translation>सिस्टम घड़ी को सही समय पर सेट करें (स्वचालित समय सिंक्रनाइज़ेशन चालू करें)।</translation>
     </message>
     <message>
         <source>The object does not exist</source>
@@ -4445,6 +4649,10 @@ Started by: %2</source>
     <message>
         <source>The bucket does not exist</source>
         <translation>बकेट मौजूद नहीं है</translation>
+    </message>
+    <message>
+        <source>Check the bucket name; the bucket may have been deleted. Refresh the bucket list.</source>
+        <translation>बकेट का नाम जाँचें; हो सकता है बकेट हटा दिया गया हो। बकेट सूची रीफ़्रेश करें।</translation>
     </message>
     <message>
         <source>The multipart upload does not exist</source>
@@ -4459,8 +4667,20 @@ Started by: %2</source>
         <translation>एक्सेस अस्वीकृत</translation>
     </message>
     <message>
+        <source>The object is encrypted with a KMS key these credentials may not use. Ask for kms:Decrypt (and kms:GenerateDataKey for uploads) on that key.</source>
+        <translation>ऑब्जेक्ट एक ऐसी KMS कुंजी से एन्क्रिप्ट है जिसका उपयोग शायद ये क्रेडेंशियल नहीं कर सकते। उस कुंजी पर kms:Decrypt (और अपलोड के लिए kms:GenerateDataKey) माँगें।</translation>
+    </message>
+    <message>
+        <source>These credentials lack a permission for this action, or a bucket policy denies it. Ask the bucket owner and give them the request ID below.</source>
+        <translation>इन क्रेडेंशियल के पास इस कार्य की अनुमति नहीं है, या बकेट नीति इसे अस्वीकार करती है। बकेट के स्वामी से पूछें और उन्हें नीचे दी गई अनुरोध ID दें।</translation>
+    </message>
+    <message>
         <source>The bucket already exists</source>
         <translation>बकेट पहले से मौजूद है</translation>
+    </message>
+    <message>
+        <source>Bucket names are global on AWS: choose another name.</source>
+        <translation>AWS पर बकेट नाम वैश्विक होते हैं: कोई दूसरा नाम चुनें।</translation>
     </message>
     <message>
         <source>The bucket is not empty</source>
@@ -4483,8 +4703,20 @@ Started by: %2</source>
         <translation>बकेट कॉन्फ़िगर किए गए क्षेत्र से भिन्न क्षेत्र में है</translation>
     </message>
     <message>
+        <source>Set the bucket&apos;s region in Connections &gt; Manage Connections.</source>
+        <translation>कनेक्शन &gt; कनेक्शन प्रबंधित करें में बकेट का क्षेत्र सेट करें।</translation>
+    </message>
+    <message>
+        <source>The bucket is in %1. Set that region in Connections &gt; Manage Connections.</source>
+        <translation>बकेट %1 में है। कनेक्शन &gt; कनेक्शन प्रबंधित करें में वह क्षेत्र सेट करें।</translation>
+    </message>
+    <message>
         <source>The service does not support this operation</source>
         <translation>सेवा इस कार्रवाई का समर्थन नहीं करती</translation>
+    </message>
+    <message>
+        <source>This S3-compatible service does not offer the feature.</source>
+        <translation>यह S3-संगत सेवा यह सुविधा प्रदान नहीं करती।</translation>
     </message>
     <message>
         <source>Not found</source>
@@ -5598,10 +5830,6 @@ Started by: %2</source>
     <message>
         <source>Transfer Error</source>
         <translation>ट्रांसफ़र त्रुटि</translation>
-    </message>
-    <message>
-        <source>Request ID: %1</source>
-        <translation>अनुरोध ID: %1</translation>
     </message>
     <message>
         <source>Cancel Transfer</source>

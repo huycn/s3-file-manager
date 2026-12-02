@@ -1714,6 +1714,69 @@
         <source>Operation cancelled</source>
         <translation>Operasi dibatalkan</translation>
     </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>Ralat: %1</translation>
+    </message>
+    <message>
+        <source>Details: %1</source>
+        <translation>Butiran: %1</translation>
+    </message>
+    <message>
+        <source>Request ID: %1</source>
+        <translation>ID permintaan: %1</translation>
+    </message>
+    <message>
+        <source>Extended request ID: %1</source>
+        <translation>ID permintaan lanjutan: %1</translation>
+    </message>
+    <message>
+        <source>It may have been moved or deleted. Refresh the panel (Ctrl+R) and try again.</source>
+        <translation>Ia mungkin telah dialih atau dipadam. Muat semula panel (Ctrl+R) dan cuba lagi.</translation>
+    </message>
+    <message>
+        <source>Check the permissions of the file or folder, or of the connection&apos;s credentials.</source>
+        <translation>Semak kebenaran fail atau folder, atau kelayakan sambungan.</translation>
+    </message>
+    <message>
+        <source>Choose another name, or delete or rename the existing item first.</source>
+        <translation>Pilih nama lain, atau padam atau namakan semula item sedia ada dahulu.</translation>
+    </message>
+    <message>
+        <source>Delete or move its contents first.</source>
+        <translation>Padam atau alihkan kandungannya dahulu.</translation>
+    </message>
+    <message>
+        <source>Check the network connection, the endpoint address of the connection and any proxy, then try again.</source>
+        <translation>Semak sambungan rangkaian, alamat titik akhir sambungan dan proksi jika ada, kemudian cuba lagi.</translation>
+    </message>
+    <message>
+        <source>The network or the server is slow. Try again; for large files lower the number of parallel transfers in Transfers &gt; Transfer Settings.</source>
+        <translation>Rangkaian atau pelayan perlahan. Cuba lagi; untuk fail besar, kurangkan bilangan pemindahan selari dalam Pemindahan &gt; Tetapan Pemindahan.</translation>
+    </message>
+    <message>
+        <source>Check that the disk is available, not full and writable.</source>
+        <translation>Pastikan cakera tersedia, tidak penuh dan boleh ditulis.</translation>
+    </message>
+    <message>
+        <source>Check the credentials in Connections &gt; Manage Connections.</source>
+        <translation>Semak kelayakan dalam Sambungan &gt; Urus Sambungan.</translation>
+    </message>
+    <message>
+        <source>Wait a moment and try again, or lower the number of parallel transfers in Transfers &gt; Transfer Settings.</source>
+        <translation>Tunggu sebentar dan cuba lagi, atau kurangkan bilangan pemindahan selari dalam Pemindahan &gt; Tetapan Pemindahan.</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ErrorMessage</name>
+    <message>
+        <source>&amp;Copy Details</source>
+        <translation>&amp;Salin Butiran</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Disalin</translation>
+    </message>
 </context>
 <context>
     <name>s3fm::Format</name>
@@ -1991,6 +2054,123 @@
     </message>
 </context>
 <context>
+    <name>s3fm::LogBuffer</name>
+    <message>
+        <source>Debug</source>
+        <translation>Nyahpepijat</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>Maklumat</translation>
+    </message>
+    <message>
+        <source>Warning</source>
+        <translation>Amaran</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Ralat</translation>
+    </message>
+    <message>
+        <source>Fatal</source>
+        <translation>Maut</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::LogDock</name>
+    <message>
+        <source>Log</source>
+        <translation>Log</translation>
+    </message>
+    <message>
+        <source>Lowest level shown</source>
+        <translation>Tahap terendah yang ditunjukkan</translation>
+    </message>
+    <message>
+        <source>All levels</source>
+        <translation>Semua tahap</translation>
+    </message>
+    <message>
+        <source>Info and above</source>
+        <translation>Maklumat dan ke atas</translation>
+    </message>
+    <message>
+        <source>Warnings and errors</source>
+        <translation>Amaran dan ralat</translation>
+    </message>
+    <message>
+        <source>Errors only</source>
+        <translation>Ralat sahaja</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>Kategori</translation>
+    </message>
+    <message>
+        <source>All categories</source>
+        <translation>Semua kategori</translation>
+    </message>
+    <message>
+        <source>Filter messages</source>
+        <translation>Tapis mesej</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Salin</translation>
+    </message>
+    <message>
+        <source>Copy the selected messages, or all shown ones</source>
+        <translation>Salin mesej yang dipilih, atau semua yang ditunjukkan</translation>
+    </message>
+    <message>
+        <source>Save…</source>
+        <translation>Simpan…</translation>
+    </message>
+    <message>
+        <source>Save the shown messages to a file</source>
+        <translation>Simpan mesej yang ditunjukkan ke dalam fail</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Kosongkan</translation>
+    </message>
+    <message>
+        <source>Remove all messages</source>
+        <translation>Buang semua mesej</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>Simpan Log</translation>
+    </message>
+    <message>
+        <source>Log files (*.log *.txt)</source>
+        <translation>Fail log (*.log *.txt)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>Tidak dapat menulis %1</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::LogModel</name>
+    <message>
+        <source>Time</source>
+        <translation>Masa</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>Tahap</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>Kategori</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Mesej</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::MainWindow</name>
     <message>
         <source>S3 File Manager</source>
@@ -2192,6 +2372,10 @@
     <message>
         <source>&amp;Quick View</source>
         <translation>P&amp;aparan Pantas</translation>
+    </message>
+    <message>
+        <source>&amp;Log</source>
+        <translation>Lo&amp;g</translation>
     </message>
     <message>
         <source>&amp;Pause All</source>
@@ -3156,6 +3340,10 @@ Dimulakan oleh: %2</translation>
     <message>
         <source>Root</source>
         <translation>Akar</translation>
+    </message>
+    <message>
+        <source>Details…</source>
+        <translation>Butiran…</translation>
     </message>
     <message>
         <source>Retry</source>
@@ -4385,12 +4573,28 @@ Dimulakan oleh: %2</translation>
 <context>
     <name>s3fm::S3Errors</name>
     <message>
+        <source>The session credentials have expired</source>
+        <translation>Kelayakan sesi telah tamat tempoh</translation>
+    </message>
+    <message>
+        <source>For an AWS SSO profile sign in again (aws sso login --profile &lt;name&gt;); otherwise renew the session token in Connections &gt; Manage Connections. Then refresh.</source>
+        <translation>Untuk profil AWS SSO, log masuk semula (aws sso login --profile &lt;name&gt;); jika tidak, perbaharui token sesi dalam Sambungan &gt; Urus Sambungan. Kemudian muat semula.</translation>
+    </message>
+    <message>
         <source>Authentication failed: check the access key and secret</source>
         <translation>Pengesahan gagal: semak kunci akses dan rahsia</translation>
     </message>
     <message>
+        <source>Correct the access key and secret in Connections &gt; Manage Connections; Test Connection there checks them.</source>
+        <translation>Betulkan kunci akses dan rahsia dalam Sambungan &gt; Urus Sambungan; &quot;Uji Sambungan&quot; di sana menyemaknya.</translation>
+    </message>
+    <message>
         <source>The computer&apos;s clock differs too much from the server&apos;s time</source>
         <translation>Jam komputer terlalu berbeza daripada masa pelayan</translation>
+    </message>
+    <message>
+        <source>Set the system clock to the correct time (turn on automatic time synchronization).</source>
+        <translation>Tetapkan jam sistem kepada masa yang betul (hidupkan penyegerakan masa automatik).</translation>
     </message>
     <message>
         <source>The object does not exist</source>
@@ -4399,6 +4603,10 @@ Dimulakan oleh: %2</translation>
     <message>
         <source>The bucket does not exist</source>
         <translation>Baldi tidak wujud</translation>
+    </message>
+    <message>
+        <source>Check the bucket name; the bucket may have been deleted. Refresh the bucket list.</source>
+        <translation>Semak nama baldi; baldi itu mungkin telah dipadam. Muat semula senarai baldi.</translation>
     </message>
     <message>
         <source>The multipart upload does not exist</source>
@@ -4413,8 +4621,20 @@ Dimulakan oleh: %2</translation>
         <translation>Akses ditolak</translation>
     </message>
     <message>
+        <source>The object is encrypted with a KMS key these credentials may not use. Ask for kms:Decrypt (and kms:GenerateDataKey for uploads) on that key.</source>
+        <translation>Objek ini disulitkan dengan kunci KMS yang mungkin tidak boleh digunakan oleh kelayakan ini. Minta kms:Decrypt (dan kms:GenerateDataKey untuk muat naik) pada kunci itu.</translation>
+    </message>
+    <message>
+        <source>These credentials lack a permission for this action, or a bucket policy denies it. Ask the bucket owner and give them the request ID below.</source>
+        <translation>Kelayakan ini tiada kebenaran untuk tindakan ini, atau dasar baldi menolaknya. Hubungi pemilik baldi dan berikan ID permintaan di bawah.</translation>
+    </message>
+    <message>
         <source>The bucket already exists</source>
         <translation>Baldi sudah wujud</translation>
+    </message>
+    <message>
+        <source>Bucket names are global on AWS: choose another name.</source>
+        <translation>Nama baldi adalah global di AWS: pilih nama lain.</translation>
     </message>
     <message>
         <source>The bucket is not empty</source>
@@ -4437,8 +4657,20 @@ Dimulakan oleh: %2</translation>
         <translation>Baldi berada di rantau yang berbeza daripada yang dikonfigurasikan</translation>
     </message>
     <message>
+        <source>Set the bucket&apos;s region in Connections &gt; Manage Connections.</source>
+        <translation>Tetapkan rantau baldi dalam Sambungan &gt; Urus Sambungan.</translation>
+    </message>
+    <message>
+        <source>The bucket is in %1. Set that region in Connections &gt; Manage Connections.</source>
+        <translation>Baldi berada di %1. Tetapkan rantau itu dalam Sambungan &gt; Urus Sambungan.</translation>
+    </message>
+    <message>
         <source>The service does not support this operation</source>
         <translation>Perkhidmatan tidak menyokong operasi ini</translation>
+    </message>
+    <message>
+        <source>This S3-compatible service does not offer the feature.</source>
+        <translation>Perkhidmatan serasi S3 ini tidak menawarkan ciri tersebut.</translation>
     </message>
     <message>
         <source>Not found</source>
@@ -5535,10 +5767,6 @@ Dimulakan oleh: %2</translation>
     <message>
         <source>Transfer Error</source>
         <translation>Ralat Pemindahan</translation>
-    </message>
-    <message>
-        <source>Request ID: %1</source>
-        <translation>ID permintaan: %1</translation>
     </message>
     <message>
         <source>Cancel Transfer</source>

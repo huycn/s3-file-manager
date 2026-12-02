@@ -4,7 +4,9 @@
 #include "connections/ConnectionStore.h"
 #include "connections/S3Urls.h"
 #include "core/Async.h"
+#include "core/Logging.h"
 #include "core/OperationContext.h"
+#include "core/Places.h"
 #include "core/Provider.h"
 #include "core/ProviderRegistry.h"
 #include "models/EntryListModel.h"
@@ -17,10 +19,10 @@
 #include "transfer/TransferJob.h"
 #include "transfer/TransferQueue.h"
 #include "ui/CommandPalette.h"
+#include "ui/ErrorMessage.h"
 #include "ui/HeaderColors.h"
 #include "ui/I18n.h"
 #include "ui/RemoteFiles.h"
-#include "core/Places.h"
 #include "ui/dialogs/BookmarksDialog.h"
 #include "ui/dialogs/BucketPropertiesDialog.h"
 #include "ui/dialogs/CompareDialog.h"
@@ -41,6 +43,7 @@
 #include "ui/dialogs/TransferSettingsDialog.h"
 #include "ui/dialogs/VersionHistoryDialog.h"
 #include "ui/dialogs/ViewerDialog.h"
+#include "ui/docks/LogDock.h"
 #include "ui/docks/QuickViewDock.h"
 #include "ui/docks/TransferDock.h"
 #include "ui/panel/PanelTabs.h"
@@ -174,6 +177,14 @@ MainWindow::MainWindow(ProviderRegistry* registry, ConnectionStore* connections,
     m_quickView = new QuickViewDock(m_registry, this);
     addDockWidget(Qt::RightDockWidgetArea, m_quickView);
     m_quickView->hide();
+
+    // The application log (main() installs one; tests and embedders get an empty one).
+    LogBuffer* log = LogBuffer::installed();
+    if (!log)
+        log = new LogBuffer(LogBuffer::DefaultCapacity, this);
+    m_logDock = new LogDock(log, this);
+    addDockWidget(Qt::BottomDockWidgetArea, m_logDock);
+    m_logDock->hide();
 
     m_transferDock = new TransferDock(m_transfers, this);
     addDockWidget(Qt::BottomDockWidgetArea, m_transferDock);
@@ -349,6 +360,14 @@ void MainWindow::createActions()
     m_actions.insert(QStringLiteral("quickView"), quickView);
     m_actionOrder.push_back(quickView);
     m_defaultShortcuts.insert(QStringLiteral("quickView"), quickView->shortcuts());
+    QAction* showLog = m_logDock->toggleViewAction();
+    showLog->setObjectName(QStringLiteral("showLog"));
+    showLog->setText(tr("&Log"));
+    showLog->setShortcut(K(Qt::CTRL | Qt::ALT | Qt::Key_L));
+    QMainWindow::addAction(showLog);
+    m_actions.insert(QStringLiteral("showLog"), showLog);
+    m_actionOrder.push_back(showLog);
+    m_defaultShortcuts.insert(QStringLiteral("showLog"), showLog->shortcuts());
     addAction(QStringLiteral("pauseAllTransfers"), tr("&Pause All"), {}, &MainWindow::pauseAllTransfers);
     addAction(QStringLiteral("resumeAllTransfers"), tr("&Resume All"), {}, &MainWindow::resumeAllTransfers);
     addAction(QStringLiteral("clearFinishedTransfers"), tr("&Clear Finished"), {},
@@ -393,6 +412,7 @@ void MainWindow::createMenus()
                                                   QStringLiteral("refresh"),
                                                   QStringLiteral("showHidden"),
                                                   QStringLiteral("quickView"),
+                                                  QStringLiteral("showLog"),
                                                   QStringLiteral("folderSizes"),
                                                   {},
                                                   QStringLiteral("swapPanels"),
@@ -659,7 +679,7 @@ void MainWindow::showCommandPalette()
 void MainWindow::applyHeaderColors()
 {
     m_headerColors = HeaderColors::current();
-    QList<QWidget*> widgets = {menuBar(), m_functionKeyBar, m_transferDock, m_quickView};
+    QList<QWidget*> widgets = {menuBar(), m_functionKeyBar, m_transferDock, m_quickView, m_logDock};
     widgets += m_leftTabs->tabBar();
     widgets += m_rightTabs->tabBar();
     const QList<PanelWidget*> panels = allPanels();
@@ -681,6 +701,7 @@ void MainWindow::applyHeaderColors()
     }
     m_transferDock->view()->setPalette(normal);
     m_quickView->contentArea()->setPalette(normal);
+    m_logDock->view()->setPalette(normal);
     if (m_headerColors && !m_menuBarStyle) {
         m_menuBarStyle = new MenuBarStyle;
         m_menuBarStyle->setParent(this);
@@ -1229,6 +1250,7 @@ void MainWindow::comparePanelsWith(const CompareOptions& requested)
         progress->reset();
         progress->deleteLater();
         if (!result) {
+            logError(tr("Compare Panels"), result.error());
             statusBar()->showMessage(result.error().isCancelled() ? tr("Comparison cancelled")
                                                                   : result.error().toString(),
                                      5000);
@@ -1667,7 +1689,7 @@ void MainWindow::makeDirectory()
         return provider->makeDirectory(target, ctx);
     }).then(this, [this, panel, firstLevel](const VoidResult& result) {
         if (!result) {
-            QMessageBox::warning(this, tr("New Folder"), result.error().toString());
+            showErrorMessage(this, tr("New Folder"), result.error());
             return;
         }
         if (PanelWidget* p = panel.data()) {
@@ -1857,8 +1879,10 @@ void MainWindow::editObjects()
             return;
         }
         QStringList lines;
-        for (const auto& [item, error] : report.failures)
+        for (const auto& [item, error] : report.failures) {
+            logError(item, error);
             lines.push_back(item + QStringLiteral(": ") + error.toString());
+        }
         QMessageBox box(QMessageBox::Warning, tr("Edit Objects"),
                         tr("%1 of %n object(s) updated; %2 failed.", nullptr, report.objects)
                             .arg(report.done)
@@ -1992,7 +2016,7 @@ void MainWindow::deleteVersions(const EntryList& versions)
         if (PanelWidget* p = panel.data())
             p->refresh();
         if (!r)
-            QMessageBox::warning(this, tr("Delete Versions"), r.error().toString());
+            showErrorMessage(this, tr("Delete Versions"), r.error());
         else
             statusBar()->showMessage(tr("Deleted %n version(s)", nullptr, n), 4000);
     });
@@ -2030,8 +2054,10 @@ void MainWindow::restoreArchive()
                 return;
             }
             QStringList lines;
-            for (const auto& [item, error] : report.failures)
+            for (const auto& [item, error] : report.failures) {
+                logError(item, error);
                 lines.push_back(item + QStringLiteral(": ") + error.toString());
+            }
             QMessageBox box(QMessageBox::Warning, tr("Restore from Archive"),
                             text + u'\n' + tr("%n failed.", nullptr, int(report.failures.size())),
                             QMessageBox::Close, this);
@@ -2084,8 +2110,9 @@ void MainWindow::createBucket()
     }).then(this, [this, spec, connection](const VoidResult& result) {
         if (!result) {
             statusBar()->clearMessage();
-            QMessageBox::warning(this, tr("New Bucket"),
-                                 tr("Could not create %1: %2").arg(spec.name, result.error().toString()));
+            showErrorMessage(this, tr("New Bucket"),
+                             tr("Could not create %1: %2").arg(spec.name, result.error().message),
+                             result.error());
             return;
         }
         statusBar()->showMessage(tr("Created bucket %1").arg(spec.name), 5000);
@@ -2132,7 +2159,7 @@ void MainWindow::deleteBucket(const Entry& entry)
     }).then(this, [this, service, name, connection](Result<S3BucketService::Contents> contents) {
         statusBar()->clearMessage();
         if (!contents) {
-            QMessageBox::warning(this, tr("Delete Bucket"), contents.error().toString());
+            showErrorMessage(this, tr("Delete Bucket"), contents.error());
             return;
         }
         DeleteBucketDialog dialog(name, contents.value(), this);
@@ -2198,8 +2225,12 @@ void MainWindow::deleteBucket(const Entry& entry)
             if (!out.report.failures.isEmpty())
                 text += u'\n' + tr("%n item(s) could not be deleted (retention, legal hold or permissions).",
                                    nullptr, int(out.report.failures.size()));
-            else if (!out.deleted.error().message.isEmpty())
-                text += u'\n' + out.deleted.error().toString();
+            if (out.report.failures.isEmpty()) {
+                showErrorMessage(this, tr("Delete Bucket"), text, out.deleted.error());
+                return;
+            }
+            for (const QString& failure : out.report.failures.mid(0, 200))
+                qCWarning(lcUi).noquote() << "Delete bucket" << name << ":" << failure;
             QMessageBox box(QMessageBox::Warning, tr("Delete Bucket"), text, QMessageBox::Close, this);
             if (!out.report.failures.isEmpty())
                 box.setDetailedText(out.report.failures.mid(0, 200).join(u'\n'));
@@ -2306,7 +2337,7 @@ void MainWindow::showContextMenu(PanelWidget* panel, const QPoint& globalPos)
                     if (PanelWidget* p = guard.data())
                         p->refresh();
                     if (!r)
-                        QMessageBox::warning(this, tr("Restore Version"), r.error().toString());
+                        showErrorMessage(this, tr("Restore Version"), r.error());
                 });
             });
         }
@@ -2321,7 +2352,7 @@ void MainWindow::showContextMenu(PanelWidget* panel, const QPoint& globalPos)
                     if (PanelWidget* p = guard.data())
                         p->refresh();
                     if (!r)
-                        QMessageBox::warning(this, tr("Undelete"), r.error().toString());
+                        showErrorMessage(this, tr("Undelete"), r.error());
                 });
             });
         }

@@ -1724,6 +1724,69 @@
         <source>Operation cancelled</source>
         <translation>Operazione annullata</translation>
     </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>Errore: %1</translation>
+    </message>
+    <message>
+        <source>Details: %1</source>
+        <translation>Dettagli: %1</translation>
+    </message>
+    <message>
+        <source>Request ID: %1</source>
+        <translation>ID richiesta: %1</translation>
+    </message>
+    <message>
+        <source>Extended request ID: %1</source>
+        <translation>ID richiesta esteso: %1</translation>
+    </message>
+    <message>
+        <source>It may have been moved or deleted. Refresh the panel (Ctrl+R) and try again.</source>
+        <translation>Potrebbe essere stato spostato o eliminato. Aggiorna il pannello (Ctrl+R) e riprova.</translation>
+    </message>
+    <message>
+        <source>Check the permissions of the file or folder, or of the connection&apos;s credentials.</source>
+        <translation>Controlla i permessi del file o della cartella, oppure le credenziali della connessione.</translation>
+    </message>
+    <message>
+        <source>Choose another name, or delete or rename the existing item first.</source>
+        <translation>Scegli un altro nome, oppure elimina o rinomina prima l&apos;elemento esistente.</translation>
+    </message>
+    <message>
+        <source>Delete or move its contents first.</source>
+        <translation>Elimina o sposta prima il suo contenuto.</translation>
+    </message>
+    <message>
+        <source>Check the network connection, the endpoint address of the connection and any proxy, then try again.</source>
+        <translation>Controlla la connessione di rete, l&apos;indirizzo dell&apos;endpoint della connessione ed eventuali proxy, poi riprova.</translation>
+    </message>
+    <message>
+        <source>The network or the server is slow. Try again; for large files lower the number of parallel transfers in Transfers &gt; Transfer Settings.</source>
+        <translation>La rete o il server sono lenti. Riprova; per i file grandi riduci il numero di trasferimenti paralleli in Trasferimenti &gt; Impostazioni di trasferimento.</translation>
+    </message>
+    <message>
+        <source>Check that the disk is available, not full and writable.</source>
+        <translation>Controlla che il disco sia disponibile, non pieno e scrivibile.</translation>
+    </message>
+    <message>
+        <source>Check the credentials in Connections &gt; Manage Connections.</source>
+        <translation>Controlla le credenziali in Connessioni &gt; Gestisci connessioni.</translation>
+    </message>
+    <message>
+        <source>Wait a moment and try again, or lower the number of parallel transfers in Transfers &gt; Transfer Settings.</source>
+        <translation>Attendi un momento e riprova, oppure riduci il numero di trasferimenti paralleli in Trasferimenti &gt; Impostazioni di trasferimento.</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ErrorMessage</name>
+    <message>
+        <source>&amp;Copy Details</source>
+        <translation>&amp;Copia dettagli</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Copiato</translation>
+    </message>
 </context>
 <context>
     <name>s3fm::Format</name>
@@ -2002,6 +2065,123 @@
     </message>
 </context>
 <context>
+    <name>s3fm::LogBuffer</name>
+    <message>
+        <source>Debug</source>
+        <translation>Debug</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>Info</translation>
+    </message>
+    <message>
+        <source>Warning</source>
+        <translation>Avviso</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Errore</translation>
+    </message>
+    <message>
+        <source>Fatal</source>
+        <translation>Fatale</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::LogDock</name>
+    <message>
+        <source>Log</source>
+        <translation>Registro</translation>
+    </message>
+    <message>
+        <source>Lowest level shown</source>
+        <translation>Livello minimo mostrato</translation>
+    </message>
+    <message>
+        <source>All levels</source>
+        <translation>Tutti i livelli</translation>
+    </message>
+    <message>
+        <source>Info and above</source>
+        <translation>Info e superiori</translation>
+    </message>
+    <message>
+        <source>Warnings and errors</source>
+        <translation>Avvisi ed errori</translation>
+    </message>
+    <message>
+        <source>Errors only</source>
+        <translation>Solo errori</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>Categoria</translation>
+    </message>
+    <message>
+        <source>All categories</source>
+        <translation>Tutte le categorie</translation>
+    </message>
+    <message>
+        <source>Filter messages</source>
+        <translation>Filtra messaggi</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Copia</translation>
+    </message>
+    <message>
+        <source>Copy the selected messages, or all shown ones</source>
+        <translation>Copia i messaggi selezionati, o tutti quelli mostrati</translation>
+    </message>
+    <message>
+        <source>Save…</source>
+        <translation>Salva…</translation>
+    </message>
+    <message>
+        <source>Save the shown messages to a file</source>
+        <translation>Salva i messaggi mostrati in un file</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Svuota</translation>
+    </message>
+    <message>
+        <source>Remove all messages</source>
+        <translation>Rimuovi tutti i messaggi</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>Salva registro</translation>
+    </message>
+    <message>
+        <source>Log files (*.log *.txt)</source>
+        <translation>File di registro (*.log *.txt)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>Impossibile scrivere %1</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::LogModel</name>
+    <message>
+        <source>Time</source>
+        <translation>Ora</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>Livello</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>Categoria</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Messaggio</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::MainWindow</name>
     <message>
         <source>S3 File Manager</source>
@@ -2203,6 +2383,10 @@
     <message>
         <source>&amp;Quick View</source>
         <translation>&amp;Visualizzazione rapida</translation>
+    </message>
+    <message>
+        <source>&amp;Log</source>
+        <translation>Re&amp;gistro</translation>
     </message>
     <message>
         <source>&amp;Pause All</source>
@@ -3196,6 +3380,10 @@ Avviato da: %2</translation>
     <message>
         <source>Root</source>
         <translation>Radice</translation>
+    </message>
+    <message>
+        <source>Details…</source>
+        <translation>Dettagli…</translation>
     </message>
     <message>
         <source>Retry</source>
@@ -4431,12 +4619,28 @@ Avviato da: %2</translation>
 <context>
     <name>s3fm::S3Errors</name>
     <message>
+        <source>The session credentials have expired</source>
+        <translation>Le credenziali di sessione sono scadute</translation>
+    </message>
+    <message>
+        <source>For an AWS SSO profile sign in again (aws sso login --profile &lt;name&gt;); otherwise renew the session token in Connections &gt; Manage Connections. Then refresh.</source>
+        <translation>Con un profilo AWS SSO accedi di nuovo (aws sso login --profile &lt;name&gt;); altrimenti rinnova il token di sessione in Connessioni &gt; Gestisci connessioni. Poi aggiorna.</translation>
+    </message>
+    <message>
         <source>Authentication failed: check the access key and secret</source>
         <translation>Autenticazione non riuscita: verificare la chiave di accesso e il segreto</translation>
     </message>
     <message>
+        <source>Correct the access key and secret in Connections &gt; Manage Connections; Test Connection there checks them.</source>
+        <translation>Correggi la chiave di accesso e il segreto in Connessioni &gt; Gestisci connessioni; lì «Prova connessione» li verifica.</translation>
+    </message>
+    <message>
         <source>The computer&apos;s clock differs too much from the server&apos;s time</source>
         <translation>L&apos;orologio del computer differisce troppo dall&apos;ora del server</translation>
+    </message>
+    <message>
+        <source>Set the system clock to the correct time (turn on automatic time synchronization).</source>
+        <translation>Imposta l&apos;orologio di sistema all&apos;ora corretta (attiva la sincronizzazione automatica dell&apos;ora).</translation>
     </message>
     <message>
         <source>The object does not exist</source>
@@ -4445,6 +4649,10 @@ Avviato da: %2</translation>
     <message>
         <source>The bucket does not exist</source>
         <translation>Il bucket non esiste</translation>
+    </message>
+    <message>
+        <source>Check the bucket name; the bucket may have been deleted. Refresh the bucket list.</source>
+        <translation>Controlla il nome del bucket; potrebbe essere stato eliminato. Aggiorna l&apos;elenco dei bucket.</translation>
     </message>
     <message>
         <source>The multipart upload does not exist</source>
@@ -4459,8 +4667,20 @@ Avviato da: %2</translation>
         <translation>Accesso negato</translation>
     </message>
     <message>
+        <source>The object is encrypted with a KMS key these credentials may not use. Ask for kms:Decrypt (and kms:GenerateDataKey for uploads) on that key.</source>
+        <translation>L&apos;oggetto è cifrato con una chiave KMS che queste credenziali forse non possono usare. Richiedi kms:Decrypt (e kms:GenerateDataKey per i caricamenti) su quella chiave.</translation>
+    </message>
+    <message>
+        <source>These credentials lack a permission for this action, or a bucket policy denies it. Ask the bucket owner and give them the request ID below.</source>
+        <translation>A queste credenziali manca un permesso per questa azione, oppure una policy del bucket la nega. Rivolgiti al proprietario del bucket e comunicagli l&apos;ID richiesta qui sotto.</translation>
+    </message>
+    <message>
         <source>The bucket already exists</source>
         <translation>Il bucket esiste già</translation>
+    </message>
+    <message>
+        <source>Bucket names are global on AWS: choose another name.</source>
+        <translation>Su AWS i nomi dei bucket sono globali: scegli un altro nome.</translation>
     </message>
     <message>
         <source>The bucket is not empty</source>
@@ -4483,8 +4703,20 @@ Avviato da: %2</translation>
         <translation>Il bucket si trova in una regione diversa da quella configurata</translation>
     </message>
     <message>
+        <source>Set the bucket&apos;s region in Connections &gt; Manage Connections.</source>
+        <translation>Imposta la regione del bucket in Connessioni &gt; Gestisci connessioni.</translation>
+    </message>
+    <message>
+        <source>The bucket is in %1. Set that region in Connections &gt; Manage Connections.</source>
+        <translation>Il bucket si trova in %1. Imposta quella regione in Connessioni &gt; Gestisci connessioni.</translation>
+    </message>
+    <message>
         <source>The service does not support this operation</source>
         <translation>Il servizio non supporta questa operazione</translation>
+    </message>
+    <message>
+        <source>This S3-compatible service does not offer the feature.</source>
+        <translation>Questo servizio compatibile con S3 non offre la funzione.</translation>
     </message>
     <message>
         <source>Not found</source>
@@ -5598,10 +5830,6 @@ Avviato da: %2</translation>
     <message>
         <source>Transfer Error</source>
         <translation>Errore di trasferimento</translation>
-    </message>
-    <message>
-        <source>Request ID: %1</source>
-        <translation>ID richiesta: %1</translation>
     </message>
     <message>
         <source>Cancel Transfer</source>

@@ -29,6 +29,8 @@ class PlacesStore;
 class RemoteFiles;
 class ProviderRegistry;
 class TransferDock;
+class LogBuffer;
+class LogDock;
 class QuickViewDock;
 class TransferJob;
 struct SyncPlan;
@@ -220,6 +222,7 @@ private:
     RemoteFiles* m_remote;
     TransferQueue* m_transfers;
     QuickViewDock* m_quickView = nullptr;
+    LogDock* m_logDock = nullptr;
     TransferDock* m_transferDock = nullptr;
     QList<QPair<QPointer<TransferJob>, ConflictInfo>> m_pendingConflicts;
     bool m_conflictOpen = false;

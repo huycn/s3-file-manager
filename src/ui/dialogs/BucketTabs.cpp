@@ -1,6 +1,7 @@
 #include "ui/dialogs/BucketTabs.h"
 
 #include "core/Format.h"
+#include "ui/ErrorMessage.h"
 #include "ui/widgets/KeyValueEditor.h"
 
 #include <QCheckBox>
@@ -615,7 +616,7 @@ void BucketStatisticsTab::calculate()
         self->m_ctx.reset();
         self->m_run->setText(tr("&Calculate"));
         if (!stats) {
-            self->m_progress->setText(stats.error().toString());
+            self->m_progress->setText(inlineErrorText(self->windowTitle(), stats.error()));
             return;
         }
         self->show(stats.value());

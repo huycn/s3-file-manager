@@ -230,6 +230,11 @@ private Q_SLOTS:
         auto noBucket =
             m_s3->list(Location::s3(QStringLiteral("it"), QStringLiteral("s3fm-no-such-bucket")), {}, ctx);
         QCOMPARE(noBucket.error().code, ErrorCode::NotFound);
+        // Real responses carry both request ids (task 11.1); NoSuchBucket has its own hint.
+        QVERIFY(!noBucket.error().requestId.isEmpty());
+        QVERIFY(!noBucket.error().extendedRequestId.isEmpty());
+        QVERIFY(!noBucket.error().hint.isEmpty());
+        QVERIFY(noBucket.error().technicalDetails().contains(noBucket.error().requestId));
     }
 
     void uploadDownloadRoundTripKeepsMtime()

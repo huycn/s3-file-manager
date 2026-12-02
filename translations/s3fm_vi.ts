@@ -1714,6 +1714,69 @@
         <source>Operation cancelled</source>
         <translation>Đã hủy thao tác</translation>
     </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>Lỗi: %1</translation>
+    </message>
+    <message>
+        <source>Details: %1</source>
+        <translation>Chi tiết: %1</translation>
+    </message>
+    <message>
+        <source>Request ID: %1</source>
+        <translation>ID yêu cầu: %1</translation>
+    </message>
+    <message>
+        <source>Extended request ID: %1</source>
+        <translation>ID yêu cầu mở rộng: %1</translation>
+    </message>
+    <message>
+        <source>It may have been moved or deleted. Refresh the panel (Ctrl+R) and try again.</source>
+        <translation>Có thể nó đã bị di chuyển hoặc xóa. Hãy làm mới bảng (Ctrl+R) rồi thử lại.</translation>
+    </message>
+    <message>
+        <source>Check the permissions of the file or folder, or of the connection&apos;s credentials.</source>
+        <translation>Hãy kiểm tra quyền của tệp hoặc thư mục, hoặc thông tin xác thực của kết nối.</translation>
+    </message>
+    <message>
+        <source>Choose another name, or delete or rename the existing item first.</source>
+        <translation>Hãy chọn tên khác, hoặc xóa hay đổi tên mục hiện có trước.</translation>
+    </message>
+    <message>
+        <source>Delete or move its contents first.</source>
+        <translation>Hãy xóa hoặc di chuyển nội dung bên trong trước.</translation>
+    </message>
+    <message>
+        <source>Check the network connection, the endpoint address of the connection and any proxy, then try again.</source>
+        <translation>Hãy kiểm tra kết nối mạng, địa chỉ endpoint của kết nối và proxy (nếu có), rồi thử lại.</translation>
+    </message>
+    <message>
+        <source>The network or the server is slow. Try again; for large files lower the number of parallel transfers in Transfers &gt; Transfer Settings.</source>
+        <translation>Mạng hoặc máy chủ đang chậm. Hãy thử lại; với tệp lớn, hãy giảm số lượt truyền song song trong Truyền &gt; Cài đặt truyền.</translation>
+    </message>
+    <message>
+        <source>Check that the disk is available, not full and writable.</source>
+        <translation>Hãy kiểm tra ổ đĩa có sẵn, chưa đầy và ghi được.</translation>
+    </message>
+    <message>
+        <source>Check the credentials in Connections &gt; Manage Connections.</source>
+        <translation>Hãy kiểm tra thông tin xác thực trong Kết nối &gt; Quản lý kết nối.</translation>
+    </message>
+    <message>
+        <source>Wait a moment and try again, or lower the number of parallel transfers in Transfers &gt; Transfer Settings.</source>
+        <translation>Hãy chờ một lát rồi thử lại, hoặc giảm số lượt truyền song song trong Truyền &gt; Cài đặt truyền.</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ErrorMessage</name>
+    <message>
+        <source>&amp;Copy Details</source>
+        <translation>Sao &amp;chép chi tiết</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Đã sao chép</translation>
+    </message>
 </context>
 <context>
     <name>s3fm::Format</name>
@@ -1991,6 +2054,123 @@
     </message>
 </context>
 <context>
+    <name>s3fm::LogBuffer</name>
+    <message>
+        <source>Debug</source>
+        <translation>Gỡ lỗi</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>Thông tin</translation>
+    </message>
+    <message>
+        <source>Warning</source>
+        <translation>Cảnh báo</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Lỗi</translation>
+    </message>
+    <message>
+        <source>Fatal</source>
+        <translation>Nghiêm trọng</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::LogDock</name>
+    <message>
+        <source>Log</source>
+        <translation>Nhật ký</translation>
+    </message>
+    <message>
+        <source>Lowest level shown</source>
+        <translation>Mức thấp nhất được hiển thị</translation>
+    </message>
+    <message>
+        <source>All levels</source>
+        <translation>Mọi mức</translation>
+    </message>
+    <message>
+        <source>Info and above</source>
+        <translation>Thông tin trở lên</translation>
+    </message>
+    <message>
+        <source>Warnings and errors</source>
+        <translation>Cảnh báo và lỗi</translation>
+    </message>
+    <message>
+        <source>Errors only</source>
+        <translation>Chỉ lỗi</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>Danh mục</translation>
+    </message>
+    <message>
+        <source>All categories</source>
+        <translation>Mọi danh mục</translation>
+    </message>
+    <message>
+        <source>Filter messages</source>
+        <translation>Lọc thông báo</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Sao chép</translation>
+    </message>
+    <message>
+        <source>Copy the selected messages, or all shown ones</source>
+        <translation>Sao chép các thông báo đã chọn, hoặc tất cả thông báo đang hiển thị</translation>
+    </message>
+    <message>
+        <source>Save…</source>
+        <translation>Lưu…</translation>
+    </message>
+    <message>
+        <source>Save the shown messages to a file</source>
+        <translation>Lưu các thông báo đang hiển thị vào tệp</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Xóa sạch</translation>
+    </message>
+    <message>
+        <source>Remove all messages</source>
+        <translation>Xóa tất cả thông báo</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>Lưu nhật ký</translation>
+    </message>
+    <message>
+        <source>Log files (*.log *.txt)</source>
+        <translation>Tệp nhật ký (*.log *.txt)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>Không thể ghi %1</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::LogModel</name>
+    <message>
+        <source>Time</source>
+        <translation>Thời gian</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>Mức</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>Danh mục</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Thông báo</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::MainWindow</name>
     <message>
         <source>S3 File Manager</source>
@@ -2192,6 +2372,10 @@
     <message>
         <source>&amp;Quick View</source>
         <translation>&amp;Xem nhanh</translation>
+    </message>
+    <message>
+        <source>&amp;Log</source>
+        <translation>Nhật ký h&amp;oạt động</translation>
     </message>
     <message>
         <source>&amp;Pause All</source>
@@ -3156,6 +3340,10 @@ Bắt đầu bởi: %2</translation>
     <message>
         <source>Root</source>
         <translation>Gốc</translation>
+    </message>
+    <message>
+        <source>Details…</source>
+        <translation>Chi tiết…</translation>
     </message>
     <message>
         <source>Retry</source>
@@ -4385,12 +4573,28 @@ Bắt đầu bởi: %2</translation>
 <context>
     <name>s3fm::S3Errors</name>
     <message>
+        <source>The session credentials have expired</source>
+        <translation>Thông tin xác thực của phiên đã hết hạn</translation>
+    </message>
+    <message>
+        <source>For an AWS SSO profile sign in again (aws sso login --profile &lt;name&gt;); otherwise renew the session token in Connections &gt; Manage Connections. Then refresh.</source>
+        <translation>Với hồ sơ AWS SSO, hãy đăng nhập lại (aws sso login --profile &lt;name&gt;); nếu không, hãy gia hạn token phiên trong Kết nối &gt; Quản lý kết nối. Sau đó làm mới.</translation>
+    </message>
+    <message>
         <source>Authentication failed: check the access key and secret</source>
         <translation>Xác thực thất bại: hãy kiểm tra khóa truy cập và khóa bí mật</translation>
     </message>
     <message>
+        <source>Correct the access key and secret in Connections &gt; Manage Connections; Test Connection there checks them.</source>
+        <translation>Hãy sửa khóa truy cập và khóa bí mật trong Kết nối &gt; Quản lý kết nối; nút &quot;Kiểm tra kết nối&quot; ở đó sẽ kiểm tra chúng.</translation>
+    </message>
+    <message>
         <source>The computer&apos;s clock differs too much from the server&apos;s time</source>
         <translation>Đồng hồ của máy tính chênh lệch quá nhiều so với thời gian của máy chủ</translation>
+    </message>
+    <message>
+        <source>Set the system clock to the correct time (turn on automatic time synchronization).</source>
+        <translation>Hãy chỉnh đồng hồ hệ thống cho đúng giờ (bật đồng bộ thời gian tự động).</translation>
     </message>
     <message>
         <source>The object does not exist</source>
@@ -4399,6 +4603,10 @@ Bắt đầu bởi: %2</translation>
     <message>
         <source>The bucket does not exist</source>
         <translation>Bucket không tồn tại</translation>
+    </message>
+    <message>
+        <source>Check the bucket name; the bucket may have been deleted. Refresh the bucket list.</source>
+        <translation>Hãy kiểm tra tên bucket; có thể bucket đã bị xóa. Hãy làm mới danh sách bucket.</translation>
     </message>
     <message>
         <source>The multipart upload does not exist</source>
@@ -4413,8 +4621,20 @@ Bắt đầu bởi: %2</translation>
         <translation>Truy cập bị từ chối</translation>
     </message>
     <message>
+        <source>The object is encrypted with a KMS key these credentials may not use. Ask for kms:Decrypt (and kms:GenerateDataKey for uploads) on that key.</source>
+        <translation>Đối tượng được mã hóa bằng khóa KMS mà thông tin xác thực này có thể không được dùng. Hãy xin quyền kms:Decrypt (và kms:GenerateDataKey để tải lên) trên khóa đó.</translation>
+    </message>
+    <message>
+        <source>These credentials lack a permission for this action, or a bucket policy denies it. Ask the bucket owner and give them the request ID below.</source>
+        <translation>Thông tin xác thực này thiếu quyền cho thao tác này, hoặc chính sách của bucket từ chối nó. Hãy hỏi chủ sở hữu bucket và gửi họ ID yêu cầu bên dưới.</translation>
+    </message>
+    <message>
         <source>The bucket already exists</source>
         <translation>Bucket đã tồn tại</translation>
+    </message>
+    <message>
+        <source>Bucket names are global on AWS: choose another name.</source>
+        <translation>Tên bucket trên AWS là duy nhất toàn cầu: hãy chọn tên khác.</translation>
     </message>
     <message>
         <source>The bucket is not empty</source>
@@ -4437,8 +4657,20 @@ Bắt đầu bởi: %2</translation>
         <translation>Bucket nằm ở khu vực khác với khu vực đã cấu hình</translation>
     </message>
     <message>
+        <source>Set the bucket&apos;s region in Connections &gt; Manage Connections.</source>
+        <translation>Hãy đặt vùng của bucket trong Kết nối &gt; Quản lý kết nối.</translation>
+    </message>
+    <message>
+        <source>The bucket is in %1. Set that region in Connections &gt; Manage Connections.</source>
+        <translation>Bucket nằm ở %1. Hãy đặt vùng đó trong Kết nối &gt; Quản lý kết nối.</translation>
+    </message>
+    <message>
         <source>The service does not support this operation</source>
         <translation>Dịch vụ không hỗ trợ thao tác này</translation>
+    </message>
+    <message>
+        <source>This S3-compatible service does not offer the feature.</source>
+        <translation>Dịch vụ tương thích S3 này không cung cấp tính năng đó.</translation>
     </message>
     <message>
         <source>Not found</source>
@@ -5535,10 +5767,6 @@ Bắt đầu bởi: %2</translation>
     <message>
         <source>Transfer Error</source>
         <translation>Lỗi truyền</translation>
-    </message>
-    <message>
-        <source>Request ID: %1</source>
-        <translation>ID yêu cầu: %1</translation>
     </message>
     <message>
         <source>Cancel Transfer</source>

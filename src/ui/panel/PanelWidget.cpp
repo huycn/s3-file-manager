@@ -2,15 +2,18 @@
 
 #include "core/Async.h"
 #include "core/Format.h"
+#include "core/Logging.h"
 #include "core/OperationContext.h"
 #include "core/ProviderRegistry.h"
 #include "models/EntryListModel.h"
 #include "models/EntrySortProxy.h"
 #include "providers/local/LocalProvider.h"
+#include "ui/ErrorMessage.h"
 #include "ui/panel/AddressBar.h"
 #include "ui/panel/EntryMimeData.h"
 #include "ui/panel/PanelView.h"
 
+#include <QApplication>
 #include <QDir>
 #include <QFileInfo>
 #include <QFrame>
@@ -21,6 +24,7 @@
 #include <QLineEdit>
 #include <QLocale>
 #include <QMenu>
+#include <QMessageBox>
 #include <QMimeData>
 #include <QMutex>
 #include <QPushButton>
@@ -125,6 +129,15 @@ PanelWidget::PanelWidget(ProviderRegistry* registry, QWidget* parent)
     m_errorLabel->setWordWrap(true);
     m_errorLabel->setTextInteractionFlags(Qt::TextSelectableByMouse);
     errLayout->addWidget(m_errorLabel, 1);
+    m_errorDetails = new QPushButton(tr("Details…"), m_errorFrame);
+    m_errorDetails->setFocusPolicy(Qt::NoFocus);
+    connect(m_errorDetails, &QPushButton::clicked, this, [this] {
+        if (m_shownError)
+            createErrorBox(this, QApplication::applicationName(), m_errorLabel->text().section(u'\n', 0, 0),
+                           *m_shownError)
+                ->exec();
+    });
+    errLayout->addWidget(m_errorDetails);
     auto* retry = new QPushButton(tr("Retry"), m_errorFrame);
     retry->setFocusPolicy(Qt::NoFocus);
     connect(retry, &QPushButton::clicked, this, [this] {
@@ -503,7 +516,7 @@ void PanelWidget::finishSearch(const std::shared_ptr<SearchRun>& run, const Resu
     } else {
         m_searchStopped = true;
         if (!result.error().isCancelled())
-            showError(tr("Search failed: %1").arg(result.error().toString()));
+            showError(tr("Search failed: %1").arg(result.error().message), result.error());
     }
     updateSearchBar();
     updateStatus();
@@ -665,7 +678,7 @@ void PanelWidget::onLoadFailed(const Location& failed, const Error& error)
     m_lastFailed = failed;
     if (!m_model->location().isValid()) {
         // Nothing shown yet (e.g. restoring a location that no longer exists).
-        showError(tr("Cannot open %1: %2").arg(failed.displayString(), error.toString()));
+        showError(tr("Cannot open %1: %2").arg(failed.displayString(), error.message), error);
         if (!(failed.isLocal() && failed.localPath() == QDir::homePath()))
             goHome();
         return;
@@ -678,7 +691,7 @@ void PanelWidget::onLoadFailed(const Location& failed, const Error& error)
             return;
         }
     }
-    showError(tr("Cannot open %1: %2").arg(failed.displayString(), error.toString()));
+    showError(tr("Cannot open %1: %2").arg(failed.displayString(), error.message), error);
     updateStatus();
 }
 
@@ -1008,9 +1021,19 @@ void PanelWidget::focusView()
     m_view->setFocus();
 }
 
-void PanelWidget::showError(const QString& text)
+void PanelWidget::showError(const QString& text, const std::optional<Error>& error)
 {
-    m_errorLabel->setText(text);
+    m_shownError = error;
+    QString shown = text;
+    if (error) {
+        logError(text, *error);
+        if (const QString hint = errorHint(*error); !hint.isEmpty())
+            shown += u'\n' + hint;
+    } else {
+        qCWarning(lcUi).noquote() << text;
+    }
+    m_errorLabel->setText(shown);
+    m_errorDetails->setVisible(error.has_value());
     m_errorFrame->show();
 }
 

@@ -1,6 +1,7 @@
 #include "ui/dialogs/SseKeyDialog.h"
 
 #include "connections/ConnectionStore.h"
+#include "ui/ErrorMessage.h"
 
 #include <QCheckBox>
 #include <QDialogButtonBox>
@@ -76,7 +77,7 @@ void SseKeyDialog::save()
     }
     const QString bucket = m_allBuckets->isChecked() ? QStringLiteral("*") : m_bucket;
     if (auto r = m_store->setSseCustomerKey(m_connection, bucket, key); !r) {
-        QMessageBox::warning(this, windowTitle(), r.error().toString());
+        showErrorMessage(this, windowTitle(), r.error());
         return;
     }
     accept();
@@ -91,7 +92,7 @@ void SseKeyDialog::removeKey()
             QMessageBox::Yes | QMessageBox::Cancel) != QMessageBox::Yes)
         return;
     if (auto r = m_store->setSseCustomerKey(m_connection, m_bucket, std::nullopt); !r) {
-        QMessageBox::warning(this, windowTitle(), r.error().toString());
+        showErrorMessage(this, windowTitle(), r.error());
         return;
     }
     accept();
