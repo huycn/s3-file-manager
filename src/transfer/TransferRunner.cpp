@@ -664,6 +664,21 @@ void JobRunner::executeFiles()
                 m_fileOrder.push_back(i);
         }
     }
+    if (m_implicitDirs) {
+        QHash<Location, int> filesPerFolder;
+        {
+            QMutexLocker lock(&c.mutex);
+            for (int i : std::as_const(m_fileOrder))
+                ++filesPerFolder[c.tasks[i].target.parent().asDirectory()];
+        }
+        for (auto it = filesPerFolder.cbegin(); it != filesPerFolder.cend(); ++it) {
+            if (it.value() < kMinFilesForListing)
+                continue;
+            auto listing = std::make_shared<FolderListing>();
+            listing->maxEntries = qMax<qsizetype>(1000, qsizetype(it.value()) * kListingEntriesPerFile);
+            m_folderListings.insert(it.key(), listing);
+        }
+    }
     const int workers = int(qMin<qsizetype>(qMax(1, m_settings.filesPerJob), m_fileOrder.size()));
     std::vector<std::thread> extra;
     for (int k = 1; k < workers; ++k)
@@ -700,6 +715,43 @@ void JobRunner::ensureParent(const Location& target, OperationContext& ctx)
     }
 }
 
+bool JobRunner::mayExist(const Location& target, OperationContext& ctx)
+{
+    const auto it = m_folderListings.constFind(target.parent().asDirectory());
+    if (it == m_folderListings.cend())
+        return true;
+    FolderListing& listing = *it.value();
+    QMutexLocker lock(&listing.mutex);
+    if (!listing.listed) {
+        listing.listed = true;
+        m_dst->invalidateCache(it.key()); // a cached first page may predate other clients' writes
+        QString token;
+        bool complete = true;
+        do {
+            auto page = m_dst->list(it.key(), token, ctx);
+            if (!page) {
+                if (!page.error().isCancelled() && page.error().code != ErrorCode::NotFound)
+                    qCInfo(lcTransfer).noquote() << "cannot list" << it.key().displayString()
+                                                 << "ahead of the transfer:" << page.error().toString();
+                // NotFound: the folder does not exist yet, so nothing in it does.
+                complete = page.error().code == ErrorCode::NotFound;
+                break;
+            }
+            for (const Entry& e : std::as_const(page->entries))
+                listing.names.insert(e.name);
+            if (listing.names.size() > listing.maxEntries) {
+                complete = false;
+                break;
+            }
+            token = page->nextPageToken;
+        } while (!token.isEmpty() && !ctx.isCancelled());
+        listing.complete = complete && !ctx.isCancelled();
+        if (!listing.complete)
+            listing.names = {};
+    }
+    return !listing.complete || listing.names.contains(target.name());
+}
+
 void JobRunner::processFile(int index)
 {
     TransferTask task;
@@ -719,7 +771,10 @@ void JobRunner::processFile(int index)
     ctx.setParent(m_master.get());
     Location target = task.target;
 
-    auto existing = m_dst->stat(target, ctx);
+    // Writing over something needs its details (conflict policy); a name the folder listing
+    // does not have needs no HEAD.
+    auto existing = mayExist(target, ctx) ? m_dst->stat(target, ctx)
+                                          : Result<Entry>(Error::make(ErrorCode::NotFound, {}));
     if (existing) {
         if (existing->isDirectory()) {
             markTask(index, TaskState::Failed,

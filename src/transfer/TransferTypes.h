@@ -99,7 +99,7 @@ struct TransferRequest
 struct TransferSettings
 {
     int maxJobs = 2;                            // jobs running at the same time
-    int filesPerJob = 4;                        // files of one job transferred in parallel
+    int filesPerJob = 8;                        // files of one job transferred in parallel
     int partConcurrency = 4;                    // parts of one file in parallel
     qint64 partSize = qint64{16} * 1024 * 1024; // preferred multipart part size
     qint64 multipartThreshold = qint64{64} * 1024 * 1024;

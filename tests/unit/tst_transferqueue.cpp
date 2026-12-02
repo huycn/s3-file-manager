@@ -54,6 +54,41 @@ QString describe(const TransferJob* job)
     return jobStateName(job->state()) + u' ' + lines.join(QStringLiteral("; "));
 }
 
+// S3-like (implicit directories) and counts stat() calls on files.
+class CountingProvider : public MemoryProvider
+{
+public:
+    using MemoryProvider::MemoryProvider;
+    std::atomic<int> fileStats{0};
+    std::atomic<int> listings{0};
+    Capabilities capabilities(const Location& l) const override
+    {
+        return MemoryProvider::capabilities(l) | Capability::ImplicitDirectories;
+    }
+    Result<Entry> stat(const Location& l, OperationContext& ctx) override
+    {
+        if (!l.key().isEmpty() && !l.key().endsWith(u'/'))
+            ++fileStats;
+        return MemoryProvider::stat(l, ctx);
+    }
+    Result<ListPage> list(const Location& dir, const QString& token, OperationContext& ctx) override
+    {
+        ++listings;
+        return MemoryProvider::list(dir, token, ctx);
+    }
+    std::atomic<int> running{0};
+    std::atomic<int> maxRunning{0};
+    VoidResult upload(const QString& localFile, const Location& to, OperationContext& ctx) override
+    {
+        const int now = ++running;
+        for (int seen = maxRunning; now > seen && !maxRunning.compare_exchange_weak(seen, now);) {
+        }
+        const VoidResult r = MemoryProvider::upload(localFile, to, ctx);
+        --running;
+        return r;
+    }
+};
+
 } // namespace
 
 class TestTransferQueue : public QObject
@@ -65,6 +100,7 @@ private:
     ProviderRegistry m_registry;
     std::shared_ptr<MemoryProvider> m_memA;
     std::shared_ptr<MemoryProvider> m_memB;
+    std::shared_ptr<CountingProvider> m_memC;
     std::unique_ptr<TransferQueue> m_queue;
     QString src;
     QString dst;
@@ -121,6 +157,8 @@ private Q_SLOTS:
                 return m_memA;
             if (id == u"b")
                 return m_memB;
+            if (id == u"c")
+                return m_memC;
             return nullptr;
         });
     }
@@ -131,8 +169,11 @@ private Q_SLOTS:
         m_memB = std::make_shared<MemoryProvider>(QStringLiteral("b"));
         m_memA->addBucket(QStringLiteral("bucket"));
         m_memB->addBucket(QStringLiteral("other"));
+        m_memC = std::make_shared<CountingProvider>(QStringLiteral("c"));
+        m_memC->addBucket(QStringLiteral("bucket"));
         m_registry.invalidateConnection(QStringLiteral("a"));
         m_registry.invalidateConnection(QStringLiteral("b"));
+        m_registry.invalidateConnection(QStringLiteral("c"));
         m_queue = std::make_unique<TransferQueue>(&m_registry);
         m_queue->setSettings(fastSettings());
 
@@ -193,6 +234,42 @@ private Q_SLOTS:
         QCOMPARE(m_memA->get(QStringLiteral("bucket"), QStringLiteral("in/tree/deep/c.txt")),
                  QByteArray("charlie"));
         QVERIFY(m_memA->has(QStringLiteral("bucket"), QStringLiteral("in/tree/empty/"))); // folder marker
+    }
+
+    // Into an S3-like destination, a folder receiving several files is listed once instead of
+    // a HEAD per file; names that exist still get their HEAD (conflict handling unchanged),
+    // folders receiving only a few files are not listed.
+    void uploadListsDestinationFoldersInsteadOfHeadPerFile()
+    {
+        for (int i = 0; i < 10; ++i)
+            writeFile(src + QStringLiteral("/many/f%1.txt").arg(i), "new");
+        for (int i = 0; i < 3; ++i)
+            writeFile(src + QStringLiteral("/many/few/g%1.txt").arg(i), "new");
+        m_memC->put(QStringLiteral("bucket"), QStringLiteral("up/many/f3.txt"), "existing");
+        for (int i = 0; i < 8; ++i) // unrelated objects, so the listing takes 3 pages of 4
+            m_memC->put(QStringLiteral("bucket"), QStringLiteral("up/many/x%1.dat").arg(i), "x");
+        m_memC->pageSize = 4;
+
+        int asked = 0;
+        TransferJob* job =
+            run(TransferKind::Copy, {localEntry(src + QStringLiteral("/many"))},
+                Location::s3(QStringLiteral("c"), QStringLiteral("bucket"), QStringLiteral("up/")),
+                [&asked](const ConflictInfo& info) {
+                    ++asked;
+                    [&] { QCOMPARE(info.destination.name, QStringLiteral("f3.txt")); }();
+                    return answer(ConflictPolicy::Skip);
+                });
+        verifyDone(job);
+        QCOMPARE(asked, 1);
+        QCOMPARE(m_memC->get(QStringLiteral("bucket"), QStringLiteral("up/many/f3.txt")),
+                 QByteArray("existing"));
+        QCOMPARE(m_memC->get(QStringLiteral("bucket"), QStringLiteral("up/many/f7.txt")), QByteArray("new"));
+        QCOMPARE(m_memC->get(QStringLiteral("bucket"), QStringLiteral("up/many/few/g2.txt")),
+                 QByteArray("new"));
+        // f3 (exists) + g0..g2 (folder below the listing threshold).
+        QCOMPARE(m_memC->fileStats.load(), 4);
+        QCOMPARE(m_memC->listings.load(), 3); // up/many/ only
+        m_memC->pageSize = 1000;
     }
 
     void downloadFromRemote()

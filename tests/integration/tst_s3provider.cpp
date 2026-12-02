@@ -529,6 +529,19 @@ private Q_SLOTS:
         QCOMPARE(cached->list(loc(QStringLiteral("cache/")), {}, ctx)->entries.size(), 1); // stale
         cached->invalidateCache(loc(QStringLiteral("cache/")));
         QCOMPARE(cached->list(loc(QStringLiteral("cache/")), {}, ctx)->entries.size(), 2);
+
+        // Only first pages are cached: a later page is always listed again.
+        cached->setListPageSize(1);
+        cached->invalidateCache(loc(QStringLiteral("cache/")));
+        auto first = cached->list(loc(QStringLiteral("cache/")), {}, ctx);
+        QVERIFY(first && !first->nextPageToken.isEmpty());
+        QCOMPARE(cached->list(loc(QStringLiteral("cache/")), first->nextPageToken, ctx)->entries.size(), 1);
+        Entry two;
+        two.location = loc(QStringLiteral("cache/two.txt"));
+        QVERIFY(m_s3->remove({two}, ctx));
+        QCOMPARE(cached->list(loc(QStringLiteral("cache/")), first->nextPageToken, ctx)->entries.size(), 0);
+        QCOMPARE(cached->list(loc(QStringLiteral("cache/")), {}, ctx)->entries.first().name,
+                 QStringLiteral("one.txt")); // the first page still comes from the cache
     }
 };
 

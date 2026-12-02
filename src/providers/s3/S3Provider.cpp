@@ -88,11 +88,18 @@ bool S3Provider::isRedirect(const Error& e)
 
 namespace {
 
+// One shared string per storage class: a listing puts it in every entry.
 QString storageClassName(Model::ObjectStorageClass c)
 {
     if (c == Model::ObjectStorageClass::NOT_SET)
         return {};
-    return fromAws(Model::ObjectStorageClassMapper::GetNameForObjectStorageClass(c));
+    static QMutex mutex;
+    static QHash<int, QString> names;
+    QMutexLocker lock(&mutex);
+    auto it = names.constFind(int(c));
+    if (it == names.cend())
+        it = names.insert(int(c), fromAws(Model::ObjectStorageClassMapper::GetNameForObjectStorageClass(c)));
+    return it.value();
 }
 
 QString storageClassName(Model::StorageClass c)
@@ -177,18 +184,27 @@ Result<ListPage> S3Provider::list(const Location& dir, const QString& pageToken,
     if (dir.bucket().isEmpty())
         return listBuckets(dir);
 
+    // Only first pages are cached: they make Back/Forward instant, while caching every
+    // page of a large folder would keep a second copy of it for nothing.
+    if (!pageToken.isEmpty())
+        return listObjects(dir.asDirectory(), pageToken, ctx);
     const QString prefix = dir.asDirectory().key();
-    const QString cacheKey = dir.bucket() + u'\n' + prefix + u'\n' + pageToken;
+    const QString cacheKey = dir.bucket() + u'\n' + prefix;
     {
         QMutexLocker lock(&m_cacheMutex);
         auto it = m_cache.constFind(cacheKey);
-        if (it != m_cache.cend() && it->stored.msecsTo(QDateTime::currentDateTimeUtc()) < m_cacheTtlMs)
+        if (it != m_cache.cend() && it->stored.elapsed() < m_cacheTtlMs)
             return it->page;
     }
     auto page = listObjects(dir.asDirectory(), pageToken, ctx);
     if (page && m_cacheTtlMs > 0) {
         QMutexLocker lock(&m_cacheMutex);
-        m_cache.insert(cacheKey, {page.value(), QDateTime::currentDateTimeUtc()});
+        // Expired pages go when a new one is stored, so the cache never outgrows the
+        // folders visited within the TTL.
+        m_cache.removeIf([this](const auto& item) { return item.value().stored.elapsed() >= m_cacheTtlMs; });
+        CachedPage& cached = m_cache[cacheKey];
+        cached.page = page.value();
+        cached.stored.start();
     }
     return page;
 }

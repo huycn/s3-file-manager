@@ -5,6 +5,7 @@
 #include "providers/s3/S3Types.h"
 
 #include <QDateTime>
+#include <QElapsedTimer>
 #include <QHash>
 #include <QMutex>
 
@@ -139,7 +140,7 @@ private:
     struct CachedPage
     {
         ListPage page;
-        QDateTime stored;
+        QElapsedTimer stored;
     };
     QMutex m_cacheMutex;
     QHash<QString, CachedPage> m_cache;

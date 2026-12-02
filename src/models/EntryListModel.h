@@ -164,6 +164,10 @@ private:
     void requestPage(const Location& location, const QString& token, LoadMode mode);
     void handlePage(quint64 generation, LoadMode mode, const Location& location, Result<ListPage> result);
     void applyRefresh(EntryList fresh);
+    // Removes the entries at these ascending indexes: row by row for a few runs of
+    // adjacent rows, else in one layout change.
+    void removeEntries(const QList<qsizetype>& indexes);
+    static constexpr qsizetype kMaxRemoveSignals = 32;
     void setLoading(bool loading);
     void updateWatcher();
     int rowOffset() const { return m_hasParentRow ? 1 : 0; }
@@ -188,7 +192,7 @@ private:
     quint64 m_generation = 0;
     std::shared_ptr<OperationContext> m_ctx;
     EntryList m_refreshBuffer;
-    int m_autoLoadLimit = 50000;
+    int m_autoLoadLimit = 200000; // ~140 MB of S3 entries (task 11.2 measurements)
 
     bool m_watchLocal = true;
     QFileSystemWatcher* m_watcher = nullptr;

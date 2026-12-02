@@ -133,6 +133,20 @@ scripts/dev-minio.sh stop
 Credentials: `s3fmadmin` / `s3fmadmin-secret`. Buckets: `s3fm-test` (sample tree),
 `s3fm-versioned` (versioning on), `s3fm-locked` (object lock).
 
+### Performance checks
+
+`tests/perf` runs with small sizes in every test run. For the full benchmark (Release build;
+timings are printed at the end):
+
+```sh
+S3FM_PERF_ENTRIES=100000 build/ci/tests/perf/tst_perf_listing    # 100k-entry folder in a panel
+S3FM_PERF_FILES=10000 build/ci/tests/perf/tst_perf_transfer      # 10k-file upload
+```
+
+With the MinIO variables exported, `tst_perf_transfer` also uploads to MinIO, and
+`S3FM_PERF_S3_LISTING=1` makes `tst_perf_listing` list that many real objects (uploaded once
+under `perf-listing-<n>/` and kept). `S3FM_PERF_STRICT=1` fails a run that exceeds its budgets.
+
 ### Minimum Qt check
 
 Linux CI builds with Arch's current Qt; only the Windows job uses the minimum supported

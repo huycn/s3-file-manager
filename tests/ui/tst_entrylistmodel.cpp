@@ -8,6 +8,7 @@
 #include <QDir>
 #include <QFile>
 #include <QFont>
+#include <QItemSelectionModel>
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
@@ -167,6 +168,78 @@ private Q_SLOTS:
         QCOMPARE(model.entryAt(keep.row()).size, 14);
         QCOMPARE(model.rowForName(QStringLiteral("gone.txt")), -1);
         QVERIFY(model.rowForName(QStringLiteral("new.txt")) > 0);
+    }
+
+    // Many scattered removals go in one layout change (row-by-row removal is quadratic on
+    // large listings); a few runs still use rowsRemoved. Selection, current row and other
+    // persistent indexes follow the kept rows either way.
+    void refreshRemovesRowsInRunsOrOneLayoutChange_data()
+    {
+        QTest::addColumn<int>("step");
+        QTest::addColumn<bool>("layoutChange");
+        QTest::newRow("few runs") << 50 << false; // 4 removed rows
+        QTest::newRow("many runs") << 3 << true;  // 67 runs, more than the row-by-row limit
+    }
+    void refreshRemovesRowsInRunsOrOneLayoutChange()
+    {
+        QFETCH(int, step);
+        QFETCH(bool, layoutChange);
+        const QString bucket = QStringLiteral("scatter%1").arg(step);
+        m_mem->addBucket(bucket);
+        auto key = [](int i) { return QStringLiteral("k%1").arg(i, 3, 10, QLatin1Char('0')); };
+        for (int i = 0; i < 200; ++i)
+            m_mem->put(bucket, key(i), "v");
+        EntryListModel model(&m_registry);
+        QAbstractItemModelTester tester(&model, QAbstractItemModelTester::FailureReportingMode::QtTest);
+        EntrySortProxy proxy;
+        proxy.setSourceModel(&model);
+        proxy.sort(EntryListModel::NameColumn, Qt::DescendingOrder);
+        QAbstractItemModelTester proxyTester(&proxy, QAbstractItemModelTester::FailureReportingMode::QtTest);
+        QItemSelectionModel selection(&proxy);
+        model.setLocation(m_mem->loc(bucket));
+        QVERIFY(waitLoaded(model));
+        QCOMPARE(model.entryCount(), 200);
+
+        auto proxyRow = [&](const QString& name) {
+            for (int r = 0; r < proxy.rowCount(); ++r) {
+                if (proxy.index(r, 0).data(EntryListModel::SortRole).toString() == name)
+                    return proxy.index(r, 0);
+            }
+            return QModelIndex();
+        };
+        // k001 stays (1 % step != 0), k000 goes; k002 is current.
+        selection.select(proxyRow(key(1)), QItemSelectionModel::Select | QItemSelectionModel::Rows);
+        selection.select(proxyRow(key(0)), QItemSelectionModel::Select | QItemSelectionModel::Rows);
+        selection.setCurrentIndex(proxyRow(key(2)), QItemSelectionModel::NoUpdate);
+        const QPersistentModelIndex kept(model.index(model.rowForName(key(199)), EntryListModel::SizeColumn));
+
+        EntryList gone;
+        for (int i = 0; i < 200; i += step) {
+            Entry e;
+            e.location = m_mem->loc(bucket, key(i));
+            gone.push_back(e);
+        }
+        OperationContext ctx;
+        QVERIFY(m_mem->remove(gone, ctx));
+        const int removed = int(gone.size());
+        QSignalSpy layout(&model, &QAbstractItemModel::layoutChanged);
+        QSignalSpy rowsRemoved(&model, &QAbstractItemModel::rowsRemoved);
+        model.refresh();
+        QVERIFY(waitLoaded(model));
+
+        QCOMPARE(model.entryCount(), 200 - removed);
+        QCOMPARE(proxy.rowCount(), 1 + 200 - removed);
+        QCOMPARE(layout.size(), layoutChange ? 1 : 0);
+        QCOMPARE(rowsRemoved.size(), layoutChange ? 0 : removed);
+        for (int i = 0; i < 200; ++i)
+            QCOMPARE(model.rowForName(key(i)) > 0, i % step != 0);
+        QVERIFY(kept.isValid());
+        QCOMPARE(kept.column(), int(EntryListModel::SizeColumn));
+        QCOMPARE(model.entryAt(kept.row()).name, key(199));
+        const QModelIndexList selected = selection.selectedRows();
+        QCOMPARE(selected.size(), 1);
+        QCOMPARE(selected.first().data(EntryListModel::SortRole).toString(), key(1));
+        QCOMPARE(selection.currentIndex().data(EntryListModel::SortRole).toString(), key(2));
     }
 
     void watchesLocalDirectory()

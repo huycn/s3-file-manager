@@ -55,6 +55,9 @@ private:
     VoidResult transferFile(int index, const TransferTask& task, const Location& target,
                             OperationContext& ctx);
     void ensureParent(const Location& target, OperationContext& ctx);
+    // False if the destination folder listing shows that `target` does not exist (so no
+    // HEAD is needed before writing it); true if it may exist or the folder was not listed.
+    bool mayExist(const Location& target, OperationContext& ctx);
     void markTask(int index, TaskState state, const Error& error = {});
     void finishMove();
     void runDelete();
@@ -73,6 +76,24 @@ private:
     QSet<Location> m_nonEmptyDirs;
     QMutex m_dirsMutex;
     QSet<Location> m_ensuredDirs;
+
+    // Names in destination folders that receive several files (implicit-directory
+    // destinations only), listed once by the first worker that needs them instead of one
+    // HEAD per file. Created before the workers start; each guarded by its own mutex.
+    struct FolderListing
+    {
+        QMutex mutex;
+        bool listed = false;
+        bool complete = false; // false: failed or too large, ask per file
+        qsizetype maxEntries = 0;
+        QSet<QString> names;
+    };
+    QHash<Location, std::shared_ptr<FolderListing>> m_folderListings;
+    // A folder is listed when at least this many files go into it; the listing is given up
+    // after kListingEntriesPerFile entries per such file (one listing request returns up to
+    // 1,000 names, so it stays far cheaper than the HEADs it replaces).
+    static constexpr int kMinFilesForListing = 4;
+    static constexpr int kListingEntriesPerFile = 200;
 
     QList<int> m_fileOrder;
     std::atomic<int> m_cursor{0};

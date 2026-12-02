@@ -293,15 +293,15 @@ void EntryListModel::applyRefresh(EntryList fresh)
         freshByName.insert(rowKey(fresh[i]), i);
 
     bool changed = false;
-    // 1. Remove rows that disappeared (from the bottom so indexes stay valid).
-    for (qsizetype i = m_entries.size() - 1; i >= 0; --i) {
-        if (!freshByName.contains(rowKey(m_entries[i]))) {
-            changed = true;
-            const int row = rowOffset() + int(i);
-            beginRemoveRows({}, row, row);
-            m_entries.removeAt(i);
-            endRemoveRows();
-        }
+    // 1. Remove rows that disappeared.
+    QList<qsizetype> gone; // ascending
+    for (qsizetype i = 0; i < m_entries.size(); ++i) {
+        if (!freshByName.contains(rowKey(m_entries[i])))
+            gone.push_back(i);
+    }
+    if (!gone.isEmpty()) {
+        changed = true;
+        removeEntries(gone);
     }
     // 2. Update rows that still exist.
     QSet<QString> existing;
@@ -334,6 +334,60 @@ void EntryListModel::applyRefresh(EntryList fresh)
     }
     if (changed)
         clearCompareMarks();
+}
+
+void EntryListModel::removeEntries(const QList<qsizetype>& indexes)
+{
+    // Runs of adjacent entries, as [first, last] pairs.
+    QList<std::pair<qsizetype, qsizetype>> runs;
+    for (qsizetype i : indexes) {
+        if (!runs.isEmpty() && runs.last().second + 1 == i)
+            runs.last().second = i;
+        else
+            runs.push_back({i, i});
+    }
+    const int offset = rowOffset();
+    if (runs.size() <= kMaxRemoveSignals) {
+        // From the bottom, so the row numbers of the other runs stay valid.
+        for (auto it = runs.crbegin(); it != runs.crend(); ++it) {
+            beginRemoveRows({}, offset + int(it->first), offset + int(it->second));
+            m_entries.remove(it->first, it->second - it->first + 1);
+            endRemoveRows();
+        }
+        return;
+    }
+    // Scattered removals: every run would shift the rest of the list in this model, the
+    // proxy and the view (quadratic on large listings), so they go in one layout change.
+    // Persistent indexes (selection, current row) move along; those of removed rows become
+    // invalid.
+    Q_EMIT layoutAboutToBeChanged();
+    QList<int> newRow(m_entries.size(), -1);
+    EntryList kept;
+    kept.reserve(m_entries.size() - indexes.size());
+    qsizetype next = 0;
+    for (qsizetype i = 0; i < m_entries.size(); ++i) {
+        if (next < indexes.size() && indexes[next] == i) {
+            ++next;
+            continue;
+        }
+        newRow[i] = offset + int(kept.size());
+        kept.push_back(std::move(m_entries[i]));
+    }
+    m_entries = std::move(kept);
+    const QModelIndexList from = persistentIndexList();
+    QModelIndexList to;
+    to.reserve(from.size());
+    for (const QModelIndex& idx : from) {
+        const int oldEntry = idx.row() - offset;
+        if (oldEntry < 0)
+            to.push_back(idx); // ".."
+        else if (newRow.value(oldEntry, -1) < 0)
+            to.push_back(QModelIndex());
+        else
+            to.push_back(index(newRow[oldEntry], idx.column()));
+    }
+    changePersistentIndexList(from, to);
+    Q_EMIT layoutChanged();
 }
 
 void EntryListModel::setCompareMarks(QHash<QString, CompareMark> marks)

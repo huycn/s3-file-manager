@@ -67,6 +67,22 @@ private:
     PanelView* m_view;
 };
 
+// Selection of whole rows from ascending row numbers, one range per run of adjacent rows.
+// (A range per row makes QItemSelectionModel quadratic on large listings.)
+QItemSelection rowRanges(const QAbstractItemModel* model, const QList<int>& rows)
+{
+    QItemSelection selection;
+    const int lastColumn = model->columnCount() - 1;
+    for (qsizetype i = 0; i < rows.size();) {
+        qsizetype j = i;
+        while (j + 1 < rows.size() && rows[j + 1] == rows[j] + 1)
+            ++j;
+        selection.select(model->index(rows[i], 0), model->index(rows[j], lastColumn));
+        i = j + 1;
+    }
+    return selection;
+}
+
 } // namespace
 
 // A running search: the worker appends matches to `pending`, the GUI drains them.
@@ -239,6 +255,7 @@ PanelWidget::PanelWidget(ProviderRegistry* registry, QWidget* parent)
     connect(m_model, &EntryListModel::loadingChanged, this, &PanelWidget::updateStatus);
     connect(m_model, &QAbstractItemModel::rowsInserted, this, &PanelWidget::updateStatus);
     connect(m_model, &QAbstractItemModel::rowsRemoved, this, &PanelWidget::updateStatus);
+    connect(m_model, &QAbstractItemModel::layoutChanged, this, &PanelWidget::updateStatus);
     connect(m_model, &EntryListModel::compareMarksCleared, this, [this] {
         m_compareSummary.clear();
         m_view->setColumnHidden(EntryListModel::CompareColumn, true);
@@ -247,14 +264,12 @@ PanelWidget::PanelWidget(ProviderRegistry* registry, QWidget* parent)
     });
     connect(m_view->selectionModel(), &QItemSelectionModel::selectionChanged, this,
             [this](const QItemSelection& selected) {
-                // ".." can never be part of the selection.
-                const auto indexes = selected.indexes();
-                for (const QModelIndex& idx : indexes) {
-                    if (idx.column() == 0 && idx.data(EntryListModel::IsParentRole).toBool()) {
-                        m_view->selectionModel()->select(idx, QItemSelectionModel::Deselect |
-                                                                  QItemSelectionModel::Rows);
-                        return;
-                    }
+                // ".." can never be part of the selection. It is always the first row.
+                const QModelIndex first = m_proxy->index(0, 0);
+                if (first.data(EntryListModel::IsParentRole).toBool() && selected.contains(first)) {
+                    m_view->selectionModel()->select(first, QItemSelectionModel::Deselect |
+                                                                QItemSelectionModel::Rows);
+                    return;
                 }
                 updateStatus();
                 Q_EMIT selectionChanged();
@@ -765,20 +780,15 @@ void PanelWidget::showCompareMarks(QHash<QString, CompareMark> marks, const Comp
     m_model->setCompareMarks(std::move(marks));
     m_compareSummary = summary.toString();
     m_view->setColumnHidden(EntryListModel::CompareColumn, false);
-    QItemSelection selection;
-    QModelIndex first;
-    const int rows = m_proxy->rowCount();
-    for (int r = 0; r < rows; ++r) {
-        const QModelIndex idx = m_proxy->index(r, 0);
-        if (!m_model->compareMark(m_proxy->mapToSource(idx).row()).isSelectable())
-            continue;
-        selection.select(idx, idx);
-        if (!first.isValid())
-            first = idx;
+    QList<int> rows;
+    const int rowCount = m_proxy->rowCount();
+    for (int r = 0; r < rowCount; ++r) {
+        if (m_model->compareMark(m_proxy->mapToSource(m_proxy->index(r, 0)).row()).isSelectable())
+            rows.push_back(r);
     }
-    m_view->selectionModel()->select(selection, QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows);
-    if (first.isValid())
-        m_view->scrollTo(first);
+    m_view->selectionModel()->select(rowRanges(m_proxy, rows), QItemSelectionModel::ClearAndSelect);
+    if (!rows.isEmpty())
+        m_view->scrollTo(m_proxy->index(rows.first(), 0));
     updateStatus();
 }
 
@@ -969,13 +979,21 @@ void PanelWidget::deselectAll()
 
 void PanelWidget::invertSelection()
 {
-    QItemSelection toggle;
-    for (int row = 0; row < m_proxy->rowCount(); ++row) {
-        const QModelIndex idx = m_proxy->index(row, 0);
-        if (!idx.data(EntryListModel::IsParentRole).toBool())
-            toggle.select(idx, idx);
+    // Rows not selected now, as ranges (toggling row by row is quadratic in Qt).
+    const int rowCount = m_proxy->rowCount();
+    QList<bool> selected(rowCount, false);
+    const QItemSelection current = m_view->selectionModel()->selection();
+    for (const QItemSelectionRange& range : current) {
+        for (int r = range.top(); r <= range.bottom(); ++r)
+            selected[r] = true;
     }
-    m_view->selectionModel()->select(toggle, QItemSelectionModel::Toggle | QItemSelectionModel::Rows);
+    QList<int> rows;
+    const int first = m_proxy->index(0, 0).data(EntryListModel::IsParentRole).toBool() ? 1 : 0;
+    for (int r = first; r < rowCount; ++r) {
+        if (!selected[r])
+            rows.push_back(r);
+    }
+    m_view->selectionModel()->select(rowRanges(m_proxy, rows), QItemSelectionModel::ClearAndSelect);
 }
 
 bool PanelWidget::showHidden() const
