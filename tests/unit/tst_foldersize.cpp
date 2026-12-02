@@ -58,9 +58,15 @@ private Q_SLOTS:
         writeFile(root + QStringLiteral("/.hidden/d.bin"), 5);
         writeFile(root + QStringLiteral("/sub/.e"), 7);
         QVERIFY(QDir().mkpath(root + QStringLiteral("/empty")));
+#ifndef Q_OS_WIN
         // A folder symlink to somewhere big is not followed (it could loop or leave the tree).
+        // (On Windows QFile::link makes a .lnk shortcut file, not a symlink.)
         writeFile(tmp.path() + QStringLiteral("/elsewhere/huge.bin"), 1024LL * 1024);
         QVERIFY(QFile::link(tmp.path() + QStringLiteral("/elsewhere"), root + QStringLiteral("/link")));
+        const int linkFolders = 1;
+#else
+        const int linkFolders = 0;
+#endif
 
         LocalProvider provider;
         auto r = sizeOf(provider, Location::local(root));
@@ -68,7 +74,7 @@ private Q_SLOTS:
         QCOMPARE(r->bytes, 100 + 2000 + 30000 + 5 + 7);
         QCOMPARE(r->files, 5);
         // sub, sub/deeper, .hidden, empty, link (counted, not entered)
-        QCOMPARE(r->folders, 5);
+        QCOMPARE(r->folders, 4 + linkFolders);
 
         auto empty = sizeOf(provider, Location::local(root + QStringLiteral("/empty")));
         QVERIFY(empty);

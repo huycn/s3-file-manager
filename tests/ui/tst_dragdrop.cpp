@@ -232,9 +232,12 @@ private Q_SLOTS:
         const QString dir = ours->exportDir();
         QVERIFY(dir.startsWith(QDir::tempPath()));
         QCOMPARE(QFileInfo(dir).absolutePath().section(u'/', -1).left(10), QStringLiteral("s3fm-drag-"));
-        // The private folder is readable by the user only.
+#ifndef Q_OS_WIN
+        // The private folder is readable by the user only. (On Windows that comes from the
+        // per-user temp folder's ACLs, which QFile::permissions() does not report.)
         QCOMPARE(QFile::permissions(QFileInfo(dir).absolutePath()) & (QFile::ReadOther | QFile::ReadGroup),
                  QFileDevice::Permissions());
+#endif
         QCOMPARE(urls.at(0).toLocalFile(), dir + QStringLiteral("/docs"));
         QCOMPARE(readFile(dir + QStringLiteral("/docs/sub/b.txt")), QByteArray("bb"));
         QCOMPARE(readFile(dir + QStringLiteral("/hello.txt")), QByteArray("hello"));
