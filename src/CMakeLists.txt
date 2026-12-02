@@ -14,6 +14,7 @@ add_library(s3fm_core STATIC
     core/BandwidthLimiter.cpp core/BandwidthLimiter.h
     core/Compare.cpp core/Compare.h
     core/Entry.h
+    core/FolderSize.cpp core/FolderSize.h
     core/Format.cpp core/Format.h
     core/NaturalSort.cpp core/NaturalSort.h
     core/Error.cpp core/Error.h
@@ -45,6 +46,7 @@ add_library(s3fm_core STATIC
     providers/s3/S3VersionService.cpp providers/s3/S3VersionService.h
 
     transfer/TransferJob.cpp transfer/TransferJob.h
+    transfer/LocalExport.cpp transfer/LocalExport.h
     transfer/Sync.cpp transfer/Sync.h
     transfer/TransferMath.cpp transfer/TransferMath.h
     transfer/TransferQueue.cpp transfer/TransferQueue.h
@@ -100,6 +102,7 @@ add_library(s3fm_ui STATIC
     ui/I18n.cpp ui/I18n.h
     ui/mainwindow/MainWindow.cpp ui/mainwindow/MainWindow.h
     ui/panel/AddressBar.cpp ui/panel/AddressBar.h
+    ui/panel/EntryMimeData.cpp ui/panel/EntryMimeData.h
     ui/panel/PanelView.cpp ui/panel/PanelView.h
     ui/panel/PanelWidget.cpp ui/panel/PanelWidget.h
     ui/RemoteFiles.cpp ui/RemoteFiles.h

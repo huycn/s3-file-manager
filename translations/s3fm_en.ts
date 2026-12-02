@@ -64,6 +64,23 @@
     </message>
 </context>
 <context>
+    <name>s3fm::EntryListModel</name>
+    <message numerus="yes">
+        <source>%n file(s)</source>
+        <translation>
+            <numerusform>%n file</numerusform>
+            <numerusform>%n files</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n subfolder(s)</source>
+        <translation>
+            <numerusform>%n subfolder</numerusform>
+            <numerusform>%n subfolders</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>s3fm::LocalProvider</name>
     <message numerus="yes">
         <source>%n item(s) could not be deleted</source>

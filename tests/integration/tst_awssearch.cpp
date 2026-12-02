@@ -8,12 +8,16 @@
 //   S3FM_TEST_AWS_SEARCH_PREFIX  key prefix to search below, ideally a few hundred keys,
 //                                e.g. "photos/2024" (searching a whole large bucket is slow)
 
+#include "core/FolderSize.h"
+#include "transfer/LocalExport.h"
 #include "core/OperationContext.h"
 #include "core/Search.h"
 #include "providers/s3/AwsSdk.h"
 #include "providers/s3/S3Provider.h"
 #include "providers/s3/S3Session.h"
 
+#include <QFile>
+#include <QTemporaryDir>
 #include <QTest>
 
 #include <algorithm>
@@ -227,6 +231,83 @@ private slots:
         auto whole = s3->readRange(smallest->location, 0, smallest->size, ctx);
         QVERIFY2(whole, whole ? "" : qPrintable(whole.error().toString()));
         QCOMPARE(whole->data.size(), smallest->size);
+    }
+
+    // Folder sizes (task 10.6, read-only): each folder below the prefix adds up to what a
+    // search lists below it, with one page or many.
+    void folderSizes()
+    {
+        auto s3 = provider();
+        const Found all = search(*s3, root(), underPrefix());
+        int checked = 0;
+        for (const Entry& folder : all.entries) {
+            if (!folder.isDirectory())
+                continue;
+            const QString key = folder.location.key();
+            FolderSize expected;
+            for (const Entry& e : all.entries) {
+                if (e.location.key() == key || !e.location.key().startsWith(key))
+                    continue;
+                if (e.isDirectory()) {
+                    ++expected.folders;
+                } else {
+                    ++expected.files;
+                    expected.bytes += e.size;
+                }
+            }
+            OperationContext ctx;
+            auto size = calculateFolderSize(*s3, folder.location, ctx);
+            QVERIFY2(size, size ? "" : qPrintable(size.error().toString()));
+            QCOMPARE(*size, expected);
+            qInfo("%s: %lld bytes in %lld objects, %lld subfolders", qPrintable(key), qlonglong(size->bytes),
+                  qlonglong(size->files), qlonglong(size->folders));
+            if (++checked == 1) {
+                auto paged = provider();
+                paged->setListPageSize(7);
+                auto again = calculateFolderSize(*paged, folder.location, ctx);
+                QVERIFY(again);
+                QCOMPARE(*again, expected);
+            }
+        }
+        QVERIFY2(checked > 0, "no folders below the prefix");
+    }
+
+    // Drag export (task 10.7, read-only): the smallest folder below the prefix downloads into a
+    // local folder with every object at its listed size.
+    void exportFolder()
+    {
+        auto s3 = provider();
+        const Found all = search(*s3, root(), underPrefix());
+        const Entry* smallest = nullptr;
+        qint64 smallestSize = 0;
+        for (const Entry& folder : all.entries) {
+            if (!folder.isDirectory())
+                continue;
+            qint64 size = 0;
+            for (const Entry& e : all.entries)
+                if (!e.isDirectory() && e.location.key().startsWith(folder.location.key()))
+                    size += e.size;
+            if (!smallest || size < smallestSize) {
+                smallest = &folder;
+                smallestSize = size;
+            }
+        }
+        QVERIFY(smallest);
+        QTemporaryDir out;
+        OperationContext ctx;
+        auto r = exportToLocal(*s3, {*smallest}, out.path(), ctx, nullptr, 64 * 1024 * 1024);
+        QVERIFY2(r, r ? "" : qPrintable(r.error().toString()));
+        int files = 0;
+        for (const Entry& e : all.entries) {
+            if (e.isDirectory() || !e.location.key().startsWith(smallest->location.key()))
+                continue;
+            const QString local = r->first() + u'/' + smallest->location.relativePathTo(e.location);
+            QCOMPARE(QFileInfo(local).size(), e.size);
+            ++files;
+        }
+        qInfo("%s: %d objects, %lld bytes exported", qPrintable(smallest->location.key()), files,
+              qlonglong(smallestSize));
+        QVERIFY(files > 0);
     }
 
     // A connection configured for another region: the signed request is redirected (or

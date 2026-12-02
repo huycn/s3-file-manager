@@ -2,6 +2,8 @@
 // Every test works below a unique prefix that is removed in cleanupTestCase().
 
 #include "common/S3TestEnv.h"
+#include "core/FolderSize.h"
+#include "transfer/LocalExport.h"
 #include "core/ProviderRegistry.h"
 #include "core/Search.h"
 #include "providers/local/LocalProvider.h"
@@ -388,6 +390,60 @@ private Q_SLOTS:
         c.pathPrefix = QStringLiteral("nothing-here/");
         QCOMPARE(run(c, &stats), QStringList());
         m_s3->setListPageSize(1000);
+    }
+
+    // Folder sizes (10.6): one flat listing of the prefix; markers are folders, keys that
+    // only share the name ("sizex/") are not counted.
+    void folderSize()
+    {
+        S3FM_REQUIRE_S3(m_env);
+        put(QStringLiteral("size/a.bin"), randomBytes(100));
+        put(QStringLiteral("size/sub/b.bin"), randomBytes(2000));
+        put(QString::fromUtf8("size/x y/é.bin"), randomBytes(30));
+        put(QStringLiteral("sizex/other.bin"), randomBytes(5));
+        OperationContext mk;
+        QVERIFY(m_s3->makeDirectory(loc(QStringLiteral("size/empty/")), mk));
+        m_s3->setListPageSize(2);
+        OperationContext ctx;
+        auto size = calculateFolderSize(*m_s3, loc(QStringLiteral("size/")), ctx);
+        m_s3->setListPageSize(1000);
+        QVERIFY2(size, size ? "" : qPrintable(size.error().toString()));
+        QCOMPARE(size->bytes, 2130);
+        QCOMPARE(size->files, 3);
+        QCOMPARE(size->folders, 3);
+        auto empty = calculateFolderSize(*m_s3, loc(QStringLiteral("size/empty/")), ctx);
+        QVERIFY(empty);
+        QCOMPARE(*empty, FolderSize{});
+    }
+
+    // Drag export (10.7): a folder with a multipart-sized object and odd names lands in a local
+    // folder byte for byte.
+    void exportFolder()
+    {
+        S3FM_REQUIRE_S3(m_env);
+        const QByteArray big = randomBytes(12 * 1024 * 1024 + 5);
+        put(QStringLiteral("export/big.bin"), big);
+        put(QString::fromUtf8("export/x y/é.txt"), "accent");
+        put(QStringLiteral("other.txt"), "x");
+        OperationContext mk;
+        QVERIFY(m_s3->makeDirectory(loc(QStringLiteral("export/empty/")), mk));
+        Entry folder;
+        folder.type = Entry::Type::Directory;
+        folder.name = QStringLiteral("export");
+        folder.location = loc(QStringLiteral("export/"));
+        const QString out = m_tmp.filePath(QStringLiteral("export-out"));
+        QVERIFY(QDir().mkpath(out));
+        ExportProgress progress;
+        OperationContext ctx;
+        auto r = exportToLocal(*m_s3, {folder}, out, ctx, &progress);
+        QVERIFY2(r, r ? "" : qPrintable(r.error().toString()));
+        QCOMPARE(*r, QStringList({out + QStringLiteral("/export")}));
+        QCOMPARE(readFile(out + QStringLiteral("/export/big.bin")), big);
+        QCOMPARE(readFile(out + QString::fromUtf8("/export/x y/é.txt")), QByteArray("accent"));
+        QVERIFY(QFileInfo(out + QStringLiteral("/export/empty")).isDir());
+        QVERIFY(!QFile::exists(out + QStringLiteral("/other.txt")));
+        QCOMPARE(progress.bytesDone.load(), big.size() + 6);
+        QCOMPARE(progress.filesDone.load(), 2);
     }
 
     void removeRecursivePrefix()

@@ -1445,6 +1445,41 @@
 <context>
     <name>s3fm::EntryListModel</name>
     <message>
+        <source>Press Space to calculate the folder size</source>
+        <translation>按空格键计算文件夹大小</translation>
+    </message>
+    <message>
+        <source>Waiting to calculate the folder size</source>
+        <translation>等待计算文件夹大小</translation>
+    </message>
+    <message>
+        <source>Counting… %1 so far (%2)</source>
+        <translation>正在统计… 目前 %1（%2）</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s)</source>
+        <translation>
+            <numerusform>%n 个文件</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 (%2 bytes)
+%3, %4</source>
+        <comment>folder size: size, bytes, files, subfolders</comment>
+        <translation>%1（%2 字节）
+%3，%4</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n subfolder(s)</source>
+        <translation>
+            <numerusform>%n 个子文件夹</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Cannot calculate the folder size: %1</source>
+        <translation>无法计算文件夹大小：%1</translation>
+    </message>
+    <message>
         <source>No provider for %1</source>
         <translation>没有用于 %1 的提供程序</translation>
     </message>
@@ -1471,6 +1506,16 @@
     <message>
         <source>&lt;UP&gt;</source>
         <translation>&lt;UP&gt;</translation>
+    </message>
+    <message>
+        <source>%1…</source>
+        <comment>folder size while counting</comment>
+        <translation>%1…</translation>
+    </message>
+    <message>
+        <source>&lt;ERROR&gt;</source>
+        <comment>folder size could not be calculated</comment>
+        <translation>&lt;ERROR&gt;</translation>
     </message>
     <message>
         <source>&lt;DIR&gt;</source>
@@ -1525,6 +1570,37 @@
     <message>
         <source>Comparison</source>
         <translation>比较</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::EntryMimeData</name>
+    <message>
+        <source>Cannot create a temporary folder</source>
+        <translation>无法创建临时文件夹</translation>
+    </message>
+    <message>
+        <source>Nothing to download</source>
+        <translation>没有可下载的内容</translation>
+    </message>
+    <message>
+        <source>Downloading for the drop…</source>
+        <translation>正在为拖放下载…</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Drag and Drop</source>
+        <translation>拖放</translation>
+    </message>
+    <message>
+        <source>Listing folders to download…</source>
+        <translation>正在列出要下载的文件夹…</translation>
+    </message>
+    <message>
+        <source>Downloading for the drop: %1 of %2…</source>
+        <translation>正在为拖放下载：%1 / %2…</translation>
     </message>
 </context>
 <context>
@@ -1706,6 +1782,17 @@
     </message>
 </context>
 <context>
+    <name>s3fm::LocalExport</name>
+    <message>
+        <source>More than %1 to download; copy the items to a local folder instead</source>
+        <translation>需要下载超过 %1；请改为将项目复制到本地文件夹</translation>
+    </message>
+    <message>
+        <source>Cannot create %1</source>
+        <translation>无法创建 %1</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::LocalProvider</name>
     <message>
         <source>No such file or directory: %1</source>
@@ -1803,6 +1890,14 @@
     <message>
         <source>S3 File Manager</source>
         <translation>S3 File Manager</translation>
+    </message>
+    <message>
+        <source>Drag and Drop</source>
+        <translation>拖放</translation>
+    </message>
+    <message>
+        <source>The items could not be dropped: %1</source>
+        <translation>无法放下这些项目：%1</translation>
     </message>
     <message>
         <source>Uploaded %1</source>
@@ -1927,6 +2022,10 @@
     <message>
         <source>&amp;Refresh</source>
         <translation>刷新(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Calculate Folder Si&amp;zes</source>
+        <translation>计算文件夹大小(&amp;Z)</translation>
     </message>
     <message>
         <source>Show &amp;Hidden Files</source>
@@ -2298,6 +2397,10 @@
         <translation>正在更新对象…</translation>
     </message>
     <message>
+        <source>Toggle selection (and move down) / toggle selection and calculate the size of a folder</source>
+        <translation>切换选择（并下移）/ 切换选择并计算文件夹大小</translation>
+    </message>
+    <message>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
@@ -2515,6 +2618,10 @@
         <translation>使用默认应用程序打开</translation>
     </message>
     <message>
+        <source>Calculate Si&amp;ze</source>
+        <translation>计算大小(&amp;Z)</translation>
+    </message>
+    <message>
         <source>Make This Version Current</source>
         <translation>设为当前版本</translation>
     </message>
@@ -2555,10 +2662,6 @@
     <message>
         <source>Insert / Space</source>
         <translation>Insert / Space</translation>
-    </message>
-    <message>
-        <source>Toggle selection (and move down) / toggle selection</source>
-        <translation>切换选择（并下移）/ 切换选择</translation>
     </message>
     <message>
         <source>Shift+Arrows</source>
@@ -2935,6 +3038,10 @@ Started by: %2</source>
     <message>
         <source> — compared: %1</source>
         <translation> — 比较结果：%1</translation>
+    </message>
+    <message>
+        <source> — calculating folder sizes… (Esc to stop)</source>
+        <translation> — 正在计算文件夹大小…（按 Esc 停止）</translation>
     </message>
     <message>
         <source> — loading…</source>

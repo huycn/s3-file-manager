@@ -95,6 +95,8 @@ private:
     void saveWindowState() const;
 
     void copyOrMove(bool move);
+    // The Copy/Move dialog for `items` from `sourceDir`, proposing `targetDir`.
+    void copyOrMoveItems(const EntryList& items, const Location& sourceDir, const Location& targetDir, bool move);
     void copySelection() { copyOrMove(false); }
     void moveSelection() { copyOrMove(true); }
     void renameCurrent();
@@ -105,6 +107,7 @@ private:
     void openEntry(const Entry& entry);
     void refreshActive();
     void toggleHidden();
+    void calculateFolderSizes();
     void swapPanels();
     void selectAll();
     void deselectAll();

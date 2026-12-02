@@ -1461,6 +1461,45 @@
 <context>
     <name>s3fm::EntryListModel</name>
     <message>
+        <source>Press Space to calculate the folder size</source>
+        <translation>Naciśnij Spację, aby obliczyć rozmiar folderu</translation>
+    </message>
+    <message>
+        <source>Waiting to calculate the folder size</source>
+        <translation>Oczekiwanie na obliczenie rozmiaru folderu</translation>
+    </message>
+    <message>
+        <source>Counting… %1 so far (%2)</source>
+        <translation>Liczenie… dotąd %1 (%2)</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s)</source>
+        <translation>
+            <numerusform>%n plik</numerusform>
+            <numerusform>%n pliki</numerusform>
+            <numerusform>%n plików</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 (%2 bytes)
+%3, %4</source>
+        <comment>folder size: size, bytes, files, subfolders</comment>
+        <translation>%1 (%2 B)
+%3, %4</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n subfolder(s)</source>
+        <translation>
+            <numerusform>%n podfolder</numerusform>
+            <numerusform>%n podfoldery</numerusform>
+            <numerusform>%n podfolderów</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Cannot calculate the folder size: %1</source>
+        <translation>Nie można obliczyć rozmiaru folderu: %1</translation>
+    </message>
+    <message>
         <source>No provider for %1</source>
         <translation>Brak dostawcy dla %1</translation>
     </message>
@@ -1487,6 +1526,16 @@
     <message>
         <source>&lt;UP&gt;</source>
         <translation>&lt;UP&gt;</translation>
+    </message>
+    <message>
+        <source>%1…</source>
+        <comment>folder size while counting</comment>
+        <translation>%1…</translation>
+    </message>
+    <message>
+        <source>&lt;ERROR&gt;</source>
+        <comment>folder size could not be calculated</comment>
+        <translation>&lt;ERROR&gt;</translation>
     </message>
     <message>
         <source>&lt;DIR&gt;</source>
@@ -1541,6 +1590,37 @@
     <message>
         <source>Comparison</source>
         <translation>Porównanie</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::EntryMimeData</name>
+    <message>
+        <source>Cannot create a temporary folder</source>
+        <translation>Nie można utworzyć folderu tymczasowego</translation>
+    </message>
+    <message>
+        <source>Nothing to download</source>
+        <translation>Nic do pobrania</translation>
+    </message>
+    <message>
+        <source>Downloading for the drop…</source>
+        <translation>Pobieranie do upuszczenia…</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuluj</translation>
+    </message>
+    <message>
+        <source>Drag and Drop</source>
+        <translation>Przeciągnij i upuść</translation>
+    </message>
+    <message>
+        <source>Listing folders to download…</source>
+        <translation>Wyświetlanie folderów do pobrania…</translation>
+    </message>
+    <message>
+        <source>Downloading for the drop: %1 of %2…</source>
+        <translation>Pobieranie do upuszczenia: %1 z %2…</translation>
     </message>
 </context>
 <context>
@@ -1722,6 +1802,17 @@
     </message>
 </context>
 <context>
+    <name>s3fm::LocalExport</name>
+    <message>
+        <source>More than %1 to download; copy the items to a local folder instead</source>
+        <translation>Ponad %1 do pobrania; zamiast tego skopiuj elementy do folderu lokalnego</translation>
+    </message>
+    <message>
+        <source>Cannot create %1</source>
+        <translation>Nie można utworzyć %1</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::LocalProvider</name>
     <message>
         <source>No such file or directory: %1</source>
@@ -1821,6 +1912,14 @@
     <message>
         <source>S3 File Manager</source>
         <translation>S3 File Manager</translation>
+    </message>
+    <message>
+        <source>Drag and Drop</source>
+        <translation>Przeciągnij i upuść</translation>
+    </message>
+    <message>
+        <source>The items could not be dropped: %1</source>
+        <translation>Nie można upuścić elementów: %1</translation>
     </message>
     <message>
         <source>Uploaded %1</source>
@@ -1954,6 +2053,10 @@
     <message>
         <source>&amp;Refresh</source>
         <translation>&amp;Odśwież</translation>
+    </message>
+    <message>
+        <source>Calculate Folder Si&amp;zes</source>
+        <translation>Oblicz &amp;rozmiary folderów</translation>
     </message>
     <message>
         <source>Show &amp;Hidden Files</source>
@@ -2341,6 +2444,10 @@
         <translation>Aktualizowanie obiektów…</translation>
     </message>
     <message>
+        <source>Toggle selection (and move down) / toggle selection and calculate the size of a folder</source>
+        <translation>Przełącz zaznaczenie (i przejdź w dół) / przełącz zaznaczenie i oblicz rozmiar folderu</translation>
+    </message>
+    <message>
         <source>Cancel</source>
         <translation>Anuluj</translation>
     </message>
@@ -2575,6 +2682,10 @@
         <translation>Otwórz w aplikacji domyślnej</translation>
     </message>
     <message>
+        <source>Calculate Si&amp;ze</source>
+        <translation>Oblicz rozm&amp;iar</translation>
+    </message>
+    <message>
         <source>Make This Version Current</source>
         <translation>Ustaw tę wersję jako bieżącą</translation>
     </message>
@@ -2617,10 +2728,6 @@
     <message>
         <source>Insert / Space</source>
         <translation>Insert / Spacja</translation>
-    </message>
-    <message>
-        <source>Toggle selection (and move down) / toggle selection</source>
-        <translation>Przełącz zaznaczenie (i przejdź w dół) / przełącz zaznaczenie</translation>
     </message>
     <message>
         <source>Shift+Arrows</source>
@@ -3017,6 +3124,10 @@ Rozpoczęte przez: %2</translation>
     <message>
         <source> — compared: %1</source>
         <translation> — porównano: %1</translation>
+    </message>
+    <message>
+        <source> — calculating folder sizes… (Esc to stop)</source>
+        <translation> — obliczanie rozmiarów folderów… (Esc, aby zatrzymać)</translation>
     </message>
     <message>
         <source> — loading…</source>

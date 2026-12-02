@@ -43,6 +43,12 @@ A dual-panel (Commander-style) file manager for Amazon S3 and S3-compatible stor
 - Quick View (Ctrl+Shift+Q): a dock that shows the file under the cursor: text, indented
   JSON (keys and numbers as written), CSV/TSV as a table, images and hex. Only the beginning
   is read (an S3 Range GET; Load More reads further), images up to 16 MB whole
+- Folder sizes on demand: Space on a folder (or Alt+Shift+Enter for the selected or all
+  folders) counts everything below it in the background and shows the total in the Size
+  column, with running totals; on S3 one flat listing of the prefix, nothing downloaded
+- Drag and drop between panels (Shift moves) and from the desktop file manager; dragging
+  S3 items to another application downloads them to a private temporary folder first
+  (up to 1 GB; only when the drag leaves the window)
 
 ## Using it
 

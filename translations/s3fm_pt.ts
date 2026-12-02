@@ -1453,6 +1453,43 @@
 <context>
     <name>s3fm::EntryListModel</name>
     <message>
+        <source>Press Space to calculate the folder size</source>
+        <translation>Pressione Espaço para calcular o tamanho da pasta</translation>
+    </message>
+    <message>
+        <source>Waiting to calculate the folder size</source>
+        <translation>Aguardando para calcular o tamanho da pasta</translation>
+    </message>
+    <message>
+        <source>Counting… %1 so far (%2)</source>
+        <translation>Contando… %1 até agora (%2)</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s)</source>
+        <translation>
+            <numerusform>%n arquivo</numerusform>
+            <numerusform>%n arquivos</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 (%2 bytes)
+%3, %4</source>
+        <comment>folder size: size, bytes, files, subfolders</comment>
+        <translation>%1 (%2 bytes)
+%3, %4</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n subfolder(s)</source>
+        <translation>
+            <numerusform>%n subpasta</numerusform>
+            <numerusform>%n subpastas</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Cannot calculate the folder size: %1</source>
+        <translation>Não é possível calcular o tamanho da pasta: %1</translation>
+    </message>
+    <message>
         <source>No provider for %1</source>
         <translation>Nenhum provedor para %1</translation>
     </message>
@@ -1479,6 +1516,16 @@
     <message>
         <source>&lt;UP&gt;</source>
         <translation>&lt;UP&gt;</translation>
+    </message>
+    <message>
+        <source>%1…</source>
+        <comment>folder size while counting</comment>
+        <translation>%1…</translation>
+    </message>
+    <message>
+        <source>&lt;ERROR&gt;</source>
+        <comment>folder size could not be calculated</comment>
+        <translation>&lt;ERROR&gt;</translation>
     </message>
     <message>
         <source>&lt;DIR&gt;</source>
@@ -1533,6 +1580,37 @@
     <message>
         <source>Comparison</source>
         <translation>Comparação</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::EntryMimeData</name>
+    <message>
+        <source>Cannot create a temporary folder</source>
+        <translation>Não é possível criar uma pasta temporária</translation>
+    </message>
+    <message>
+        <source>Nothing to download</source>
+        <translation>Nada para baixar</translation>
+    </message>
+    <message>
+        <source>Downloading for the drop…</source>
+        <translation>Baixando para soltar…</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Drag and Drop</source>
+        <translation>Arrastar e soltar</translation>
+    </message>
+    <message>
+        <source>Listing folders to download…</source>
+        <translation>Listando as pastas para baixar…</translation>
+    </message>
+    <message>
+        <source>Downloading for the drop: %1 of %2…</source>
+        <translation>Baixando para soltar: %1 de %2…</translation>
     </message>
 </context>
 <context>
@@ -1714,6 +1792,17 @@
     </message>
 </context>
 <context>
+    <name>s3fm::LocalExport</name>
+    <message>
+        <source>More than %1 to download; copy the items to a local folder instead</source>
+        <translation>Mais de %1 para baixar; copie os itens para uma pasta local</translation>
+    </message>
+    <message>
+        <source>Cannot create %1</source>
+        <translation>Não é possível criar %1</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::LocalProvider</name>
     <message>
         <source>No such file or directory: %1</source>
@@ -1812,6 +1901,14 @@
     <message>
         <source>S3 File Manager</source>
         <translation>S3 File Manager</translation>
+    </message>
+    <message>
+        <source>Drag and Drop</source>
+        <translation>Arrastar e soltar</translation>
+    </message>
+    <message>
+        <source>The items could not be dropped: %1</source>
+        <translation>Não foi possível soltar os itens: %1</translation>
     </message>
     <message>
         <source>Uploaded %1</source>
@@ -1945,6 +2042,10 @@
     <message>
         <source>&amp;Refresh</source>
         <translation>&amp;Atualizar</translation>
+    </message>
+    <message>
+        <source>Calculate Folder Si&amp;zes</source>
+        <translation>&amp;Calcular tamanhos das pastas</translation>
     </message>
     <message>
         <source>Show &amp;Hidden Files</source>
@@ -2324,6 +2425,10 @@
         <translation>Atualizando objetos…</translation>
     </message>
     <message>
+        <source>Toggle selection (and move down) / toggle selection and calculate the size of a folder</source>
+        <translation>Alternar seleção (e descer) / alternar seleção e calcular o tamanho de uma pasta</translation>
+    </message>
+    <message>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
@@ -2545,6 +2650,10 @@
         <translation>Abrir com o aplicativo padrão</translation>
     </message>
     <message>
+        <source>Calculate Si&amp;ze</source>
+        <translation>Calcular &amp;tamanho</translation>
+    </message>
+    <message>
         <source>Make This Version Current</source>
         <translation>Tornar esta versão a atual</translation>
     </message>
@@ -2586,10 +2695,6 @@
     <message>
         <source>Insert / Space</source>
         <translation>Insert / Espaço</translation>
-    </message>
-    <message>
-        <source>Toggle selection (and move down) / toggle selection</source>
-        <translation>Alternar seleção (e descer) / alternar seleção</translation>
     </message>
     <message>
         <source>Shift+Arrows</source>
@@ -2976,6 +3081,10 @@ Iniciado por: %2</translation>
     <message>
         <source> — compared: %1</source>
         <translation> — comparado: %1</translation>
+    </message>
+    <message>
+        <source> — calculating folder sizes… (Esc to stop)</source>
+        <translation> — calculando tamanhos das pastas… (Esc para parar)</translation>
     </message>
     <message>
         <source> — loading…</source>

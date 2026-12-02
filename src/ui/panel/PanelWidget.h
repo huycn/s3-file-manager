@@ -14,6 +14,7 @@
 #include <optional>
 
 class QLabel;
+class QMimeData;
 class QLineEdit;
 class QMenu;
 class QPushButton;
@@ -91,6 +92,27 @@ public:
     void clearCompareMarks();
     bool hasCompareMarks() const;
 
+    // Folder sizes (task 10.6): counts the selected folders, or every folder shown when
+    // none is selected, in the background; the Size column shows the totals. Space counts
+    // the current folder. Esc stops counting. Returns how many folders were started.
+    // With `allWhenNothingSelected` false, the current folder instead of every folder.
+    int calculateFolderSizes(bool allWhenNothingSelected = true);
+    int calculateFolderSize(const QModelIndex& proxyIndex);
+    void cancelFolderSizes();
+    bool isCalculatingFolderSizes() const;
+
+    // Drag and drop (task 10.7). The folder a drop at `proxyIndex` (invalid: empty area)
+    // goes into, or an invalid Location if nothing can be dropped there (search results,
+    // versions views, read-only places). `onRow` says whether the row itself is the target.
+    Location dropTargetAt(const QModelIndex& proxyIndex, bool* onRow = nullptr) const;
+    // Data for dragging the selection (or the current row); nullptr if there is nothing.
+    QMimeData* createDragData(Qt::DropActions* actions) const;
+    // Checks and performs drops the view received; see PanelView::DropCheck.
+    Qt::DropAction checkDrop(const QMimeData* mime, const QModelIndex& proxyIndex, Qt::DropActions possible,
+                             Qt::DropAction proposed, bool* highlight) const;
+    // Emits dropRequested() (after returning to the event loop) for an accepted drop.
+    bool handleDrop(const QMimeData* mime, const QModelIndex& proxyIndex, Qt::DropAction action);
+
     void selectAll();
     void deselectAll();
     void invertSelection();
@@ -130,6 +152,11 @@ Q_SIGNALS:
     void compareMarksCleared();
     // The row under the cursor changed (or the listing under it did): see currentEntry().
     void currentChanged();
+    // Items were dropped on this panel: copy (or move) `sources` from `sourceDir` into `target`.
+    void dropRequested(const s3fm::EntryList& sources, const s3fm::Location& sourceDir,
+                       const s3fm::Location& target, bool move);
+    // A drag to another application could not deliver the S3 items.
+    void dragExportFailed(const QString& message);
 
 protected:
     void keyPressEvent(QKeyEvent* event) override;

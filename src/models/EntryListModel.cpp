@@ -7,12 +7,51 @@
 #include "models/IconCache.h"
 
 #include <QFileSystemWatcher>
+#include <climits>
+#include <QLocale>
+#include <QMutex>
 #include <QFont>
 #include <QGuiApplication>
 #include <QMimeDatabase>
 #include <QPalette>
 
 namespace s3fm {
+
+namespace {
+
+QVariant folderSizeToolTip(const EntryListModel::FolderSizeState& state)
+{
+    using Status = EntryListModel::FolderSizeState::Status;
+    const FolderSize& size = state.size;
+    switch (state.status) {
+    case Status::None:
+        return EntryListModel::tr("Press Space to calculate the folder size");
+    case Status::Queued:
+        return EntryListModel::tr("Waiting to calculate the folder size");
+    case Status::Running:
+        return EntryListModel::tr("Counting… %1 so far (%2)")
+            .arg(formatSize(size.bytes), EntryListModel::tr("%n file(s)", nullptr, int(qMin<qint64>(size.files, INT_MAX))));
+    case Status::Done:
+        return EntryListModel::tr("%1 (%2 bytes)\n%3, %4", "folder size: size, bytes, files, subfolders")
+            .arg(formatSize(size.bytes), formatByteCount(size.bytes),
+                 EntryListModel::tr("%n file(s)", nullptr, int(qMin<qint64>(size.files, INT_MAX))),
+                 EntryListModel::tr("%n subfolder(s)", nullptr, int(qMin<qint64>(size.folders, INT_MAX))));
+    case Status::Failed:
+        return EntryListModel::tr("Cannot calculate the folder size: %1").arg(state.error);
+    }
+    return {};
+}
+
+} // namespace
+
+// One running folder size calculation; the worker updates `progress`.
+struct EntryListModel::SizeRun
+{
+    Location location;
+    OperationContext ctx;
+    QMutex mutex;
+    FolderSize progress;
+};
 
 EntryListModel::EntryListModel(ProviderRegistry* registry, QObject* parent)
     : QAbstractTableModel(parent), m_registry(registry)
@@ -23,12 +62,16 @@ EntryListModel::EntryListModel(ProviderRegistry* registry, QObject* parent)
         if (!m_loading && m_location.isValid())
             refresh();
     });
+    m_sizeTimer.setInterval(250);
+    connect(&m_sizeTimer, &QTimer::timeout, this, &EntryListModel::updateFolderSizeRows);
 }
 
 EntryListModel::~EntryListModel()
 {
     if (m_ctx)
         m_ctx->cancel();
+    for (const auto& run : std::as_const(m_sizeRuns))
+        run->ctx.cancel();
 }
 
 void EntryListModel::setLoading(bool loading)
@@ -77,6 +120,7 @@ void EntryListModel::showResults(const Location& root)
     ++m_generation;
     m_refreshBuffer.clear();
     clearCompareMarks();
+    clearFolderSizes();
     beginResetModel();
     m_results = true;
     m_location = root;
@@ -193,6 +237,7 @@ void EntryListModel::handlePage(quint64 generation, LoadMode mode, const Locatio
     switch (mode) {
     case LoadMode::Navigate: {
         clearCompareMarks();
+        clearFolderSizes();
         beginResetModel();
         m_results = false;
         m_resultPaths.clear();
@@ -316,6 +361,171 @@ CompareMark EntryListModel::compareMark(int row) const
 }
 
 
+// ---------------------------------------------------------------------------
+// Folder sizes
+// ---------------------------------------------------------------------------
+
+int EntryListModel::calculateFolderSizes(const QList<int>& rows)
+{
+    int started = 0;
+    for (int row : rows) {
+        if (row < 0 || row >= rowCount() || isParentRow(row))
+            continue;
+        const Entry& e = entryAt(row);
+        if (e.type != Entry::Type::Directory && e.type != Entry::Type::Bucket)
+            continue;
+        const QString key = e.location.toString();
+        FolderSizeState& state = m_folderSizes[key];
+        if (state.status != FolderSizeState::Status::None && state.status != FolderSizeState::Status::Failed)
+            continue;
+        state = FolderSizeState{FolderSizeState::Status::Queued, {}, {}};
+        m_sizeQueue.push_back(e.location);
+        emitSizeChanged(key);
+        ++started;
+    }
+    if (started > 0) {
+        startQueuedFolderSizes();
+        Q_EMIT folderSizesChanged();
+    }
+    return started;
+}
+
+void EntryListModel::startQueuedFolderSizes()
+{
+    while (m_sizeRuns.size() < kMaxConcurrentFolderSizes && !m_sizeQueue.isEmpty()) {
+        const Location location = m_sizeQueue.takeFirst();
+        const QString key = location.toString();
+        auto provider = m_registry ? m_registry->providerFor(location) : nullptr;
+        if (!provider) {
+            m_folderSizes[key] = FolderSizeState{FolderSizeState::Status::Failed, {},
+                                                 tr("No provider for %1").arg(location.displayString())};
+            emitSizeChanged(key);
+            continue;
+        }
+        auto run = std::make_shared<SizeRun>();
+        run->location = location;
+        m_sizeRuns.insert(key, run);
+        m_folderSizes[key].status = FolderSizeState::Status::Running;
+        emitSizeChanged(key);
+        runIo([provider, run] {
+            return calculateFolderSize(*provider, run->location, run->ctx, [&run](const FolderSize& size) {
+                QMutexLocker lock(&run->mutex);
+                run->progress = size;
+            });
+        }).then(this, [this, run](const Result<FolderSize>& result) { finishFolderSize(run, result); });
+    }
+    if (m_sizeRuns.isEmpty())
+        m_sizeTimer.stop();
+    else if (!m_sizeTimer.isActive())
+        m_sizeTimer.start();
+}
+
+void EntryListModel::finishFolderSize(const std::shared_ptr<SizeRun>& run, const Result<FolderSize>& result)
+{
+    const QString key = run->location.toString();
+    if (m_sizeRuns.value(key) != run)
+        return; // cancelled or cleared meanwhile
+    m_sizeRuns.remove(key);
+    if (result)
+        m_folderSizes[key] = FolderSizeState{FolderSizeState::Status::Done, result.value(), {}};
+    else if (result.error().isCancelled())
+        m_folderSizes.remove(key);
+    else
+        m_folderSizes[key] = FolderSizeState{FolderSizeState::Status::Failed, {}, result.error().toString()};
+    emitSizeChanged(key);
+    startQueuedFolderSizes();
+    Q_EMIT folderSizesChanged();
+}
+
+void EntryListModel::cancelFolderSizes()
+{
+    if (!isCalculatingFolderSizes())
+        return;
+    QStringList keys;
+    for (auto it = m_sizeRuns.cbegin(); it != m_sizeRuns.cend(); ++it) {
+        it.value()->ctx.cancel();
+        keys.push_back(it.key());
+    }
+    for (const Location& l : std::as_const(m_sizeQueue))
+        keys.push_back(l.toString());
+    m_sizeRuns.clear();
+    m_sizeQueue.clear();
+    m_sizeTimer.stop();
+    for (const QString& key : std::as_const(keys)) {
+        m_folderSizes.remove(key);
+        emitSizeChanged(key);
+    }
+    Q_EMIT folderSizesChanged();
+}
+
+void EntryListModel::clearFolderSizes()
+{
+    if (m_folderSizes.isEmpty() && !isCalculatingFolderSizes())
+        return;
+    for (const auto& run : std::as_const(m_sizeRuns))
+        run->ctx.cancel();
+    m_sizeRuns.clear();
+    m_sizeQueue.clear();
+    m_sizeTimer.stop();
+    m_folderSizes.clear();
+    if (rowCount() > 0)
+        Q_EMIT dataChanged(index(0, SizeColumn), index(rowCount() - 1, SizeColumn));
+    Q_EMIT folderSizesChanged();
+}
+
+void EntryListModel::updateFolderSizeRows()
+{
+    for (auto it = m_sizeRuns.cbegin(); it != m_sizeRuns.cend(); ++it) {
+        FolderSize progress;
+        {
+            QMutexLocker lock(&it.value()->mutex);
+            progress = it.value()->progress;
+        }
+        FolderSizeState& state = m_folderSizes[it.key()];
+        if (state.size == progress)
+            continue;
+        state.size = progress;
+        emitSizeChanged(it.key());
+    }
+}
+
+void EntryListModel::emitSizeChanged(const QString& key)
+{
+    for (qsizetype i = 0; i < m_entries.size(); ++i) {
+        if (m_entries[i].isDirectory() && m_entries[i].location.toString() == key) {
+            const QModelIndex idx = index(rowOffset() + int(i), SizeColumn);
+            Q_EMIT dataChanged(idx, idx);
+        }
+    }
+}
+
+EntryListModel::FolderSizeState EntryListModel::folderSize(int row) const
+{
+    if (m_folderSizes.isEmpty() || row < 0 || row >= rowCount() || isParentRow(row))
+        return {};
+    const Entry& e = entryAt(row);
+    if (!e.isDirectory())
+        return {};
+    return m_folderSizes.value(e.location.toString());
+}
+
+qint64 EntryListModel::effectiveSize(const Entry& entry) const
+{
+    if (!entry.isDirectory())
+        return entry.size;
+    if (m_folderSizes.isEmpty())
+        return -1;
+    const FolderSizeState state = m_folderSizes.value(entry.location.toString());
+    return state.status == FolderSizeState::Status::Done ? state.size.bytes : -1;
+}
+
+qint64 EntryListModel::effectiveSize(int row) const
+{
+    if (row < 0 || row >= rowCount() || isParentRow(row))
+        return -1;
+    return effectiveSize(entryAt(row));
+}
+
 void EntryListModel::setWatchLocalChanges(bool watch)
 {
     m_watchLocal = watch;
@@ -438,8 +648,23 @@ QVariant EntryListModel::data(const QModelIndex& index, int role) const
         case SizeColumn:
             if (parentRow)
                 return tr("<UP>");
-            if (e.type == Entry::Type::Directory)
-                return tr("<DIR>");
+            if (e.isDirectory()) {
+                const FolderSizeState state = folderSize(row);
+                switch (state.status) {
+                case FolderSizeState::Status::Queued:
+                    return QStringLiteral("…");
+                case FolderSizeState::Status::Running:
+                    return tr("%1…", "folder size while counting").arg(formatSize(state.size.bytes));
+                case FolderSizeState::Status::Done:
+                    return formatSize(state.size.bytes);
+                case FolderSizeState::Status::Failed:
+                    return tr("<ERROR>", "folder size could not be calculated");
+                case FolderSizeState::Status::None:
+                    break;
+                }
+                if (e.type == Entry::Type::Directory)
+                    return tr("<DIR>");
+            }
             return formatSize(e.size);
         case ModifiedColumn:
             return formatDateTime(e.modified);
@@ -466,7 +691,7 @@ QVariant EntryListModel::data(const QModelIndex& index, int role) const
         case NameColumn:
             return displayPath(row);
         case SizeColumn:
-            return e.size;
+            return parentRow ? qint64(-1) : effectiveSize(e);
         case ModifiedColumn:
             return e.modified;
         case CompareColumn:
@@ -504,6 +729,8 @@ QVariant EntryListModel::data(const QModelIndex& index, int role) const
             const QString text = compareMark(row).description();
             return text.isEmpty() ? QVariant() : QVariant(text);
         }
+        if (index.column() == SizeColumn && !parentRow && e.isDirectory())
+            return folderSizeToolTip(folderSize(row));
         if (parentRow || index.column() != NameColumn)
             return {};
         if (e.isSymlink)
@@ -549,7 +776,10 @@ Qt::ItemFlags EntryListModel::flags(const QModelIndex& index) const
 {
     if (!index.isValid())
         return Qt::NoItemFlags;
-    return Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemNeverHasChildren;
+    Qt::ItemFlags f = Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemNeverHasChildren;
+    if (!isParentRow(index.row()) && entryAt(index.row()).type != Entry::Type::Connection)
+        f |= Qt::ItemIsDragEnabled;
+    return f;
 }
 
 bool EntryListModel::canFetchMore(const QModelIndex& parent) const

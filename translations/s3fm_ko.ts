@@ -1445,6 +1445,41 @@
 <context>
     <name>s3fm::EntryListModel</name>
     <message>
+        <source>Press Space to calculate the folder size</source>
+        <translation>Space 키를 눌러 폴더 크기 계산</translation>
+    </message>
+    <message>
+        <source>Waiting to calculate the folder size</source>
+        <translation>폴더 크기 계산 대기 중</translation>
+    </message>
+    <message>
+        <source>Counting… %1 so far (%2)</source>
+        <translation>계산 중… 지금까지 %1(%2)</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s)</source>
+        <translation>
+            <numerusform>파일 %n개</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 (%2 bytes)
+%3, %4</source>
+        <comment>folder size: size, bytes, files, subfolders</comment>
+        <translation>%1(%2바이트)
+%3, %4</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n subfolder(s)</source>
+        <translation>
+            <numerusform>하위 폴더 %n개</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Cannot calculate the folder size: %1</source>
+        <translation>폴더 크기를 계산할 수 없음: %1</translation>
+    </message>
+    <message>
         <source>No provider for %1</source>
         <translation>%1에 대한 공급자가 없습니다</translation>
     </message>
@@ -1471,6 +1506,16 @@
     <message>
         <source>&lt;UP&gt;</source>
         <translation>&lt;UP&gt;</translation>
+    </message>
+    <message>
+        <source>%1…</source>
+        <comment>folder size while counting</comment>
+        <translation>%1…</translation>
+    </message>
+    <message>
+        <source>&lt;ERROR&gt;</source>
+        <comment>folder size could not be calculated</comment>
+        <translation>&lt;ERROR&gt;</translation>
     </message>
     <message>
         <source>&lt;DIR&gt;</source>
@@ -1525,6 +1570,37 @@
     <message>
         <source>Comparison</source>
         <translation>비교</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::EntryMimeData</name>
+    <message>
+        <source>Cannot create a temporary folder</source>
+        <translation>임시 폴더를 만들 수 없음</translation>
+    </message>
+    <message>
+        <source>Nothing to download</source>
+        <translation>다운로드할 항목 없음</translation>
+    </message>
+    <message>
+        <source>Downloading for the drop…</source>
+        <translation>놓기를 위해 다운로드하는 중…</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Drag and Drop</source>
+        <translation>끌어서 놓기</translation>
+    </message>
+    <message>
+        <source>Listing folders to download…</source>
+        <translation>다운로드할 폴더 나열 중…</translation>
+    </message>
+    <message>
+        <source>Downloading for the drop: %1 of %2…</source>
+        <translation>놓기를 위해 다운로드하는 중: %1/%2…</translation>
     </message>
 </context>
 <context>
@@ -1706,6 +1782,17 @@
     </message>
 </context>
 <context>
+    <name>s3fm::LocalExport</name>
+    <message>
+        <source>More than %1 to download; copy the items to a local folder instead</source>
+        <translation>다운로드할 크기가 %1을(를) 넘습니다. 대신 항목을 로컬 폴더로 복사하세요</translation>
+    </message>
+    <message>
+        <source>Cannot create %1</source>
+        <translation>%1을(를) 만들 수 없음</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::LocalProvider</name>
     <message>
         <source>No such file or directory: %1</source>
@@ -1803,6 +1890,14 @@
     <message>
         <source>S3 File Manager</source>
         <translation>S3 File Manager</translation>
+    </message>
+    <message>
+        <source>Drag and Drop</source>
+        <translation>끌어서 놓기</translation>
+    </message>
+    <message>
+        <source>The items could not be dropped: %1</source>
+        <translation>항목을 놓을 수 없음: %1</translation>
     </message>
     <message>
         <source>Uploaded %1</source>
@@ -1936,6 +2031,10 @@
     <message>
         <source>&amp;Refresh</source>
         <translation>새로 고침(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Calculate Folder Si&amp;zes</source>
+        <translation>폴더 크기 계산(&amp;Z)</translation>
     </message>
     <message>
         <source>Show &amp;Hidden Files</source>
@@ -2307,6 +2406,10 @@
         <translation>객체 업데이트 중…</translation>
     </message>
     <message>
+        <source>Toggle selection (and move down) / toggle selection and calculate the size of a folder</source>
+        <translation>선택 전환(아래로 이동) / 선택 전환 및 폴더 크기 계산</translation>
+    </message>
+    <message>
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
@@ -2515,6 +2618,10 @@
         <translation>기본 애플리케이션으로 열기</translation>
     </message>
     <message>
+        <source>Calculate Si&amp;ze</source>
+        <translation>크기 계산(&amp;Z)</translation>
+    </message>
+    <message>
         <source>Make This Version Current</source>
         <translation>이 버전을 현재 버전으로 만들기</translation>
     </message>
@@ -2555,10 +2662,6 @@
     <message>
         <source>Insert / Space</source>
         <translation>Insert / Space</translation>
-    </message>
-    <message>
-        <source>Toggle selection (and move down) / toggle selection</source>
-        <translation>선택 전환(및 아래로 이동) / 선택 전환</translation>
     </message>
     <message>
         <source>Shift+Arrows</source>
@@ -2935,6 +3038,10 @@ Started by: %2</source>
     <message>
         <source> — compared: %1</source>
         <translation> — 비교: %1</translation>
+    </message>
+    <message>
+        <source> — calculating folder sizes… (Esc to stop)</source>
+        <translation> — 폴더 크기 계산 중…(Esc로 중지)</translation>
     </message>
     <message>
         <source> — loading…</source>

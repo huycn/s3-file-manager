@@ -1453,6 +1453,43 @@
 <context>
     <name>s3fm::EntryListModel</name>
     <message>
+        <source>Press Space to calculate the folder size</source>
+        <translation>ফোল্ডারের আকার হিসাব করতে স্পেস চাপুন</translation>
+    </message>
+    <message>
+        <source>Waiting to calculate the folder size</source>
+        <translation>ফোল্ডারের আকার হিসাবের অপেক্ষায়</translation>
+    </message>
+    <message>
+        <source>Counting… %1 so far (%2)</source>
+        <translation>গণনা চলছে… এখন পর্যন্ত %1 (%2)</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s)</source>
+        <translation>
+            <numerusform>%nটি ফাইল</numerusform>
+            <numerusform>%nটি ফাইল</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 (%2 bytes)
+%3, %4</source>
+        <comment>folder size: size, bytes, files, subfolders</comment>
+        <translation>%1 (%2 বাইট)
+%3, %4</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n subfolder(s)</source>
+        <translation>
+            <numerusform>%nটি সাবফোল্ডার</numerusform>
+            <numerusform>%nটি সাবফোল্ডার</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Cannot calculate the folder size: %1</source>
+        <translation>ফোল্ডারের আকার হিসাব করা যাচ্ছে না: %1</translation>
+    </message>
+    <message>
         <source>No provider for %1</source>
         <translation>%1-এর জন্য কোনো প্রদানকারী নেই</translation>
     </message>
@@ -1479,6 +1516,16 @@
     <message>
         <source>&lt;UP&gt;</source>
         <translation>&lt;UP&gt;</translation>
+    </message>
+    <message>
+        <source>%1…</source>
+        <comment>folder size while counting</comment>
+        <translation>%1…</translation>
+    </message>
+    <message>
+        <source>&lt;ERROR&gt;</source>
+        <comment>folder size could not be calculated</comment>
+        <translation>&lt;ERROR&gt;</translation>
     </message>
     <message>
         <source>&lt;DIR&gt;</source>
@@ -1533,6 +1580,37 @@
     <message>
         <source>Comparison</source>
         <translation>তুলনা</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::EntryMimeData</name>
+    <message>
+        <source>Cannot create a temporary folder</source>
+        <translation>অস্থায়ী ফোল্ডার তৈরি করা যাচ্ছে না</translation>
+    </message>
+    <message>
+        <source>Nothing to download</source>
+        <translation>ডাউনলোড করার কিছু নেই</translation>
+    </message>
+    <message>
+        <source>Downloading for the drop…</source>
+        <translation>ড্রপের জন্য ডাউনলোড হচ্ছে…</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>বাতিল</translation>
+    </message>
+    <message>
+        <source>Drag and Drop</source>
+        <translation>টেনে আনুন ও ছাড়ুন</translation>
+    </message>
+    <message>
+        <source>Listing folders to download…</source>
+        <translation>ডাউনলোডের ফোল্ডারগুলোর তালিকা তৈরি হচ্ছে…</translation>
+    </message>
+    <message>
+        <source>Downloading for the drop: %1 of %2…</source>
+        <translation>ড্রপের জন্য ডাউনলোড হচ্ছে: %2-এর মধ্যে %1…</translation>
     </message>
 </context>
 <context>
@@ -1714,6 +1792,17 @@
     </message>
 </context>
 <context>
+    <name>s3fm::LocalExport</name>
+    <message>
+        <source>More than %1 to download; copy the items to a local folder instead</source>
+        <translation>%1-এর বেশি ডাউনলোড করতে হবে; এর বদলে আইটেমগুলো একটি স্থানীয় ফোল্ডারে কপি করুন</translation>
+    </message>
+    <message>
+        <source>Cannot create %1</source>
+        <translation>%1 তৈরি করা যাচ্ছে না</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::LocalProvider</name>
     <message>
         <source>No such file or directory: %1</source>
@@ -1812,6 +1901,14 @@
     <message>
         <source>S3 File Manager</source>
         <translation>S3 ফাইল ম্যানেজার</translation>
+    </message>
+    <message>
+        <source>Drag and Drop</source>
+        <translation>টেনে আনুন ও ছাড়ুন</translation>
+    </message>
+    <message>
+        <source>The items could not be dropped: %1</source>
+        <translation>আইটেমগুলো ছাড়া যায়নি: %1</translation>
     </message>
     <message>
         <source>Uploaded %1</source>
@@ -1945,6 +2042,10 @@
     <message>
         <source>&amp;Refresh</source>
         <translation>রিফ্রেশ করুন(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Calculate Folder Si&amp;zes</source>
+        <translation>ফোল্ডারের আকার হিসাব করুন(&amp;Z)</translation>
     </message>
     <message>
         <source>Show &amp;Hidden Files</source>
@@ -2324,6 +2425,10 @@
         <translation>অবজেক্ট হালনাগাদ করা হচ্ছে…</translation>
     </message>
     <message>
+        <source>Toggle selection (and move down) / toggle selection and calculate the size of a folder</source>
+        <translation>নির্বাচন টগল করুন (এবং নিচে যান) / নির্বাচন টগল করুন এবং ফোল্ডারের আকার হিসাব করুন</translation>
+    </message>
+    <message>
         <source>Cancel</source>
         <translation>বাতিল করুন</translation>
     </message>
@@ -2545,6 +2650,10 @@
         <translation>ডিফল্ট অ্যাপ্লিকেশন দিয়ে খুলুন</translation>
     </message>
     <message>
+        <source>Calculate Si&amp;ze</source>
+        <translation>আকার হিসাব করুন(&amp;Z)</translation>
+    </message>
+    <message>
         <source>Make This Version Current</source>
         <translation>এই সংস্করণটিকে বর্তমান করুন</translation>
     </message>
@@ -2586,10 +2695,6 @@
     <message>
         <source>Insert / Space</source>
         <translation>Insert / Space</translation>
-    </message>
-    <message>
-        <source>Toggle selection (and move down) / toggle selection</source>
-        <translation>নির্বাচন টগল করুন (এবং নিচে যান) / নির্বাচন টগল করুন</translation>
     </message>
     <message>
         <source>Shift+Arrows</source>
@@ -2976,6 +3081,10 @@ Started by: %2</source>
     <message>
         <source> — compared: %1</source>
         <translation> — তুলনা: %1</translation>
+    </message>
+    <message>
+        <source> — calculating folder sizes… (Esc to stop)</source>
+        <translation> — ফোল্ডারের আকার হিসাব করা হচ্ছে… (থামাতে Esc)</translation>
     </message>
     <message>
         <source> — loading…</source>

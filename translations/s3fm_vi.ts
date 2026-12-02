@@ -1445,6 +1445,41 @@
 <context>
     <name>s3fm::EntryListModel</name>
     <message>
+        <source>Press Space to calculate the folder size</source>
+        <translation>Nhấn Space để tính kích thước thư mục</translation>
+    </message>
+    <message>
+        <source>Waiting to calculate the folder size</source>
+        <translation>Đang chờ tính kích thước thư mục</translation>
+    </message>
+    <message>
+        <source>Counting… %1 so far (%2)</source>
+        <translation>Đang đếm… đến giờ %1 (%2)</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s)</source>
+        <translation>
+            <numerusform>%n tệp</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 (%2 bytes)
+%3, %4</source>
+        <comment>folder size: size, bytes, files, subfolders</comment>
+        <translation>%1 (%2 byte)
+%3, %4</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n subfolder(s)</source>
+        <translation>
+            <numerusform>%n thư mục con</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Cannot calculate the folder size: %1</source>
+        <translation>Không thể tính kích thước thư mục: %1</translation>
+    </message>
+    <message>
         <source>No provider for %1</source>
         <translation>Không có nhà cung cấp cho %1</translation>
     </message>
@@ -1471,6 +1506,16 @@
     <message>
         <source>&lt;UP&gt;</source>
         <translation>&lt;UP&gt;</translation>
+    </message>
+    <message>
+        <source>%1…</source>
+        <comment>folder size while counting</comment>
+        <translation>%1…</translation>
+    </message>
+    <message>
+        <source>&lt;ERROR&gt;</source>
+        <comment>folder size could not be calculated</comment>
+        <translation>&lt;ERROR&gt;</translation>
     </message>
     <message>
         <source>&lt;DIR&gt;</source>
@@ -1525,6 +1570,37 @@
     <message>
         <source>Comparison</source>
         <translation>So sánh</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::EntryMimeData</name>
+    <message>
+        <source>Cannot create a temporary folder</source>
+        <translation>Không thể tạo thư mục tạm</translation>
+    </message>
+    <message>
+        <source>Nothing to download</source>
+        <translation>Không có gì để tải xuống</translation>
+    </message>
+    <message>
+        <source>Downloading for the drop…</source>
+        <translation>Đang tải xuống để thả…</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hủy</translation>
+    </message>
+    <message>
+        <source>Drag and Drop</source>
+        <translation>Kéo và thả</translation>
+    </message>
+    <message>
+        <source>Listing folders to download…</source>
+        <translation>Đang liệt kê các thư mục cần tải xuống…</translation>
+    </message>
+    <message>
+        <source>Downloading for the drop: %1 of %2…</source>
+        <translation>Đang tải xuống để thả: %1 / %2…</translation>
     </message>
 </context>
 <context>
@@ -1706,6 +1782,17 @@
     </message>
 </context>
 <context>
+    <name>s3fm::LocalExport</name>
+    <message>
+        <source>More than %1 to download; copy the items to a local folder instead</source>
+        <translation>Cần tải xuống hơn %1; hãy sao chép các mục vào một thư mục cục bộ</translation>
+    </message>
+    <message>
+        <source>Cannot create %1</source>
+        <translation>Không thể tạo %1</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::LocalProvider</name>
     <message>
         <source>No such file or directory: %1</source>
@@ -1803,6 +1890,14 @@
     <message>
         <source>S3 File Manager</source>
         <translation>S3 File Manager</translation>
+    </message>
+    <message>
+        <source>Drag and Drop</source>
+        <translation>Kéo và thả</translation>
+    </message>
+    <message>
+        <source>The items could not be dropped: %1</source>
+        <translation>Không thể thả các mục: %1</translation>
     </message>
     <message>
         <source>Uploaded %1</source>
@@ -1936,6 +2031,10 @@
     <message>
         <source>&amp;Refresh</source>
         <translation>&amp;Làm mới</translation>
+    </message>
+    <message>
+        <source>Calculate Folder Si&amp;zes</source>
+        <translation>&amp;Tính kích thước thư mục</translation>
     </message>
     <message>
         <source>Show &amp;Hidden Files</source>
@@ -2307,6 +2406,10 @@
         <translation>Đang cập nhật đối tượng…</translation>
     </message>
     <message>
+        <source>Toggle selection (and move down) / toggle selection and calculate the size of a folder</source>
+        <translation>Đảo chọn (và xuống dòng) / đảo chọn và tính kích thước thư mục</translation>
+    </message>
+    <message>
         <source>Cancel</source>
         <translation>Hủy</translation>
     </message>
@@ -2515,6 +2618,10 @@
         <translation>Mở bằng ứng dụng mặc định</translation>
     </message>
     <message>
+        <source>Calculate Si&amp;ze</source>
+        <translation>&amp;Tính kích thước</translation>
+    </message>
+    <message>
         <source>Make This Version Current</source>
         <translation>Đặt phiên bản này làm hiện hành</translation>
     </message>
@@ -2555,10 +2662,6 @@
     <message>
         <source>Insert / Space</source>
         <translation>Insert / Space</translation>
-    </message>
-    <message>
-        <source>Toggle selection (and move down) / toggle selection</source>
-        <translation>Đảo chọn (và di chuyển xuống) / đảo chọn</translation>
     </message>
     <message>
         <source>Shift+Arrows</source>
@@ -2935,6 +3038,10 @@ Bắt đầu bởi: %2</translation>
     <message>
         <source> — compared: %1</source>
         <translation> — đã so sánh: %1</translation>
+    </message>
+    <message>
+        <source> — calculating folder sizes… (Esc to stop)</source>
+        <translation> — đang tính kích thước thư mục… (Esc để dừng)</translation>
     </message>
     <message>
         <source> — loading…</source>

@@ -6,10 +6,13 @@
 #include "core/ProviderRegistry.h"
 #include "models/EntryListModel.h"
 #include "models/EntrySortProxy.h"
+#include "providers/local/LocalProvider.h"
 #include "ui/panel/AddressBar.h"
+#include "ui/panel/EntryMimeData.h"
 #include "ui/panel/PanelView.h"
 
 #include <QDir>
+#include <QFileInfo>
 #include <QFrame>
 #include <QHBoxLayout>
 #include <QHeaderView>
@@ -18,6 +21,7 @@
 #include <QLineEdit>
 #include <QLocale>
 #include <QMenu>
+#include <QMimeData>
 #include <QMutex>
 #include <QPushButton>
 #include <QSettings>
@@ -258,6 +262,24 @@ PanelWidget::PanelWidget(ProviderRegistry* registry, QWidget* parent)
     });
     connect(m_view, &PanelView::openRequested, this, &PanelWidget::openIndex);
     connect(m_view, &PanelView::upRequested, this, &PanelWidget::goUp);
+    connect(m_view, &PanelView::spacePressed, this, &PanelWidget::calculateFolderSize);
+    m_view->setDragFactory([this](Qt::DropActions* actions) { return createDragData(actions); });
+    m_view->setDropHooks(
+        [this](const QMimeData* mime, const QModelIndex& index, Qt::DropActions possible, Qt::DropAction proposed,
+               bool* highlight) { return checkDrop(mime, index, possible, proposed, highlight); },
+        [this](const QMimeData* mime, const QModelIndex& index, Qt::DropAction action) {
+            handleDrop(mime, index, action);
+        });
+    connect(m_view, &PanelView::dragFinished, this, [this](QMimeData* mime, Qt::DropAction) {
+        auto* entries = qobject_cast<EntryMimeData*>(mime);
+        if (!entries)
+            return;
+        const QString error = entries->exportError();
+        entries->dragFinished();
+        if (!error.isEmpty())
+            Q_EMIT dragExportFailed(error);
+    });
+    connect(m_model, &EntryListModel::folderSizesChanged, this, &PanelWidget::updateStatus);
     connect(m_view, &PanelView::switchPanelRequested, this, &PanelWidget::switchPanelRequested);
     connect(m_view, &PanelView::focusReceived, this, [this] { Q_EMIT activated(this); });
     connect(m_address, &AddressBar::navigateRequested, this,
@@ -303,6 +325,7 @@ void PanelWidget::refresh()
     if (isSearchResults())
         return; // rerunSearch() searches again
     hideError();
+    m_model->clearFolderSizes(); // they may be out of date
     m_model->refresh();
 }
 
@@ -513,6 +536,11 @@ void PanelWidget::keyPressEvent(QKeyEvent* event)
 {
     if (event->key() == Qt::Key_Escape && m_search) {
         stopSearch();
+        event->accept();
+        return;
+    }
+    if (event->key() == Qt::Key_Escape && isCalculatingFolderSizes()) {
+        cancelFolderSizes();
         event->accept();
         return;
     }
@@ -735,6 +763,171 @@ bool PanelWidget::hasCompareMarks() const
     return m_model->hasCompareMarks();
 }
 
+int PanelWidget::calculateFolderSize(const QModelIndex& proxyIndex)
+{
+    if (!proxyIndex.isValid())
+        return 0;
+    return m_model->calculateFolderSizes({m_proxy->mapToSource(proxyIndex).row()});
+}
+
+int PanelWidget::calculateFolderSizes(bool allWhenNothingSelected)
+{
+    QList<int> rows;
+    const QModelIndexList selected = m_view->selectionModel()->selectedRows(0);
+    if (!selected.isEmpty()) {
+        for (const QModelIndex& idx : selected)
+            rows.push_back(m_proxy->mapToSource(idx).row());
+    } else if (!allWhenNothingSelected) {
+        return calculateFolderSize(m_view->currentIndex());
+    } else {
+        for (int r = 0; r < m_proxy->rowCount(); ++r)
+            rows.push_back(m_proxy->mapToSource(m_proxy->index(r, 0)).row());
+    }
+    std::sort(rows.begin(), rows.end());
+    return m_model->calculateFolderSizes(rows);
+}
+
+void PanelWidget::cancelFolderSizes()
+{
+    m_model->cancelFolderSizes();
+}
+
+bool PanelWidget::isCalculatingFolderSizes() const
+{
+    return m_model->isCalculatingFolderSizes();
+}
+
+// ---------------------------------------------------------------------------
+// Drag and drop
+// ---------------------------------------------------------------------------
+
+QMimeData* PanelWidget::createDragData(Qt::DropActions* actions) const
+{
+    EntryList entries = targetEntries();
+    entries.removeIf([](const Entry& e) { return e.type == Entry::Type::Connection; });
+    if (entries.isEmpty())
+        return nullptr;
+    const Location source = location();
+    auto provider = m_registry ? m_registry->providerFor(entries.first().location) : nullptr;
+    auto* mime = new EntryMimeData(entries, source, provider);
+    if (actions) {
+        // Other applications may move local files; S3 items only leave as downloaded copies.
+        // Inside the program, Shift still asks to move (TransferKind::Move handles S3).
+        *actions = Qt::CopyAction | Qt::MoveAction;
+    }
+    return mime;
+}
+
+Location PanelWidget::dropTargetAt(const QModelIndex& proxyIndex, bool* onRow) const
+{
+    if (onRow)
+        *onRow = false;
+    if (m_model->showsVersions())
+        return {};
+    Location target;
+    if (proxyIndex.isValid()) {
+        const int row = m_proxy->mapToSource(proxyIndex).row();
+        const Entry& e = m_model->entryAt(row);
+        if (m_model->isParentRow(row) || e.type == Entry::Type::Directory || e.type == Entry::Type::Bucket) {
+            target = e.location;
+            if (onRow)
+                *onRow = true;
+        }
+    }
+    if (!target.isValid()) {
+        if (isSearchResults())
+            return {};
+        target = location();
+    }
+    auto provider = m_registry ? m_registry->providerFor(target) : nullptr;
+    if (!target.isValid() || !provider || !provider->capabilities(target).testFlag(Capability::Write))
+        return {};
+    return target.asDirectory();
+}
+
+namespace {
+
+// Dropping `sources` into `target` would do nothing or copy a folder into itself.
+bool pointlessDrop(const EntryList& sources, const Location& target)
+{
+    for (const Entry& e : sources) {
+        const Location dir = e.isDirectory() ? e.location.asDirectory() : e.location;
+        if (e.location.parent().asDirectory() == target)
+            return true; // already there
+        if (e.isDirectory() && (dir == target || dir.isAncestorOf(target)))
+            return true; // into itself
+    }
+    return false;
+}
+
+Qt::DropAction chooseAction(Qt::DropActions possible, Qt::DropAction proposed)
+{
+    if (proposed == Qt::MoveAction && possible.testFlag(Qt::MoveAction))
+        return Qt::MoveAction;
+    return possible.testFlag(Qt::CopyAction) || possible.testFlag(Qt::LinkAction) ? Qt::CopyAction
+                                                                                  : Qt::IgnoreAction;
+}
+
+} // namespace
+
+Qt::DropAction PanelWidget::checkDrop(const QMimeData* mime, const QModelIndex& proxyIndex,
+                                      Qt::DropActions possible, Qt::DropAction proposed, bool* highlight) const
+{
+    if (highlight)
+        *highlight = false;
+    if (!mime)
+        return Qt::IgnoreAction;
+    bool onRow = false;
+    const Location target = dropTargetAt(proxyIndex, &onRow);
+    if (!target.isValid())
+        return Qt::IgnoreAction;
+    if (const EntryMimeData* ours = EntryMimeData::fromThisProcess(mime)) {
+        if (pointlessDrop(ours->entries(), target))
+            return Qt::IgnoreAction;
+    } else if (!mime->hasUrls()) {
+        return Qt::IgnoreAction; // URLs of other applications are only read on the drop
+    }
+    const Qt::DropAction action = chooseAction(possible, proposed);
+    if (highlight)
+        *highlight = onRow && action != Qt::IgnoreAction;
+    return action;
+}
+
+bool PanelWidget::handleDrop(const QMimeData* mime, const QModelIndex& proxyIndex, Qt::DropAction action)
+{
+    if (!mime || (action != Qt::CopyAction && action != Qt::MoveAction))
+        return false;
+    const Location target = dropTargetAt(proxyIndex);
+    if (!target.isValid())
+        return false;
+    EntryList sources;
+    Location sourceDir;
+    if (const EntryMimeData* ours = EntryMimeData::fromThisProcess(mime)) {
+        sources = ours->entries();
+        sourceDir = ours->sourceDir();
+    } else {
+        // Files from other applications (desktop file managers); other URLs are ignored.
+        const QList<QUrl> urls = mime->urls();
+        for (const QUrl& url : urls) {
+            if (!url.isLocalFile())
+                continue;
+            const QFileInfo info(url.toLocalFile());
+            if (!info.exists() && !info.isSymLink())
+                continue;
+            sources.push_back(LocalProvider::entryFromFileInfo(info));
+        }
+        if (!sources.isEmpty())
+            sourceDir = sources.first().location.parent();
+    }
+    if (sources.isEmpty() || pointlessDrop(sources, target))
+        return false;
+    // Out of the drag's event handling first: a modal dialog follows.
+    QTimer::singleShot(0, this, [this, sources, sourceDir, target, move = action == Qt::MoveAction] {
+        Q_EMIT dropRequested(sources, sourceDir, target, move);
+    });
+    return true;
+}
+
 void PanelWidget::selectAll()
 {
     m_view->selectAll();
@@ -839,15 +1032,15 @@ void PanelWidget::updateStatus()
             ++dirs;
         } else {
             ++files;
-            bytes += qMax<qint64>(0, e.size);
         }
+        bytes += qMax<qint64>(0, m_model->effectiveSize(e));
     }
     QString text;
     const EntryList selected = selectedEntries();
     if (!selected.isEmpty()) {
         qint64 selBytes = 0;
         for (const Entry& e : selected)
-            selBytes += e.isDirectory() ? 0 : qMax<qint64>(0, e.size);
+            selBytes += qMax<qint64>(0, m_model->effectiveSize(e));
         text = tr("%1 of %2 selected, %3").arg(selected.size()).arg(dirs + files).arg(formatSize(selBytes));
     } else {
         // One template, so translations choose the separators and the order.
@@ -873,6 +1066,8 @@ void PanelWidget::updateStatus()
     }
     if (!m_compareSummary.isEmpty())
         text += tr(" — compared: %1").arg(m_compareSummary);
+    if (m_model->isCalculatingFolderSizes())
+        text += tr(" — calculating folder sizes… (Esc to stop)");
     if (m_model->isLoading())
         text += tr(" — loading…");
     else if (m_model->canFetchMore({}))

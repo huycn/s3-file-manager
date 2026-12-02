@@ -1453,6 +1453,43 @@
 <context>
     <name>s3fm::EntryListModel</name>
     <message>
+        <source>Press Space to calculate the folder size</source>
+        <translation>फ़ोल्डर का आकार गिनने के लिए Space दबाएँ</translation>
+    </message>
+    <message>
+        <source>Waiting to calculate the folder size</source>
+        <translation>फ़ोल्डर का आकार गिनने की प्रतीक्षा</translation>
+    </message>
+    <message>
+        <source>Counting… %1 so far (%2)</source>
+        <translation>गिनती जारी… अब तक %1 (%2)</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s)</source>
+        <translation>
+            <numerusform>%n फ़ाइल</numerusform>
+            <numerusform>%n फ़ाइलें</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 (%2 bytes)
+%3, %4</source>
+        <comment>folder size: size, bytes, files, subfolders</comment>
+        <translation>%1 (%2 बाइट)
+%3, %4</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n subfolder(s)</source>
+        <translation>
+            <numerusform>%n सबफ़ोल्डर</numerusform>
+            <numerusform>%n सबफ़ोल्डर</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Cannot calculate the folder size: %1</source>
+        <translation>फ़ोल्डर का आकार नहीं गिना जा सका: %1</translation>
+    </message>
+    <message>
         <source>No provider for %1</source>
         <translation>%1 के लिए कोई प्रदाता नहीं</translation>
     </message>
@@ -1479,6 +1516,16 @@
     <message>
         <source>&lt;UP&gt;</source>
         <translation>&lt;UP&gt;</translation>
+    </message>
+    <message>
+        <source>%1…</source>
+        <comment>folder size while counting</comment>
+        <translation>%1…</translation>
+    </message>
+    <message>
+        <source>&lt;ERROR&gt;</source>
+        <comment>folder size could not be calculated</comment>
+        <translation>&lt;ERROR&gt;</translation>
     </message>
     <message>
         <source>&lt;DIR&gt;</source>
@@ -1533,6 +1580,37 @@
     <message>
         <source>Comparison</source>
         <translation>तुलना</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::EntryMimeData</name>
+    <message>
+        <source>Cannot create a temporary folder</source>
+        <translation>अस्थायी फ़ोल्डर नहीं बनाया जा सका</translation>
+    </message>
+    <message>
+        <source>Nothing to download</source>
+        <translation>डाउनलोड करने के लिए कुछ नहीं</translation>
+    </message>
+    <message>
+        <source>Downloading for the drop…</source>
+        <translation>ड्रॉप के लिए डाउनलोड हो रहा है…</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>Drag and Drop</source>
+        <translation>खींचें और छोड़ें</translation>
+    </message>
+    <message>
+        <source>Listing folders to download…</source>
+        <translation>डाउनलोड के लिए फ़ोल्डर सूचीबद्ध किए जा रहे हैं…</translation>
+    </message>
+    <message>
+        <source>Downloading for the drop: %1 of %2…</source>
+        <translation>ड्रॉप के लिए डाउनलोड हो रहा है: %2 में से %1…</translation>
     </message>
 </context>
 <context>
@@ -1714,6 +1792,17 @@
     </message>
 </context>
 <context>
+    <name>s3fm::LocalExport</name>
+    <message>
+        <source>More than %1 to download; copy the items to a local folder instead</source>
+        <translation>%1 से अधिक डाउनलोड करना होगा; इसके बजाय आइटम किसी स्थानीय फ़ोल्डर में कॉपी करें</translation>
+    </message>
+    <message>
+        <source>Cannot create %1</source>
+        <translation>%1 नहीं बनाया जा सका</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::LocalProvider</name>
     <message>
         <source>No such file or directory: %1</source>
@@ -1812,6 +1901,14 @@
     <message>
         <source>S3 File Manager</source>
         <translation>S3 फ़ाइल मैनेजर</translation>
+    </message>
+    <message>
+        <source>Drag and Drop</source>
+        <translation>खींचें और छोड़ें</translation>
+    </message>
+    <message>
+        <source>The items could not be dropped: %1</source>
+        <translation>आइटम छोड़े नहीं जा सके: %1</translation>
     </message>
     <message>
         <source>Uploaded %1</source>
@@ -1936,6 +2033,10 @@
     <message>
         <source>&amp;Refresh</source>
         <translation>रीफ़्रेश करें(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Calculate Folder Si&amp;zes</source>
+        <translation>फ़ोल्डरों का आकार गिनें(&amp;Z)</translation>
     </message>
     <message>
         <source>Show &amp;Hidden Files</source>
@@ -2315,6 +2416,10 @@
         <translation>ऑब्जेक्ट अपडेट किए जा रहे हैं…</translation>
     </message>
     <message>
+        <source>Toggle selection (and move down) / toggle selection and calculate the size of a folder</source>
+        <translation>चयन टॉगल करें (और नीचे जाएँ) / चयन टॉगल करें और फ़ोल्डर का आकार गिनें</translation>
+    </message>
+    <message>
         <source>Cancel</source>
         <translation>रद्द करें</translation>
     </message>
@@ -2545,6 +2650,10 @@
         <translation>डिफ़ॉल्ट एप्लिकेशन से खोलें</translation>
     </message>
     <message>
+        <source>Calculate Si&amp;ze</source>
+        <translation>आकार गिनें(&amp;Z)</translation>
+    </message>
+    <message>
         <source>Make This Version Current</source>
         <translation>इस संस्करण को वर्तमान बनाएँ</translation>
     </message>
@@ -2586,10 +2695,6 @@
     <message>
         <source>Insert / Space</source>
         <translation>Insert / Space</translation>
-    </message>
-    <message>
-        <source>Toggle selection (and move down) / toggle selection</source>
-        <translation>चयन टॉगल करें (और नीचे जाएँ) / चयन टॉगल करें</translation>
     </message>
     <message>
         <source>Shift+Arrows</source>
@@ -2976,6 +3081,10 @@ Started by: %2</source>
     <message>
         <source> — compared: %1</source>
         <translation> — तुलना: %1</translation>
+    </message>
+    <message>
+        <source> — calculating folder sizes… (Esc to stop)</source>
+        <translation> — फ़ोल्डरों का आकार गिना जा रहा है… (रोकने के लिए Esc)</translation>
     </message>
     <message>
         <source> — loading…</source>

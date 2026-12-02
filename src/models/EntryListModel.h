@@ -3,6 +3,7 @@
 #include "core/Compare.h"
 #include "core/Entry.h"
 #include "core/Error.h"
+#include "core/FolderSize.h"
 #include "core/Location.h"
 #include "core/Provider.h"
 
@@ -32,6 +33,8 @@ class OperationContext;
 // * Search results mode (showResults()): a virtual listing of entries from anywhere below
 //   location(), filled with appendResults(). Names show the path relative to location(),
 //   ".." leads to location() itself, refresh() does nothing. setLocation() leaves it.
+// * Folder sizes (task 10.6): calculated on demand in the background and shown in the Size
+//   column (running totals while counting). Dropped on navigation and clearFolderSizes().
 class EntryListModel : public QAbstractTableModel
 {
     Q_OBJECT
@@ -92,6 +95,36 @@ public:
     // Text colour of a compare mark (invalid: default).
     static QColor compareColor(CompareState state);
 
+    // Folder sizes, by folder location.
+    struct FolderSizeState
+    {
+        enum class Status : quint8
+        {
+            None,
+            Queued,
+            Running,
+            Done,
+            Failed
+        };
+        Status status = Status::None;
+        FolderSize size; // running totals while Running
+        QString error;   // Failed
+    };
+    // Starts calculating the sizes of the folders (and buckets) at these source rows;
+    // other rows and folders already counted or being counted are skipped. A few run at a
+    // time, the rest wait. Returns how many were started or queued.
+    int calculateFolderSizes(const QList<int>& rows);
+    // Stops running and queued calculations (their rows go back to <DIR>).
+    void cancelFolderSizes();
+    // Cancels and forgets every folder size.
+    void clearFolderSizes();
+    bool isCalculatingFolderSizes() const { return !m_sizeRuns.isEmpty() || !m_sizeQueue.isEmpty(); }
+    FolderSizeState folderSize(int row) const;
+    // Size of the entry at `row` for totals: file size, or the counted folder size (-1 if not counted).
+    qint64 effectiveSize(int row) const;
+    qint64 effectiveSize(const Entry& entry) const;
+    static constexpr int kMaxConcurrentFolderSizes = 4;
+
     bool hasParentRow() const { return m_hasParentRow; }
     bool isParentRow(int row) const { return m_hasParentRow && row == 0; }
     const Entry& entryAt(int row) const;
@@ -118,6 +151,8 @@ Q_SIGNALS:
     // All automatically loaded pages are in (more may be available via fetchMore).
     void loadFinished();
     void compareMarksCleared();
+    // A folder size calculation started, finished, failed or was cancelled.
+    void folderSizesChanged();
 
 private:
     enum class LoadMode
@@ -133,6 +168,11 @@ private:
     void updateWatcher();
     int rowOffset() const { return m_hasParentRow ? 1 : 0; }
     QString typeName(const Entry& entry) const;
+    struct SizeRun;
+    void startQueuedFolderSizes();
+    void finishFolderSize(const std::shared_ptr<SizeRun>& run, const Result<FolderSize>& result);
+    void updateFolderSizeRows();
+    void emitSizeChanged(const QString& key);
 
     ProviderRegistry* m_registry;
     ListOptions m_options;
@@ -155,6 +195,11 @@ private:
     QTimer m_refreshDebounce;
     mutable QHash<QString, QString> m_typeNames;
     QHash<QString, CompareMark> m_compareMarks;
+
+    QHash<QString, FolderSizeState> m_folderSizes; // by Location::toString()
+    QHash<QString, std::shared_ptr<SizeRun>> m_sizeRuns;
+    QList<Location> m_sizeQueue;
+    QTimer m_sizeTimer; // refreshes running totals
 };
 
 } // namespace s3fm

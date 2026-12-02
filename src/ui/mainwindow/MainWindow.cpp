@@ -165,6 +165,15 @@ MainWindow::MainWindow(ProviderRegistry* registry, ConnectionStore* connections,
         });
         connect(panel, &PanelWidget::contextMenuRequested, this,
                 [this, panel](const QPoint& pos) { showContextMenu(panel, pos); });
+        connect(panel, &PanelWidget::dropRequested, this,
+                [this, panel](const EntryList& sources, const Location& sourceDir, const Location& target,
+                              bool move) {
+                    setActivePanel(panel);
+                    copyOrMoveItems(sources, sourceDir, target, move);
+                });
+        connect(panel, &PanelWidget::dragExportFailed, this, [this](const QString& message) {
+            QMessageBox::warning(this, tr("Drag and Drop"), tr("The items could not be dropped: %1").arg(message));
+        });
         connect(panel, &PanelWidget::currentChanged, this, [this, panel] {
             if (panel == m_active && m_quickView)
                 m_quickView->setEntry(panel->currentEntry());
@@ -287,6 +296,9 @@ void MainWindow::createActions()
 
     addAction(QStringLiteral("refresh"), tr("&Refresh"), {K(Qt::CTRL | Qt::Key_R)},
               &MainWindow::refreshActive);
+    addAction(QStringLiteral("folderSizes"), tr("Calculate Folder Si&zes"),
+              {K(Qt::ALT | Qt::SHIFT | Qt::Key_Return), K(Qt::ALT | Qt::SHIFT | Qt::Key_Enter)},
+              &MainWindow::calculateFolderSizes);
     QAction* hidden = addAction(QStringLiteral("showHidden"), tr("Show &Hidden Files"),
                                 {K(Qt::CTRL | Qt::Key_H)}, &MainWindow::toggleHidden);
     hidden->setCheckable(true);
@@ -364,6 +376,7 @@ void MainWindow::createMenus()
     add(menuBar()->addMenu(tr("&View", "menu")), {QStringLiteral("refresh"),
                                                   QStringLiteral("showHidden"),
                                                   QStringLiteral("quickView"),
+                                                  QStringLiteral("folderSizes"),
                                                   {},
                                                   QStringLiteral("swapPanels"),
                                                   QStringLiteral("targetToOther")});
@@ -565,6 +578,11 @@ void MainWindow::refreshActive()
         m_active->rerunSearch();
     else
         m_active->refresh();
+}
+
+void MainWindow::calculateFolderSizes()
+{
+    m_active->calculateFolderSizes();
 }
 
 void MainWindow::toggleHidden()
@@ -1064,11 +1082,14 @@ bool MainWindow::checkVersionSelection(const EntryList& items, bool move)
 
 void MainWindow::copyOrMove(bool move)
 {
-    const EntryList items = m_active->targetEntries();
+    copyOrMoveItems(m_active->targetEntries(), m_active->location(), otherPanel()->location(), move);
+}
+
+void MainWindow::copyOrMoveItems(const EntryList& items, const Location& sourceDir, const Location& otherDir,
+                                 bool move)
+{
     if (items.isEmpty() || !checkVersionSelection(items, move))
         return;
-    const Location sourceDir = m_active->location();
-    const Location otherDir = otherPanel()->location();
 
     QString defaultTarget;
     if (otherDir == sourceDir && items.size() == 1) {
@@ -1779,6 +1800,8 @@ void MainWindow::showContextMenu(PanelWidget* panel, const QPoint& globalPos)
         }
     }
     menu.addSeparator();
+    if (current && (current->type == Entry::Type::Directory || current->type == Entry::Type::Bucket))
+        menu.addAction(tr("Calculate Si&ze"), this, [panel] { panel->calculateFolderSizes(false); });
     menu.addAction(m_actions.value(QStringLiteral("refresh")));
     if (s3 && current) {
         menu.addAction(m_actions.value(QStringLiteral("editObjects")));
@@ -1910,7 +1933,8 @@ void MainWindow::showShortcuts()
     };
     row(tr("Tab"), tr("Switch panel"));
     row(tr("Enter / Backspace"), tr("Open / parent folder"));
-    row(tr("Insert / Space"), tr("Toggle selection (and move down) / toggle selection"));
+    row(tr("Insert / Space"),
+        tr("Toggle selection (and move down) / toggle selection and calculate the size of a folder"));
     row(tr("Shift+Arrows"), tr("Extend selection"));
     row(tr("Type letters"), tr("Jump to name"));
     for (QAction* a : std::as_const(m_actionOrder)) {

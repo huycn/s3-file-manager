@@ -13,3 +13,5 @@ s3fm_add_test(tst_searchpanel SOURCES tst_searchpanel.cpp LABELS ui LIBS s3fm_ui
 s3fm_add_test(tst_comparepanel SOURCES tst_comparepanel.cpp LABELS ui LIBS s3fm_ui)
 s3fm_add_test(tst_syncdialog SOURCES tst_syncdialog.cpp LABELS ui LIBS s3fm_ui)
 s3fm_add_test(tst_quickview SOURCES tst_quickview.cpp LABELS ui LIBS s3fm_ui)
+s3fm_add_test(tst_foldersizes SOURCES tst_foldersizes.cpp LABELS ui LIBS s3fm_ui)
+s3fm_add_test(tst_dragdrop SOURCES tst_dragdrop.cpp LABELS ui LIBS s3fm_ui)

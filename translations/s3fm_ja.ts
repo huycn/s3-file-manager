@@ -1445,6 +1445,41 @@
 <context>
     <name>s3fm::EntryListModel</name>
     <message>
+        <source>Press Space to calculate the folder size</source>
+        <translation>Space キーでフォルダーのサイズを計算</translation>
+    </message>
+    <message>
+        <source>Waiting to calculate the folder size</source>
+        <translation>フォルダーのサイズの計算を待機中</translation>
+    </message>
+    <message>
+        <source>Counting… %1 so far (%2)</source>
+        <translation>集計中… これまでに %1（%2）</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s)</source>
+        <translation>
+            <numerusform>%n 個のファイル</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 (%2 bytes)
+%3, %4</source>
+        <comment>folder size: size, bytes, files, subfolders</comment>
+        <translation>%1（%2 バイト）
+%3、%4</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n subfolder(s)</source>
+        <translation>
+            <numerusform>%n 個のサブフォルダー</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Cannot calculate the folder size: %1</source>
+        <translation>フォルダーのサイズを計算できません: %1</translation>
+    </message>
+    <message>
         <source>No provider for %1</source>
         <translation>%1 のプロバイダーがありません</translation>
     </message>
@@ -1471,6 +1506,16 @@
     <message>
         <source>&lt;UP&gt;</source>
         <translation>&lt;UP&gt;</translation>
+    </message>
+    <message>
+        <source>%1…</source>
+        <comment>folder size while counting</comment>
+        <translation>%1…</translation>
+    </message>
+    <message>
+        <source>&lt;ERROR&gt;</source>
+        <comment>folder size could not be calculated</comment>
+        <translation>&lt;ERROR&gt;</translation>
     </message>
     <message>
         <source>&lt;DIR&gt;</source>
@@ -1525,6 +1570,37 @@
     <message>
         <source>Comparison</source>
         <translation>比較</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::EntryMimeData</name>
+    <message>
+        <source>Cannot create a temporary folder</source>
+        <translation>一時フォルダーを作成できません</translation>
+    </message>
+    <message>
+        <source>Nothing to download</source>
+        <translation>ダウンロードするものがありません</translation>
+    </message>
+    <message>
+        <source>Downloading for the drop…</source>
+        <translation>ドロップのためにダウンロード中…</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Drag and Drop</source>
+        <translation>ドラッグ アンド ドロップ</translation>
+    </message>
+    <message>
+        <source>Listing folders to download…</source>
+        <translation>ダウンロードするフォルダーを一覧表示中…</translation>
+    </message>
+    <message>
+        <source>Downloading for the drop: %1 of %2…</source>
+        <translation>ドロップのためにダウンロード中: %1 / %2…</translation>
     </message>
 </context>
 <context>
@@ -1706,6 +1782,17 @@
     </message>
 </context>
 <context>
+    <name>s3fm::LocalExport</name>
+    <message>
+        <source>More than %1 to download; copy the items to a local folder instead</source>
+        <translation>ダウンロードが %1 を超えます。代わりに項目をローカル フォルダーにコピーしてください</translation>
+    </message>
+    <message>
+        <source>Cannot create %1</source>
+        <translation>%1 を作成できません</translation>
+    </message>
+</context>
+<context>
     <name>s3fm::LocalProvider</name>
     <message>
         <source>No such file or directory: %1</source>
@@ -1803,6 +1890,14 @@
     <message>
         <source>S3 File Manager</source>
         <translation>S3 File Manager</translation>
+    </message>
+    <message>
+        <source>Drag and Drop</source>
+        <translation>ドラッグ アンド ドロップ</translation>
+    </message>
+    <message>
+        <source>The items could not be dropped: %1</source>
+        <translation>項目をドロップできませんでした: %1</translation>
     </message>
     <message>
         <source>Uploaded %1</source>
@@ -1936,6 +2031,10 @@
     <message>
         <source>&amp;Refresh</source>
         <translation>最新の情報に更新(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Calculate Folder Si&amp;zes</source>
+        <translation>フォルダーのサイズを計算(&amp;Z)</translation>
     </message>
     <message>
         <source>Show &amp;Hidden Files</source>
@@ -2307,6 +2406,10 @@
         <translation>オブジェクトを更新しています…</translation>
     </message>
     <message>
+        <source>Toggle selection (and move down) / toggle selection and calculate the size of a folder</source>
+        <translation>選択を切り替え（下へ移動）/ 選択を切り替えてフォルダーのサイズを計算</translation>
+    </message>
+    <message>
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
@@ -2515,6 +2618,10 @@
         <translation>既定のアプリケーションで開く</translation>
     </message>
     <message>
+        <source>Calculate Si&amp;ze</source>
+        <translation>サイズを計算(&amp;Z)</translation>
+    </message>
+    <message>
         <source>Make This Version Current</source>
         <translation>このバージョンを現行にする</translation>
     </message>
@@ -2555,10 +2662,6 @@
     <message>
         <source>Insert / Space</source>
         <translation>Insert / Space</translation>
-    </message>
-    <message>
-        <source>Toggle selection (and move down) / toggle selection</source>
-        <translation>選択を切り替えて下へ移動 / 選択を切り替え</translation>
     </message>
     <message>
         <source>Shift+Arrows</source>
@@ -2935,6 +3038,10 @@ Started by: %2</source>
     <message>
         <source> — compared: %1</source>
         <translation> — 比較: %1</translation>
+    </message>
+    <message>
+        <source> — calculating folder sizes… (Esc to stop)</source>
+        <translation> — フォルダーのサイズを計算中…（Esc で停止）</translation>
     </message>
     <message>
         <source> — loading…</source>
