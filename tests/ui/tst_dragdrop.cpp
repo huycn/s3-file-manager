@@ -14,6 +14,8 @@
 #include "ui/panel/PanelView.h"
 #include "ui/panel/PanelWidget.h"
 
+#include <type_traits>
+
 #include <QApplication>
 #include <QDialogButtonBox>
 #include <QDir>
@@ -102,6 +104,17 @@ private:
         timer->start();
     }
 
+    // Newer Qt adds QPointF constructors to QDragEnterEvent/QDragMoveEvent and deprecates the
+    // QPoint ones; older Qt (e.g. 6.8) only has QPoint. Use whichever this Qt provides.
+    template <typename Event, typename... Args>
+    static Event makeDragEvent(QPointF pos, Args... args)
+    {
+        if constexpr (std::is_constructible_v<Event, QPointF, Args...>)
+            return Event(pos, args...);
+        else
+            return Event(pos.toPoint(), args...);
+    }
+
     // Drag enter + move + drop at `index` (invalid: below the last row) of `panel`'s view.
     static Qt::DropAction dropOn(PanelWidget& panel, const QModelIndex& index, const QMimeData* mime,
                                  Qt::KeyboardModifiers mods = Qt::NoModifier, bool drop = true,
@@ -110,9 +123,9 @@ private:
         QWidget* viewport = panel.view()->viewport();
         const QPointF pos = index.isValid() ? QPointF(panel.view()->visualRect(index).center())
                                             : QPointF(viewport->width() / 2.0, viewport->height() - 3.0);
-        QDragEnterEvent enter(pos, possible, mime, Qt::LeftButton, mods);
+        auto enter = makeDragEvent<QDragEnterEvent>(pos, possible, mime, Qt::LeftButton, mods);
         QCoreApplication::sendEvent(viewport, &enter);
-        QDragMoveEvent move(pos, possible, mime, Qt::LeftButton, mods);
+        auto move = makeDragEvent<QDragMoveEvent>(pos, possible, mime, Qt::LeftButton, mods);
         QCoreApplication::sendEvent(viewport, &move);
         if (!move.isAccepted()) {
             QDragLeaveEvent leave;
