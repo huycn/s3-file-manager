@@ -462,8 +462,12 @@ void QuickViewDock::scaleImage()
         return;
     const QSize avail = m_imageArea->viewport()->size() - QSize(8, 8);
     QPixmap pixmap = QPixmap::fromImage(m_image);
-    if (avail.isValid() && (pixmap.width() > avail.width() || pixmap.height() > avail.height()))
-        pixmap = pixmap.scaled(avail, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+    if (avail.isValid() && (pixmap.width() > avail.width() || pixmap.height() > avail.height())) {
+        // Scale to device pixels so that the picture stays sharp on HiDPI screens.
+        const qreal dpr = devicePixelRatioF();
+        pixmap = pixmap.scaled(avail * dpr, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+        pixmap.setDevicePixelRatio(dpr);
+    }
     m_imageLabel->setPixmap(pixmap);
 }
 

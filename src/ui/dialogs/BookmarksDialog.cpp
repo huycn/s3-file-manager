@@ -32,6 +32,7 @@ BookmarksDialog::BookmarksDialog(const QList<Bookmark>& bookmarks, QWidget* pare
 
     auto* row = new QHBoxLayout;
     m_list = new QTreeWidget(this);
+    m_list->setAccessibleName(tr("Bookmarks"));
     m_list->setColumnCount(2);
     m_list->setHeaderLabels({tr("Name"), tr("Address")});
     m_list->setRootIsDecorated(false);

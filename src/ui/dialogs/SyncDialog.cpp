@@ -143,6 +143,7 @@ SyncDialog::SyncDialog(ProviderRegistry* registry, const Location& left, const L
     m_filter->setSourceModel(m_model);
     m_view = new QTreeView(this);
     m_view->setObjectName(QStringLiteral("plan"));
+    m_view->setAccessibleName(tr("Planned changes"));
     m_view->setModel(m_filter);
     m_view->setRootIsDecorated(false);
     m_view->setUniformRowHeights(true);

@@ -4,6 +4,7 @@
 #include "providers/s3/S3BucketService.h"
 #include "providers/s3/S3Provider.h"
 #include "providers/s3/S3Session.h"
+#include "ui/Theme.h"
 #include "ui/dialogs/BucketTabs.h"
 
 #include <QDialogButtonBox>
@@ -95,7 +96,9 @@ void BucketPropertiesDialog::setStatus(const QString& text, bool error)
 {
     m_status->setText(text);
     m_status->setStyleSheet(
-        error ? QStringLiteral("color: palette(bright-text); background: #b3261e; padding: 4px") : QString());
+        error ? QStringLiteral("color: %1; background: %2; padding: 4px")
+                    .arg(theme::errorBannerText().name(), theme::errorBannerBackground().name())
+              : QString());
 }
 
 } // namespace s3fm

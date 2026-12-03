@@ -26,6 +26,10 @@
         <translation>名前またはアドレスをダブルクリックすると変更できます。</translation>
     </message>
     <message>
+        <source>Bookmarks</source>
+        <translation>ブックマーク</translation>
+    </message>
+    <message>
         <source>Name</source>
         <translation>名前</translation>
     </message>
@@ -813,6 +817,14 @@
     <message>
         <source>Type a command, bookmark or folder</source>
         <translation>コマンド、ブックマーク、フォルダーを入力</translation>
+    </message>
+    <message>
+        <source>Command palette</source>
+        <translation>コマンドパレット</translation>
+    </message>
+    <message>
+        <source>Matches</source>
+        <translation>一致</translation>
     </message>
 </context>
 <context>
@@ -2151,6 +2163,10 @@
         <translation>すべてのメッセージを削除</translation>
     </message>
     <message>
+        <source>Log messages</source>
+        <translation>ログメッセージ</translation>
+    </message>
+    <message>
         <source>Save Log</source>
         <translation>ログの保存</translation>
     </message>
@@ -2346,6 +2362,14 @@
         <translation>反対側のパネルで開く(&amp;O)</translation>
     </message>
     <message>
+        <source>Next Pa&amp;ne</source>
+        <translation>次のペイン(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Previous Pan&amp;e</source>
+        <translation>前のペイン(&amp;E)</translation>
+    </message>
+    <message>
         <source>&amp;Back</source>
         <translation>戻る(&amp;B)</translation>
     </message>
@@ -2457,6 +2481,14 @@
     <message>
         <source>Recent location</source>
         <translation>最近の場所</translation>
+    </message>
+    <message>
+        <source>Left file list</source>
+        <translation>左のファイル一覧</translation>
+    </message>
+    <message>
+        <source>Right file list</source>
+        <translation>右のファイル一覧</translation>
     </message>
     <message>
         <source>The last tab of a panel cannot be closed</source>
@@ -2619,6 +2651,10 @@
     <message>
         <source>Cancelled: %1</source>
         <translation>キャンセル：%1</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>設定</translation>
     </message>
     <message>
         <source>The new language is used after restarting S3 File Manager.</source>
@@ -3134,8 +3170,8 @@
         <translation>中断されたアップロードは、完了または中止されるまでパート（およびそのストレージコスト）を保持します。バケットのライフサイクルルールで自動的に中止できます。</translation>
     </message>
     <message>
-        <source>Key prefix:</source>
-        <translation>キープレフィックス：</translation>
+        <source>Key &amp;prefix:</source>
+        <translation>キープレフィックス(&amp;P)：</translation>
     </message>
     <message>
         <source>(whole bucket)</source>
@@ -3144,6 +3180,10 @@
     <message>
         <source>Refresh</source>
         <translation>最新の情報に更新</translation>
+    </message>
+    <message>
+        <source>Incomplete uploads</source>
+        <translation>未完了のアップロード</translation>
     </message>
     <message>
         <source>Key</source>
@@ -3382,6 +3422,10 @@ Started by: %2</source>
         <translation>フィルター（部分文字列、またはワイルドカード * ?）— Esc で閉じる</translation>
     </message>
     <message>
+        <source>Filter</source>
+        <translation>フィルター</translation>
+    </message>
+    <message>
         <source>Cannot search %1</source>
         <translation>%1 を検索できません</translation>
     </message>
@@ -3488,6 +3532,10 @@ Started by: %2</source>
         <translation>許可する操作：</translation>
     </message>
     <message>
+        <source>Time unit</source>
+        <translation>時間の単位</translation>
+    </message>
+    <message>
         <source>minutes</source>
         <translation>分</translation>
     </message>
@@ -3500,8 +3548,12 @@ Started by: %2</source>
         <translation>日</translation>
     </message>
     <message>
-        <source>Valid for:</source>
-        <translation>有効期間：</translation>
+        <source>&amp;Valid for:</source>
+        <translation>有効期間(&amp;V)：</translation>
+    </message>
+    <message>
+        <source>Presigned URL</source>
+        <translation>署名付き URL</translation>
     </message>
     <message>
         <source>&amp;Copy URL</source>
@@ -3911,6 +3963,25 @@ Started by: %2</source>
     <message>
         <source>Partial reads are not supported here</source>
         <translation>ここでは部分読み込みはサポートされていません</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ProxySettings</name>
+    <message>
+        <source>Enter the proxy address, for example http://proxy.example.com:3128.</source>
+        <translation>プロキシのアドレスを入力してください (例: http://proxy.example.com:3128)。</translation>
+    </message>
+    <message>
+        <source>Enter the user name in its own field: the address must not contain it.</source>
+        <translation>ユーザー名は専用の欄に入力してください。アドレスに含めることはできません。</translation>
+    </message>
+    <message>
+        <source>The proxy address must look like http://host:port or https://host:port.</source>
+        <translation>プロキシのアドレスは http://ホスト:ポート または https://ホスト:ポート の形式にしてください。</translation>
+    </message>
+    <message>
+        <source>Could not read the proxy password</source>
+        <translation>プロキシのパスワードを読み取れませんでした</translation>
     </message>
 </context>
 <context>
@@ -5152,6 +5223,18 @@ Started by: %2</source>
         <translation>設定</translation>
     </message>
     <message>
+        <source>&amp;General</source>
+        <translation>全般(&amp;G)</translation>
+    </message>
+    <message>
+        <source>&amp;Transfers</source>
+        <translation>転送(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Network</source>
+        <translation>ネットワーク(&amp;N)</translation>
+    </message>
+    <message>
         <source>System default (%1)</source>
         <translation>システムの既定（%1）</translation>
     </message>
@@ -5160,8 +5243,68 @@ Started by: %2</source>
         <translation>言語(&amp;L)：</translation>
     </message>
     <message>
+        <source>System default</source>
+        <translation>システムの既定</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>ライト</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>ダーク</translation>
+    </message>
+    <message>
+        <source>&amp;Colors:</source>
+        <translation>配色(&amp;C)：</translation>
+    </message>
+    <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>
         <translation>&lt;small&gt;新しい言語は S3 File Manager の再起動後に使用されます。&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>Use the &amp;system proxy settings</source>
+        <translation>システムのプロキシ設定を使用(&amp;S)</translation>
+    </message>
+    <message>
+        <source>N&amp;o proxy</source>
+        <translation>プロキシを使用しない(&amp;O)</translation>
+    </message>
+    <message>
+        <source>&amp;Manual proxy:</source>
+        <translation>手動プロキシ(&amp;M)：</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;From the http_proxy, https_proxy and no_proxy environment variables.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;環境変数 http_proxy、https_proxy、no_proxy から取得します。&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>&amp;Address:</source>
+        <translation>アドレス(&amp;A)：</translation>
+    </message>
+    <message>
+        <source>No authentication</source>
+        <translation>認証なし</translation>
+    </message>
+    <message>
+        <source>&amp;User name:</source>
+        <translation>ユーザー名(&amp;U)：</translation>
+    </message>
+    <message>
+        <source>Stored in the system keychain</source>
+        <translation>システムのキーチェーンに保存済み</translation>
+    </message>
+    <message>
+        <source>&amp;Password:</source>
+        <translation>パスワード(&amp;P)：</translation>
+    </message>
+    <message>
+        <source>&amp;Bypass for:</source>
+        <translation>除外するホスト(&amp;B)：</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;The proxy is used by every connection, from its next request on. Endpoints, timeouts and certificate checks are set per connection in Connections &amp;gt; Manage Connections.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;プロキシはすべての接続で、次のリクエストから使用されます。エンドポイント、タイムアウト、証明書の検証は 接続 &amp;gt; 接続の管理 で接続ごとに設定します。&lt;/small&gt;</translation>
     </message>
 </context>
 <context>
@@ -5192,6 +5335,10 @@ Started by: %2</source>
     <message>
         <source>Search commands or keys</source>
         <translation>コマンドまたはキーを検索</translation>
+    </message>
+    <message>
+        <source>Commands</source>
+        <translation>コマンド</translation>
     </message>
     <message>
         <source>Command</source>
@@ -5259,6 +5406,10 @@ Started by: %2</source>
     <message>
         <source>SSE-C objects are encrypted with a 256-bit key that you keep. S3 does not store it: &lt;b&gt;if the key is lost, the objects cannot be read&lt;/b&gt;. The key is kept in the system keychain.</source>
         <translation>SSE-C オブジェクトは、お客様が保管する 256 ビットのキーで暗号化されます。S3 はキーを保存しません。&lt;b&gt;キーを紛失すると、オブジェクトを読み取れなくなります&lt;/b&gt;。キーはシステムのキーチェーンに保存されます。</translation>
+    </message>
+    <message>
+        <source>Customer key</source>
+        <translation>顧客キー</translation>
     </message>
     <message>
         <source>base64 (44 characters) or 64 hex digits</source>
@@ -5475,6 +5626,10 @@ Started by: %2</source>
     <message>
         <source>&amp;Compare</source>
         <translation>比較(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Planned changes</source>
+        <translation>予定されている変更</translation>
     </message>
     <message>
         <source>Show &amp;unchanged items</source>
@@ -5946,11 +6101,7 @@ Started by: %2</source>
     </message>
 </context>
 <context>
-    <name>s3fm::TransferSettingsDialog</name>
-    <message>
-        <source>Transfer Settings</source>
-        <translation>転送の設定</translation>
-    </message>
+    <name>s3fm::TransferSettingsPage</name>
     <message>
         <source> MiB</source>
         <translation> MiB</translation>
@@ -6005,6 +6156,10 @@ Started by: %2</source>
     <message>
         <source>Version History — %1</source>
         <translation>バージョン履歴 — %1</translation>
+    </message>
+    <message>
+        <source>Versions</source>
+        <translation>バージョン</translation>
     </message>
     <message>
         <source>Modified</source>

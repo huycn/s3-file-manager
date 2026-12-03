@@ -9,6 +9,7 @@
 #include "models/EntrySortProxy.h"
 #include "providers/local/LocalProvider.h"
 #include "ui/ErrorMessage.h"
+#include "ui/Theme.h"
 #include "ui/panel/AddressBar.h"
 #include "ui/panel/EntryMimeData.h"
 #include "ui/panel/PanelView.h"
@@ -135,10 +136,12 @@ PanelWidget::PanelWidget(ProviderRegistry* registry, QWidget* parent)
     // Error banner
     m_errorFrame = new QFrame(this);
     m_errorFrame->setAutoFillBackground(true);
-    QPalette pal = m_errorFrame->palette();
-    pal.setColor(QPalette::Window, QColor(0xfd, 0xe2, 0xe1));
-    pal.setColor(QPalette::WindowText, QColor(0x6b, 0x0d, 0x0d));
-    m_errorFrame->setPalette(pal);
+    theme::follow(m_errorFrame, [](QWidget* w) {
+        QPalette pal = w->palette();
+        pal.setColor(QPalette::Window, theme::errorBannerBackground());
+        pal.setColor(QPalette::WindowText, theme::errorBannerText());
+        w->setPalette(pal);
+    });
     auto* errLayout = new QHBoxLayout(m_errorFrame);
     errLayout->setContentsMargins(6, 3, 3, 3);
     m_errorLabel = new QLabel(m_errorFrame);
@@ -235,6 +238,7 @@ PanelWidget::PanelWidget(ProviderRegistry* registry, QWidget* parent)
     // Quick filter
     m_filterEdit = new QLineEdit(this);
     m_filterEdit->setPlaceholderText(tr("Filter (substring, or wildcards * ?) — Esc to close"));
+    m_filterEdit->setAccessibleName(tr("Filter"));
     m_filterEdit->setClearButtonEnabled(true);
     m_filterEdit->installEventFilter(new FilterKeyFilter(m_filterEdit, m_view));
     m_filterEdit->hide();

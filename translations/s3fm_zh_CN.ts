@@ -26,6 +26,10 @@
         <translation>双击名称或地址即可修改。</translation>
     </message>
     <message>
+        <source>Bookmarks</source>
+        <translation>书签</translation>
+    </message>
+    <message>
         <source>Name</source>
         <translation>名称</translation>
     </message>
@@ -813,6 +817,14 @@
     <message>
         <source>Type a command, bookmark or folder</source>
         <translation>输入命令、书签或文件夹</translation>
+    </message>
+    <message>
+        <source>Command palette</source>
+        <translation>命令面板</translation>
+    </message>
+    <message>
+        <source>Matches</source>
+        <translation>匹配项</translation>
     </message>
 </context>
 <context>
@@ -2151,6 +2163,10 @@
         <translation>删除所有消息</translation>
     </message>
     <message>
+        <source>Log messages</source>
+        <translation>日志消息</translation>
+    </message>
+    <message>
         <source>Save Log</source>
         <translation>保存日志</translation>
     </message>
@@ -2337,6 +2353,14 @@
         <translation>在另一面板中打开(&amp;O)</translation>
     </message>
     <message>
+        <source>Next Pa&amp;ne</source>
+        <translation>下一窗格(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Previous Pan&amp;e</source>
+        <translation>上一窗格(&amp;E)</translation>
+    </message>
+    <message>
         <source>&amp;Back</source>
         <translation>后退(&amp;B)</translation>
     </message>
@@ -2448,6 +2472,14 @@
     <message>
         <source>Recent location</source>
         <translation>最近位置</translation>
+    </message>
+    <message>
+        <source>Left file list</source>
+        <translation>左侧文件列表</translation>
+    </message>
+    <message>
+        <source>Right file list</source>
+        <translation>右侧文件列表</translation>
     </message>
     <message>
         <source>The last tab of a panel cannot be closed</source>
@@ -2610,6 +2642,10 @@
     <message>
         <source>Cancelled: %1</source>
         <translation>已取消：%1</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>设置</translation>
     </message>
     <message>
         <source>The new language is used after restarting S3 File Manager.</source>
@@ -3134,8 +3170,8 @@
         <translation>中断的上传会保留其分段（及其存储费用），直到完成或中止为止。存储桶生命周期规则可以自动中止它们。</translation>
     </message>
     <message>
-        <source>Key prefix:</source>
-        <translation>键前缀：</translation>
+        <source>Key &amp;prefix:</source>
+        <translation>键前缀(&amp;P)：</translation>
     </message>
     <message>
         <source>(whole bucket)</source>
@@ -3144,6 +3180,10 @@
     <message>
         <source>Refresh</source>
         <translation>刷新</translation>
+    </message>
+    <message>
+        <source>Incomplete uploads</source>
+        <translation>未完成的上传</translation>
     </message>
     <message>
         <source>Key</source>
@@ -3382,6 +3422,10 @@ Started by: %2</source>
         <translation>筛选（子字符串或通配符 * ?）— 按 Esc 关闭</translation>
     </message>
     <message>
+        <source>Filter</source>
+        <translation>筛选</translation>
+    </message>
+    <message>
         <source>Cannot search %1</source>
         <translation>无法搜索 %1</translation>
     </message>
@@ -3488,6 +3532,10 @@ Started by: %2</source>
         <translation>允许：</translation>
     </message>
     <message>
+        <source>Time unit</source>
+        <translation>时间单位</translation>
+    </message>
+    <message>
         <source>minutes</source>
         <translation>分钟</translation>
     </message>
@@ -3500,8 +3548,12 @@ Started by: %2</source>
         <translation>天</translation>
     </message>
     <message>
-        <source>Valid for:</source>
-        <translation>有效期：</translation>
+        <source>&amp;Valid for:</source>
+        <translation>有效期(&amp;V)：</translation>
+    </message>
+    <message>
+        <source>Presigned URL</source>
+        <translation>预签名 URL</translation>
     </message>
     <message>
         <source>&amp;Copy URL</source>
@@ -3911,6 +3963,25 @@ Started by: %2</source>
     <message>
         <source>Partial reads are not supported here</source>
         <translation>此处不支持部分读取</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ProxySettings</name>
+    <message>
+        <source>Enter the proxy address, for example http://proxy.example.com:3128.</source>
+        <translation>请输入代理地址，例如 http://proxy.example.com:3128。</translation>
+    </message>
+    <message>
+        <source>Enter the user name in its own field: the address must not contain it.</source>
+        <translation>请在单独的字段中输入用户名：地址中不能包含用户名。</translation>
+    </message>
+    <message>
+        <source>The proxy address must look like http://host:port or https://host:port.</source>
+        <translation>代理地址必须为 http://主机:端口 或 https://主机:端口 的形式。</translation>
+    </message>
+    <message>
+        <source>Could not read the proxy password</source>
+        <translation>无法读取代理密码</translation>
     </message>
 </context>
 <context>
@@ -5152,6 +5223,18 @@ Started by: %2</source>
         <translation>设置</translation>
     </message>
     <message>
+        <source>&amp;General</source>
+        <translation>常规(&amp;G)</translation>
+    </message>
+    <message>
+        <source>&amp;Transfers</source>
+        <translation>传输(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Network</source>
+        <translation>网络(&amp;N)</translation>
+    </message>
+    <message>
         <source>System default (%1)</source>
         <translation>系统默认（%1）</translation>
     </message>
@@ -5160,8 +5243,68 @@ Started by: %2</source>
         <translation>语言(&amp;L)：</translation>
     </message>
     <message>
+        <source>System default</source>
+        <translation>跟随系统</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>浅色</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>深色</translation>
+    </message>
+    <message>
+        <source>&amp;Colors:</source>
+        <translation>配色(&amp;C)：</translation>
+    </message>
+    <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>
         <translation>&lt;small&gt;重启 S3 File Manager 后将使用新语言。&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>Use the &amp;system proxy settings</source>
+        <translation>使用系统代理设置(&amp;S)</translation>
+    </message>
+    <message>
+        <source>N&amp;o proxy</source>
+        <translation>不使用代理(&amp;O)</translation>
+    </message>
+    <message>
+        <source>&amp;Manual proxy:</source>
+        <translation>手动代理(&amp;M)：</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;From the http_proxy, https_proxy and no_proxy environment variables.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;取自环境变量 http_proxy、https_proxy 和 no_proxy。&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>&amp;Address:</source>
+        <translation>地址(&amp;A)：</translation>
+    </message>
+    <message>
+        <source>No authentication</source>
+        <translation>无需认证</translation>
+    </message>
+    <message>
+        <source>&amp;User name:</source>
+        <translation>用户名(&amp;U)：</translation>
+    </message>
+    <message>
+        <source>Stored in the system keychain</source>
+        <translation>已保存在系统密钥链中</translation>
+    </message>
+    <message>
+        <source>&amp;Password:</source>
+        <translation>密码(&amp;P)：</translation>
+    </message>
+    <message>
+        <source>&amp;Bypass for:</source>
+        <translation>不使用代理的主机(&amp;B)：</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;The proxy is used by every connection, from its next request on. Endpoints, timeouts and certificate checks are set per connection in Connections &amp;gt; Manage Connections.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;所有连接都会从下一个请求起使用该代理。端点、超时和证书校验按连接在“连接 &amp;gt; 管理连接”中设置。&lt;/small&gt;</translation>
     </message>
 </context>
 <context>
@@ -5192,6 +5335,10 @@ Started by: %2</source>
     <message>
         <source>Search commands or keys</source>
         <translation>搜索命令或按键</translation>
+    </message>
+    <message>
+        <source>Commands</source>
+        <translation>命令</translation>
     </message>
     <message>
         <source>Command</source>
@@ -5259,6 +5406,10 @@ Started by: %2</source>
     <message>
         <source>SSE-C objects are encrypted with a 256-bit key that you keep. S3 does not store it: &lt;b&gt;if the key is lost, the objects cannot be read&lt;/b&gt;. The key is kept in the system keychain.</source>
         <translation>SSE-C 对象使用由您保管的 256 位密钥加密。S3 不存储该密钥：&lt;b&gt;密钥一旦丢失，对象将无法读取&lt;/b&gt;。密钥保存在系统钥匙串中。</translation>
+    </message>
+    <message>
+        <source>Customer key</source>
+        <translation>客户密钥</translation>
     </message>
     <message>
         <source>base64 (44 characters) or 64 hex digits</source>
@@ -5475,6 +5626,10 @@ Started by: %2</source>
     <message>
         <source>&amp;Compare</source>
         <translation>比较(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Planned changes</source>
+        <translation>计划的更改</translation>
     </message>
     <message>
         <source>Show &amp;unchanged items</source>
@@ -5946,11 +6101,7 @@ Started by: %2</source>
     </message>
 </context>
 <context>
-    <name>s3fm::TransferSettingsDialog</name>
-    <message>
-        <source>Transfer Settings</source>
-        <translation>传输设置</translation>
-    </message>
+    <name>s3fm::TransferSettingsPage</name>
     <message>
         <source> MiB</source>
         <translation> MiB</translation>
@@ -6005,6 +6156,10 @@ Started by: %2</source>
     <message>
         <source>Version History — %1</source>
         <translation>版本历史记录 — %1</translation>
+    </message>
+    <message>
+        <source>Versions</source>
+        <translation>版本</translation>
     </message>
     <message>
         <source>Modified</source>

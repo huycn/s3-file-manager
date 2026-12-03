@@ -26,6 +26,10 @@
         <translation>Haga doble clic en un nombre o una dirección para cambiarlos.</translation>
     </message>
     <message>
+        <source>Bookmarks</source>
+        <translation>Marcadores</translation>
+    </message>
+    <message>
         <source>Name</source>
         <translation>Nombre</translation>
     </message>
@@ -815,6 +819,14 @@
     <message>
         <source>Type a command, bookmark or folder</source>
         <translation>Escriba un comando, un marcador o una carpeta</translation>
+    </message>
+    <message>
+        <source>Command palette</source>
+        <translation>Paleta de comandos</translation>
+    </message>
+    <message>
+        <source>Matches</source>
+        <translation>Coincidencias</translation>
     </message>
 </context>
 <context>
@@ -2162,6 +2174,10 @@
         <translation>Quitar todos los mensajes</translation>
     </message>
     <message>
+        <source>Log messages</source>
+        <translation>Mensajes del registro</translation>
+    </message>
+    <message>
         <source>Save Log</source>
         <translation>Guardar registro</translation>
     </message>
@@ -2348,6 +2364,14 @@
         <translation>Abrir en el otro &amp;panel</translation>
     </message>
     <message>
+        <source>Next Pa&amp;ne</source>
+        <translation>Panel si&amp;guiente</translation>
+    </message>
+    <message>
+        <source>Previous Pan&amp;e</source>
+        <translation>Pane&amp;l anterior</translation>
+    </message>
+    <message>
         <source>&amp;Back</source>
         <translation>&amp;Atrás</translation>
     </message>
@@ -2459,6 +2483,14 @@
     <message>
         <source>Recent location</source>
         <translation>Ubicación reciente</translation>
+    </message>
+    <message>
+        <source>Left file list</source>
+        <translation>Lista de archivos izquierda</translation>
+    </message>
+    <message>
+        <source>Right file list</source>
+        <translation>Lista de archivos derecha</translation>
     </message>
     <message>
         <source>The last tab of a panel cannot be closed</source>
@@ -2626,6 +2658,10 @@
     <message>
         <source>Cancelled: %1</source>
         <translation>Cancelado: %1</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Configuración</translation>
     </message>
     <message>
         <source>The new language is used after restarting S3 File Manager.</source>
@@ -3172,8 +3208,8 @@
         <translation>Las cargas interrumpidas conservan sus partes (y su costo de almacenamiento) hasta que se completan o se anulan. Una regla de ciclo de vida del bucket puede anularlas automáticamente.</translation>
     </message>
     <message>
-        <source>Key prefix:</source>
-        <translation>Prefijo de clave:</translation>
+        <source>Key &amp;prefix:</source>
+        <translation>&amp;Prefijo de clave:</translation>
     </message>
     <message>
         <source>(whole bucket)</source>
@@ -3182,6 +3218,10 @@
     <message>
         <source>Refresh</source>
         <translation>Actualizar</translation>
+    </message>
+    <message>
+        <source>Incomplete uploads</source>
+        <translation>Cargas incompletas</translation>
     </message>
     <message>
         <source>Key</source>
@@ -3422,6 +3462,10 @@ Iniciada por: %2</translation>
         <translation>Filtro (subcadena o comodines * ?) — Esc para cerrar</translation>
     </message>
     <message>
+        <source>Filter</source>
+        <translation>Filtro</translation>
+    </message>
+    <message>
         <source>Cannot search %1</source>
         <translation>No se puede buscar en %1</translation>
     </message>
@@ -3531,6 +3575,10 @@ Iniciada por: %2</translation>
         <translation>Permite:</translation>
     </message>
     <message>
+        <source>Time unit</source>
+        <translation>Unidad de tiempo</translation>
+    </message>
+    <message>
         <source>minutes</source>
         <translation>minutos</translation>
     </message>
@@ -3543,8 +3591,12 @@ Iniciada por: %2</translation>
         <translation>días</translation>
     </message>
     <message>
-        <source>Valid for:</source>
-        <translation>Válida durante:</translation>
+        <source>&amp;Valid for:</source>
+        <translation>&amp;Válido durante:</translation>
+    </message>
+    <message>
+        <source>Presigned URL</source>
+        <translation>URL prefirmada</translation>
     </message>
     <message>
         <source>&amp;Copy URL</source>
@@ -3954,6 +4006,25 @@ Iniciada por: %2</translation>
     <message>
         <source>Partial reads are not supported here</source>
         <translation>Aquí no se admiten lecturas parciales</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ProxySettings</name>
+    <message>
+        <source>Enter the proxy address, for example http://proxy.example.com:3128.</source>
+        <translation>Introduzca la dirección del proxy, por ejemplo http://proxy.example.com:3128.</translation>
+    </message>
+    <message>
+        <source>Enter the user name in its own field: the address must not contain it.</source>
+        <translation>Introduzca el usuario en su propio campo: la dirección no debe contenerlo.</translation>
+    </message>
+    <message>
+        <source>The proxy address must look like http://host:port or https://host:port.</source>
+        <translation>La dirección del proxy debe tener la forma http://host:puerto o https://host:puerto.</translation>
+    </message>
+    <message>
+        <source>Could not read the proxy password</source>
+        <translation>No se pudo leer la contraseña del proxy</translation>
     </message>
 </context>
 <context>
@@ -5202,6 +5273,18 @@ Iniciada por: %2</translation>
         <translation>Configuración</translation>
     </message>
     <message>
+        <source>&amp;General</source>
+        <translation>&amp;General</translation>
+    </message>
+    <message>
+        <source>&amp;Transfers</source>
+        <translation>&amp;Transferencias</translation>
+    </message>
+    <message>
+        <source>&amp;Network</source>
+        <translation>&amp;Red</translation>
+    </message>
+    <message>
         <source>System default (%1)</source>
         <translation>Predeterminado del sistema (%1)</translation>
     </message>
@@ -5210,8 +5293,68 @@ Iniciada por: %2</translation>
         <translation>&amp;Idioma:</translation>
     </message>
     <message>
+        <source>System default</source>
+        <translation>Predeterminado del sistema</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Claro</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Oscuro</translation>
+    </message>
+    <message>
+        <source>&amp;Colors:</source>
+        <translation>C&amp;olores:</translation>
+    </message>
+    <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>
         <translation>&lt;small&gt;El nuevo idioma se usará al reiniciar S3 File Manager.&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>Use the &amp;system proxy settings</source>
+        <translation>Usar la configuración de proxy del &amp;sistema</translation>
+    </message>
+    <message>
+        <source>N&amp;o proxy</source>
+        <translation>Si&amp;n proxy</translation>
+    </message>
+    <message>
+        <source>&amp;Manual proxy:</source>
+        <translation>Proxy &amp;manual:</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;From the http_proxy, https_proxy and no_proxy environment variables.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;De las variables de entorno http_proxy, https_proxy y no_proxy.&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>&amp;Address:</source>
+        <translation>&amp;Dirección:</translation>
+    </message>
+    <message>
+        <source>No authentication</source>
+        <translation>Sin autenticación</translation>
+    </message>
+    <message>
+        <source>&amp;User name:</source>
+        <translation>&amp;Usuario:</translation>
+    </message>
+    <message>
+        <source>Stored in the system keychain</source>
+        <translation>Guardada en el llavero del sistema</translation>
+    </message>
+    <message>
+        <source>&amp;Password:</source>
+        <translation>Contraseñ&amp;a:</translation>
+    </message>
+    <message>
+        <source>&amp;Bypass for:</source>
+        <translation>&amp;Excepciones:</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;The proxy is used by every connection, from its next request on. Endpoints, timeouts and certificate checks are set per connection in Connections &amp;gt; Manage Connections.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;El proxy lo usan todas las conexiones a partir de su siguiente solicitud. Los puntos de conexión, los tiempos de espera y la comprobación de certificados se configuran por conexión en Conexiones &amp;gt; Administrar conexiones.&lt;/small&gt;</translation>
     </message>
 </context>
 <context>
@@ -5242,6 +5385,10 @@ Iniciada por: %2</translation>
     <message>
         <source>Search commands or keys</source>
         <translation>Buscar comandos o teclas</translation>
+    </message>
+    <message>
+        <source>Commands</source>
+        <translation>Comandos</translation>
     </message>
     <message>
         <source>Command</source>
@@ -5309,6 +5456,10 @@ Iniciada por: %2</translation>
     <message>
         <source>SSE-C objects are encrypted with a 256-bit key that you keep. S3 does not store it: &lt;b&gt;if the key is lost, the objects cannot be read&lt;/b&gt;. The key is kept in the system keychain.</source>
         <translation>Los objetos SSE-C se cifran con una clave de 256 bits que usted conserva. S3 no la almacena: &lt;b&gt;si se pierde la clave, los objetos no se pueden leer&lt;/b&gt;. La clave se guarda en el llavero del sistema.</translation>
+    </message>
+    <message>
+        <source>Customer key</source>
+        <translation>Clave del cliente</translation>
     </message>
     <message>
         <source>base64 (44 characters) or 64 hex digits</source>
@@ -5533,6 +5684,10 @@ Iniciada por: %2</translation>
     <message>
         <source>&amp;Compare</source>
         <translation>&amp;Comparar</translation>
+    </message>
+    <message>
+        <source>Planned changes</source>
+        <translation>Cambios previstos</translation>
     </message>
     <message>
         <source>Show &amp;unchanged items</source>
@@ -6014,11 +6169,7 @@ Iniciada por: %2</translation>
     </message>
 </context>
 <context>
-    <name>s3fm::TransferSettingsDialog</name>
-    <message>
-        <source>Transfer Settings</source>
-        <translation>Configuración de transferencias</translation>
-    </message>
+    <name>s3fm::TransferSettingsPage</name>
     <message>
         <source> MiB</source>
         <translation> MiB</translation>
@@ -6073,6 +6224,10 @@ Iniciada por: %2</translation>
     <message>
         <source>Version History — %1</source>
         <translation>Historial de versiones — %1</translation>
+    </message>
+    <message>
+        <source>Versions</source>
+        <translation>Versiones</translation>
     </message>
     <message>
         <source>Modified</source>

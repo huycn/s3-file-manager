@@ -5,6 +5,7 @@
 #include "core/Async.h"
 #include "providers/s3/S3Session.h"
 #include "ui/ErrorMessage.h"
+#include "ui/Theme.h"
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -103,6 +104,7 @@ void ConnectionDialog::buildUi()
     auto* leftLayout = new QVBoxLayout(left);
     leftLayout->setContentsMargins(0, 0, 0, 0);
     m_list = new QListWidget(left);
+    m_list->setAccessibleName(tr("Connections"));
     m_list->setIconSize(QSize(20, 20));
     leftLayout->addWidget(m_list, 1);
     auto* buttons = new QHBoxLayout;
@@ -131,6 +133,7 @@ void ConnectionDialog::buildUi()
 
     // Right: editor
     auto* scroll = new QScrollArea(splitter);
+    scroll->setFocusPolicy(Qt::NoFocus); // only a container: Tab goes to the fields in it
     scroll->setWidgetResizable(true);
     scroll->setFrameShape(QFrame::NoFrame);
     m_editor = new QWidget(scroll);
@@ -164,12 +167,18 @@ void ConnectionDialog::buildUi()
     m_securityWarning->setWordWrap(true);
     m_securityWarning->setObjectName(QStringLiteral("securityWarning"));
     m_securityWarning->hide();
+    theme::follow(m_securityWarning, [](QWidget* w) {
+        QPalette pal = w->palette();
+        pal.setColor(QPalette::WindowText, theme::warningText());
+        w->setPalette(pal);
+    });
     form->addRow(m_securityWarning);
     editorLayout->addWidget(general);
 
     auto* creds = new QGroupBox(tr("Credentials"), m_editor);
     auto* credsLayout = new QVBoxLayout(creds);
     m_credentialSource = new QComboBox(creds);
+    m_credentialSource->setAccessibleName(creds->title());
     m_credentialSource->addItem(tr("Access key and secret"), static_cast<int>(Source::StaticKeys));
     m_credentialSource->addItem(tr("AWS profile (~/.aws)"), static_cast<int>(Source::AwsProfile));
     m_credentialSource->addItem(tr("Environment variables"), static_cast<int>(Source::Environment));
@@ -193,7 +202,9 @@ void ConnectionDialog::buildUi()
     connect(show, &QToolButton::toggled, this,
             [this](bool on) { m_secretKey->setEchoMode(on ? QLineEdit::Normal : QLineEdit::Password); });
     secretRow->addWidget(show);
-    keysForm->addRow(tr("Secret access key:"), secretRow);
+    auto* secretLabel = new QLabel(tr("Secret access key:"), keysPage);
+    secretLabel->setBuddy(m_secretKey);
+    keysForm->addRow(secretLabel, secretRow);
     m_sessionToken = new QLineEdit(keysPage);
     m_sessionToken->setEchoMode(QLineEdit::Password);
     m_sessionToken->setPlaceholderText(tr("Optional (temporary credentials)"));

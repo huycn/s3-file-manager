@@ -5,15 +5,17 @@
 #include "core/OperationContext.h"
 #include "core/ProviderRegistry.h"
 #include "models/IconCache.h"
+#include "ui/Theme.h"
 
 #include <QFileSystemWatcher>
-#include <climits>
-#include <QLocale>
-#include <QMutex>
 #include <QFont>
 #include <QGuiApplication>
+#include <QLocale>
 #include <QMimeDatabase>
+#include <QMutex>
 #include <QPalette>
+
+#include <climits>
 
 namespace s3fm {
 
@@ -655,23 +657,7 @@ QString EntryListModel::typeName(const Entry& entry) const
 
 QColor EntryListModel::compareColor(CompareState state)
 {
-    // Mid tones that read on light and dark backgrounds.
-    switch (state) {
-    case CompareState::Unique:
-        return QColor(0x3d, 0x8e, 0xda);
-    case CompareState::Newer:
-        return QColor(0x3a, 0xa6, 0x55);
-    case CompareState::Older:
-        return QColor(0xd0, 0x8a, 0x1e);
-    case CompareState::Different:
-    case CompareState::Conflict:
-        return QColor(0xd9, 0x53, 0x4f);
-    case CompareState::Same:
-        return QGuiApplication::palette().color(QPalette::Disabled, QPalette::Text);
-    case CompareState::None:
-        break;
-    }
-    return {};
+    return theme::compareColor(state);
 }
 
 QVariant EntryListModel::data(const QModelIndex& index, int role) const

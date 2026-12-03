@@ -37,10 +37,12 @@ CommandPalette::CommandPalette(QWidget* parent) : QFrame(parent, Qt::Popup)
     layout->setSpacing(4);
     m_field = new QLineEdit(this);
     m_field->setPlaceholderText(tr("Type a command, bookmark or folder"));
+    m_field->setAccessibleName(tr("Command palette"));
     m_field->setClearButtonEnabled(true);
     m_field->installEventFilter(this);
     layout->addWidget(m_field);
     m_list = new QTreeWidget(this);
+    m_list->setAccessibleName(tr("Matches"));
     m_list->setColumnCount(3);
     m_list->setHeaderHidden(true);
     m_list->setRootIsDecorated(false);

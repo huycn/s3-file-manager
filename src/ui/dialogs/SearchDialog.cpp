@@ -1,6 +1,7 @@
 #include "ui/dialogs/SearchDialog.h"
 
 #include "providers/s3/S3Types.h"
+#include "ui/Theme.h"
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -126,9 +127,7 @@ SearchDialog::SearchDialog(const Location& root, const SearchCriteria& initial, 
     m_error->setObjectName(QStringLiteral("error"));
     m_error->setWordWrap(true);
     m_error->setTextFormat(Qt::PlainText);
-    QPalette pal = m_error->palette();
-    pal.setColor(QPalette::WindowText, QColor(0xc0, 0x1c, 0x28));
-    m_error->setPalette(pal);
+    theme::useErrorText(m_error);
     m_error->hide();
     layout->addWidget(m_error);
 

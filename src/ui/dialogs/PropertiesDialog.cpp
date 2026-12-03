@@ -8,6 +8,7 @@
 #include "models/IconCache.h"
 #include "providers/s3/S3ObjectService.h"
 #include "ui/ErrorMessage.h"
+#include "ui/Theme.h"
 #include "ui/dialogs/SseKeyDialog.h"
 #include "ui/widgets/EncryptionPicker.h"
 #include "ui/widgets/KeyValueEditor.h"
@@ -124,7 +125,9 @@ void PropertiesDialog::setStatus(const QString& text, bool error)
 {
     m_status->setText(text);
     m_status->setStyleSheet(
-        error ? QStringLiteral("color: palette(bright-text); background: #b3261e; padding: 4px") : QString());
+        error ? QStringLiteral("color: %1; background: %2; padding: 4px")
+                    .arg(theme::errorBannerText().name(), theme::errorBannerBackground().name())
+              : QString());
 }
 
 // ---------------------------------------------------------------------------

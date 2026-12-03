@@ -26,6 +26,10 @@
         <translation>পরিবর্তন করতে কোনো নাম বা ঠিকানায় ডাবল-ক্লিক করুন।</translation>
     </message>
     <message>
+        <source>Bookmarks</source>
+        <translation>বুকমার্ক</translation>
+    </message>
+    <message>
         <source>Name</source>
         <translation>নাম</translation>
     </message>
@@ -815,6 +819,14 @@
     <message>
         <source>Type a command, bookmark or folder</source>
         <translation>একটি কমান্ড, বুকমার্ক বা ফোল্ডার লিখুন</translation>
+    </message>
+    <message>
+        <source>Command palette</source>
+        <translation>কমান্ড প্যালেট</translation>
+    </message>
+    <message>
+        <source>Matches</source>
+        <translation>মিল</translation>
     </message>
 </context>
 <context>
@@ -2162,6 +2174,10 @@
         <translation>সব বার্তা সরান</translation>
     </message>
     <message>
+        <source>Log messages</source>
+        <translation>লগ বার্তা</translation>
+    </message>
+    <message>
         <source>Save Log</source>
         <translation>লগ সংরক্ষণ করুন</translation>
     </message>
@@ -2357,6 +2373,14 @@
         <translation>অন্য প্যানেলে খুলুন(&amp;O)</translation>
     </message>
     <message>
+        <source>Next Pa&amp;ne</source>
+        <translation>পরবর্তী প্যান(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Previous Pan&amp;e</source>
+        <translation>পূর্ববর্তী প্যান(&amp;E)</translation>
+    </message>
+    <message>
         <source>&amp;Back</source>
         <translation>পিছনে(&amp;B)</translation>
     </message>
@@ -2468,6 +2492,14 @@
     <message>
         <source>Recent location</source>
         <translation>সাম্প্রতিক অবস্থান</translation>
+    </message>
+    <message>
+        <source>Left file list</source>
+        <translation>বাম ফাইল তালিকা</translation>
+    </message>
+    <message>
+        <source>Right file list</source>
+        <translation>ডান ফাইল তালিকা</translation>
     </message>
     <message>
         <source>The last tab of a panel cannot be closed</source>
@@ -2635,6 +2667,10 @@
     <message>
         <source>Cancelled: %1</source>
         <translation>বাতিল হয়েছে: %1</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>সেটিংস</translation>
     </message>
     <message>
         <source>The new language is used after restarting S3 File Manager.</source>
@@ -3172,8 +3208,8 @@
         <translation>বাধাপ্রাপ্ত আপলোডগুলো সম্পূর্ণ বা বাতিল না হওয়া পর্যন্ত তাদের অংশগুলো (এবং সেগুলোর স্টোরেজ খরচ) রেখে দেয়। একটি বাকেট লাইফসাইকেল নিয়ম স্বয়ংক্রিয়ভাবে সেগুলো বাতিল করতে পারে।</translation>
     </message>
     <message>
-        <source>Key prefix:</source>
-        <translation>কী প্রিফিক্স:</translation>
+        <source>Key &amp;prefix:</source>
+        <translation>কী প্রিফিক্স(&amp;P):</translation>
     </message>
     <message>
         <source>(whole bucket)</source>
@@ -3182,6 +3218,10 @@
     <message>
         <source>Refresh</source>
         <translation>রিফ্রেশ করুন</translation>
+    </message>
+    <message>
+        <source>Incomplete uploads</source>
+        <translation>অসম্পূর্ণ আপলোড</translation>
     </message>
     <message>
         <source>Key</source>
@@ -3422,6 +3462,10 @@ Started by: %2</source>
         <translation>ফিল্টার (সাবস্ট্রিং, অথবা ওয়াইল্ডকার্ড * ?) — বন্ধ করতে Esc</translation>
     </message>
     <message>
+        <source>Filter</source>
+        <translation>ফিল্টার</translation>
+    </message>
+    <message>
         <source>Cannot search %1</source>
         <translation>%1-এ অনুসন্ধান করা যাচ্ছে না</translation>
     </message>
@@ -3531,6 +3575,10 @@ Started by: %2</source>
         <translation>অনুমতি দেয়:</translation>
     </message>
     <message>
+        <source>Time unit</source>
+        <translation>সময়ের একক</translation>
+    </message>
+    <message>
         <source>minutes</source>
         <translation>মিনিট</translation>
     </message>
@@ -3543,8 +3591,12 @@ Started by: %2</source>
         <translation>দিন</translation>
     </message>
     <message>
-        <source>Valid for:</source>
-        <translation>বৈধতার মেয়াদ:</translation>
+        <source>&amp;Valid for:</source>
+        <translation>বৈধতার মেয়াদ(&amp;V):</translation>
+    </message>
+    <message>
+        <source>Presigned URL</source>
+        <translation>পূর্ব-স্বাক্ষরিত URL</translation>
     </message>
     <message>
         <source>&amp;Copy URL</source>
@@ -3954,6 +4006,25 @@ Started by: %2</source>
     <message>
         <source>Partial reads are not supported here</source>
         <translation>এখানে আংশিক পাঠ সমর্থিত নয়</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ProxySettings</name>
+    <message>
+        <source>Enter the proxy address, for example http://proxy.example.com:3128.</source>
+        <translation>প্রক্সির ঠিকানা লিখুন, যেমন http://proxy.example.com:3128।</translation>
+    </message>
+    <message>
+        <source>Enter the user name in its own field: the address must not contain it.</source>
+        <translation>ব্যবহারকারীর নাম তার নিজের ঘরে লিখুন: ঠিকানায় এটি থাকা চলবে না।</translation>
+    </message>
+    <message>
+        <source>The proxy address must look like http://host:port or https://host:port.</source>
+        <translation>প্রক্সির ঠিকানা http://host:port বা https://host:port আকারে হতে হবে।</translation>
+    </message>
+    <message>
+        <source>Could not read the proxy password</source>
+        <translation>প্রক্সির পাসওয়ার্ড পড়া যায়নি</translation>
     </message>
 </context>
 <context>
@@ -5202,6 +5273,18 @@ Started by: %2</source>
         <translation>সেটিংস</translation>
     </message>
     <message>
+        <source>&amp;General</source>
+        <translation>সাধারণ(&amp;G)</translation>
+    </message>
+    <message>
+        <source>&amp;Transfers</source>
+        <translation>স্থানান্তর(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Network</source>
+        <translation>নেটওয়ার্ক(&amp;N)</translation>
+    </message>
+    <message>
         <source>System default (%1)</source>
         <translation>সিস্টেম ডিফল্ট (%1)</translation>
     </message>
@@ -5210,8 +5293,68 @@ Started by: %2</source>
         <translation>ভাষা(&amp;L):</translation>
     </message>
     <message>
+        <source>System default</source>
+        <translation>সিস্টেম ডিফল্ট</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>হালকা</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>গাঢ়</translation>
+    </message>
+    <message>
+        <source>&amp;Colors:</source>
+        <translation>রং(&amp;C):</translation>
+    </message>
+    <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>
         <translation>&lt;small&gt;S3 ফাইল ম্যানেজার পুনরায় চালু করার পরে নতুন ভাষা ব্যবহার হবে।&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>Use the &amp;system proxy settings</source>
+        <translation>সিস্টেমের প্রক্সি সেটিংস ব্যবহার করুন(&amp;S)</translation>
+    </message>
+    <message>
+        <source>N&amp;o proxy</source>
+        <translation>কোনো প্রক্সি নয়(&amp;O)</translation>
+    </message>
+    <message>
+        <source>&amp;Manual proxy:</source>
+        <translation>ম্যানুয়াল প্রক্সি(&amp;M):</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;From the http_proxy, https_proxy and no_proxy environment variables.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;http_proxy, https_proxy ও no_proxy এনভায়রনমেন্ট ভেরিয়েবল থেকে।&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>&amp;Address:</source>
+        <translation>ঠিকানা(&amp;A):</translation>
+    </message>
+    <message>
+        <source>No authentication</source>
+        <translation>কোনো প্রমাণীকরণ নেই</translation>
+    </message>
+    <message>
+        <source>&amp;User name:</source>
+        <translation>ব্যবহারকারীর নাম(&amp;U):</translation>
+    </message>
+    <message>
+        <source>Stored in the system keychain</source>
+        <translation>সিস্টেম কীচেইনে সংরক্ষিত</translation>
+    </message>
+    <message>
+        <source>&amp;Password:</source>
+        <translation>পাসওয়ার্ড(&amp;P):</translation>
+    </message>
+    <message>
+        <source>&amp;Bypass for:</source>
+        <translation>এগুলোর জন্য বাইপাস(&amp;B):</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;The proxy is used by every connection, from its next request on. Endpoints, timeouts and certificate checks are set per connection in Connections &amp;gt; Manage Connections.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;প্রতিটি সংযোগ তার পরবর্তী অনুরোধ থেকে প্রক্সি ব্যবহার করে। এন্ডপয়েন্ট, টাইমআউট ও সার্টিফিকেট যাচাই প্রতিটি সংযোগের জন্য সংযোগ &amp;gt; সংযোগ পরিচালনা-তে সেট করা হয়।&lt;/small&gt;</translation>
     </message>
 </context>
 <context>
@@ -5242,6 +5385,10 @@ Started by: %2</source>
     <message>
         <source>Search commands or keys</source>
         <translation>কমান্ড বা কী খুঁজুন</translation>
+    </message>
+    <message>
+        <source>Commands</source>
+        <translation>কমান্ড</translation>
     </message>
     <message>
         <source>Command</source>
@@ -5309,6 +5456,10 @@ Started by: %2</source>
     <message>
         <source>SSE-C objects are encrypted with a 256-bit key that you keep. S3 does not store it: &lt;b&gt;if the key is lost, the objects cannot be read&lt;/b&gt;. The key is kept in the system keychain.</source>
         <translation>SSE-C অবজেক্টগুলো আপনার রাখা একটি 256-বিট কী দিয়ে এনক্রিপ্ট করা হয়। S3 এটি সংরক্ষণ করে না: &lt;b&gt;কী হারিয়ে গেলে অবজেক্টগুলো পড়া যাবে না&lt;/b&gt;। কী-টি সিস্টেম কীচেইনে রাখা হয়।</translation>
+    </message>
+    <message>
+        <source>Customer key</source>
+        <translation>গ্রাহক কী</translation>
     </message>
     <message>
         <source>base64 (44 characters) or 64 hex digits</source>
@@ -5533,6 +5684,10 @@ Started by: %2</source>
     <message>
         <source>&amp;Compare</source>
         <translation>তুলনা করুন(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Planned changes</source>
+        <translation>পরিকল্পিত পরিবর্তন</translation>
     </message>
     <message>
         <source>Show &amp;unchanged items</source>
@@ -6014,11 +6169,7 @@ Started by: %2</source>
     </message>
 </context>
 <context>
-    <name>s3fm::TransferSettingsDialog</name>
-    <message>
-        <source>Transfer Settings</source>
-        <translation>স্থানান্তর সেটিংস</translation>
-    </message>
+    <name>s3fm::TransferSettingsPage</name>
     <message>
         <source> MiB</source>
         <translation> MiB</translation>
@@ -6073,6 +6224,10 @@ Started by: %2</source>
     <message>
         <source>Version History — %1</source>
         <translation>সংস্করণের ইতিহাস — %1</translation>
+    </message>
+    <message>
+        <source>Versions</source>
+        <translation>সংস্করণ</translation>
     </message>
     <message>
         <source>Modified</source>

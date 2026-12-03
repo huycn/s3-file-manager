@@ -41,6 +41,7 @@ ObjectEditDialog::ObjectEditDialog(const QString& what, QWidget* parent) : QDial
     outer->addWidget(intro);
 
     auto* scroll = new QScrollArea(this);
+    scroll->setFocusPolicy(Qt::NoFocus); // only a container: Tab goes to the fields in it
     scroll->setWidgetResizable(true);
     auto* content = new QWidget(scroll);
     auto* layout = new QVBoxLayout(content);

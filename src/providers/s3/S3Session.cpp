@@ -1,6 +1,7 @@
 #include "providers/s3/S3Session.h"
 
 #include "connections/AwsConfig.h"
+#include "connections/NetworkSettings.h"
 #include "core/Logging.h"
 #include "providers/s3/AwsConvert.h"
 #include "providers/s3/S3Errors.h"
@@ -176,6 +177,12 @@ Result<std::shared_ptr<Aws::S3::S3Client>> S3Session::cachedClient(const QString
 {
     const QString region = regionOverride.isEmpty() ? m_profile.region : regionOverride;
     QMutexLocker lock(&m_mutex);
+    // The proxy setting changed: build new clients (requests in flight keep the old ones).
+    const quint64 generation = network::proxyGeneration();
+    if (generation != m_proxyGeneration) {
+        m_clients.clear();
+        m_proxyGeneration = generation;
+    }
     if (auto it = m_clients.constFind(region); it != m_clients.cend())
         return it.value();
 
@@ -198,7 +205,28 @@ Result<std::shared_ptr<Aws::S3::S3Client>> S3Session::cachedClient(const QString
         cfg.caFile = toAws(m_profile.caBundlePath);
     cfg.connectTimeoutMs = m_profile.connectTimeoutMs;
     cfg.requestTimeoutMs = m_profile.requestTimeoutMs;
-    cfg.allowSystemProxy = true;
+    const ProxySettings proxy = network::proxy();
+    cfg.allowSystemProxy = proxy.mode == ProxySettings::Mode::System;
+    // The bypass list is matched here, against the endpoint (bucket hosts are below it): the
+    // SDK passes its own list to curl but not to WinHTTP.
+    const QString endpointHost = m_profile.endpoint.isEmpty()
+                                     ? QStringLiteral("s3.%1.amazonaws.com").arg(region)
+                                     : QUrl(m_profile.endpoint).host();
+    QString proxyScheme, proxyHost;
+    int proxyPort = 0;
+    if (proxy.mode == ProxySettings::Mode::Manual && !proxy.bypasses(endpointHost) &&
+        proxy.parse(&proxyScheme, &proxyHost, &proxyPort)) {
+        cfg.proxyScheme = proxyScheme == u"https" ? Aws::Http::Scheme::HTTPS : Aws::Http::Scheme::HTTP;
+        cfg.proxyHost = toAws(proxyHost);
+        cfg.proxyPort = unsigned(proxyPort);
+        if (!proxy.username.trimmed().isEmpty()) {
+            auto password = network::proxyPassword();
+            if (!password)
+                return password.error();
+            cfg.proxyUserName = toAws(proxy.username.trimmed());
+            cfg.proxyPassword = toAws(password.value());
+        }
+    }
     const bool whenRequired = m_profile.checksumMode == ConnectionProfile::ChecksumMode::WhenRequired;
     cfg.checksumConfig.requestChecksumCalculation =
         whenRequired ? Aws::Client::RequestChecksumCalculation::WHEN_REQUIRED

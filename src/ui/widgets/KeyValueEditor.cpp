@@ -15,6 +15,7 @@ KeyValueEditor::KeyValueEditor(const QString& keyHeader, const QString& valueHea
     layout->setContentsMargins(0, 0, 0, 0);
     m_table = new QTableWidget(0, 2, this);
     m_table->setHorizontalHeaderLabels({keyHeader, valueHeader});
+    m_table->setAccessibleName(keyHeader + QStringLiteral(" / ") + valueHeader);
     m_table->horizontalHeader()->setStretchLastSection(true);
     m_table->horizontalHeader()->resizeSection(0, 180);
     m_table->verticalHeader()->hide();

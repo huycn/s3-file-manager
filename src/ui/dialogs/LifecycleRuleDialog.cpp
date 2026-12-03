@@ -1,5 +1,6 @@
 #include "ui/dialogs/LifecycleRuleDialog.h"
 
+#include "ui/Theme.h"
 #include "ui/widgets/KeyValueEditor.h"
 
 #include <QCheckBox>
@@ -94,7 +95,9 @@ LifecycleRuleDialog::LifecycleRuleDialog(QWidget* parent) : QDialog(parent)
     m_enabled->setObjectName(QStringLiteral("ruleEnabled"));
     m_enabled->setChecked(true);
     idRow->addWidget(m_enabled);
-    head->addRow(tr("Rule &ID:"), idRow);
+    auto* idLabel = new QLabel(tr("Rule &ID:"), this);
+    idLabel->setBuddy(m_id);
+    head->addRow(idLabel, idRow);
     layout->addLayout(head);
 
     auto* tabs = new QTabWidget(this);
@@ -106,7 +109,7 @@ LifecycleRuleDialog::LifecycleRuleDialog(QWidget* parent) : QDialog(parent)
     m_error = new QLabel(this);
     m_error->setObjectName(QStringLiteral("error"));
     m_error->setWordWrap(true);
-    m_error->setStyleSheet(QStringLiteral("color: #b3261e"));
+    theme::useErrorText(m_error);
     layout->addWidget(m_error);
     auto* buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
     connect(buttons, &QDialogButtonBox::accepted, this, &QDialog::accept);

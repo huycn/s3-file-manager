@@ -26,6 +26,10 @@
         <translation>انقر نقرًا مزدوجًا على اسم أو عنوان لتغييره.</translation>
     </message>
     <message>
+        <source>Bookmarks</source>
+        <translation>الإشارات المرجعية</translation>
+    </message>
+    <message>
         <source>Name</source>
         <translation>الاسم</translation>
     </message>
@@ -823,6 +827,14 @@
     <message>
         <source>Type a command, bookmark or folder</source>
         <translation>اكتب أمرًا أو إشارة مرجعية أو مجلدًا</translation>
+    </message>
+    <message>
+        <source>Command palette</source>
+        <translation>لوحة الأوامر</translation>
+    </message>
+    <message>
+        <source>Matches</source>
+        <translation>التطابقات</translation>
     </message>
 </context>
 <context>
@@ -2206,6 +2218,10 @@
         <translation>إزالة كل الرسائل</translation>
     </message>
     <message>
+        <source>Log messages</source>
+        <translation>رسائل السجل</translation>
+    </message>
+    <message>
         <source>Save Log</source>
         <translation>حفظ السجل</translation>
     </message>
@@ -2392,6 +2408,14 @@
         <translation>فتح في اللوحة الأخرى(&amp;O)</translation>
     </message>
     <message>
+        <source>Next Pa&amp;ne</source>
+        <translation>الجزء التالي(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Previous Pan&amp;e</source>
+        <translation>الجزء السابق(&amp;E)</translation>
+    </message>
+    <message>
         <source>&amp;Back</source>
         <translation>رجوع(&amp;B)</translation>
     </message>
@@ -2503,6 +2527,14 @@
     <message>
         <source>Recent location</source>
         <translation>موقع حديث</translation>
+    </message>
+    <message>
+        <source>Left file list</source>
+        <translation>قائمة الملفات اليسرى</translation>
+    </message>
+    <message>
+        <source>Right file list</source>
+        <translation>قائمة الملفات اليمنى</translation>
     </message>
     <message>
         <source>The last tab of a panel cannot be closed</source>
@@ -2690,6 +2722,10 @@
     <message>
         <source>Cancelled: %1</source>
         <translation>تم الإلغاء: %1</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>الإعدادات</translation>
     </message>
     <message>
         <source>The new language is used after restarting S3 File Manager.</source>
@@ -3324,8 +3360,8 @@
         <translation>تحتفظ عمليات الرفع المتقطعة بأجزائها (وبتكلفة تخزينها) حتى يتم إكمالها أو إلغاؤها. يمكن لقاعدة دورة الحياة في الحاوية إلغاؤها تلقائيًا.</translation>
     </message>
     <message>
-        <source>Key prefix:</source>
-        <translation>بادئة المفتاح:</translation>
+        <source>Key &amp;prefix:</source>
+        <translation>بادئة المفتاح(&amp;P):</translation>
     </message>
     <message>
         <source>(whole bucket)</source>
@@ -3334,6 +3370,10 @@
     <message>
         <source>Refresh</source>
         <translation>تحديث</translation>
+    </message>
+    <message>
+        <source>Incomplete uploads</source>
+        <translation>عمليات الرفع غير المكتملة</translation>
     </message>
     <message>
         <source>Key</source>
@@ -3582,6 +3622,10 @@ Started by: %2</source>
         <translation>تصفية (جزء من النص، أو أحرف البدل * ?) — Esc للإغلاق</translation>
     </message>
     <message>
+        <source>Filter</source>
+        <translation>تصفية</translation>
+    </message>
+    <message>
         <source>Cannot search %1</source>
         <translation>تعذّر البحث في %1</translation>
     </message>
@@ -3703,6 +3747,10 @@ Started by: %2</source>
         <translation>يسمح بـ:</translation>
     </message>
     <message>
+        <source>Time unit</source>
+        <translation>وحدة الوقت</translation>
+    </message>
+    <message>
         <source>minutes</source>
         <translation>دقائق</translation>
     </message>
@@ -3715,8 +3763,12 @@ Started by: %2</source>
         <translation>أيام</translation>
     </message>
     <message>
-        <source>Valid for:</source>
-        <translation>صالح لمدة:</translation>
+        <source>&amp;Valid for:</source>
+        <translation>صالح لمدة(&amp;V):</translation>
+    </message>
+    <message>
+        <source>Presigned URL</source>
+        <translation>عنوان URL موقّع مسبقًا</translation>
     </message>
     <message>
         <source>&amp;Copy URL</source>
@@ -4126,6 +4178,25 @@ Started by: %2</source>
     <message>
         <source>Partial reads are not supported here</source>
         <translation>القراءة الجزئية غير مدعومة هنا</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ProxySettings</name>
+    <message>
+        <source>Enter the proxy address, for example http://proxy.example.com:3128.</source>
+        <translation>أدخل عنوان الوكيل، مثل http://proxy.example.com:3128.</translation>
+    </message>
+    <message>
+        <source>Enter the user name in its own field: the address must not contain it.</source>
+        <translation>أدخل اسم المستخدم في حقله الخاص: يجب ألا يحتويه العنوان.</translation>
+    </message>
+    <message>
+        <source>The proxy address must look like http://host:port or https://host:port.</source>
+        <translation>يجب أن يكون عنوان الوكيل بالشكل http://host:port أو https://host:port.</translation>
+    </message>
+    <message>
+        <source>Could not read the proxy password</source>
+        <translation>تعذّرت قراءة كلمة مرور الوكيل</translation>
     </message>
 </context>
 <context>
@@ -5402,6 +5473,18 @@ Started by: %2</source>
         <translation>الإعدادات</translation>
     </message>
     <message>
+        <source>&amp;General</source>
+        <translation>عام(&amp;G)</translation>
+    </message>
+    <message>
+        <source>&amp;Transfers</source>
+        <translation>عمليات النقل(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Network</source>
+        <translation>الشبكة(&amp;N)</translation>
+    </message>
+    <message>
         <source>System default (%1)</source>
         <translation>افتراضي النظام (%1)</translation>
     </message>
@@ -5410,8 +5493,68 @@ Started by: %2</source>
         <translation>اللغة(&amp;L):</translation>
     </message>
     <message>
+        <source>System default</source>
+        <translation>افتراضي النظام</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>فاتح</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>داكن</translation>
+    </message>
+    <message>
+        <source>&amp;Colors:</source>
+        <translation>الألوان(&amp;C):</translation>
+    </message>
+    <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>
         <translation>&lt;small&gt;تُستخدم اللغة الجديدة بعد إعادة تشغيل S3 File Manager.&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>Use the &amp;system proxy settings</source>
+        <translation>استخدام إعدادات الوكيل في النظام(&amp;S)</translation>
+    </message>
+    <message>
+        <source>N&amp;o proxy</source>
+        <translation>بدون وكيل(&amp;O)</translation>
+    </message>
+    <message>
+        <source>&amp;Manual proxy:</source>
+        <translation>وكيل يدوي(&amp;M):</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;From the http_proxy, https_proxy and no_proxy environment variables.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;من متغيرات البيئة http_proxy وhttps_proxy وno_proxy.&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>&amp;Address:</source>
+        <translation>العنوان(&amp;A):</translation>
+    </message>
+    <message>
+        <source>No authentication</source>
+        <translation>بدون مصادقة</translation>
+    </message>
+    <message>
+        <source>&amp;User name:</source>
+        <translation>اسم المستخدم(&amp;U):</translation>
+    </message>
+    <message>
+        <source>Stored in the system keychain</source>
+        <translation>محفوظة في سلسلة مفاتيح النظام</translation>
+    </message>
+    <message>
+        <source>&amp;Password:</source>
+        <translation>كلمة المرور(&amp;P):</translation>
+    </message>
+    <message>
+        <source>&amp;Bypass for:</source>
+        <translation>الاستثناءات(&amp;B):</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;The proxy is used by every connection, from its next request on. Endpoints, timeouts and certificate checks are set per connection in Connections &amp;gt; Manage Connections.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;تستخدم كل الاتصالات الوكيل بدءًا من طلبها التالي. تُضبط نقاط النهاية والمهل والتحقق من الشهادات لكل اتصال في الاتصالات &amp;gt; إدارة الاتصالات.&lt;/small&gt;</translation>
     </message>
 </context>
 <context>
@@ -5442,6 +5585,10 @@ Started by: %2</source>
     <message>
         <source>Search commands or keys</source>
         <translation>البحث عن أوامر أو مفاتيح</translation>
+    </message>
+    <message>
+        <source>Commands</source>
+        <translation>الأوامر</translation>
     </message>
     <message>
         <source>Command</source>
@@ -5509,6 +5656,10 @@ Started by: %2</source>
     <message>
         <source>SSE-C objects are encrypted with a 256-bit key that you keep. S3 does not store it: &lt;b&gt;if the key is lost, the objects cannot be read&lt;/b&gt;. The key is kept in the system keychain.</source>
         <translation>يتم تشفير كائنات SSE-C بمفتاح 256 بت تحتفظ به أنت. لا يخزّنه S3: &lt;b&gt;إذا فُقد المفتاح، فلا يمكن قراءة الكائنات&lt;/b&gt;. يُحفظ المفتاح في سلسلة مفاتيح النظام.</translation>
+    </message>
+    <message>
+        <source>Customer key</source>
+        <translation>مفتاح العميل</translation>
     </message>
     <message>
         <source>base64 (44 characters) or 64 hex digits</source>
@@ -5765,6 +5916,10 @@ Started by: %2</source>
     <message>
         <source>&amp;Compare</source>
         <translation>مقارنة(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Planned changes</source>
+        <translation>التغييرات المخطط لها</translation>
     </message>
     <message>
         <source>Show &amp;unchanged items</source>
@@ -6286,11 +6441,7 @@ Started by: %2</source>
     </message>
 </context>
 <context>
-    <name>s3fm::TransferSettingsDialog</name>
-    <message>
-        <source>Transfer Settings</source>
-        <translation>إعدادات النقل</translation>
-    </message>
+    <name>s3fm::TransferSettingsPage</name>
     <message>
         <source> MiB</source>
         <translation> MiB</translation>
@@ -6345,6 +6496,10 @@ Started by: %2</source>
     <message>
         <source>Version History — %1</source>
         <translation>سجل الإصدارات — %1</translation>
+    </message>
+    <message>
+        <source>Versions</source>
+        <translation>الإصدارات</translation>
     </message>
     <message>
         <source>Modified</source>

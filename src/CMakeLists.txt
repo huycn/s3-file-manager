@@ -10,6 +10,7 @@ add_library(s3fm_core STATIC
     connections/ConnectionProfile.cpp connections/ConnectionProfile.h
     connections/ConnectionStore.cpp connections/ConnectionStore.h
     connections/S3Urls.cpp connections/S3Urls.h
+    connections/NetworkSettings.cpp connections/NetworkSettings.h
     connections/SecretStore.cpp connections/SecretStore.h
 
     core/Async.cpp core/Async.h
@@ -101,7 +102,7 @@ add_library(s3fm_ui STATIC
     ui/dialogs/SseKeyDialog.cpp ui/dialogs/SseKeyDialog.h
     ui/dialogs/SyncDialog.cpp ui/dialogs/SyncDialog.h
     ui/dialogs/TargetDialog.cpp ui/dialogs/TargetDialog.h
-    ui/dialogs/TransferSettingsDialog.cpp ui/dialogs/TransferSettingsDialog.h
+    ui/dialogs/TransferSettingsPage.cpp ui/dialogs/TransferSettingsPage.h
     ui/dialogs/VersionHistoryDialog.cpp ui/dialogs/VersionHistoryDialog.h
     ui/dialogs/ViewerDialog.cpp ui/dialogs/ViewerDialog.h
     ui/docks/LogDock.cpp ui/docks/LogDock.h
@@ -110,6 +111,7 @@ add_library(s3fm_ui STATIC
     ui/CommandPalette.cpp ui/CommandPalette.h
     ui/ErrorMessage.cpp ui/ErrorMessage.h
     ui/HeaderColors.cpp ui/HeaderColors.h
+    ui/Theme.cpp ui/Theme.h
     ui/I18n.cpp ui/I18n.h
     ui/mainwindow/MainWindow.cpp ui/mainwindow/MainWindow.h
     ui/panel/AddressBar.cpp ui/panel/AddressBar.h

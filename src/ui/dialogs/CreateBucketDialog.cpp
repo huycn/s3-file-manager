@@ -1,5 +1,7 @@
 #include "ui/dialogs/CreateBucketDialog.h"
 
+#include "ui/Theme.h"
+
 #include <QCheckBox>
 #include <QComboBox>
 #include <QDialogButtonBox>
@@ -93,8 +95,8 @@ void CreateBucketDialog::validate()
     const QString name = m_name->text().trimmed();
     m_error = name.isEmpty() ? tr("Enter a bucket name.") : validateBucketName(name, m_aws, &warning);
     if (!m_error.isEmpty() && !name.isEmpty())
-        m_message->setText(
-            QStringLiteral("<span style='color:#b3261e'>%1</span>").arg(m_error.toHtmlEscaped()));
+        m_message->setText(QStringLiteral("<span style='color:%1'>%2</span>")
+                               .arg(theme::errorText().name(), m_error.toHtmlEscaped()));
     else
         m_message->setText(warning.toHtmlEscaped());
     m_buttons->button(QDialogButtonBox::Ok)->setEnabled(m_error.isEmpty());

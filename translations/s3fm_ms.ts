@@ -26,6 +26,10 @@
         <translation>Dwiklik nama atau alamat untuk mengubahnya.</translation>
     </message>
     <message>
+        <source>Bookmarks</source>
+        <translation>Penanda Buku</translation>
+    </message>
+    <message>
         <source>Name</source>
         <translation>Nama</translation>
     </message>
@@ -813,6 +817,14 @@
     <message>
         <source>Type a command, bookmark or folder</source>
         <translation>Taip arahan, penanda buku atau folder</translation>
+    </message>
+    <message>
+        <source>Command palette</source>
+        <translation>Palet arahan</translation>
+    </message>
+    <message>
+        <source>Matches</source>
+        <translation>Padanan</translation>
     </message>
 </context>
 <context>
@@ -2151,6 +2163,10 @@
         <translation>Buang semua mesej</translation>
     </message>
     <message>
+        <source>Log messages</source>
+        <translation>Mesej log</translation>
+    </message>
+    <message>
         <source>Save Log</source>
         <translation>Simpan Log</translation>
     </message>
@@ -2346,6 +2362,14 @@
         <translation>Buka dalam Panel &amp;Lain</translation>
     </message>
     <message>
+        <source>Next Pa&amp;ne</source>
+        <translation>Panel S&amp;eterusnya</translation>
+    </message>
+    <message>
+        <source>Previous Pan&amp;e</source>
+        <translation>Pa&amp;nel Sebelumnya</translation>
+    </message>
+    <message>
         <source>&amp;Back</source>
         <translation>&amp;Undur</translation>
     </message>
@@ -2457,6 +2481,14 @@
     <message>
         <source>Recent location</source>
         <translation>Lokasi terkini</translation>
+    </message>
+    <message>
+        <source>Left file list</source>
+        <translation>Senarai fail kiri</translation>
+    </message>
+    <message>
+        <source>Right file list</source>
+        <translation>Senarai fail kanan</translation>
     </message>
     <message>
         <source>The last tab of a panel cannot be closed</source>
@@ -2619,6 +2651,10 @@
     <message>
         <source>Cancelled: %1</source>
         <translation>Dibatalkan: %1</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Tetapan</translation>
     </message>
     <message>
         <source>The new language is used after restarting S3 File Manager.</source>
@@ -3134,8 +3170,8 @@
         <translation>Muat naik yang terganggu menyimpan bahagiannya (dan kos storannya) sehingga ia diselesaikan atau dihenti paksa. Peraturan kitaran hayat baldi boleh menghenti paksanya secara automatik.</translation>
     </message>
     <message>
-        <source>Key prefix:</source>
-        <translation>Awalan kunci:</translation>
+        <source>Key &amp;prefix:</source>
+        <translation>&amp;Awalan kunci:</translation>
     </message>
     <message>
         <source>(whole bucket)</source>
@@ -3144,6 +3180,10 @@
     <message>
         <source>Refresh</source>
         <translation>Muat Semula</translation>
+    </message>
+    <message>
+        <source>Incomplete uploads</source>
+        <translation>Muat naik tidak lengkap</translation>
     </message>
     <message>
         <source>Key</source>
@@ -3382,6 +3422,10 @@ Dimulakan oleh: %2</translation>
         <translation>Penapis (subrentetan, atau kad liar * ?) — Esc untuk menutup</translation>
     </message>
     <message>
+        <source>Filter</source>
+        <translation>Penapis</translation>
+    </message>
+    <message>
         <source>Cannot search %1</source>
         <translation>Tidak dapat mencari dalam %1</translation>
     </message>
@@ -3488,6 +3532,10 @@ Dimulakan oleh: %2</translation>
         <translation>Membenarkan:</translation>
     </message>
     <message>
+        <source>Time unit</source>
+        <translation>Unit masa</translation>
+    </message>
+    <message>
         <source>minutes</source>
         <translation>minit</translation>
     </message>
@@ -3500,8 +3548,12 @@ Dimulakan oleh: %2</translation>
         <translation>hari</translation>
     </message>
     <message>
-        <source>Valid for:</source>
-        <translation>Sah selama:</translation>
+        <source>&amp;Valid for:</source>
+        <translation>Sah &amp;untuk:</translation>
+    </message>
+    <message>
+        <source>Presigned URL</source>
+        <translation>URL pratandatangan</translation>
     </message>
     <message>
         <source>&amp;Copy URL</source>
@@ -3911,6 +3963,25 @@ Dimulakan oleh: %2</translation>
     <message>
         <source>Partial reads are not supported here</source>
         <translation>Bacaan separa tidak disokong di sini</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ProxySettings</name>
+    <message>
+        <source>Enter the proxy address, for example http://proxy.example.com:3128.</source>
+        <translation>Masukkan alamat proksi, contohnya http://proxy.example.com:3128.</translation>
+    </message>
+    <message>
+        <source>Enter the user name in its own field: the address must not contain it.</source>
+        <translation>Masukkan nama pengguna dalam medannya sendiri: alamat tidak boleh mengandunginya.</translation>
+    </message>
+    <message>
+        <source>The proxy address must look like http://host:port or https://host:port.</source>
+        <translation>Alamat proksi mesti berbentuk http://hos:port atau https://hos:port.</translation>
+    </message>
+    <message>
+        <source>Could not read the proxy password</source>
+        <translation>Tidak dapat membaca kata laluan proksi</translation>
     </message>
 </context>
 <context>
@@ -5152,6 +5223,18 @@ Dimulakan oleh: %2</translation>
         <translation>Keutamaan</translation>
     </message>
     <message>
+        <source>&amp;General</source>
+        <translation>&amp;Umum</translation>
+    </message>
+    <message>
+        <source>&amp;Transfers</source>
+        <translation>&amp;Pemindahan</translation>
+    </message>
+    <message>
+        <source>&amp;Network</source>
+        <translation>&amp;Rangkaian</translation>
+    </message>
+    <message>
         <source>System default (%1)</source>
         <translation>Lalai sistem (%1)</translation>
     </message>
@@ -5160,8 +5243,68 @@ Dimulakan oleh: %2</translation>
         <translation>&amp;Bahasa:</translation>
     </message>
     <message>
+        <source>System default</source>
+        <translation>Lalai sistem</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Cerah</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Gelap</translation>
+    </message>
+    <message>
+        <source>&amp;Colors:</source>
+        <translation>&amp;Warna:</translation>
+    </message>
+    <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>
         <translation>&lt;small&gt;Bahasa baharu digunakan selepas S3 File Manager dimulakan semula.&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>Use the &amp;system proxy settings</source>
+        <translation>Guna tetapan proksi &amp;sistem</translation>
+    </message>
+    <message>
+        <source>N&amp;o proxy</source>
+        <translation>&amp;Tiada proksi</translation>
+    </message>
+    <message>
+        <source>&amp;Manual proxy:</source>
+        <translation>Proksi &amp;manual:</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;From the http_proxy, https_proxy and no_proxy environment variables.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;Daripada pemboleh ubah persekitaran http_proxy, https_proxy dan no_proxy.&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>&amp;Address:</source>
+        <translation>&amp;Alamat:</translation>
+    </message>
+    <message>
+        <source>No authentication</source>
+        <translation>Tiada pengesahan</translation>
+    </message>
+    <message>
+        <source>&amp;User name:</source>
+        <translation>&amp;Nama pengguna:</translation>
+    </message>
+    <message>
+        <source>Stored in the system keychain</source>
+        <translation>Disimpan dalam rantai kunci sistem</translation>
+    </message>
+    <message>
+        <source>&amp;Password:</source>
+        <translation>&amp;Kata laluan:</translation>
+    </message>
+    <message>
+        <source>&amp;Bypass for:</source>
+        <translation>K&amp;ecualikan untuk:</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;The proxy is used by every connection, from its next request on. Endpoints, timeouts and certificate checks are set per connection in Connections &amp;gt; Manage Connections.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;Proksi digunakan oleh setiap sambungan, mulai permintaan seterusnya. Titik akhir, had masa dan semakan sijil ditetapkan bagi setiap sambungan dalam Sambungan &amp;gt; Urus Sambungan.&lt;/small&gt;</translation>
     </message>
 </context>
 <context>
@@ -5192,6 +5335,10 @@ Dimulakan oleh: %2</translation>
     <message>
         <source>Search commands or keys</source>
         <translation>Cari arahan atau kekunci</translation>
+    </message>
+    <message>
+        <source>Commands</source>
+        <translation>Arahan</translation>
     </message>
     <message>
         <source>Command</source>
@@ -5259,6 +5406,10 @@ Dimulakan oleh: %2</translation>
     <message>
         <source>SSE-C objects are encrypted with a 256-bit key that you keep. S3 does not store it: &lt;b&gt;if the key is lost, the objects cannot be read&lt;/b&gt;. The key is kept in the system keychain.</source>
         <translation>Objek SSE-C disulitkan dengan kunci 256-bit yang anda simpan sendiri. S3 tidak menyimpannya: &lt;b&gt;jika kunci hilang, objek tidak dapat dibaca&lt;/b&gt;. Kunci disimpan dalam rantai kunci sistem.</translation>
+    </message>
+    <message>
+        <source>Customer key</source>
+        <translation>Kunci pelanggan</translation>
     </message>
     <message>
         <source>base64 (44 characters) or 64 hex digits</source>
@@ -5475,6 +5626,10 @@ Dimulakan oleh: %2</translation>
     <message>
         <source>&amp;Compare</source>
         <translation>&amp;Bandingkan</translation>
+    </message>
+    <message>
+        <source>Planned changes</source>
+        <translation>Perubahan dirancang</translation>
     </message>
     <message>
         <source>Show &amp;unchanged items</source>
@@ -5946,11 +6101,7 @@ Dimulakan oleh: %2</translation>
     </message>
 </context>
 <context>
-    <name>s3fm::TransferSettingsDialog</name>
-    <message>
-        <source>Transfer Settings</source>
-        <translation>Tetapan Pemindahan</translation>
-    </message>
+    <name>s3fm::TransferSettingsPage</name>
     <message>
         <source> MiB</source>
         <translation> MiB</translation>
@@ -6005,6 +6156,10 @@ Dimulakan oleh: %2</translation>
     <message>
         <source>Version History — %1</source>
         <translation>Sejarah Versi — %1</translation>
+    </message>
+    <message>
+        <source>Versions</source>
+        <translation>Versi</translation>
     </message>
     <message>
         <source>Modified</source>

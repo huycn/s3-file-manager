@@ -76,6 +76,7 @@ private:
     mutable QMutex m_mutex;
     std::shared_ptr<Aws::Auth::AWSCredentialsProvider> m_credentials;
     QHash<QString, std::shared_ptr<Aws::S3::S3Client>> m_clients; // by region
+    quint64 m_proxyGeneration = 0; // network::proxyGeneration() the clients were built with
     QHash<QString, QString> m_bucketRegions;
     QSet<QString> m_unsupported;
 };

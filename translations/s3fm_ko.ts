@@ -26,6 +26,10 @@
         <translation>이름이나 주소를 두 번 클릭하면 바꿀 수 있습니다.</translation>
     </message>
     <message>
+        <source>Bookmarks</source>
+        <translation>책갈피</translation>
+    </message>
+    <message>
         <source>Name</source>
         <translation>이름</translation>
     </message>
@@ -813,6 +817,14 @@
     <message>
         <source>Type a command, bookmark or folder</source>
         <translation>명령, 책갈피 또는 폴더를 입력하세요</translation>
+    </message>
+    <message>
+        <source>Command palette</source>
+        <translation>명령 팔레트</translation>
+    </message>
+    <message>
+        <source>Matches</source>
+        <translation>일치 항목</translation>
     </message>
 </context>
 <context>
@@ -2151,6 +2163,10 @@
         <translation>모든 메시지 제거</translation>
     </message>
     <message>
+        <source>Log messages</source>
+        <translation>로그 메시지</translation>
+    </message>
+    <message>
         <source>Save Log</source>
         <translation>로그 저장</translation>
     </message>
@@ -2346,6 +2362,14 @@
         <translation>다른 패널에서 열기(&amp;O)</translation>
     </message>
     <message>
+        <source>Next Pa&amp;ne</source>
+        <translation>다음 창(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Previous Pan&amp;e</source>
+        <translation>이전 창(&amp;E)</translation>
+    </message>
+    <message>
         <source>&amp;Back</source>
         <translation>뒤로(&amp;B)</translation>
     </message>
@@ -2457,6 +2481,14 @@
     <message>
         <source>Recent location</source>
         <translation>최근 위치</translation>
+    </message>
+    <message>
+        <source>Left file list</source>
+        <translation>왼쪽 파일 목록</translation>
+    </message>
+    <message>
+        <source>Right file list</source>
+        <translation>오른쪽 파일 목록</translation>
     </message>
     <message>
         <source>The last tab of a panel cannot be closed</source>
@@ -2619,6 +2651,10 @@
     <message>
         <source>Cancelled: %1</source>
         <translation>취소됨: %1</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>설정</translation>
     </message>
     <message>
         <source>The new language is used after restarting S3 File Manager.</source>
@@ -3134,8 +3170,8 @@
         <translation>중단된 업로드는 완료되거나 중단될 때까지 파트(및 해당 스토리지 비용)가 유지됩니다. 버킷 수명 주기 규칙으로 자동으로 중단할 수 있습니다.</translation>
     </message>
     <message>
-        <source>Key prefix:</source>
-        <translation>키 접두사:</translation>
+        <source>Key &amp;prefix:</source>
+        <translation>키 접두사(&amp;P):</translation>
     </message>
     <message>
         <source>(whole bucket)</source>
@@ -3144,6 +3180,10 @@
     <message>
         <source>Refresh</source>
         <translation>새로 고침</translation>
+    </message>
+    <message>
+        <source>Incomplete uploads</source>
+        <translation>완료되지 않은 업로드</translation>
     </message>
     <message>
         <source>Key</source>
@@ -3382,6 +3422,10 @@ Started by: %2</source>
         <translation>필터(부분 문자열 또는 와일드카드 * ?) — 닫으려면 Esc</translation>
     </message>
     <message>
+        <source>Filter</source>
+        <translation>필터</translation>
+    </message>
+    <message>
         <source>Cannot search %1</source>
         <translation>%1에서 검색할 수 없습니다</translation>
     </message>
@@ -3488,6 +3532,10 @@ Started by: %2</source>
         <translation>허용:</translation>
     </message>
     <message>
+        <source>Time unit</source>
+        <translation>시간 단위</translation>
+    </message>
+    <message>
         <source>minutes</source>
         <translation>분</translation>
     </message>
@@ -3500,8 +3548,12 @@ Started by: %2</source>
         <translation>일</translation>
     </message>
     <message>
-        <source>Valid for:</source>
-        <translation>유효 기간:</translation>
+        <source>&amp;Valid for:</source>
+        <translation>유효 기간(&amp;V):</translation>
+    </message>
+    <message>
+        <source>Presigned URL</source>
+        <translation>미리 서명된 URL</translation>
     </message>
     <message>
         <source>&amp;Copy URL</source>
@@ -3911,6 +3963,25 @@ Started by: %2</source>
     <message>
         <source>Partial reads are not supported here</source>
         <translation>여기서는 부분 읽기가 지원되지 않습니다</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ProxySettings</name>
+    <message>
+        <source>Enter the proxy address, for example http://proxy.example.com:3128.</source>
+        <translation>프록시 주소를 입력하세요(예: http://proxy.example.com:3128).</translation>
+    </message>
+    <message>
+        <source>Enter the user name in its own field: the address must not contain it.</source>
+        <translation>사용자 이름은 별도 칸에 입력하세요. 주소에 포함할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>The proxy address must look like http://host:port or https://host:port.</source>
+        <translation>프록시 주소는 http://호스트:포트 또는 https://호스트:포트 형식이어야 합니다.</translation>
+    </message>
+    <message>
+        <source>Could not read the proxy password</source>
+        <translation>프록시 암호를 읽을 수 없습니다</translation>
     </message>
 </context>
 <context>
@@ -5152,6 +5223,18 @@ Started by: %2</source>
         <translation>설정</translation>
     </message>
     <message>
+        <source>&amp;General</source>
+        <translation>일반(&amp;G)</translation>
+    </message>
+    <message>
+        <source>&amp;Transfers</source>
+        <translation>전송(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Network</source>
+        <translation>네트워크(&amp;N)</translation>
+    </message>
+    <message>
         <source>System default (%1)</source>
         <translation>시스템 기본값(%1)</translation>
     </message>
@@ -5160,8 +5243,68 @@ Started by: %2</source>
         <translation>언어(&amp;L):</translation>
     </message>
     <message>
+        <source>System default</source>
+        <translation>시스템 기본값</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>밝게</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>어둡게</translation>
+    </message>
+    <message>
+        <source>&amp;Colors:</source>
+        <translation>색 구성(&amp;C):</translation>
+    </message>
+    <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>
         <translation>&lt;small&gt;새 언어는 S3 File Manager을(를) 다시 시작한 후에 적용됩니다.&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>Use the &amp;system proxy settings</source>
+        <translation>시스템 프록시 설정 사용(&amp;S)</translation>
+    </message>
+    <message>
+        <source>N&amp;o proxy</source>
+        <translation>프록시 사용 안 함(&amp;O)</translation>
+    </message>
+    <message>
+        <source>&amp;Manual proxy:</source>
+        <translation>수동 프록시(&amp;M):</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;From the http_proxy, https_proxy and no_proxy environment variables.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;http_proxy, https_proxy, no_proxy 환경 변수에서 가져옵니다.&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>&amp;Address:</source>
+        <translation>주소(&amp;A):</translation>
+    </message>
+    <message>
+        <source>No authentication</source>
+        <translation>인증 없음</translation>
+    </message>
+    <message>
+        <source>&amp;User name:</source>
+        <translation>사용자 이름(&amp;U):</translation>
+    </message>
+    <message>
+        <source>Stored in the system keychain</source>
+        <translation>시스템 키체인에 저장됨</translation>
+    </message>
+    <message>
+        <source>&amp;Password:</source>
+        <translation>암호(&amp;P):</translation>
+    </message>
+    <message>
+        <source>&amp;Bypass for:</source>
+        <translation>예외 호스트(&amp;B):</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;The proxy is used by every connection, from its next request on. Endpoints, timeouts and certificate checks are set per connection in Connections &amp;gt; Manage Connections.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;프록시는 모든 연결에서 다음 요청부터 사용됩니다. 엔드포인트, 시간 제한, 인증서 확인은 연결 &amp;gt; 연결 관리에서 연결별로 설정합니다.&lt;/small&gt;</translation>
     </message>
 </context>
 <context>
@@ -5192,6 +5335,10 @@ Started by: %2</source>
     <message>
         <source>Search commands or keys</source>
         <translation>명령 또는 키 검색</translation>
+    </message>
+    <message>
+        <source>Commands</source>
+        <translation>명령</translation>
     </message>
     <message>
         <source>Command</source>
@@ -5259,6 +5406,10 @@ Started by: %2</source>
     <message>
         <source>SSE-C objects are encrypted with a 256-bit key that you keep. S3 does not store it: &lt;b&gt;if the key is lost, the objects cannot be read&lt;/b&gt;. The key is kept in the system keychain.</source>
         <translation>SSE-C 객체는 사용자가 보관하는 256비트 키로 암호화됩니다. S3는 키를 저장하지 않으므로 &lt;b&gt;키를 잃어버리면 객체를 읽을 수 없습니다&lt;/b&gt;. 키는 시스템 키체인에 보관됩니다.</translation>
+    </message>
+    <message>
+        <source>Customer key</source>
+        <translation>고객 키</translation>
     </message>
     <message>
         <source>base64 (44 characters) or 64 hex digits</source>
@@ -5475,6 +5626,10 @@ Started by: %2</source>
     <message>
         <source>&amp;Compare</source>
         <translation>비교(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Planned changes</source>
+        <translation>예정된 변경 사항</translation>
     </message>
     <message>
         <source>Show &amp;unchanged items</source>
@@ -5946,11 +6101,7 @@ Started by: %2</source>
     </message>
 </context>
 <context>
-    <name>s3fm::TransferSettingsDialog</name>
-    <message>
-        <source>Transfer Settings</source>
-        <translation>전송 설정</translation>
-    </message>
+    <name>s3fm::TransferSettingsPage</name>
     <message>
         <source> MiB</source>
         <translation> MiB</translation>
@@ -6005,6 +6156,10 @@ Started by: %2</source>
     <message>
         <source>Version History — %1</source>
         <translation>버전 기록 — %1</translation>
+    </message>
+    <message>
+        <source>Versions</source>
+        <translation>버전</translation>
     </message>
     <message>
         <source>Modified</source>

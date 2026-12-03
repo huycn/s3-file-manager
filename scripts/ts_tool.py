@@ -30,9 +30,10 @@ RTL_LANGUAGES = {"ar"}
 
 PLACEHOLDER = re.compile(r"%L?(?:\d{1,2}|n)")
 TAG = re.compile(r"</?([a-zA-Z][a-zA-Z0-9]*)[^>]*>")
-# "&x" is an accelerator; "&&" is a literal ampersand.
-ACCEL = re.compile(r"(?<!&)&(?!&)(?=\S)")
-ACCEL_KEY = re.compile(r"(?<!&)&(?!&)(\w)")
+# "&x" is an accelerator; "&&" is a literal ampersand, "&gt;" or "&#38;" an HTML entity.
+ENTITY = r"(?![a-zA-Z]+;|#\d+;)"
+ACCEL = re.compile(r"(?<!&)&(?!&)" + ENTITY + r"(?=\S)")
+ACCEL_KEY = re.compile(r"(?<!&)&(?!&)" + ENTITY + r"(\w)")
 
 # Accelerator uniqueness is checked per context (one class = roughly one window or tab).
 # MainWindow is skipped: its menus are checked on the real window by tst_i18n.

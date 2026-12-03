@@ -33,6 +33,7 @@ VersionHistoryDialog::VersionHistoryDialog(std::shared_ptr<S3VersionService> ser
 
     m_table = new QTableWidget(0, 5, this);
     m_table->setObjectName(QStringLiteral("versions"));
+    m_table->setAccessibleName(tr("Versions"));
     m_table->setHorizontalHeaderLabels(
         {tr("Modified"), tr("Size"), tr("Storage class"), tr("State"), tr("Version ID")});
     m_table->horizontalHeader()->setStretchLastSection(true);

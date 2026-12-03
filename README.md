@@ -59,6 +59,11 @@ A dual-panel (Commander-style) file manager for Amazon S3 and S3-compatible stor
   View > Log (Ctrl+Alt+L) lists recent messages with filters, copy and save
 - Command palette (Ctrl+Shift+P): type part of any command, bookmark, connection or recent
   folder to run or open it
+- Settings (Ctrl+,): language, light or dark colors (or follow the system), transfer
+  concurrency, part sizes, bandwidth limit and retries, and the proxy for all connections
+  (system, none, or manual with optional user name; the password is kept in the keychain)
+- Keyboard and screen reader friendly: every control is named and reachable with Tab;
+  Ctrl+F6 moves between the panel and the open docks
 - Command line: `s3fm [left] [right]` opens local folders or files, `s3://bucket/prefix` or
   S3 URLs in the panels (`s3fm --help` for the options); a file or object opens its folder
   with it selected
@@ -188,6 +193,8 @@ remove it when you are done.
   imported from `~/.aws` refer to the profile by name and copy no keys.
 - **Logs** (stderr and View > Log) never contain secrets or presigned URLs. Error details carry
   S3 request ids. The program writes no log files of its own and no crash dumps.
+- **Proxy** passwords are kept in the keychain too; the settings file holds only the proxy
+  address and user name.
 - **TLS** certificates are verified by default; a connection can turn this off or name its own
   CA bundle. The connection editor warns when verification is off or the endpoint uses `http://`,
   and rejects endpoint URLs with a user name or password in them.

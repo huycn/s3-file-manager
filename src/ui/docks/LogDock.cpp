@@ -1,5 +1,7 @@
 #include "ui/docks/LogDock.h"
 
+#include "ui/Theme.h"
+
 #include <QAction>
 #include <QApplication>
 #include <QClipboard>
@@ -80,8 +82,7 @@ QVariant LogModel::data(const QModelIndex& index, int role) const
     }
     if (role == Qt::ForegroundRole && logSeverity(e.type) >= logSeverity(QtWarningMsg) &&
         index.column() == LevelColumn) {
-        return QColor(logSeverity(e.type) >= logSeverity(QtCriticalMsg) ? QColor(0xc0, 0x1c, 0x28)
-                                                                        : QColor(0xb5, 0x6a, 0x00));
+        return logSeverity(e.type) >= logSeverity(QtCriticalMsg) ? theme::errorText() : theme::warningText();
     }
     return {};
 }
@@ -201,6 +202,7 @@ LogDock::LogDock(LogBuffer* buffer, QWidget* parent) : QDockWidget(tr("Log"), pa
     auto* bar = new QHBoxLayout;
     m_level = new QComboBox(content);
     m_level->setToolTip(tr("Lowest level shown"));
+    m_level->setAccessibleName(m_level->toolTip());
     m_level->addItem(tr("All levels"), logSeverity(QtDebugMsg));
     m_level->addItem(tr("Info and above"), logSeverity(QtInfoMsg));
     m_level->addItem(tr("Warnings and errors"), logSeverity(QtWarningMsg));
@@ -208,11 +210,13 @@ LogDock::LogDock(LogBuffer* buffer, QWidget* parent) : QDockWidget(tr("Log"), pa
     bar->addWidget(m_level);
     m_category = new QComboBox(content);
     m_category->setToolTip(tr("Category"));
+    m_category->setAccessibleName(m_category->toolTip());
     m_category->setSizeAdjustPolicy(QComboBox::AdjustToContents);
     m_category->addItem(tr("All categories"), QString());
     bar->addWidget(m_category);
     m_text = new QLineEdit(content);
     m_text->setPlaceholderText(tr("Filter messages"));
+    m_text->setAccessibleName(tr("Filter messages"));
     m_text->setClearButtonEnabled(true);
     bar->addWidget(m_text, 1);
     const auto button = [content, bar](const QString& text, const QString& tip) {
@@ -229,6 +233,7 @@ LogDock::LogDock(LogBuffer* buffer, QWidget* parent) : QDockWidget(tr("Log"), pa
     layout->addLayout(bar);
 
     m_view = new QTreeView(content);
+    m_view->setAccessibleName(tr("Log messages"));
     m_view->setModel(m_filter);
     m_view->setRootIsDecorated(false);
     m_view->setUniformRowHeights(true);

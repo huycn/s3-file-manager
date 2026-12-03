@@ -28,6 +28,7 @@ TargetDialog::TargetDialog(const QString& title, const QString& prompt, const QS
     label->setWordWrap(true);
     layout->addWidget(label);
     m_edit = new QLineEdit(target, this);
+    label->setBuddy(m_edit);
     layout->addWidget(m_edit);
 
     m_toggle = new QToolButton(this);

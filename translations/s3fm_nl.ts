@@ -26,6 +26,10 @@
         <translation>Dubbelklik op een naam of adres om het te wijzigen.</translation>
     </message>
     <message>
+        <source>Bookmarks</source>
+        <translation>Bladwijzers</translation>
+    </message>
+    <message>
         <source>Name</source>
         <translation>Naam</translation>
     </message>
@@ -815,6 +819,14 @@
     <message>
         <source>Type a command, bookmark or folder</source>
         <translation>Typ een opdracht, bladwijzer of map</translation>
+    </message>
+    <message>
+        <source>Command palette</source>
+        <translation>Opdrachtenpalet</translation>
+    </message>
+    <message>
+        <source>Matches</source>
+        <translation>Overeenkomsten</translation>
     </message>
 </context>
 <context>
@@ -2162,6 +2174,10 @@
         <translation>Alle berichten verwijderen</translation>
     </message>
     <message>
+        <source>Log messages</source>
+        <translation>Logberichten</translation>
+    </message>
+    <message>
         <source>Save Log</source>
         <translation>Logboek opslaan</translation>
     </message>
@@ -2357,6 +2373,14 @@
         <translation>Openen in het &amp;andere paneel</translation>
     </message>
     <message>
+        <source>Next Pa&amp;ne</source>
+        <translation>Volgend &amp;paneel</translation>
+    </message>
+    <message>
+        <source>Previous Pan&amp;e</source>
+        <translation>Vorig pan&amp;eel</translation>
+    </message>
+    <message>
         <source>&amp;Back</source>
         <translation>&amp;Terug</translation>
     </message>
@@ -2468,6 +2492,14 @@
     <message>
         <source>Recent location</source>
         <translation>Recente locatie</translation>
+    </message>
+    <message>
+        <source>Left file list</source>
+        <translation>Linker bestandslijst</translation>
+    </message>
+    <message>
+        <source>Right file list</source>
+        <translation>Rechter bestandslijst</translation>
     </message>
     <message>
         <source>The last tab of a panel cannot be closed</source>
@@ -2635,6 +2667,10 @@
     <message>
         <source>Cancelled: %1</source>
         <translation>Geannuleerd: %1</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Instellingen</translation>
     </message>
     <message>
         <source>The new language is used after restarting S3 File Manager.</source>
@@ -3172,8 +3208,8 @@
         <translation>Onderbroken uploads behouden hun delen (en de opslagkosten daarvan) totdat ze worden voltooid of afgebroken. Een levenscyclusregel van de bucket kan ze automatisch afbreken.</translation>
     </message>
     <message>
-        <source>Key prefix:</source>
-        <translation>Sleutelvoorvoegsel:</translation>
+        <source>Key &amp;prefix:</source>
+        <translation>Sleutel&amp;voorvoegsel:</translation>
     </message>
     <message>
         <source>(whole bucket)</source>
@@ -3182,6 +3218,10 @@
     <message>
         <source>Refresh</source>
         <translation>Vernieuwen</translation>
+    </message>
+    <message>
+        <source>Incomplete uploads</source>
+        <translation>Onvoltooide uploads</translation>
     </message>
     <message>
         <source>Key</source>
@@ -3422,6 +3462,10 @@ Gestart door: %2</translation>
         <translation>Filter (deeltekenreeks of jokertekens * ?) — Esc om te sluiten</translation>
     </message>
     <message>
+        <source>Filter</source>
+        <translation>Filter</translation>
+    </message>
+    <message>
         <source>Cannot search %1</source>
         <translation>Kan niet zoeken in %1</translation>
     </message>
@@ -3531,6 +3575,10 @@ Gestart door: %2</translation>
         <translation>Staat toe:</translation>
     </message>
     <message>
+        <source>Time unit</source>
+        <translation>Tijdseenheid</translation>
+    </message>
+    <message>
         <source>minutes</source>
         <translation>minuten</translation>
     </message>
@@ -3543,8 +3591,12 @@ Gestart door: %2</translation>
         <translation>dagen</translation>
     </message>
     <message>
-        <source>Valid for:</source>
-        <translation>Geldig voor:</translation>
+        <source>&amp;Valid for:</source>
+        <translation>&amp;Geldig gedurende:</translation>
+    </message>
+    <message>
+        <source>Presigned URL</source>
+        <translation>Vooraf ondertekende URL</translation>
     </message>
     <message>
         <source>&amp;Copy URL</source>
@@ -3954,6 +4006,25 @@ Gestart door: %2</translation>
     <message>
         <source>Partial reads are not supported here</source>
         <translation>Gedeeltelijk lezen wordt hier niet ondersteund</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ProxySettings</name>
+    <message>
+        <source>Enter the proxy address, for example http://proxy.example.com:3128.</source>
+        <translation>Voer het proxyadres in, bijvoorbeeld http://proxy.example.com:3128.</translation>
+    </message>
+    <message>
+        <source>Enter the user name in its own field: the address must not contain it.</source>
+        <translation>Voer de gebruikersnaam in het eigen veld in: het adres mag hem niet bevatten.</translation>
+    </message>
+    <message>
+        <source>The proxy address must look like http://host:port or https://host:port.</source>
+        <translation>Het proxyadres moet de vorm http://host:poort of https://host:poort hebben.</translation>
+    </message>
+    <message>
+        <source>Could not read the proxy password</source>
+        <translation>Kan het proxywachtwoord niet lezen</translation>
     </message>
 </context>
 <context>
@@ -5202,6 +5273,18 @@ Gestart door: %2</translation>
         <translation>Instellingen</translation>
     </message>
     <message>
+        <source>&amp;General</source>
+        <translation>&amp;Algemeen</translation>
+    </message>
+    <message>
+        <source>&amp;Transfers</source>
+        <translation>&amp;Overdrachten</translation>
+    </message>
+    <message>
+        <source>&amp;Network</source>
+        <translation>&amp;Netwerk</translation>
+    </message>
+    <message>
         <source>System default (%1)</source>
         <translation>Systeemstandaard (%1)</translation>
     </message>
@@ -5210,8 +5293,68 @@ Gestart door: %2</translation>
         <translation>&amp;Taal:</translation>
     </message>
     <message>
+        <source>System default</source>
+        <translation>Systeemstandaard</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Licht</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Donker</translation>
+    </message>
+    <message>
+        <source>&amp;Colors:</source>
+        <translation>&amp;Kleuren:</translation>
+    </message>
+    <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>
         <translation>&lt;small&gt;De nieuwe taal wordt gebruikt na het herstarten van S3 File Manager.&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>Use the &amp;system proxy settings</source>
+        <translation>Proxy-instellingen van het &amp;systeem gebruiken</translation>
+    </message>
+    <message>
+        <source>N&amp;o proxy</source>
+        <translation>&amp;Geen proxy</translation>
+    </message>
+    <message>
+        <source>&amp;Manual proxy:</source>
+        <translation>Handmatige &amp;proxy:</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;From the http_proxy, https_proxy and no_proxy environment variables.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;Uit de omgevingsvariabelen http_proxy, https_proxy en no_proxy.&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>&amp;Address:</source>
+        <translation>Ad&amp;res:</translation>
+    </message>
+    <message>
+        <source>No authentication</source>
+        <translation>Geen authenticatie</translation>
+    </message>
+    <message>
+        <source>&amp;User name:</source>
+        <translation>Gebr&amp;uikersnaam:</translation>
+    </message>
+    <message>
+        <source>Stored in the system keychain</source>
+        <translation>Opgeslagen in de sleutelbos van het systeem</translation>
+    </message>
+    <message>
+        <source>&amp;Password:</source>
+        <translation>&amp;Wachtwoord:</translation>
+    </message>
+    <message>
+        <source>&amp;Bypass for:</source>
+        <translation>Uitzon&amp;deringen:</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;The proxy is used by every connection, from its next request on. Endpoints, timeouts and certificate checks are set per connection in Connections &amp;gt; Manage Connections.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;De proxy wordt door elke verbinding gebruikt, vanaf het volgende verzoek. Eindpunten, time-outs en certificaatcontrole stelt u per verbinding in via Verbindingen &amp;gt; Verbindingen beheren.&lt;/small&gt;</translation>
     </message>
 </context>
 <context>
@@ -5242,6 +5385,10 @@ Gestart door: %2</translation>
     <message>
         <source>Search commands or keys</source>
         <translation>Opdrachten of toetsen zoeken</translation>
+    </message>
+    <message>
+        <source>Commands</source>
+        <translation>Opdrachten</translation>
     </message>
     <message>
         <source>Command</source>
@@ -5309,6 +5456,10 @@ Gestart door: %2</translation>
     <message>
         <source>SSE-C objects are encrypted with a 256-bit key that you keep. S3 does not store it: &lt;b&gt;if the key is lost, the objects cannot be read&lt;/b&gt;. The key is kept in the system keychain.</source>
         <translation>SSE-C-objecten worden versleuteld met een 256-bits sleutel die u zelf bewaart. S3 slaat deze niet op: &lt;b&gt;als de sleutel verloren gaat, kunnen de objecten niet worden gelezen&lt;/b&gt;. De sleutel wordt bewaard in de sleutelbos van het systeem.</translation>
+    </message>
+    <message>
+        <source>Customer key</source>
+        <translation>Klantsleutel</translation>
     </message>
     <message>
         <source>base64 (44 characters) or 64 hex digits</source>
@@ -5533,6 +5684,10 @@ Gestart door: %2</translation>
     <message>
         <source>&amp;Compare</source>
         <translation>&amp;Vergelijken</translation>
+    </message>
+    <message>
+        <source>Planned changes</source>
+        <translation>Geplande wijzigingen</translation>
     </message>
     <message>
         <source>Show &amp;unchanged items</source>
@@ -6014,11 +6169,7 @@ Gestart door: %2</translation>
     </message>
 </context>
 <context>
-    <name>s3fm::TransferSettingsDialog</name>
-    <message>
-        <source>Transfer Settings</source>
-        <translation>Overdrachtinstellingen</translation>
-    </message>
+    <name>s3fm::TransferSettingsPage</name>
     <message>
         <source> MiB</source>
         <translation> MiB</translation>
@@ -6073,6 +6224,10 @@ Gestart door: %2</translation>
     <message>
         <source>Version History — %1</source>
         <translation>Versiegeschiedenis — %1</translation>
+    </message>
+    <message>
+        <source>Versions</source>
+        <translation>Versies</translation>
     </message>
     <message>
         <source>Modified</source>

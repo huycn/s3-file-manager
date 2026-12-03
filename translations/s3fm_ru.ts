@@ -26,6 +26,10 @@
         <translation>Дважды щёлкните имя или адрес, чтобы изменить его.</translation>
     </message>
     <message>
+        <source>Bookmarks</source>
+        <translation>Закладки</translation>
+    </message>
+    <message>
         <source>Name</source>
         <translation>Имя</translation>
     </message>
@@ -817,6 +821,14 @@
     <message>
         <source>Type a command, bookmark or folder</source>
         <translation>Введите команду, закладку или папку</translation>
+    </message>
+    <message>
+        <source>Command palette</source>
+        <translation>Палитра команд</translation>
+    </message>
+    <message>
+        <source>Matches</source>
+        <translation>Совпадения</translation>
     </message>
 </context>
 <context>
@@ -2173,6 +2185,10 @@
         <translation>Удалить все сообщения</translation>
     </message>
     <message>
+        <source>Log messages</source>
+        <translation>Сообщения журнала</translation>
+    </message>
+    <message>
         <source>Save Log</source>
         <translation>Сохранить журнал</translation>
     </message>
@@ -2368,6 +2384,14 @@
         <translation>Открыть в &amp;другой панели</translation>
     </message>
     <message>
+        <source>Next Pa&amp;ne</source>
+        <translation>Следующая п&amp;анель</translation>
+    </message>
+    <message>
+        <source>Previous Pan&amp;e</source>
+        <translation>Предыдущая пане&amp;ль</translation>
+    </message>
+    <message>
         <source>&amp;Back</source>
         <translation>&amp;Назад</translation>
     </message>
@@ -2479,6 +2503,14 @@
     <message>
         <source>Recent location</source>
         <translation>Недавнее расположение</translation>
+    </message>
+    <message>
+        <source>Left file list</source>
+        <translation>Левый список файлов</translation>
+    </message>
+    <message>
+        <source>Right file list</source>
+        <translation>Правый список файлов</translation>
     </message>
     <message>
         <source>The last tab of a panel cannot be closed</source>
@@ -2651,6 +2683,10 @@
     <message>
         <source>Cancelled: %1</source>
         <translation>Отменено: %1</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Настройки</translation>
     </message>
     <message>
         <source>The new language is used after restarting S3 File Manager.</source>
@@ -3210,8 +3246,8 @@
         <translation>Прерванные загрузки сохраняют свои части (и плату за их хранение), пока не будут завершены или прерваны. Правило жизненного цикла бакета может прерывать их автоматически.</translation>
     </message>
     <message>
-        <source>Key prefix:</source>
-        <translation>Префикс ключа:</translation>
+        <source>Key &amp;prefix:</source>
+        <translation>&amp;Префикс ключа:</translation>
     </message>
     <message>
         <source>(whole bucket)</source>
@@ -3220,6 +3256,10 @@
     <message>
         <source>Refresh</source>
         <translation>Обновить</translation>
+    </message>
+    <message>
+        <source>Incomplete uploads</source>
+        <translation>Незавершённые загрузки</translation>
     </message>
     <message>
         <source>Key</source>
@@ -3462,6 +3502,10 @@ Started by: %2</source>
         <translation>Фильтр (подстрока или подстановочные знаки * ?) — Esc для закрытия</translation>
     </message>
     <message>
+        <source>Filter</source>
+        <translation>Фильтр</translation>
+    </message>
+    <message>
         <source>Cannot search %1</source>
         <translation>Не удалось выполнить поиск в %1</translation>
     </message>
@@ -3574,6 +3618,10 @@ Started by: %2</source>
         <translation>Разрешает:</translation>
     </message>
     <message>
+        <source>Time unit</source>
+        <translation>Единица времени</translation>
+    </message>
+    <message>
         <source>minutes</source>
         <translation>мин</translation>
     </message>
@@ -3586,8 +3634,12 @@ Started by: %2</source>
         <translation>дн.</translation>
     </message>
     <message>
-        <source>Valid for:</source>
-        <translation>Срок действия:</translation>
+        <source>&amp;Valid for:</source>
+        <translation>&amp;Действителен:</translation>
+    </message>
+    <message>
+        <source>Presigned URL</source>
+        <translation>Предподписанный URL</translation>
     </message>
     <message>
         <source>&amp;Copy URL</source>
@@ -3997,6 +4049,25 @@ Started by: %2</source>
     <message>
         <source>Partial reads are not supported here</source>
         <translation>Частичное чтение здесь не поддерживается</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ProxySettings</name>
+    <message>
+        <source>Enter the proxy address, for example http://proxy.example.com:3128.</source>
+        <translation>Введите адрес прокси, например http://proxy.example.com:3128.</translation>
+    </message>
+    <message>
+        <source>Enter the user name in its own field: the address must not contain it.</source>
+        <translation>Введите имя пользователя в отдельном поле: адрес не должен его содержать.</translation>
+    </message>
+    <message>
+        <source>The proxy address must look like http://host:port or https://host:port.</source>
+        <translation>Адрес прокси должен иметь вид http://хост:порт или https://хост:порт.</translation>
+    </message>
+    <message>
+        <source>Could not read the proxy password</source>
+        <translation>Не удалось прочитать пароль прокси</translation>
     </message>
 </context>
 <context>
@@ -5252,6 +5323,18 @@ Started by: %2</source>
         <translation>Настройки</translation>
     </message>
     <message>
+        <source>&amp;General</source>
+        <translation>&amp;Общие</translation>
+    </message>
+    <message>
+        <source>&amp;Transfers</source>
+        <translation>&amp;Передачи</translation>
+    </message>
+    <message>
+        <source>&amp;Network</source>
+        <translation>&amp;Сеть</translation>
+    </message>
+    <message>
         <source>System default (%1)</source>
         <translation>Как в системе (%1)</translation>
     </message>
@@ -5260,8 +5343,68 @@ Started by: %2</source>
         <translation>&amp;Язык:</translation>
     </message>
     <message>
+        <source>System default</source>
+        <translation>Как в системе</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Светлая</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Тёмная</translation>
+    </message>
+    <message>
+        <source>&amp;Colors:</source>
+        <translation>&amp;Цвета:</translation>
+    </message>
+    <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>
         <translation>&lt;small&gt;Новый язык будет применён после перезапуска S3 File Manager.&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>Use the &amp;system proxy settings</source>
+        <translation>Использовать системные настройки п&amp;рокси</translation>
+    </message>
+    <message>
+        <source>N&amp;o proxy</source>
+        <translation>&amp;Без прокси</translation>
+    </message>
+    <message>
+        <source>&amp;Manual proxy:</source>
+        <translation>Прокси &amp;вручную:</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;From the http_proxy, https_proxy and no_proxy environment variables.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;Из переменных окружения http_proxy, https_proxy и no_proxy.&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>&amp;Address:</source>
+        <translation>&amp;Адрес:</translation>
+    </message>
+    <message>
+        <source>No authentication</source>
+        <translation>Без аутентификации</translation>
+    </message>
+    <message>
+        <source>&amp;User name:</source>
+        <translation>&amp;Имя пользователя:</translation>
+    </message>
+    <message>
+        <source>Stored in the system keychain</source>
+        <translation>Хранится в системной связке ключей</translation>
+    </message>
+    <message>
+        <source>&amp;Password:</source>
+        <translation>Паро&amp;ль:</translation>
+    </message>
+    <message>
+        <source>&amp;Bypass for:</source>
+        <translation>Ис&amp;ключения:</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;The proxy is used by every connection, from its next request on. Endpoints, timeouts and certificate checks are set per connection in Connections &amp;gt; Manage Connections.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;Прокси используется всеми подключениями, начиная со следующего запроса. Конечные точки, тайм-ауты и проверка сертификатов настраиваются для каждого подключения в меню Подключения &amp;gt; Управление подключениями.&lt;/small&gt;</translation>
     </message>
 </context>
 <context>
@@ -5292,6 +5435,10 @@ Started by: %2</source>
     <message>
         <source>Search commands or keys</source>
         <translation>Поиск команд или клавиш</translation>
+    </message>
+    <message>
+        <source>Commands</source>
+        <translation>Команды</translation>
     </message>
     <message>
         <source>Command</source>
@@ -5359,6 +5506,10 @@ Started by: %2</source>
     <message>
         <source>SSE-C objects are encrypted with a 256-bit key that you keep. S3 does not store it: &lt;b&gt;if the key is lost, the objects cannot be read&lt;/b&gt;. The key is kept in the system keychain.</source>
         <translation>Объекты SSE-C шифруются 256-битным ключом, который храните вы. S3 его не сохраняет: &lt;b&gt;если ключ утерян, объекты невозможно прочитать&lt;/b&gt;. Ключ хранится в системной связке ключей.</translation>
+    </message>
+    <message>
+        <source>Customer key</source>
+        <translation>Ключ клиента</translation>
     </message>
     <message>
         <source>base64 (44 characters) or 64 hex digits</source>
@@ -5591,6 +5742,10 @@ Started by: %2</source>
     <message>
         <source>&amp;Compare</source>
         <translation>С&amp;равнить</translation>
+    </message>
+    <message>
+        <source>Planned changes</source>
+        <translation>Запланированные изменения</translation>
     </message>
     <message>
         <source>Show &amp;unchanged items</source>
@@ -6082,11 +6237,7 @@ Started by: %2</source>
     </message>
 </context>
 <context>
-    <name>s3fm::TransferSettingsDialog</name>
-    <message>
-        <source>Transfer Settings</source>
-        <translation>Настройки передачи</translation>
-    </message>
+    <name>s3fm::TransferSettingsPage</name>
     <message>
         <source> MiB</source>
         <translation> МиБ</translation>
@@ -6141,6 +6292,10 @@ Started by: %2</source>
     <message>
         <source>Version History — %1</source>
         <translation>История версий — %1</translation>
+    </message>
+    <message>
+        <source>Versions</source>
+        <translation>Версии</translation>
     </message>
     <message>
         <source>Modified</source>

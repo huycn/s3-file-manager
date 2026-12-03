@@ -46,12 +46,17 @@ ViewerDialog::ViewerDialog(const QString& localFile, const QString& title, QWidg
         if (!image.isNull()) {
             m_mode = Mode::Image;
             auto* scroll = new QScrollArea(this);
+            scroll->setAccessibleName(title);
             scroll->setAlignment(Qt::AlignCenter);
             auto* label = new QLabel(scroll);
             QPixmap pixmap = QPixmap::fromImage(image);
             const QSize avail(860, 600);
-            if (pixmap.width() > avail.width() || pixmap.height() > avail.height())
-                pixmap = pixmap.scaled(avail, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+            if (pixmap.width() > avail.width() || pixmap.height() > avail.height()) {
+                // Scale to device pixels so that the picture stays sharp on HiDPI screens.
+                const qreal dpr = devicePixelRatioF();
+                pixmap = pixmap.scaled(avail * dpr, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+                pixmap.setDevicePixelRatio(dpr);
+            }
             label->setPixmap(pixmap);
             scroll->setWidget(label);
             layout->addWidget(scroll, 1);
@@ -65,6 +70,7 @@ ViewerDialog::ViewerDialog(const QString& localFile, const QString& title, QWidg
         if (file.open(QIODevice::ReadOnly))
             content = file.read(kTextLimit);
         m_text = new QPlainTextEdit(this);
+        m_text->setAccessibleName(title);
         m_text->setReadOnly(true);
         m_text->setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
         m_text->setLineWrapMode(QPlainTextEdit::NoWrap);

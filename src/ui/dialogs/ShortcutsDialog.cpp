@@ -51,10 +51,12 @@ ShortcutsDialog::ShortcutsDialog(const QList<Command>& commands, const ShortcutM
     auto* layout = new QVBoxLayout(this);
     m_filter = new QLineEdit(this);
     m_filter->setPlaceholderText(tr("Search commands or keys"));
+    m_filter->setAccessibleName(tr("Search commands or keys"));
     m_filter->setClearButtonEnabled(true);
     layout->addWidget(m_filter);
 
     m_list = new QTreeWidget(this);
+    m_list->setAccessibleName(tr("Commands"));
     m_list->setColumnCount(3);
     m_list->setHeaderLabels({tr("Command"), tr("Menu"), tr("Shortcuts")});
     m_list->setRootIsDecorated(false);
@@ -217,6 +219,14 @@ void ShortcutsDialog::showCurrent()
                        static_cast<QWidget*>(m_reset)})
         w->setEnabled(!id.isEmpty());
     m_updating = false;
+}
+
+ShortcutsDialog::~ShortcutsDialog()
+{
+    // A key edit with focus finishes editing when the dialog goes away (focus out); its
+    // handler must not run on members that are already destroyed.
+    for (QKeySequenceEdit* edit : {m_primary, m_alternative})
+        disconnect(edit, nullptr, this, nullptr);
 }
 
 bool ShortcutsDialog::assign(int slot, const QKeySequence& sequence)

@@ -93,6 +93,7 @@ TransferDock::TransferDock(TransferQueue* queue, QWidget* parent)
 
     m_view = new QTreeView(content);
     m_view->setObjectName(QStringLiteral("transferView"));
+    m_view->setAccessibleName(tr("Transfers"));
     m_view->setModel(m_model);
     m_view->setRootIsDecorated(true);
     m_view->setUniformRowHeights(true);
@@ -206,7 +207,7 @@ void TransferDock::showContextMenu(const QPoint& pos)
     updateActions();
     QMenu menu(this);
     for (const char* name : {"pause", "resume", "cancel", "retry", "", "moveUp", "moveDown", "remove", "",
-                             "pauseAll", "resumeAll", "clearFinished"}) {
+                             "pauseAll", "resumeAll", "clearFinished", "", "settings"}) {
         if (!*name)
             menu.addSeparator();
         else

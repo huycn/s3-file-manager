@@ -39,6 +39,7 @@ public:
 
     ShortcutsDialog(const QList<Command>& commands, const ShortcutMap& current, const QList<FixedKey>& fixed,
                     QWidget* parent = nullptr);
+    ~ShortcutsDialog() override;
 
     ShortcutMap shortcuts() const { return m_shortcuts; }
 

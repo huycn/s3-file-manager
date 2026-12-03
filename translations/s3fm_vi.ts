@@ -26,6 +26,10 @@
         <translation>Nhấp đúp vào tên hoặc địa chỉ để thay đổi.</translation>
     </message>
     <message>
+        <source>Bookmarks</source>
+        <translation>Dấu trang</translation>
+    </message>
+    <message>
         <source>Name</source>
         <translation>Tên</translation>
     </message>
@@ -813,6 +817,14 @@
     <message>
         <source>Type a command, bookmark or folder</source>
         <translation>Nhập lệnh, dấu trang hoặc thư mục</translation>
+    </message>
+    <message>
+        <source>Command palette</source>
+        <translation>Bảng lệnh</translation>
+    </message>
+    <message>
+        <source>Matches</source>
+        <translation>Kết quả khớp</translation>
     </message>
 </context>
 <context>
@@ -2151,6 +2163,10 @@
         <translation>Xóa tất cả thông báo</translation>
     </message>
     <message>
+        <source>Log messages</source>
+        <translation>Thông báo nhật ký</translation>
+    </message>
+    <message>
         <source>Save Log</source>
         <translation>Lưu nhật ký</translation>
     </message>
@@ -2346,6 +2362,14 @@
         <translation>Mở trong bảng &amp;kia</translation>
     </message>
     <message>
+        <source>Next Pa&amp;ne</source>
+        <translation>Ngăn tiếp th&amp;eo</translation>
+    </message>
+    <message>
+        <source>Previous Pan&amp;e</source>
+        <translation>Ngăn trướ&amp;c</translation>
+    </message>
+    <message>
         <source>&amp;Back</source>
         <translation>&amp;Quay lại</translation>
     </message>
@@ -2457,6 +2481,14 @@
     <message>
         <source>Recent location</source>
         <translation>Vị trí gần đây</translation>
+    </message>
+    <message>
+        <source>Left file list</source>
+        <translation>Danh sách tệp bên trái</translation>
+    </message>
+    <message>
+        <source>Right file list</source>
+        <translation>Danh sách tệp bên phải</translation>
     </message>
     <message>
         <source>The last tab of a panel cannot be closed</source>
@@ -2619,6 +2651,10 @@
     <message>
         <source>Cancelled: %1</source>
         <translation>Đã hủy: %1</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Cài đặt</translation>
     </message>
     <message>
         <source>The new language is used after restarting S3 File Manager.</source>
@@ -3134,8 +3170,8 @@
         <translation>Các lần tải lên bị gián đoạn giữ lại các phần (và chi phí lưu trữ của chúng) cho đến khi được hoàn tất hoặc hủy. Một quy tắc vòng đời của bucket có thể tự động hủy chúng.</translation>
     </message>
     <message>
-        <source>Key prefix:</source>
-        <translation>Tiền tố khóa:</translation>
+        <source>Key &amp;prefix:</source>
+        <translation>Tiền tố &amp;khóa:</translation>
     </message>
     <message>
         <source>(whole bucket)</source>
@@ -3144,6 +3180,10 @@
     <message>
         <source>Refresh</source>
         <translation>Làm mới</translation>
+    </message>
+    <message>
+        <source>Incomplete uploads</source>
+        <translation>Các lượt tải lên chưa xong</translation>
     </message>
     <message>
         <source>Key</source>
@@ -3382,6 +3422,10 @@ Bắt đầu bởi: %2</translation>
         <translation>Bộ lọc (chuỗi con hoặc ký tự đại diện * ?) — Esc để đóng</translation>
     </message>
     <message>
+        <source>Filter</source>
+        <translation>Bộ lọc</translation>
+    </message>
+    <message>
         <source>Cannot search %1</source>
         <translation>Không thể tìm kiếm trong %1</translation>
     </message>
@@ -3488,6 +3532,10 @@ Bắt đầu bởi: %2</translation>
         <translation>Cho phép:</translation>
     </message>
     <message>
+        <source>Time unit</source>
+        <translation>Đơn vị thời gian</translation>
+    </message>
+    <message>
         <source>minutes</source>
         <translation>phút</translation>
     </message>
@@ -3500,8 +3548,12 @@ Bắt đầu bởi: %2</translation>
         <translation>ngày</translation>
     </message>
     <message>
-        <source>Valid for:</source>
-        <translation>Hiệu lực trong:</translation>
+        <source>&amp;Valid for:</source>
+        <translation>&amp;Hiệu lực trong:</translation>
+    </message>
+    <message>
+        <source>Presigned URL</source>
+        <translation>URL ký trước</translation>
     </message>
     <message>
         <source>&amp;Copy URL</source>
@@ -3911,6 +3963,25 @@ Bắt đầu bởi: %2</translation>
     <message>
         <source>Partial reads are not supported here</source>
         <translation>Không hỗ trợ đọc một phần ở đây</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ProxySettings</name>
+    <message>
+        <source>Enter the proxy address, for example http://proxy.example.com:3128.</source>
+        <translation>Nhập địa chỉ proxy, ví dụ http://proxy.example.com:3128.</translation>
+    </message>
+    <message>
+        <source>Enter the user name in its own field: the address must not contain it.</source>
+        <translation>Nhập tên người dùng vào ô riêng: địa chỉ không được chứa nó.</translation>
+    </message>
+    <message>
+        <source>The proxy address must look like http://host:port or https://host:port.</source>
+        <translation>Địa chỉ proxy phải có dạng http://host:port hoặc https://host:port.</translation>
+    </message>
+    <message>
+        <source>Could not read the proxy password</source>
+        <translation>Không đọc được mật khẩu proxy</translation>
     </message>
 </context>
 <context>
@@ -5152,6 +5223,18 @@ Bắt đầu bởi: %2</translation>
         <translation>Cài đặt</translation>
     </message>
     <message>
+        <source>&amp;General</source>
+        <translation>&amp;Chung</translation>
+    </message>
+    <message>
+        <source>&amp;Transfers</source>
+        <translation>&amp;Truyền tải</translation>
+    </message>
+    <message>
+        <source>&amp;Network</source>
+        <translation>Mạn&amp;g</translation>
+    </message>
+    <message>
         <source>System default (%1)</source>
         <translation>Mặc định của hệ thống (%1)</translation>
     </message>
@@ -5160,8 +5243,68 @@ Bắt đầu bởi: %2</translation>
         <translation>&amp;Ngôn ngữ:</translation>
     </message>
     <message>
+        <source>System default</source>
+        <translation>Mặc định hệ thống</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Sáng</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Tối</translation>
+    </message>
+    <message>
+        <source>&amp;Colors:</source>
+        <translation>&amp;Màu sắc:</translation>
+    </message>
+    <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>
         <translation>&lt;small&gt;Ngôn ngữ mới sẽ được dùng sau khi khởi động lại S3 File Manager.&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>Use the &amp;system proxy settings</source>
+        <translation>Dùng cài đặt proxy của &amp;hệ thống</translation>
+    </message>
+    <message>
+        <source>N&amp;o proxy</source>
+        <translation>&amp;Không dùng proxy</translation>
+    </message>
+    <message>
+        <source>&amp;Manual proxy:</source>
+        <translation>&amp;Proxy thủ công:</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;From the http_proxy, https_proxy and no_proxy environment variables.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;Lấy từ các biến môi trường http_proxy, https_proxy và no_proxy.&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>&amp;Address:</source>
+        <translation>Đị&amp;a chỉ:</translation>
+    </message>
+    <message>
+        <source>No authentication</source>
+        <translation>Không xác thực</translation>
+    </message>
+    <message>
+        <source>&amp;User name:</source>
+        <translation>Tên người &amp;dùng:</translation>
+    </message>
+    <message>
+        <source>Stored in the system keychain</source>
+        <translation>Được lưu trong chuỗi khóa của hệ thống</translation>
+    </message>
+    <message>
+        <source>&amp;Password:</source>
+        <translation>Mật khẩ&amp;u:</translation>
+    </message>
+    <message>
+        <source>&amp;Bypass for:</source>
+        <translation>&amp;Bỏ qua cho:</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;The proxy is used by every connection, from its next request on. Endpoints, timeouts and certificate checks are set per connection in Connections &amp;gt; Manage Connections.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;Proxy được mọi kết nối sử dụng, kể từ yêu cầu tiếp theo. Điểm cuối, thời gian chờ và kiểm tra chứng chỉ được đặt cho từng kết nối trong Kết nối &amp;gt; Quản lý kết nối.&lt;/small&gt;</translation>
     </message>
 </context>
 <context>
@@ -5192,6 +5335,10 @@ Bắt đầu bởi: %2</translation>
     <message>
         <source>Search commands or keys</source>
         <translation>Tìm lệnh hoặc phím</translation>
+    </message>
+    <message>
+        <source>Commands</source>
+        <translation>Lệnh</translation>
     </message>
     <message>
         <source>Command</source>
@@ -5259,6 +5406,10 @@ Bắt đầu bởi: %2</translation>
     <message>
         <source>SSE-C objects are encrypted with a 256-bit key that you keep. S3 does not store it: &lt;b&gt;if the key is lost, the objects cannot be read&lt;/b&gt;. The key is kept in the system keychain.</source>
         <translation>Đối tượng SSE-C được mã hóa bằng khóa 256 bit do bạn giữ. S3 không lưu khóa này: &lt;b&gt;nếu mất khóa, sẽ không thể đọc các đối tượng&lt;/b&gt;. Khóa được giữ trong chuỗi khóa hệ thống.</translation>
+    </message>
+    <message>
+        <source>Customer key</source>
+        <translation>Khóa khách hàng</translation>
     </message>
     <message>
         <source>base64 (44 characters) or 64 hex digits</source>
@@ -5475,6 +5626,10 @@ Bắt đầu bởi: %2</translation>
     <message>
         <source>&amp;Compare</source>
         <translation>&amp;So sánh</translation>
+    </message>
+    <message>
+        <source>Planned changes</source>
+        <translation>Thay đổi dự kiến</translation>
     </message>
     <message>
         <source>Show &amp;unchanged items</source>
@@ -5946,11 +6101,7 @@ Bắt đầu bởi: %2</translation>
     </message>
 </context>
 <context>
-    <name>s3fm::TransferSettingsDialog</name>
-    <message>
-        <source>Transfer Settings</source>
-        <translation>Cài đặt truyền</translation>
-    </message>
+    <name>s3fm::TransferSettingsPage</name>
     <message>
         <source> MiB</source>
         <translation> MiB</translation>
@@ -6005,6 +6156,10 @@ Bắt đầu bởi: %2</translation>
     <message>
         <source>Version History — %1</source>
         <translation>Lịch sử phiên bản — %1</translation>
+    </message>
+    <message>
+        <source>Versions</source>
+        <translation>Phiên bản</translation>
     </message>
     <message>
         <source>Modified</source>

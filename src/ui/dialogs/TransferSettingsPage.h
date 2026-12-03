@@ -2,20 +2,21 @@
 
 #include "transfer/TransferTypes.h"
 
-#include <QDialog>
+#include <QWidget>
 
 class QCheckBox;
 class QSpinBox;
 
 namespace s3fm {
 
-// Concurrency, multipart, bandwidth and retry settings of the transfer engine.
-class TransferSettingsDialog : public QDialog
+// Concurrency, multipart, bandwidth and retry settings of the transfer engine: the Transfers
+// page of the settings dialog.
+class TransferSettingsPage : public QWidget
 {
     Q_OBJECT
 
 public:
-    explicit TransferSettingsDialog(const TransferSettings& settings, QWidget* parent = nullptr);
+    explicit TransferSettingsPage(const TransferSettings& settings, QWidget* parent = nullptr);
     TransferSettings settings() const;
 
 private:

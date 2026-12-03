@@ -49,8 +49,10 @@ MultipartUploadsDialog::MultipartUploadsDialog(std::shared_ptr<S3VersionService>
     intro->setWordWrap(true);
     layout->addWidget(intro);
     auto* filter = new QHBoxLayout;
-    filter->addWidget(new QLabel(tr("Key prefix:"), this));
+    auto* prefixLabel = new QLabel(tr("Key &prefix:"), this);
+    filter->addWidget(prefixLabel);
     m_prefix = new QLineEdit(prefix, this);
+    prefixLabel->setBuddy(m_prefix);
     m_prefix->setObjectName(QStringLiteral("prefix"));
     m_prefix->setPlaceholderText(tr("(whole bucket)"));
     filter->addWidget(m_prefix, 1);
@@ -60,6 +62,7 @@ MultipartUploadsDialog::MultipartUploadsDialog(std::shared_ptr<S3VersionService>
 
     m_table = new QTableWidget(0, 6, this);
     m_table->setObjectName(QStringLiteral("uploads"));
+    m_table->setAccessibleName(tr("Incomplete uploads"));
     m_table->setHorizontalHeaderLabels(
         {tr("Key"), tr("Started"), tr("Age"), tr("Parts"), tr("Size"), tr("Storage class")});
     m_table->horizontalHeader()->setSectionResizeMode(0, QHeaderView::Stretch);

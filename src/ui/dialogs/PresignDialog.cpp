@@ -45,6 +45,7 @@ PresignDialog::PresignDialog(std::shared_ptr<S3ObjectService> service, const Loc
     m_amount->setValue(1);
     m_unit = new QComboBox(this);
     m_unit->setObjectName(QStringLiteral("unit"));
+    m_unit->setAccessibleName(tr("Time unit"));
     m_unit->addItem(tr("minutes"), 60);
     m_unit->addItem(tr("hours"), 3600);
     m_unit->addItem(tr("days"), 86400);
@@ -52,11 +53,14 @@ PresignDialog::PresignDialog(std::shared_ptr<S3ObjectService> service, const Loc
     expiry->addWidget(m_amount);
     expiry->addWidget(m_unit);
     expiry->addStretch(1);
-    form->addRow(tr("Valid for:"), expiry);
+    auto* expiryLabel = new QLabel(tr("&Valid for:"), this);
+    expiryLabel->setBuddy(m_amount);
+    form->addRow(expiryLabel, expiry);
     layout->addLayout(form);
 
     m_url = new QPlainTextEdit(this);
     m_url->setObjectName(QStringLiteral("url"));
+    m_url->setAccessibleName(tr("Presigned URL"));
     m_url->setReadOnly(true);
     m_url->setMinimumHeight(90);
     layout->addWidget(m_url);
@@ -135,7 +139,10 @@ void PresignDialog::generate()
                 text += u' ' + tr("The expiry was shortened to match them.");
             self->m_warning->setText(text);
         }
-        const QImage qr = qrCode(result->url);
+        // Sharp on HiDPI screens: draw the modules in device pixels, 4 logical pixels each.
+        const qreal dpr = self->devicePixelRatioF();
+        QImage qr = qrCode(result->url, qMax(1, qRound(4 * dpr)));
+        qr.setDevicePixelRatio(qMax(1, qRound(4 * dpr)) / 4.0);
         self->m_qr->setPixmap(qr.isNull() ? QPixmap() : QPixmap::fromImage(qr));
     });
 }

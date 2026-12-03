@@ -133,6 +133,10 @@ private:
     void newTab();
     void closeTab();
     void nextTab();
+    void nextPane();
+    void previousPane();
+    // Moves keyboard focus `step` panes on: the active panel, then each shown dock.
+    void focusPane(int step);
     void previousTab();
     void openInNewTab();
     void addBookmark();
@@ -211,8 +215,9 @@ private:
     void onTransferFinished(TransferJob* job);
     void onConflictRequested(TransferJob* job, const ConflictInfo& info);
     void showNextConflict();
-    void transferSettings();
+    void transferSettings(); // the settings dialog on its Transfers page
     void showSettings();
+    void openSettings(int page);
     void pauseAllTransfers();
     void resumeAllTransfers();
     void clearFinishedTransfers();

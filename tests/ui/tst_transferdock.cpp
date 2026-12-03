@@ -8,8 +8,8 @@
 #include "transfer/TransferJob.h"
 #include "transfer/TransferQueue.h"
 #include "ui/dialogs/ConflictDialog.h"
+#include "ui/dialogs/SettingsDialog.h"
 #include "ui/dialogs/TargetDialog.h"
-#include "ui/dialogs/TransferSettingsDialog.h"
 #include "ui/docks/TransferDock.h"
 #include "ui/mainwindow/MainWindow.h"
 
@@ -207,11 +207,11 @@ private Q_SLOTS:
         TransferSettings s;
         s.maxJobs = 3;
         s.bandwidthLimit = 2048 * 1024;
-        TransferSettingsDialog dialog(s);
+        SettingsDialog dialog(s);
         QCOMPARE(dialog.findChild<QSpinBox*>(QStringLiteral("bandwidth"))->value(), 2048);
         dialog.findChild<QSpinBox*>(QStringLiteral("maxJobs"))->setValue(5);
-        QCOMPARE(dialog.settings().maxJobs, 5);
-        QCOMPARE(dialog.settings().bandwidthLimit, qint64(2048 * 1024));
+        QCOMPARE(dialog.transferSettings().maxJobs, 5);
+        QCOMPARE(dialog.transferSettings().bandwidthLimit, qint64(2048 * 1024));
     }
 
     void mainWindowAsksAboutConflicts()

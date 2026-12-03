@@ -26,6 +26,10 @@
         <translation>बदलने के लिए किसी नाम या पते पर डबल-क्लिक करें।</translation>
     </message>
     <message>
+        <source>Bookmarks</source>
+        <translation>बुकमार्क</translation>
+    </message>
+    <message>
         <source>Name</source>
         <translation>नाम</translation>
     </message>
@@ -815,6 +819,14 @@
     <message>
         <source>Type a command, bookmark or folder</source>
         <translation>कोई कमांड, बुकमार्क या फ़ोल्डर लिखें</translation>
+    </message>
+    <message>
+        <source>Command palette</source>
+        <translation>कमांड पैलेट</translation>
+    </message>
+    <message>
+        <source>Matches</source>
+        <translation>मिलान</translation>
     </message>
 </context>
 <context>
@@ -2162,6 +2174,10 @@
         <translation>सभी संदेश हटाएँ</translation>
     </message>
     <message>
+        <source>Log messages</source>
+        <translation>लॉग संदेश</translation>
+    </message>
+    <message>
         <source>Save Log</source>
         <translation>लॉग सहेजें</translation>
     </message>
@@ -2348,6 +2364,14 @@
         <translation>दूसरे पैनल में खोलें(&amp;O)</translation>
     </message>
     <message>
+        <source>Next Pa&amp;ne</source>
+        <translation>अगला पैन(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Previous Pan&amp;e</source>
+        <translation>पिछला पैन(&amp;E)</translation>
+    </message>
+    <message>
         <source>&amp;Back</source>
         <translation>पीछे(&amp;B)</translation>
     </message>
@@ -2459,6 +2483,14 @@
     <message>
         <source>Recent location</source>
         <translation>हाल का स्थान</translation>
+    </message>
+    <message>
+        <source>Left file list</source>
+        <translation>बाईं फ़ाइल सूची</translation>
+    </message>
+    <message>
+        <source>Right file list</source>
+        <translation>दाईं फ़ाइल सूची</translation>
     </message>
     <message>
         <source>The last tab of a panel cannot be closed</source>
@@ -2626,6 +2658,10 @@
     <message>
         <source>Cancelled: %1</source>
         <translation>रद्द किया गया: %1</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>सेटिंग्स</translation>
     </message>
     <message>
         <source>The new language is used after restarting S3 File Manager.</source>
@@ -3172,8 +3208,8 @@
         <translation>बाधित अपलोड अपने पार्ट (और उनकी स्टोरेज लागत) तब तक बनाए रखते हैं जब तक वे पूर्ण या रद्द न हो जाएँ। बकेट का लाइफ़साइकल नियम उन्हें अपने-आप रद्द कर सकता है।</translation>
     </message>
     <message>
-        <source>Key prefix:</source>
-        <translation>कुंजी प्रीफ़िक्स:</translation>
+        <source>Key &amp;prefix:</source>
+        <translation>कुंजी प्रीफ़िक्स(&amp;P):</translation>
     </message>
     <message>
         <source>(whole bucket)</source>
@@ -3182,6 +3218,10 @@
     <message>
         <source>Refresh</source>
         <translation>रीफ़्रेश करें</translation>
+    </message>
+    <message>
+        <source>Incomplete uploads</source>
+        <translation>अधूरे अपलोड</translation>
     </message>
     <message>
         <source>Key</source>
@@ -3422,6 +3462,10 @@ Started by: %2</source>
         <translation>फ़िल्टर (सबस्ट्रिंग, या वाइल्डकार्ड * ?) — बंद करने के लिए Esc</translation>
     </message>
     <message>
+        <source>Filter</source>
+        <translation>फ़िल्टर</translation>
+    </message>
+    <message>
         <source>Cannot search %1</source>
         <translation>%1 में नहीं खोजा जा सका</translation>
     </message>
@@ -3531,6 +3575,10 @@ Started by: %2</source>
         <translation>अनुमति देता है:</translation>
     </message>
     <message>
+        <source>Time unit</source>
+        <translation>समय की इकाई</translation>
+    </message>
+    <message>
         <source>minutes</source>
         <translation>मिनट</translation>
     </message>
@@ -3543,8 +3591,12 @@ Started by: %2</source>
         <translation>दिन</translation>
     </message>
     <message>
-        <source>Valid for:</source>
-        <translation>मान्य अवधि:</translation>
+        <source>&amp;Valid for:</source>
+        <translation>मान्य अवधि(&amp;V):</translation>
+    </message>
+    <message>
+        <source>Presigned URL</source>
+        <translation>पूर्व-हस्ताक्षरित URL</translation>
     </message>
     <message>
         <source>&amp;Copy URL</source>
@@ -3954,6 +4006,25 @@ Started by: %2</source>
     <message>
         <source>Partial reads are not supported here</source>
         <translation>यहाँ आंशिक पठन समर्थित नहीं है</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::ProxySettings</name>
+    <message>
+        <source>Enter the proxy address, for example http://proxy.example.com:3128.</source>
+        <translation>प्रॉक्सी का पता दर्ज करें, जैसे http://proxy.example.com:3128.</translation>
+    </message>
+    <message>
+        <source>Enter the user name in its own field: the address must not contain it.</source>
+        <translation>उपयोगकर्ता नाम उसके अपने फ़ील्ड में दर्ज करें: पते में यह नहीं होना चाहिए।</translation>
+    </message>
+    <message>
+        <source>The proxy address must look like http://host:port or https://host:port.</source>
+        <translation>प्रॉक्सी का पता http://host:port या https://host:port जैसा होना चाहिए।</translation>
+    </message>
+    <message>
+        <source>Could not read the proxy password</source>
+        <translation>प्रॉक्सी पासवर्ड पढ़ा नहीं जा सका</translation>
     </message>
 </context>
 <context>
@@ -5202,6 +5273,18 @@ Started by: %2</source>
         <translation>सेटिंग्स</translation>
     </message>
     <message>
+        <source>&amp;General</source>
+        <translation>सामान्य(&amp;G)</translation>
+    </message>
+    <message>
+        <source>&amp;Transfers</source>
+        <translation>स्थानांतरण(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Network</source>
+        <translation>नेटवर्क(&amp;N)</translation>
+    </message>
+    <message>
         <source>System default (%1)</source>
         <translation>सिस्टम डिफ़ॉल्ट (%1)</translation>
     </message>
@@ -5210,8 +5293,68 @@ Started by: %2</source>
         <translation>भाषा(&amp;L):</translation>
     </message>
     <message>
+        <source>System default</source>
+        <translation>सिस्टम डिफ़ॉल्ट</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>हल्का</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>गहरा</translation>
+    </message>
+    <message>
+        <source>&amp;Colors:</source>
+        <translation>रंग(&amp;C):</translation>
+    </message>
+    <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>
         <translation>&lt;small&gt;नई भाषा S3 फ़ाइल मैनेजर को पुनः आरंभ करने के बाद लागू होगी।&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>Use the &amp;system proxy settings</source>
+        <translation>सिस्टम की प्रॉक्सी सेटिंग्स का उपयोग करें(&amp;S)</translation>
+    </message>
+    <message>
+        <source>N&amp;o proxy</source>
+        <translation>कोई प्रॉक्सी नहीं(&amp;O)</translation>
+    </message>
+    <message>
+        <source>&amp;Manual proxy:</source>
+        <translation>मैनुअल प्रॉक्सी(&amp;M):</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;From the http_proxy, https_proxy and no_proxy environment variables.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;http_proxy, https_proxy और no_proxy एनवायरनमेंट वैरिएबल से।&lt;/small&gt;</translation>
+    </message>
+    <message>
+        <source>&amp;Address:</source>
+        <translation>पता(&amp;A):</translation>
+    </message>
+    <message>
+        <source>No authentication</source>
+        <translation>कोई प्रमाणीकरण नहीं</translation>
+    </message>
+    <message>
+        <source>&amp;User name:</source>
+        <translation>उपयोगकर्ता नाम(&amp;U):</translation>
+    </message>
+    <message>
+        <source>Stored in the system keychain</source>
+        <translation>सिस्टम कीचेन में सहेजा गया</translation>
+    </message>
+    <message>
+        <source>&amp;Password:</source>
+        <translation>पासवर्ड(&amp;P):</translation>
+    </message>
+    <message>
+        <source>&amp;Bypass for:</source>
+        <translation>इनके लिए बाईपास(&amp;B):</translation>
+    </message>
+    <message>
+        <source>&lt;small&gt;The proxy is used by every connection, from its next request on. Endpoints, timeouts and certificate checks are set per connection in Connections &amp;gt; Manage Connections.&lt;/small&gt;</source>
+        <translation>&lt;small&gt;प्रॉक्सी का उपयोग हर कनेक्शन अपने अगले अनुरोध से करता है। एंडपॉइंट, टाइमआउट और प्रमाणपत्र जाँच हर कनेक्शन के लिए कनेक्शन &amp;gt; कनेक्शन प्रबंधित करें में सेट होते हैं।&lt;/small&gt;</translation>
     </message>
 </context>
 <context>
@@ -5242,6 +5385,10 @@ Started by: %2</source>
     <message>
         <source>Search commands or keys</source>
         <translation>कमांड या कुंजियाँ खोजें</translation>
+    </message>
+    <message>
+        <source>Commands</source>
+        <translation>कमांड</translation>
     </message>
     <message>
         <source>Command</source>
@@ -5309,6 +5456,10 @@ Started by: %2</source>
     <message>
         <source>SSE-C objects are encrypted with a 256-bit key that you keep. S3 does not store it: &lt;b&gt;if the key is lost, the objects cannot be read&lt;/b&gt;. The key is kept in the system keychain.</source>
         <translation>SSE-C ऑब्जेक्ट एक 256-बिट कुंजी से एन्क्रिप्ट किए जाते हैं जिसे आप अपने पास रखते हैं। S3 इसे संग्रहीत नहीं करता: &lt;b&gt;कुंजी खो जाने पर ऑब्जेक्ट पढ़े नहीं जा सकते&lt;/b&gt;। कुंजी सिस्टम कीचेन में रखी जाती है।</translation>
+    </message>
+    <message>
+        <source>Customer key</source>
+        <translation>ग्राहक कुंजी</translation>
     </message>
     <message>
         <source>base64 (44 characters) or 64 hex digits</source>
@@ -5533,6 +5684,10 @@ Started by: %2</source>
     <message>
         <source>&amp;Compare</source>
         <translation>तुलना करें(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Planned changes</source>
+        <translation>नियोजित बदलाव</translation>
     </message>
     <message>
         <source>Show &amp;unchanged items</source>
@@ -6014,11 +6169,7 @@ Started by: %2</source>
     </message>
 </context>
 <context>
-    <name>s3fm::TransferSettingsDialog</name>
-    <message>
-        <source>Transfer Settings</source>
-        <translation>ट्रांसफ़र सेटिंग्स</translation>
-    </message>
+    <name>s3fm::TransferSettingsPage</name>
     <message>
         <source> MiB</source>
         <translation> MiB</translation>
@@ -6073,6 +6224,10 @@ Started by: %2</source>
     <message>
         <source>Version History — %1</source>
         <translation>संस्करण इतिहास — %1</translation>
+    </message>
+    <message>
+        <source>Versions</source>
+        <translation>संस्करण</translation>
     </message>
     <message>
         <source>Modified</source>

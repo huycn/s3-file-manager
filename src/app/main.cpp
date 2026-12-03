@@ -1,5 +1,6 @@
 #include "app/CommandLine.h"
 #include "connections/ConnectionStore.h"
+#include "connections/NetworkSettings.h"
 #include "connections/SecretStore.h"
 #include "core/Async.h"
 #include "core/LogBuffer.h"
@@ -13,6 +14,7 @@
 #include "transfer/TransferQueue.h"
 #include "transfer/TransferStore.h"
 #include "ui/I18n.h"
+#include "ui/Theme.h"
 #include "ui/mainwindow/MainWindow.h"
 
 #include <QAction>
@@ -58,6 +60,7 @@ int main(int argc, char* argv[])
     QApplication::setDesktopFileName(QStringLiteral("io.github.huycn.s3fm"));
     QApplication::setWindowIcon(QIcon(QStringLiteral(":/icons/app.svg")));
     s3fm::installTranslations(app, s3fm::uiLocale()); // before any widget or string is created
+    s3fm::theme::applyColorScheme(s3fm::theme::colorSchemeSetting());
 
     const s3fm::CommandLine commandLine = s3fm::parseCommandLine(QApplication::arguments());
     if (commandLine.outcome != s3fm::CommandLine::Outcome::Run) {
@@ -75,8 +78,17 @@ int main(int argc, char* argv[])
     s3fm::ProviderRegistry registry;
     registry.setLocalProvider(std::make_shared<s3fm::LocalProvider>());
 
-    s3fm::ConnectionStore connections(std::make_shared<s3fm::KeychainSecretStore>());
+    const auto keychain = std::make_shared<s3fm::KeychainSecretStore>();
+    s3fm::ConnectionStore connections(keychain);
     connections.load();
+    // Proxy for all connections (task 11.6); its password is read on first use.
+    s3fm::network::setSecretStore(keychain);
+    {
+        QSettings settings;
+        s3fm::ProxySettings proxy;
+        proxy.load(settings);
+        s3fm::network::setProxy(proxy);
+    }
     QObject::connect(&connections, &s3fm::ConnectionStore::profileInvalidated, &app,
                      [&registry](const QString& id) { registry.invalidateConnection(id); });
     // Locations given on the command line (task 10.9).

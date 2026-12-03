@@ -144,11 +144,14 @@ void PanelView::startDrag(Qt::DropActions supportedActions)
         });
         if (!entries->entries().isEmpty()) {
             const int size = style()->pixelMetric(QStyle::PM_LargeIconSize);
-            QPixmap pixmap = IconCache::instance().iconFor(entries->entries().first()).pixmap(size);
+            const qreal dpr = devicePixelRatioF();
+            QPixmap pixmap =
+                IconCache::instance().iconFor(entries->entries().first()).pixmap(QSize(size, size), dpr);
             if (entries->entries().size() > 1) {
                 const QString count = QString::number(entries->entries().size());
-                QPixmap badged(pixmap.size() + QSize(size / 2, 0));
-                badged.setDevicePixelRatio(pixmap.devicePixelRatio());
+                // Sizes below are logical; the pixmap has the screen's device pixel ratio.
+                QPixmap badged((QSizeF(size + size / 2, size) * dpr).toSize());
+                badged.setDevicePixelRatio(dpr);
                 badged.fill(Qt::transparent);
                 QPainter p(&badged);
                 p.drawPixmap(0, 0, pixmap);

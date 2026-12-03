@@ -42,8 +42,10 @@ DeleteBucketDialog::DeleteBucketDialog(const QString& bucket, const S3BucketServ
             new QCheckBox(tr("&Bypass governance-mode retention (needs s3:BypassGovernanceRetention)"), this);
         m_bypass->setObjectName(QStringLiteral("bypassGovernance"));
         layout->addWidget(m_bypass);
-        layout->addWidget(new QLabel(tr("Type the bucket name to confirm:"), this));
+        auto* confirmLabel = new QLabel(tr("Type the bucket name to confirm:"), this);
+        layout->addWidget(confirmLabel);
         m_confirm = new QLineEdit(this);
+        confirmLabel->setBuddy(m_confirm);
         m_confirm->setObjectName(QStringLiteral("confirmName"));
         m_confirm->setPlaceholderText(bucket);
         layout->addWidget(m_confirm);

@@ -1,7 +1,6 @@
-#include "ui/dialogs/TransferSettingsDialog.h"
+#include "ui/dialogs/TransferSettingsPage.h"
 
 #include <QCheckBox>
-#include <QDialogButtonBox>
 #include <QFormLayout>
 #include <QLabel>
 #include <QSpinBox>
@@ -21,10 +20,9 @@ QSpinBox* spin(QWidget* parent, int min, int max, int value, const QString& suff
 constexpr qint64 kMiB = qint64{1024} * 1024;
 } // namespace
 
-TransferSettingsDialog::TransferSettingsDialog(const TransferSettings& settings, QWidget* parent)
-    : QDialog(parent), m_base(settings)
+TransferSettingsPage::TransferSettingsPage(const TransferSettings& settings, QWidget* parent)
+    : QWidget(parent), m_base(settings)
 {
-    setWindowTitle(tr("Transfer Settings"));
     auto* layout = new QVBoxLayout(this);
     auto* form = new QFormLayout;
     m_jobs = spin(this, 1, 16, settings.maxJobs);
@@ -55,13 +53,10 @@ TransferSettingsDialog::TransferSettingsDialog(const TransferSettings& settings,
         this);
     note->setWordWrap(true);
     layout->addWidget(note);
-    auto* buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
-    connect(buttons, &QDialogButtonBox::accepted, this, &QDialog::accept);
-    connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
-    layout->addWidget(buttons);
+    layout->addStretch(1);
 }
 
-TransferSettings TransferSettingsDialog::settings() const
+TransferSettings TransferSettingsPage::settings() const
 {
     TransferSettings s = m_base;
     s.maxJobs = m_jobs->value();

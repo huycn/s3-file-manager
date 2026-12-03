@@ -33,6 +33,7 @@ SseKeyDialog::SseKeyDialog(ConnectionStore* store, const QString& connectionId, 
     auto* row = new QHBoxLayout;
     m_key = new QLineEdit(this);
     m_key->setObjectName(QStringLiteral("key"));
+    m_key->setAccessibleName(tr("Customer key"));
     m_key->setEchoMode(QLineEdit::Password);
     m_key->setPlaceholderText(tr("base64 (44 characters) or 64 hex digits"));
     row->addWidget(m_key, 1);

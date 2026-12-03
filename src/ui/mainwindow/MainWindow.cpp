@@ -23,6 +23,7 @@
 #include "ui/HeaderColors.h"
 #include "ui/I18n.h"
 #include "ui/RemoteFiles.h"
+#include "ui/Theme.h"
 #include "ui/dialogs/BookmarksDialog.h"
 #include "ui/dialogs/BucketPropertiesDialog.h"
 #include "ui/dialogs/CompareDialog.h"
@@ -40,13 +41,13 @@
 #include "ui/dialogs/ShortcutsDialog.h"
 #include "ui/dialogs/SyncDialog.h"
 #include "ui/dialogs/TargetDialog.h"
-#include "ui/dialogs/TransferSettingsDialog.h"
 #include "ui/dialogs/VersionHistoryDialog.h"
 #include "ui/dialogs/ViewerDialog.h"
 #include "ui/docks/LogDock.h"
 #include "ui/docks/QuickViewDock.h"
 #include "ui/docks/TransferDock.h"
 #include "ui/panel/PanelTabs.h"
+#include "ui/panel/PanelView.h"
 #include "ui/panel/PanelWidget.h"
 
 #include <QApplication>
@@ -323,6 +324,12 @@ void MainWindow::createActions()
     addAction(QStringLiteral("previousTab"), tr("Pre&vious Tab"), {K(Qt::CTRL | Qt::SHIFT | Qt::Key_Tab)},
               &MainWindow::previousTab);
 
+    // Tab stays in the panels (it switches between them), so the docks need their own keys (task 11.4).
+    addAction(QStringLiteral("nextPane"), tr("Next Pa&ne"), {K(Qt::CTRL | Qt::Key_F6)},
+              &MainWindow::nextPane);
+    addAction(QStringLiteral("previousPane"), tr("Previous Pan&e"), {K(Qt::CTRL | Qt::SHIFT | Qt::Key_F6)},
+              &MainWindow::previousPane);
+
     addAction(QStringLiteral("back"), tr("&Back"), {K(Qt::ALT | Qt::Key_Left)}, &MainWindow::goBack);
     addAction(QStringLiteral("forward"), tr("&Forward"), {K(Qt::ALT | Qt::Key_Right)},
               &MainWindow::goForward);
@@ -422,7 +429,10 @@ void MainWindow::createMenus()
                                                   QStringLiteral("openInNewTab"),
                                                   QStringLiteral("closeTab"),
                                                   QStringLiteral("nextTab"),
-                                                  QStringLiteral("previousTab")});
+                                                  QStringLiteral("previousTab"),
+                                                  {},
+                                                  QStringLiteral("nextPane"),
+                                                  QStringLiteral("previousPane")});
     add(menuBar()->addMenu(tr("&Go")), {QStringLiteral("back"),
                                         QStringLiteral("forward"),
                                         QStringLiteral("home"),
@@ -747,9 +757,56 @@ void MainWindow::changeEvent(QEvent* event)
     QMainWindow::changeEvent(event);
 }
 
+void MainWindow::nextPane()
+{
+    focusPane(1);
+}
+
+void MainWindow::previousPane()
+{
+    focusPane(-1);
+}
+
+void MainWindow::focusPane(int step)
+{
+    QList<QWidget*> panes{m_active};
+    for (QDockWidget* dock :
+         {static_cast<QDockWidget*>(m_quickView), static_cast<QDockWidget*>(m_transferDock),
+          static_cast<QDockWidget*>(m_logDock)}) {
+        if (dock && dock->isVisible())
+            panes << dock;
+    }
+    qsizetype current = 0;
+    if (QWidget* focus = QApplication::focusWidget()) {
+        for (qsizetype i = 0; i < panes.size(); ++i) {
+            if (panes[i] == focus || panes[i]->isAncestorOf(focus))
+                current = i;
+        }
+    }
+    const qsizetype n = panes.size();
+    QWidget* target = panes[((current + step) % n + n) % n];
+    if (target == m_active) {
+        m_active->focusView();
+        return;
+    }
+    // The first widget of the dock that takes Tab focus, in focus chain order.
+    for (QWidget* w = target->nextInFocusChain(); w && w != target; w = w->nextInFocusChain()) {
+        if (target->isAncestorOf(w) && w->isVisible() && w->isEnabled() &&
+            (w->focusPolicy() & Qt::TabFocus)) {
+            if (QDockWidget* dock = qobject_cast<QDockWidget*>(target); dock && dock->isFloating())
+                dock->activateWindow();
+            w->setFocus(Qt::ShortcutFocusReason);
+            return;
+        }
+    }
+}
+
 PanelWidget* MainWindow::createPanel(QWidget* parent)
 {
     auto* panel = new PanelWidget(m_registry, parent);
+    // The stack belongs to the left or right PanelTabs (m_leftTabs is set before any tab is added).
+    const bool left = m_leftTabs && parent->parentWidget() == m_leftTabs;
+    panel->view()->setAccessibleName(left ? tr("Left file list") : tr("Right file list"));
     panel->setPlacesMenuBuilder([this](QMenu* menu, PanelWidget* p) { buildPlacesMenu(menu, p); });
     panel->setAddressResolver([this](const QString& text, const Location& current) {
         return resolveAddress(text, current, m_connections ? m_connections->profiles() : QList<ConnectionProfile>{});
@@ -1523,20 +1580,37 @@ void MainWindow::showNextConflict()
 
 void MainWindow::transferSettings()
 {
-    TransferSettingsDialog dialog(m_transfers->settings(), this);
-    if (dialog.exec() != QDialog::Accepted)
-        return;
-    const TransferSettings s = dialog.settings();
-    m_transfers->setSettings(s);
-    QSettings settings;
-    s.save(settings);
+    openSettings(static_cast<int>(SettingsDialog::Page::Transfers));
 }
 
 void MainWindow::showSettings()
 {
-    SettingsDialog dialog(this);
+    openSettings(static_cast<int>(SettingsDialog::Page::General));
+}
+
+void MainWindow::openSettings(int page)
+{
+    SettingsDialog dialog(m_transfers->settings(), this);
+    dialog.setCurrentPage(static_cast<SettingsDialog::Page>(page));
     if (dialog.exec() != QDialog::Accepted)
         return;
+    QSettings settings;
+    const TransferSettings transfers = dialog.transferSettings();
+    m_transfers->setSettings(transfers);
+    transfers.save(settings);
+
+    const ProxySettings proxy = dialog.proxy();
+    if (const std::optional<QString> password = dialog.proxyPassword()) {
+        if (VoidResult stored = network::setProxyPassword(*password); !stored)
+            showErrorMessage(this, tr("Settings"), stored.error()); // the rest still applies
+    }
+    proxy.save(settings);
+    network::setProxy(proxy);
+
+    if (dialog.colorScheme() != theme::colorSchemeSetting()) {
+        QSettings().setValue(QStringLiteral("ui/colorScheme"), dialog.colorScheme());
+        theme::applyColorScheme(dialog.colorScheme()); // right away, unlike the language
+    }
     if (dialog.language() != languageSetting()) {
         setLanguageSetting(dialog.language());
         // Every window builds its texts once, at construction: the language applies on restart.
