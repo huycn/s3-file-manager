@@ -26,6 +26,7 @@ add_library(s3fm_core STATIC
     core/Logging.cpp core/Logging.h
     core/OperationContext.h
     core/Places.cpp core/Places.h
+    core/PrivateFiles.cpp core/PrivateFiles.h
     core/Preview.cpp core/Preview.h
     core/Provider.cpp core/Provider.h
     core/Search.cpp core/Search.h

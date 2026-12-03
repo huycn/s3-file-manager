@@ -80,6 +80,30 @@ private Q_SLOTS:
         p.name = QStringLiteral("AWS");
         p.credentialSource = ConnectionProfile::CredentialSource::DefaultChain;
         QVERIFY(p.validate().isEmpty()); // no endpoint needed for AWS
+        // Credentials in the endpoint would be saved in the settings file (task 11.3).
+        p = sample();
+        p.endpoint = QStringLiteral("https://AKIAEXAMPLE:secret@s3.example.com");
+        QVERIFY(!p.validate().isEmpty());
+        p.endpoint = QStringLiteral("https://user@s3.example.com");
+        QVERIFY(!p.validate().isEmpty());
+    }
+
+    void securityWarning()
+    {
+        ConnectionProfile p = sample();
+        p.verifyTls = true;
+        p.endpoint = QStringLiteral("https://s3.example.com");
+        QVERIFY(p.securityWarning().isEmpty());
+        p.endpoint.clear(); // Amazon S3
+        QVERIFY(p.securityWarning().isEmpty());
+        p.endpoint = QStringLiteral("HTTP://localhost:9000");
+        QVERIFY(p.securityWarning().contains(u"http://"));
+        QCOMPARE(p.securityWarning().count(u'\n'), 0);
+        p.verifyTls = false;
+        QCOMPARE(p.securityWarning().count(u'\n'), 1);
+        p.endpoint = QStringLiteral("https://s3.example.com");
+        QVERIFY(!p.securityWarning().isEmpty());
+        QVERIFY(!p.securityWarning().contains(u"http://"));
     }
 
     void addressingStyle()

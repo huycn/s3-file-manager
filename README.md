@@ -174,7 +174,32 @@ Each module has a Qt logging category (`s3fm.core`, `s3fm.s3`, `s3fm.transfer`,
 QT_LOGGING_RULES="s3fm.*.debug=true" ./build/debug/src/s3fm
 ```
 
-Set `S3FM_AWS_TRACE=1` to enable the AWS SDK's own trace log.
+Set `S3FM_AWS_TRACE=1` to enable the AWS SDK's own trace log. It records request headers,
+which include signatures, session tokens and SSE-C keys, so it goes to a new private folder
+in the temp directory (printed on stderr at startup) and is never deleted by the program:
+remove it when you are done.
+
+## Security
+
+- **Secrets** (secret access keys, session tokens, SSE-C keys) are kept in the system keychain
+  (Secret Service/KWallet, Windows Credential Manager, macOS Keychain). If the keychain is not
+  available, saving fails; they are never written to a file. The settings file holds only
+  non-secret connection details (endpoint, region, access key ID, AWS profile name). Profiles
+  imported from `~/.aws` refer to the profile by name and copy no keys.
+- **Logs** (stderr and View > Log) never contain secrets or presigned URLs. Error details carry
+  S3 request ids. The program writes no log files of its own and no crash dumps.
+- **TLS** certificates are verified by default; a connection can turn this off or name its own
+  CA bundle. The connection editor warns when verification is off or the endpoint uses `http://`,
+  and rejects endpoint URLs with a user name or password in them.
+- **Temporary files** — copies opened for viewing or editing, drag exports, and files staged for
+  copies between connections — are in folders only you can open (0700 on Unix), and copies for
+  viewing, editing and staging are 0600. On Windows the per-user `%TEMP%` and `%LOCALAPPDATA%`
+  already restrict access. Temporary folders are removed when the program exits; after a
+  crash, the next start removes them (copies opened for editing only after a week without
+  changes, as they may hold edits that were never uploaded). Unfinished transfer jobs are kept
+  in a private folder below the app data directory so that they can resume.
+- **Core dumps** made by the operating system may contain secrets held in memory, as for any
+  program that uses them; the program does not disable them.
 
 ## License
 

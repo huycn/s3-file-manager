@@ -2,6 +2,7 @@
 
 #include "core/Async.h"
 #include "core/Logging.h"
+#include "core/PrivateFiles.h"
 #include "transfer/TransferRunner.h"
 #include "transfer/TransferStore.h"
 
@@ -72,8 +73,13 @@ std::shared_ptr<detail::JobCore> TransferQueue::makeCore(const QString& id, cons
     core->registry = m_registry;
     core->store = m_store;
     core->limiter = &m_limiter;
-    core->stagingDir = m_store ? m_store->root() + QStringLiteral("/staging")
-                               : QDir::tempPath() + QStringLiteral("/s3fm-staging");
+    if (m_store) {
+        core->stagingDir = m_store->stagingDir();
+    } else {
+        if (!m_tempStaging)
+            m_tempStaging = std::make_unique<PrivateTempDir>(kStagingTempPrefix);
+        core->stagingDir = m_tempStaging->path() + QStringLiteral("/staging");
+    }
     return core;
 }
 
@@ -359,6 +365,10 @@ int TransferQueue::restore()
         ++restored;
         qCInfo(lcTransfer) << "restored job" << id << jobStateName(state);
     }
+    QStringList ids;
+    for (const TransferJob* j : std::as_const(m_jobs))
+        ids.push_back(j->id());
+    m_store->removeStagingExcept(ids);
     schedule();
     return restored;
 }

@@ -3,6 +3,7 @@
 #include "connections/SecretStore.h"
 #include "core/Async.h"
 #include "core/LogBuffer.h"
+#include "core/PrivateFiles.h"
 #include "core/ProviderRegistry.h"
 #include "providers/local/LocalProvider.h"
 #include "providers/s3/AwsSdk.h"
@@ -64,6 +65,12 @@ int main(int argc, char* argv[])
         report(commandLine.message.trimmed(), error);
         return error ? 2 : 0;
     }
+
+    // Temporary folders of instances that crashed. Copies opened for editing are kept for a
+    // week, in case they hold changes that were never uploaded.
+    s3fm::removeStaleTempDirs(QDir::tempPath(), s3fm::kEditTempPrefix, std::chrono::days(7));
+    s3fm::removeStaleTempDirs(QDir::tempPath(), s3fm::kDragTempPrefix, {});
+    s3fm::removeStaleTempDirs(QDir::tempPath(), s3fm::kStagingTempPrefix, {});
 
     s3fm::ProviderRegistry registry;
     registry.setLocalProvider(std::make_shared<s3fm::LocalProvider>());

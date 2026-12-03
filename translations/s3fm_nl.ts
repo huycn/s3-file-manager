@@ -1396,6 +1396,10 @@
         <translation>Vervang de tijdelijke aanduiding in de eindpunt-URL.</translation>
     </message>
     <message>
+        <source>Do not put a user name or password in the endpoint URL; enter the keys under Credentials.</source>
+        <translation>Zet geen gebruikersnaam of wachtwoord in de eindpunt-URL; voer de sleutels in onder Referenties.</translation>
+    </message>
+    <message>
         <source>Enter the endpoint URL of the S3-compatible service.</source>
         <translation>Voer de eindpunt-URL van de S3-compatibele service in.</translation>
     </message>
@@ -1410,6 +1414,14 @@
     <message>
         <source>Choose an AWS profile.</source>
         <translation>Kies een AWS-profiel.</translation>
+    </message>
+    <message>
+        <source>The endpoint uses http://: file contents and names travel unencrypted.</source>
+        <translation>Het eindpunt gebruikt http://: inhoud en namen van bestanden worden onversleuteld verstuurd.</translation>
+    </message>
+    <message>
+        <source>TLS certificates are not verified: another server could pose as this one.</source>
+        <translation>TLS-certificaten worden niet geverifieerd: een andere server kan zich als deze voordoen.</translation>
     </message>
 </context>
 <context>

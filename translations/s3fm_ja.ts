@@ -1388,6 +1388,10 @@
         <translation>エンドポイント URL のプレースホルダーを置き換えてください。</translation>
     </message>
     <message>
+        <source>Do not put a user name or password in the endpoint URL; enter the keys under Credentials.</source>
+        <translation>エンドポイント URL にユーザー名やパスワードを含めないでください。キーは「認証情報」に入力してください。</translation>
+    </message>
+    <message>
         <source>Enter the endpoint URL of the S3-compatible service.</source>
         <translation>S3 互換サービスのエンドポイント URL を入力してください。</translation>
     </message>
@@ -1402,6 +1406,14 @@
     <message>
         <source>Choose an AWS profile.</source>
         <translation>AWS プロファイルを選択してください。</translation>
+    </message>
+    <message>
+        <source>The endpoint uses http://: file contents and names travel unencrypted.</source>
+        <translation>エンドポイントは http:// を使用しています。ファイルの内容と名前は暗号化されずに送信されます。</translation>
+    </message>
+    <message>
+        <source>TLS certificates are not verified: another server could pose as this one.</source>
+        <translation>TLS 証明書は検証されません。別のサーバーがこのサーバーになりすます可能性があります。</translation>
     </message>
 </context>
 <context>

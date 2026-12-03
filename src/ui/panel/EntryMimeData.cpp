@@ -5,6 +5,7 @@
 #include "core/Format.h"
 #include "core/Logging.h"
 #include "core/OperationContext.h"
+#include "core/PrivateFiles.h"
 #include "core/Provider.h"
 #include "transfer/LocalExport.h"
 
@@ -13,7 +14,6 @@
 #include <QEventLoop>
 #include <QFutureWatcher>
 #include <QProgressDialog>
-#include <QTemporaryDir>
 #include <QTimer>
 #include <QUrl>
 #include <QUuid>
@@ -29,10 +29,11 @@ constexpr QLatin1StringView kText("text/plain");
 constexpr qint64 kGiB = 1024LL * 1024 * 1024;
 std::atomic<qint64> g_maxExportBytes{kGiB};
 
-// Private (0700) folder for drag exports; removed when the program exits.
-QTemporaryDir& exportRoot()
+// Private (0700) folder for drag exports; removed when the program exits. The files in
+// it keep the usual permissions, as drop targets copy them out with their permissions.
+PrivateTempDir& exportRoot()
 {
-    static QTemporaryDir root(QDir::tempPath() + QStringLiteral("/s3fm-drag-XXXXXX"));
+    static PrivateTempDir root(kDragTempPrefix);
     return root;
 }
 

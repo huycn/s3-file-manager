@@ -1396,6 +1396,10 @@
         <translation>एंडपॉइंट URL में प्लेसहोल्डर बदलें।</translation>
     </message>
     <message>
+        <source>Do not put a user name or password in the endpoint URL; enter the keys under Credentials.</source>
+        <translation>एंडपॉइंट URL में उपयोगकर्ता नाम या पासवर्ड न डालें; कुंजियाँ क्रेडेंशियल में दर्ज करें।</translation>
+    </message>
+    <message>
         <source>Enter the endpoint URL of the S3-compatible service.</source>
         <translation>S3-संगत सेवा का एंडपॉइंट URL दर्ज करें।</translation>
     </message>
@@ -1410,6 +1414,14 @@
     <message>
         <source>Choose an AWS profile.</source>
         <translation>कोई AWS प्रोफ़ाइल चुनें।</translation>
+    </message>
+    <message>
+        <source>The endpoint uses http://: file contents and names travel unencrypted.</source>
+        <translation>एंडपॉइंट http:// का उपयोग करता है: फ़ाइलों की सामग्री और नाम बिना एन्क्रिप्शन के भेजे जाते हैं।</translation>
+    </message>
+    <message>
+        <source>TLS certificates are not verified: another server could pose as this one.</source>
+        <translation>TLS प्रमाणपत्र सत्यापित नहीं किए जाते: कोई दूसरा सर्वर इसका रूप धारण कर सकता है।</translation>
     </message>
 </context>
 <context>

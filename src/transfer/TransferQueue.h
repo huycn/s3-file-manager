@@ -13,6 +13,7 @@ class QThreadPool;
 namespace s3fm {
 
 class ProviderRegistry;
+class PrivateTempDir;
 class TransferStore;
 
 // Ordered list of copy/move/delete jobs. Runs up to TransferSettings::maxJobs at a
@@ -78,6 +79,7 @@ private:
 
     ProviderRegistry* m_registry;
     std::shared_ptr<TransferStore> m_store;
+    std::unique_ptr<PrivateTempDir> m_tempStaging; // staging without a store
     TransferSettings m_settings;
     BandwidthLimiter m_limiter;
     QList<TransferJob*> m_jobs;

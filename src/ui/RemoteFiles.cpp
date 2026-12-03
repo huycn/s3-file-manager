@@ -48,8 +48,8 @@ struct DownloadState
 } // namespace
 
 RemoteFiles::RemoteFiles(ProviderRegistry* registry, QWidget* window)
-    : QObject(window), m_registry(registry), m_window(window),
-      m_root(QDir::tempPath() + QStringLiteral("/s3fm-XXXXXX")), m_watcher(new QFileSystemWatcher(this))
+    : QObject(window), m_registry(registry), m_window(window), m_root(kEditTempPrefix),
+      m_watcher(new QFileSystemWatcher(this))
 {
     m_confirm = [this](const QString& title, const QString& text) {
         return QMessageBox::question(m_window, title, text) == QMessageBox::Yes;
@@ -82,7 +82,7 @@ RemoteFiles::~RemoteFiles() = default;
 QString RemoteFiles::localPathFor(const Entry& entry) const
 {
     const QString dir = m_root.path() + u'/' + QUuid::createUuid().toString(QUuid::Id128).left(8);
-    QDir().mkpath(dir);
+    ensurePrivateDir(dir);
     return dir + u'/' + safeFileName(entry.name);
 }
 
@@ -157,7 +157,10 @@ void RemoteFiles::fetch(const Entry& entry, Purpose purpose)
     }
 
     runIo([provider, location = entry.location, path, state] {
-        return provider->download(location, path, state->ctx);
+        VoidResult r = provider->download(location, path, state->ctx);
+        if (r)
+            restrictToOwner(path); // in a private folder too, as editors may save under a new name
+        return r;
     }).then(this, [this, entry, path, purpose, progress](const VoidResult& result) {
         if (progress)
             progress->deleteLater();

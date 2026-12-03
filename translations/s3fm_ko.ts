@@ -1388,6 +1388,10 @@
         <translation>엔드포인트 URL의 자리 표시자를 바꾸십시오.</translation>
     </message>
     <message>
+        <source>Do not put a user name or password in the endpoint URL; enter the keys under Credentials.</source>
+        <translation>엔드포인트 URL에 사용자 이름이나 암호를 넣지 마세요. 키는 자격 증명에 입력하세요.</translation>
+    </message>
+    <message>
         <source>Enter the endpoint URL of the S3-compatible service.</source>
         <translation>S3 호환 서비스의 엔드포인트 URL을 입력하십시오.</translation>
     </message>
@@ -1402,6 +1406,14 @@
     <message>
         <source>Choose an AWS profile.</source>
         <translation>AWS 프로필을 선택하십시오.</translation>
+    </message>
+    <message>
+        <source>The endpoint uses http://: file contents and names travel unencrypted.</source>
+        <translation>엔드포인트가 http://를 사용합니다. 파일 내용과 이름이 암호화되지 않은 채 전송됩니다.</translation>
+    </message>
+    <message>
+        <source>TLS certificates are not verified: another server could pose as this one.</source>
+        <translation>TLS 인증서를 확인하지 않습니다. 다른 서버가 이 서버로 위장할 수 있습니다.</translation>
     </message>
 </context>
 <context>

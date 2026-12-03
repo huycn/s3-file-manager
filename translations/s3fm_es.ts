@@ -1396,6 +1396,10 @@
         <translation>Reemplace el marcador de posición en la URL del punto de enlace.</translation>
     </message>
     <message>
+        <source>Do not put a user name or password in the endpoint URL; enter the keys under Credentials.</source>
+        <translation>No ponga un nombre de usuario ni una contraseña en la URL del punto de enlace; introduzca las claves en Credenciales.</translation>
+    </message>
+    <message>
         <source>Enter the endpoint URL of the S3-compatible service.</source>
         <translation>Introduzca la URL del punto de enlace del servicio compatible con S3.</translation>
     </message>
@@ -1410,6 +1414,14 @@
     <message>
         <source>Choose an AWS profile.</source>
         <translation>Elija un perfil de AWS.</translation>
+    </message>
+    <message>
+        <source>The endpoint uses http://: file contents and names travel unencrypted.</source>
+        <translation>El punto de enlace usa http://: el contenido y los nombres de los archivos viajan sin cifrar.</translation>
+    </message>
+    <message>
+        <source>TLS certificates are not verified: another server could pose as this one.</source>
+        <translation>Los certificados TLS no se verifican: otro servidor podría hacerse pasar por este.</translation>
     </message>
 </context>
 <context>

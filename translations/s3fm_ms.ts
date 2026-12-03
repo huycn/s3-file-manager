@@ -1388,6 +1388,10 @@
         <translation>Gantikan pemegang tempat dalam URL titik akhir.</translation>
     </message>
     <message>
+        <source>Do not put a user name or password in the endpoint URL; enter the keys under Credentials.</source>
+        <translation>Jangan letakkan nama pengguna atau kata laluan dalam URL titik akhir; masukkan kunci di bawah Kelayakan.</translation>
+    </message>
+    <message>
         <source>Enter the endpoint URL of the S3-compatible service.</source>
         <translation>Masukkan URL titik akhir perkhidmatan serasi S3.</translation>
     </message>
@@ -1402,6 +1406,14 @@
     <message>
         <source>Choose an AWS profile.</source>
         <translation>Pilih profil AWS.</translation>
+    </message>
+    <message>
+        <source>The endpoint uses http://: file contents and names travel unencrypted.</source>
+        <translation>Titik akhir menggunakan http://: kandungan dan nama fail dihantar tanpa penyulitan.</translation>
+    </message>
+    <message>
+        <source>TLS certificates are not verified: another server could pose as this one.</source>
+        <translation>Sijil TLS tidak disahkan: pelayan lain boleh menyamar sebagai pelayan ini.</translation>
     </message>
 </context>
 <context>

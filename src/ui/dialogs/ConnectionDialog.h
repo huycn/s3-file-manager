@@ -52,6 +52,7 @@ private:
     void importAwsProfiles();
     void testCurrent();
     void updateCredentialPage();
+    void updateSecurityWarning();
     bool confirmDiscard();
     void setDirty(bool dirty);
 
@@ -72,6 +73,7 @@ private:
     QLineEdit* m_endpoint;
     QComboBox* m_region;
     QComboBox* m_addressing;
+    QLabel* m_securityWarning;
     QComboBox* m_credentialSource;
     QStackedWidget* m_credentialPages;
     QLineEdit* m_accessKey;

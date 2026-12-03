@@ -1396,6 +1396,10 @@
         <translation>এন্ডপয়েন্ট URL-এর প্লেসহোল্ডারটি প্রতিস্থাপন করুন।</translation>
     </message>
     <message>
+        <source>Do not put a user name or password in the endpoint URL; enter the keys under Credentials.</source>
+        <translation>এন্ডপয়েন্ট URL-এ ব্যবহারকারীর নাম বা পাসওয়ার্ড দেবেন না; কীগুলো ক্রেডেনশিয়াল অংশে লিখুন।</translation>
+    </message>
+    <message>
         <source>Enter the endpoint URL of the S3-compatible service.</source>
         <translation>S3-সামঞ্জস্যপূর্ণ সার্ভিসের এন্ডপয়েন্ট URL লিখুন।</translation>
     </message>
@@ -1410,6 +1414,14 @@
     <message>
         <source>Choose an AWS profile.</source>
         <translation>একটি AWS প্রোফাইল বেছে নিন।</translation>
+    </message>
+    <message>
+        <source>The endpoint uses http://: file contents and names travel unencrypted.</source>
+        <translation>এন্ডপয়েন্টটি http:// ব্যবহার করে: ফাইলের বিষয়বস্তু ও নাম এনক্রিপশন ছাড়াই পাঠানো হয়।</translation>
+    </message>
+    <message>
+        <source>TLS certificates are not verified: another server could pose as this one.</source>
+        <translation>TLS সার্টিফিকেট যাচাই করা হয় না: অন্য কোনো সার্ভার এটির ছদ্মবেশ নিতে পারে।</translation>
     </message>
 </context>
 <context>

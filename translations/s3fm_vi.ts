@@ -1388,6 +1388,10 @@
         <translation>Thay thế phần giữ chỗ trong URL điểm cuối.</translation>
     </message>
     <message>
+        <source>Do not put a user name or password in the endpoint URL; enter the keys under Credentials.</source>
+        <translation>Đừng đặt tên người dùng hoặc mật khẩu trong URL điểm cuối; hãy nhập khóa trong mục Thông tin xác thực.</translation>
+    </message>
+    <message>
         <source>Enter the endpoint URL of the S3-compatible service.</source>
         <translation>Nhập URL điểm cuối của dịch vụ tương thích S3.</translation>
     </message>
@@ -1402,6 +1406,14 @@
     <message>
         <source>Choose an AWS profile.</source>
         <translation>Chọn một hồ sơ AWS.</translation>
+    </message>
+    <message>
+        <source>The endpoint uses http://: file contents and names travel unencrypted.</source>
+        <translation>Điểm cuối dùng http://: nội dung và tên tệp được truyền đi mà không mã hóa.</translation>
+    </message>
+    <message>
+        <source>TLS certificates are not verified: another server could pose as this one.</source>
+        <translation>Chứng chỉ TLS không được xác minh: một máy chủ khác có thể giả danh máy chủ này.</translation>
     </message>
 </context>
 <context>

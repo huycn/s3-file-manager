@@ -160,6 +160,11 @@ void ConnectionDialog::buildUi()
     m_addressing->addItem(tr("Virtual-hosted (bucket.host)"), static_cast<int>(Addressing::VirtualHosted));
     m_addressing->addItem(tr("Path style (host/bucket)"), static_cast<int>(Addressing::Path));
     form->addRow(tr("&Addressing:"), m_addressing);
+    m_securityWarning = new QLabel(general);
+    m_securityWarning->setWordWrap(true);
+    m_securityWarning->setObjectName(QStringLiteral("securityWarning"));
+    m_securityWarning->hide();
+    form->addRow(m_securityWarning);
     editorLayout->addWidget(general);
 
     auto* creds = new QGroupBox(tr("Credentials"), m_editor);
@@ -304,6 +309,7 @@ void ConnectionDialog::buildUi()
     m_preset->setObjectName(QStringLiteral("preset"));
     m_endpoint->setObjectName(QStringLiteral("endpoint"));
     m_region->setObjectName(QStringLiteral("region"));
+    m_verifyTls->setObjectName(QStringLiteral("verifyTls"));
     m_credentialSource->setObjectName(QStringLiteral("credentialSource"));
     m_accessKey->setObjectName(QStringLiteral("accessKey"));
     m_secretKey->setObjectName(QStringLiteral("secretKey"));
@@ -324,6 +330,8 @@ void ConnectionDialog::buildUi()
          {m_region, m_addressing, m_credentialSource, m_awsProfile, m_checksums, m_storageClass})
         connect(c, &QComboBox::currentTextChanged, this, markDirty);
     connect(m_verifyTls, &QCheckBox::toggled, this, markDirty);
+    connect(m_verifyTls, &QCheckBox::toggled, this, &ConnectionDialog::updateSecurityWarning);
+    connect(m_endpoint, &QLineEdit::textChanged, this, &ConnectionDialog::updateSecurityWarning);
     connect(m_requestTimeout, &QSpinBox::valueChanged, this, markDirty);
     connect(m_preset, &QComboBox::activated, this, [this] {
         applyPreset(currentData<ConnectionProfile::Preset>(m_preset));
@@ -423,6 +431,7 @@ void ConnectionDialog::loadIntoEditor(const ConnectionProfile& p, bool isNew)
     m_requestTimeout->setValue(p.requestTimeoutMs / 1000);
     m_testResult->clear();
     updateCredentialPage();
+    updateSecurityWarning();
     m_loading = false;
     setDirty(isNew);
 }
@@ -525,6 +534,16 @@ void ConnectionDialog::importAwsProfiles()
                                      : tr("All AWS profiles are already imported."));
     else
         reloadList(last);
+}
+
+void ConnectionDialog::updateSecurityWarning()
+{
+    ConnectionProfile p;
+    p.endpoint = m_endpoint->text().trimmed();
+    p.verifyTls = m_verifyTls->isChecked();
+    const QString warning = p.securityWarning();
+    m_securityWarning->setText(warning);
+    m_securityWarning->setVisible(!warning.isEmpty());
 }
 
 void ConnectionDialog::updateCredentialPage()

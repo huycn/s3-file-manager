@@ -1396,6 +1396,10 @@
         <translation>Substitua o espaço reservado na URL do endpoint.</translation>
     </message>
     <message>
+        <source>Do not put a user name or password in the endpoint URL; enter the keys under Credentials.</source>
+        <translation>Não coloque nome de usuário nem senha na URL do endpoint; informe as chaves em Credenciais.</translation>
+    </message>
+    <message>
         <source>Enter the endpoint URL of the S3-compatible service.</source>
         <translation>Insira a URL do endpoint do serviço compatível com S3.</translation>
     </message>
@@ -1410,6 +1414,14 @@
     <message>
         <source>Choose an AWS profile.</source>
         <translation>Escolha um perfil da AWS.</translation>
+    </message>
+    <message>
+        <source>The endpoint uses http://: file contents and names travel unencrypted.</source>
+        <translation>O endpoint usa http://: o conteúdo e os nomes dos arquivos trafegam sem criptografia.</translation>
+    </message>
+    <message>
+        <source>TLS certificates are not verified: another server could pose as this one.</source>
+        <translation>Os certificados TLS não são verificados: outro servidor poderia se passar por este.</translation>
     </message>
 </context>
 <context>

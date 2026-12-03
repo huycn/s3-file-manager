@@ -194,6 +194,10 @@ QString ConnectionProfile::validate() const
             return Tr::tr("The endpoint must be an http:// or https:// URL.");
         if (endpoint.contains(u'<'))
             return Tr::tr("Replace the placeholder in the endpoint URL.");
+        // It would end up in the settings file and in log messages.
+        if (!url.userInfo().isEmpty())
+            return Tr::tr(
+                "Do not put a user name or password in the endpoint URL; enter the keys under Credentials.");
     } else if (preset != Preset::AmazonS3) {
         return Tr::tr("Enter the endpoint URL of the S3-compatible service.");
     }
@@ -204,6 +208,16 @@ QString ConnectionProfile::validate() const
     if (credentialSource == CredentialSource::AwsProfile && awsProfile.trimmed().isEmpty())
         return Tr::tr("Choose an AWS profile.");
     return {};
+}
+
+QString ConnectionProfile::securityWarning() const
+{
+    QStringList problems;
+    if (QUrl(endpoint).scheme().compare(u"http", Qt::CaseInsensitive) == 0)
+        problems << Tr::tr("The endpoint uses http://: file contents and names travel unencrypted.");
+    if (!verifyTls)
+        problems << Tr::tr("TLS certificates are not verified: another server could pose as this one.");
+    return problems.join(u'\n');
 }
 
 void ConnectionProfile::save(QSettings& s) const

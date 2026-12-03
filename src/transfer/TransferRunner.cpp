@@ -1,6 +1,7 @@
 #include "transfer/TransferRunner.h"
 
 #include "core/Logging.h"
+#include "core/PrivateFiles.h"
 #include "core/Provider.h"
 #include "core/ProviderRegistry.h"
 #include "transfer/TransferStore.h" // IWYU pragma: keep (used through a shared_ptr; include-cleaner misses it)
@@ -900,6 +901,7 @@ VoidResult JobRunner::transferFile(int index, const TransferTask& task, const Lo
         ctx.setProgressHandler(progressFor(0, 0.5));
         if (auto r = m_src->download(from, staging, ctx); !r)
             return r;
+        restrictToOwner(staging);
     }
     ctx.setProgressHandler(progressFor(size, 0.5));
     const VoidResult r = m_dst->upload(staging, target, ctx);

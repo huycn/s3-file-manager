@@ -1388,6 +1388,10 @@
         <translation>请替换终端节点 URL 中的占位符。</translation>
     </message>
     <message>
+        <source>Do not put a user name or password in the endpoint URL; enter the keys under Credentials.</source>
+        <translation>请勿在终端节点 URL 中填写用户名或密码；请在“凭证”中输入密钥。</translation>
+    </message>
+    <message>
         <source>Enter the endpoint URL of the S3-compatible service.</source>
         <translation>请输入 S3 兼容服务的终端节点 URL。</translation>
     </message>
@@ -1402,6 +1406,14 @@
     <message>
         <source>Choose an AWS profile.</source>
         <translation>请选择 AWS 配置文件。</translation>
+    </message>
+    <message>
+        <source>The endpoint uses http://: file contents and names travel unencrypted.</source>
+        <translation>终端节点使用 http://：文件内容和名称以未加密方式传输。</translation>
+    </message>
+    <message>
+        <source>TLS certificates are not verified: another server could pose as this one.</source>
+        <translation>不验证 TLS 证书：其他服务器可能冒充此服务器。</translation>
     </message>
 </context>
 <context>

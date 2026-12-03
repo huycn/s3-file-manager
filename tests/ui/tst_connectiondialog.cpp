@@ -3,7 +3,9 @@
 #include "ui/dialogs/ConnectionDialog.h"
 
 #include <QApplication>
+#include <QCheckBox>
 #include <QComboBox>
+#include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
 #include <QMessageBox>
@@ -78,6 +80,29 @@ private Q_SLOTS:
         QVERIFY(id->isReadOnly());
         QVERIFY(!dialog.editedSecret().has_value());
         QCOMPARE(dialog.findChild<QListWidget*>()->count(), 1);
+    }
+
+    void insecureSettingsWarned()
+    {
+        auto secrets = std::make_shared<MemorySecretStore>();
+        ConnectionStore store(secrets, m_tmp.filePath(QStringLiteral("warning.ini")));
+        ConnectionDialog dialog(&store);
+        dialog.show();
+        auto* endpoint = child<QLineEdit>(dialog, "endpoint");
+        auto* verifyTls = child<QCheckBox>(dialog, "verifyTls");
+        auto* warning = child<QLabel>(dialog, "securityWarning");
+        QVERIFY(verifyTls->isChecked()); // on by default
+        endpoint->setText(QStringLiteral("https://s3.example.com"));
+        QVERIFY(warning->isHidden());
+        endpoint->setText(QStringLiteral("http://s3.example.com"));
+        QVERIFY(!warning->isHidden());
+        QVERIFY(warning->text().contains(u"http://"));
+        endpoint->setText(QStringLiteral("https://s3.example.com"));
+        QVERIFY(warning->isHidden());
+        verifyTls->setChecked(false);
+        QVERIFY(!warning->isHidden());
+        verifyTls->setChecked(true);
+        QVERIFY(warning->isHidden());
     }
 
     void presetFillsEndpoint()

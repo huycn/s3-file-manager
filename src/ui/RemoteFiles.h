@@ -2,11 +2,11 @@
 
 #include "core/Entry.h"
 #include "core/Error.h"
+#include "core/PrivateFiles.h"
 
 #include <QHash>
 #include <QObject>
 #include <QPointer>
-#include <QTemporaryDir>
 #include <QTimer>
 
 #include <functional>
@@ -80,7 +80,7 @@ private:
 
     ProviderRegistry* m_registry;
     QPointer<QWidget> m_window;
-    QTemporaryDir m_root;
+    PrivateTempDir m_root; // below the temp folder; files in it are owner-only
     QFileSystemWatcher* m_watcher;
     QHash<QString, EditSession> m_sessions; // by local path
     QTimer m_changeTimer;

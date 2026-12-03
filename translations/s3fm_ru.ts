@@ -1404,6 +1404,10 @@
         <translation>Замените заполнитель в URL конечной точки.</translation>
     </message>
     <message>
+        <source>Do not put a user name or password in the endpoint URL; enter the keys under Credentials.</source>
+        <translation>Не указывайте имя пользователя или пароль в URL конечной точки; введите ключи в разделе «Учётные данные».</translation>
+    </message>
+    <message>
         <source>Enter the endpoint URL of the S3-compatible service.</source>
         <translation>Введите URL конечной точки S3-совместимого сервиса.</translation>
     </message>
@@ -1418,6 +1422,14 @@
     <message>
         <source>Choose an AWS profile.</source>
         <translation>Выберите профиль AWS.</translation>
+    </message>
+    <message>
+        <source>The endpoint uses http://: file contents and names travel unencrypted.</source>
+        <translation>Конечная точка использует http://: содержимое и имена файлов передаются без шифрования.</translation>
+    </message>
+    <message>
+        <source>TLS certificates are not verified: another server could pose as this one.</source>
+        <translation>Сертификаты TLS не проверяются: другой сервер может выдать себя за этот.</translation>
     </message>
 </context>
 <context>

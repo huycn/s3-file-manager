@@ -1,12 +1,16 @@
 #include "transfer/TransferStore.h"
 
 #include "core/Logging.h"
+#include "core/PrivateFiles.h"
 
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QSaveFile>
+
+#include <algorithm>
 
 namespace s3fm {
 
@@ -57,7 +61,30 @@ TaskState stateFromCode(QStringView c)
 
 TransferStore::TransferStore(QString root) : m_root(std::move(root))
 {
-    QDir().mkpath(m_root);
+    // Job files name every object and staging files hold their contents.
+    if (!ensurePrivateDir(m_root))
+        qCWarning(lcTransfer) << "cannot create" << m_root;
+}
+
+QString TransferStore::stagingDir() const
+{
+    return m_root + QStringLiteral("/staging");
+}
+
+int TransferStore::removeStagingExcept(const QStringList& jobIds) const
+{
+    int removed = 0;
+    const QFileInfoList files = QDir(stagingDir()).entryInfoList(QDir::Files | QDir::Hidden | QDir::System);
+    for (const QFileInfo& file : files) {
+        const QString name = file.fileName();
+        const bool live = std::any_of(jobIds.cbegin(), jobIds.cend(),
+                                      [&name](const QString& id) { return name.startsWith(id + u'-'); });
+        if (!live && QFile::remove(file.absoluteFilePath()))
+            ++removed;
+    }
+    if (removed > 0)
+        qCInfo(lcTransfer) << "removed" << removed << "staging file(s) of finished jobs";
+    return removed;
 }
 
 QString TransferStore::jobDir(const QString& id) const

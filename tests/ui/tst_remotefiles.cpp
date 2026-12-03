@@ -6,6 +6,7 @@
 #include "ui/dialogs/ViewerDialog.h"
 
 #include <QFile>
+#include <QFileInfo>
 #include <QImage>
 #include <QMainWindow>
 #include <QSignalSpy>
@@ -127,6 +128,17 @@ private Q_SLOTS:
         const QString path = fetched.first().first().toString();
         QVERIFY(path.endsWith(QStringLiteral("/view me.txt")));
         QCOMPARE(readFile(path), QByteArray("content to view"));
+        // Only the owner can read the copy and the folders above it (task 11.3).
+        QVERIFY(QFileInfo(path).absolutePath().contains(u"/s3fm-edit-"));
+#ifdef Q_OS_UNIX
+        const QFileDevice::Permissions others = QFileDevice::ReadGroup | QFileDevice::WriteGroup |
+                                                QFileDevice::ExeGroup | QFileDevice::ReadOther |
+                                                QFileDevice::WriteOther | QFileDevice::ExeOther;
+        QCOMPARE(QFileInfo(path).permissions() & others, QFileDevice::Permissions());
+        const QFileInfo folder(QFileInfo(path).absolutePath());
+        QCOMPARE(folder.permissions() & others, QFileDevice::Permissions());
+        QCOMPARE(QFileInfo(folder.absolutePath()).permissions() & others, QFileDevice::Permissions());
+#endif
     }
 
     void editUploadsChanges()

@@ -75,6 +75,9 @@ struct ConnectionProfile
     bool requesterPays(const QString& bucket) const;
     // Validation for the editor. Returns an empty string when valid.
     QString validate() const;
+    // What makes the connection insecure (unencrypted endpoint, certificates not checked),
+    // for a warning in the editor. Empty when nothing does.
+    QString securityWarning() const;
 
     void save(QSettings& settings) const; // into the current group
     static ConnectionProfile load(QSettings& settings);

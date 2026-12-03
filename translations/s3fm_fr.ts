@@ -1396,6 +1396,10 @@
         <translation>Remplacez l&apos;espace réservé dans l&apos;URL du point de terminaison.</translation>
     </message>
     <message>
+        <source>Do not put a user name or password in the endpoint URL; enter the keys under Credentials.</source>
+        <translation>Ne mettez ni nom d&apos;utilisateur ni mot de passe dans l&apos;URL du point de terminaison ; saisissez les clés sous Informations d&apos;identification.</translation>
+    </message>
+    <message>
         <source>Enter the endpoint URL of the S3-compatible service.</source>
         <translation>Saisissez l&apos;URL du point de terminaison du service compatible S3.</translation>
     </message>
@@ -1410,6 +1414,14 @@
     <message>
         <source>Choose an AWS profile.</source>
         <translation>Choisissez un profil AWS.</translation>
+    </message>
+    <message>
+        <source>The endpoint uses http://: file contents and names travel unencrypted.</source>
+        <translation>Le point de terminaison utilise http:// : le contenu et les noms des fichiers circulent sans chiffrement.</translation>
+    </message>
+    <message>
+        <source>TLS certificates are not verified: another server could pose as this one.</source>
+        <translation>Les certificats TLS ne sont pas vérifiés : un autre serveur pourrait se faire passer pour celui-ci.</translation>
     </message>
 </context>
 <context>

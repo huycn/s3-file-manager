@@ -5,6 +5,7 @@
 #include <QList>
 #include <QMutex>
 #include <QString>
+#include <QStringList>
 
 namespace s3fm {
 
@@ -38,6 +39,10 @@ public:
     explicit TransferStore(QString root);
 
     const QString& root() const { return m_root; }
+    // Files of jobs that copy between connections pass through here (below root()).
+    QString stagingDir() const;
+    // Removes staging files that belong to none of `jobIds` (left by a crash). Returns how many.
+    int removeStagingExcept(const QStringList& jobIds) const;
     QString jobDir(const QString& id) const;
 
     void saveJob(const JobRecord& job);
