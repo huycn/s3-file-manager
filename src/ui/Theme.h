@@ -28,15 +28,14 @@ QColor errorBannerText(const QPalette& palette = QGuiApplication::palette());
 QColor compareColor(CompareState state, const QPalette& palette = QGuiApplication::palette());
 
 // Runs `apply` now and again whenever the application palette changes (the system switched
-// between light and dark, or the colour scheme setting changed), for as long as `widget` lives.
+// between light and dark), for as long as `widget` lives.
 void follow(QWidget* widget, const std::function<void(QWidget*)>& apply);
 
 // Error colour for a label's text, following palette changes.
 void useErrorText(QWidget* label);
 
-// Applies the colour scheme setting ("system", "light" or "dark"; Qt 6.8+) and, on Windows,
-// a style that can draw it (the default "windowsvista" style is always light).
-void applyColorScheme(const QString& scheme);
-QString colorSchemeSetting(); // from QSettings "ui/colorScheme", default "system"
+// Colours always follow the system's light or dark scheme. On Windows this picks a style that can
+// draw the current one (the default "windowsvista" style is always light), now and on every switch.
+void followSystemColorScheme();
 
 } // namespace s3fm::theme

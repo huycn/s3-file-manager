@@ -2354,6 +2354,10 @@
         <translation>隠しファイルを表示(&amp;H)</translation>
     </message>
     <message>
+        <source>Function &amp;Key Bar</source>
+        <translation>ファンクション キー バー(&amp;K)</translation>
+    </message>
+    <message>
         <source>&amp;Swap Panels</source>
         <translation>パネルを入れ替え(&amp;S)</translation>
     </message>
@@ -5241,22 +5245,6 @@ Started by: %2</source>
     <message>
         <source>&amp;Language:</source>
         <translation>言語(&amp;L)：</translation>
-    </message>
-    <message>
-        <source>System default</source>
-        <translation>システムの既定</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <translation>ライト</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>ダーク</translation>
-    </message>
-    <message>
-        <source>&amp;Colors:</source>
-        <translation>配色(&amp;C)：</translation>
     </message>
     <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>

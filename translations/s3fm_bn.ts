@@ -2365,6 +2365,10 @@
         <translation>লুকানো ফাইল দেখান(&amp;H)</translation>
     </message>
     <message>
+        <source>Function &amp;Key Bar</source>
+        <translation>ফাংশন কী বার(&amp;K)</translation>
+    </message>
+    <message>
         <source>&amp;Swap Panels</source>
         <translation>প্যানেল অদলবদল করুন(&amp;S)</translation>
     </message>
@@ -5291,22 +5295,6 @@ Started by: %2</source>
     <message>
         <source>&amp;Language:</source>
         <translation>ভাষা(&amp;L):</translation>
-    </message>
-    <message>
-        <source>System default</source>
-        <translation>সিস্টেম ডিফল্ট</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <translation>হালকা</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>গাঢ়</translation>
-    </message>
-    <message>
-        <source>&amp;Colors:</source>
-        <translation>রং(&amp;C):</translation>
     </message>
     <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>

@@ -63,15 +63,6 @@ QWidget* SettingsDialog::createGeneralPage()
     const int current = m_language->findData(languageSetting());
     m_language->setCurrentIndex(current < 0 ? 0 : current);
     form->addRow(tr("&Language:"), m_language);
-
-    m_colorScheme = new QComboBox(page);
-    m_colorScheme->setObjectName(QStringLiteral("colorScheme"));
-    m_colorScheme->addItem(tr("System default"), QStringLiteral("system"));
-    m_colorScheme->addItem(tr("Light"), QStringLiteral("light"));
-    m_colorScheme->addItem(tr("Dark"), QStringLiteral("dark"));
-    const int scheme = m_colorScheme->findData(theme::colorSchemeSetting());
-    m_colorScheme->setCurrentIndex(scheme < 0 ? 0 : scheme);
-    form->addRow(tr("&Colors:"), m_colorScheme);
     layout->addLayout(form);
 
     auto* note =
@@ -187,11 +178,6 @@ SettingsDialog::Page SettingsDialog::currentPage() const
 QString SettingsDialog::language() const
 {
     return m_language->currentData().toString();
-}
-
-QString SettingsDialog::colorScheme() const
-{
-    return m_colorScheme->currentData().toString();
 }
 
 TransferSettings SettingsDialog::transferSettings() const

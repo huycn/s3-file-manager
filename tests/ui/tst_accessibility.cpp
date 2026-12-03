@@ -41,6 +41,7 @@
 #include "ui/panel/PanelWidget.h"
 
 #include <QAction>
+#include <QApplication>
 #include <QLineEdit>
 #include <QAbstractButton>
 #include <QDockWidget>
@@ -282,23 +283,34 @@ private Q_SLOTS:
         return (std::max(la, lb) + 0.05) / (std::min(la, lb) + 0.05);
     }
 
-    // The colour scheme setting switches the palette, and the meaningful colours stay readable
-    // (4.5:1) on both, also in a widget that follows palette changes.
+    // The system's light or dark palette (Breeze's colours here): the meaningful colours stay
+    // readable (4.5:1) on both, also in a widget that follows palette changes.
     void colorSchemes_data()
     {
-        QTest::addColumn<QString>("scheme");
+        QTest::addColumn<QColor>("window");
+        QTest::addColumn<QColor>("base");
+        QTest::addColumn<QColor>("text");
         QTest::addColumn<bool>("dark");
-        QTest::newRow("dark") << u"dark"_s << true;
-        QTest::newRow("light") << u"light"_s << false;
+        QTest::newRow("dark") << QColor(0x20, 0x23, 0x26) << QColor(0x14, 0x16, 0x18)
+                              << QColor(0xfc, 0xfc, 0xfc) << true;
+        QTest::newRow("light") << QColor(0xef, 0xf0, 0xf1) << QColor(Qt::white) << QColor(0x23, 0x26, 0x27)
+                               << false;
     }
 
     void colorSchemes()
     {
-        QFETCH(QString, scheme);
+        QFETCH(QColor, window);
+        QFETCH(QColor, base);
+        QFETCH(QColor, text);
         QFETCH(bool, dark);
         QLabel label(u"error"_s);
         theme::useErrorText(&label);
-        theme::applyColorScheme(scheme);
+        QPalette system;
+        system.setColor(QPalette::Window, window);
+        system.setColor(QPalette::Base, base);
+        for (QPalette::ColorRole r : {QPalette::WindowText, QPalette::Text, QPalette::ButtonText})
+            system.setColor(r, text);
+        QApplication::setPalette(system); // as when the system switches
         const QPalette pal = QGuiApplication::palette();
         QCOMPARE(theme::isDark(pal), dark);
         QTRY_COMPARE(label.palette().color(QPalette::WindowText),
@@ -315,7 +327,7 @@ private Q_SLOTS:
         QVERIFY(contrast(theme::errorBannerText(pal), theme::errorBannerBackground(pal)) >= 4.5);
     }
 
-    void cleanupTestCase() { theme::applyColorScheme(u"system"_s); }
+    void cleanupTestCase() { QApplication::setPalette(QPalette()); }
 };
 
 QTEST_MAIN(TestAccessibility)

@@ -249,7 +249,7 @@ PanelWidget::PanelWidget(ProviderRegistry* registry, QWidget* parent)
     m_status = new QLabel(this);
     m_status->setObjectName(QStringLiteral("status"));
     m_status->setTextInteractionFlags(Qt::TextSelectableByMouse);
-    m_status->setContentsMargins(4, 0, 4, 0);
+    m_status->setContentsMargins(4, 3, 4, 3);
     layout->addWidget(m_status);
 
     // Wiring

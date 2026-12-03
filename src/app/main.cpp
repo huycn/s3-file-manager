@@ -60,7 +60,7 @@ int main(int argc, char* argv[])
     QApplication::setDesktopFileName(QStringLiteral("io.github.huycn.s3fm"));
     QApplication::setWindowIcon(QIcon(QStringLiteral(":/icons/app.svg")));
     s3fm::installTranslations(app, s3fm::uiLocale()); // before any widget or string is created
-    s3fm::theme::applyColorScheme(s3fm::theme::colorSchemeSetting());
+    s3fm::theme::followSystemColorScheme();
 
     const s3fm::CommandLine commandLine = s3fm::parseCommandLine(QApplication::arguments());
     if (commandLine.outcome != s3fm::CommandLine::Outcome::Run) {

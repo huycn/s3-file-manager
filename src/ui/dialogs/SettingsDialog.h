@@ -43,7 +43,6 @@ public:
     // Chosen UI language code ("de", "zh_CN", ...); empty = follow the system.
     QString language() const;
     // "system", "light" or "dark".
-    QString colorScheme() const;
     TransferSettings transferSettings() const;
     ProxySettings proxy() const;
     // The proxy password to store: a new one, or empty to remove it (the user name was
@@ -58,7 +57,6 @@ private:
     QTabWidget* m_tabs;
     QDialogButtonBox* m_buttons = nullptr;
     QComboBox* m_language;
-    QComboBox* m_colorScheme;
     TransferSettingsPage* m_transfers;
     QRadioButton* m_proxySystem;
     QRadioButton* m_proxyNone;

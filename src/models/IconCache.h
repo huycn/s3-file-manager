@@ -18,7 +18,7 @@ public:
 
 private:
     QIcon mimeIcon(const QString& fileName);
-    QHash<QString, QIcon> m_byMime;
+    QHash<QString, QIcon> m_byMime; // by MIME type; on Windows by ".suffix" (shell icons)
     QIcon m_folder, m_folderLink, m_file, m_bucket, m_connection, m_drive, m_up;
     bool m_initialized = false;
     void init();

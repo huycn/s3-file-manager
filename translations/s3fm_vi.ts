@@ -2354,6 +2354,10 @@
         <translation>&amp;Hiện tệp ẩn</translation>
     </message>
     <message>
+        <source>Function &amp;Key Bar</source>
+        <translation>Thanh &amp;phím chức năng</translation>
+    </message>
+    <message>
         <source>&amp;Swap Panels</source>
         <translation>Đổi chỗ hai &amp;bảng</translation>
     </message>
@@ -5241,22 +5245,6 @@ Bắt đầu bởi: %2</translation>
     <message>
         <source>&amp;Language:</source>
         <translation>&amp;Ngôn ngữ:</translation>
-    </message>
-    <message>
-        <source>System default</source>
-        <translation>Mặc định hệ thống</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <translation>Sáng</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>Tối</translation>
-    </message>
-    <message>
-        <source>&amp;Colors:</source>
-        <translation>&amp;Màu sắc:</translation>
     </message>
     <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>

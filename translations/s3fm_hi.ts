@@ -2356,6 +2356,10 @@
         <translation>छिपी फ़ाइलें दिखाएँ(&amp;H)</translation>
     </message>
     <message>
+        <source>Function &amp;Key Bar</source>
+        <translation>फ़ंक्शन कुंजी बार(&amp;K)</translation>
+    </message>
+    <message>
         <source>&amp;Swap Panels</source>
         <translation>पैनल अदला-बदली करें(&amp;S)</translation>
     </message>
@@ -5291,22 +5295,6 @@ Started by: %2</source>
     <message>
         <source>&amp;Language:</source>
         <translation>भाषा(&amp;L):</translation>
-    </message>
-    <message>
-        <source>System default</source>
-        <translation>सिस्टम डिफ़ॉल्ट</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <translation>हल्का</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>गहरा</translation>
-    </message>
-    <message>
-        <source>&amp;Colors:</source>
-        <translation>रंग(&amp;C):</translation>
     </message>
     <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>

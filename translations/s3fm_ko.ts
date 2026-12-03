@@ -2354,6 +2354,10 @@
         <translation>숨김 파일 표시(&amp;H)</translation>
     </message>
     <message>
+        <source>Function &amp;Key Bar</source>
+        <translation>기능 키 표시줄(&amp;K)</translation>
+    </message>
+    <message>
         <source>&amp;Swap Panels</source>
         <translation>패널 바꾸기(&amp;S)</translation>
     </message>
@@ -5241,22 +5245,6 @@ Started by: %2</source>
     <message>
         <source>&amp;Language:</source>
         <translation>언어(&amp;L):</translation>
-    </message>
-    <message>
-        <source>System default</source>
-        <translation>시스템 기본값</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <translation>밝게</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>어둡게</translation>
-    </message>
-    <message>
-        <source>&amp;Colors:</source>
-        <translation>색 구성(&amp;C):</translation>
     </message>
     <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>

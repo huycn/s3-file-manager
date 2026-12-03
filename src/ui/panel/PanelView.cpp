@@ -2,6 +2,7 @@
 
 #include "models/EntryListModel.h"
 #include "models/IconCache.h"
+#include "ui/RowDelegate.h"
 #include "ui/panel/EntryMimeData.h"
 
 #include <QDrag>
@@ -20,6 +21,7 @@ PanelView::PanelView(QWidget* parent) : QTreeView(parent)
     setRootIsDecorated(false);
     setItemsExpandable(false);
     setUniformRowHeights(true);
+    setItemDelegate(new RowDelegate(this));
     setAllColumnsShowFocus(true);
     setSortingEnabled(true);
     setSelectionMode(QAbstractItemView::ExtendedSelection);

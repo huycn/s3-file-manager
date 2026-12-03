@@ -4,6 +4,7 @@
 #include "transfer/TransferJob.h"
 #include "transfer/TransferQueue.h"
 #include "ui/ErrorMessage.h"
+#include "ui/RowDelegate.h"
 
 #include <QAction>
 #include <QApplication>
@@ -21,10 +22,10 @@ namespace s3fm {
 namespace {
 
 // Draws the progress column as a progress bar.
-class ProgressDelegate : public QStyledItemDelegate
+class ProgressDelegate : public RowDelegate
 {
 public:
-    using QStyledItemDelegate::QStyledItemDelegate;
+    using RowDelegate::RowDelegate;
 
     void paint(QPainter* painter, const QStyleOptionViewItem& option, const QModelIndex& index) const override
     {
@@ -97,6 +98,7 @@ TransferDock::TransferDock(TransferQueue* queue, QWidget* parent)
     m_view->setModel(m_model);
     m_view->setRootIsDecorated(true);
     m_view->setUniformRowHeights(true);
+    m_view->setItemDelegate(new RowDelegate(m_view));
     m_view->setAllColumnsShowFocus(true);
     m_view->setSelectionBehavior(QAbstractItemView::SelectRows);
     m_view->setItemDelegateForColumn(TransferModel::ProgressColumn, new ProgressDelegate(m_view));

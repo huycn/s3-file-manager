@@ -111,6 +111,7 @@ add_library(s3fm_ui STATIC
     ui/CommandPalette.cpp ui/CommandPalette.h
     ui/ErrorMessage.cpp ui/ErrorMessage.h
     ui/HeaderColors.cpp ui/HeaderColors.h
+    ui/RowDelegate.h
     ui/Theme.cpp ui/Theme.h
     ui/I18n.cpp ui/I18n.h
     ui/mainwindow/MainWindow.cpp ui/mainwindow/MainWindow.h
@@ -135,6 +136,9 @@ qt_add_resources(s3fm_ui "s3fm_resources"
         "${PROJECT_SOURCE_DIR}/resources/icons/bucket.svg"
         "${PROJECT_SOURCE_DIR}/resources/icons/cloud.svg")
 target_link_libraries(s3fm_ui PUBLIC s3fm_core Qt6::Widgets)
+if(WIN32)
+    target_link_libraries(s3fm_ui PRIVATE shell32) # shell icons (models/IconCache.cpp)
+endif()
 # Optional: QR codes for presigned URLs.
 find_path(QRENCODE_INCLUDE_DIR qrencode.h)
 find_library(QRENCODE_LIBRARY NAMES qrencode libqrencode)

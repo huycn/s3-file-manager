@@ -2365,6 +2365,10 @@
         <translation>Verborgen bestanden &amp;tonen</translation>
     </message>
     <message>
+        <source>Function &amp;Key Bar</source>
+        <translation>&amp;Functietoetsenbalk</translation>
+    </message>
+    <message>
         <source>&amp;Swap Panels</source>
         <translation>Panelen &amp;wisselen</translation>
     </message>
@@ -5291,22 +5295,6 @@ Gestart door: %2</translation>
     <message>
         <source>&amp;Language:</source>
         <translation>&amp;Taal:</translation>
-    </message>
-    <message>
-        <source>System default</source>
-        <translation>Systeemstandaard</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <translation>Licht</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>Donker</translation>
-    </message>
-    <message>
-        <source>&amp;Colors:</source>
-        <translation>&amp;Kleuren:</translation>
     </message>
     <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>

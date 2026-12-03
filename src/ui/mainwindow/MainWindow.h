@@ -164,6 +164,8 @@ private:
     void openEntry(const Entry& entry);
     void refreshActive();
     void toggleHidden();
+    void toggleFunctionKeyBar();
+    void setFunctionKeyBarVisible(bool visible);
     void calculateFolderSizes();
     void swapPanels();
     void selectAll();

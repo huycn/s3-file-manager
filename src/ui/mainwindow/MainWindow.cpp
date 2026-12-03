@@ -198,12 +198,20 @@ MainWindow::MainWindow(ProviderRegistry* registry, ConnectionStore* connections,
     createMenus();
     m_functionKeyBar = createFunctionKeyBar();
     layout->addWidget(m_functionKeyBar);
+    setFunctionKeyBarVisible(false); // View > Function Key Bar; restoreWindowState() applies the saved choice
     {
         QSettings settings;
         applyShortcuts(resolveShortcuts(m_defaultShortcuts, loadShortcutOverrides(settings)));
         m_paletteRecent = settings.value(QStringLiteral("commandPalette/recent")).toStringList();
     }
     applyHeaderColors();
+
+    // Always shown (the window does not jump when a message comes or goes), with the same vertical
+    // spacing as the panel status lines and without the separator line some styles draw on top.
+    QStatusBar* bar = statusBar();
+    bar->setContentsMargins(0, 3, 0, 3);
+    bar->setSizeGripEnabled(false);
+    bar->setStyleSheet(QStringLiteral("QStatusBar { border: none; }"));
 
     connect(m_remote, &RemoteFiles::uploaded, this, [this](const Location& location) {
         statusBar()->showMessage(tr("Uploaded %1").arg(location.displayString()), 4000);
@@ -312,6 +320,9 @@ void MainWindow::createActions()
     QAction* hidden = addAction(QStringLiteral("showHidden"), tr("Show &Hidden Files"),
                                 {K(Qt::CTRL | Qt::Key_H)}, &MainWindow::toggleHidden);
     hidden->setCheckable(true);
+    QAction* keyBar = addAction(QStringLiteral("showFunctionKeyBar"), tr("Function &Key Bar"), {},
+                                &MainWindow::toggleFunctionKeyBar);
+    keyBar->setCheckable(true);
     addAction(QStringLiteral("swapPanels"), tr("&Swap Panels"), {K(Qt::CTRL | Qt::Key_U)},
               &MainWindow::swapPanels);
     addAction(QStringLiteral("targetToOther"), tr("Open in &Other Panel"), {K(Qt::CTRL | Qt::Key_Right)},
@@ -420,6 +431,7 @@ void MainWindow::createMenus()
                                                   QStringLiteral("showHidden"),
                                                   QStringLiteral("quickView"),
                                                   QStringLiteral("showLog"),
+                                                  QStringLiteral("showFunctionKeyBar"),
                                                   QStringLiteral("folderSizes"),
                                                   {},
                                                   QStringLiteral("swapPanels"),
@@ -1142,6 +1154,20 @@ void MainWindow::toggleHidden()
         p->setShowHidden(show);
 }
 
+void MainWindow::toggleFunctionKeyBar()
+{
+    setFunctionKeyBarVisible(m_actions.value(QStringLiteral("showFunctionKeyBar"))->isChecked());
+}
+
+void MainWindow::setFunctionKeyBarVisible(bool visible)
+{
+    m_functionKeyBar->setVisible(visible);
+    // Without the bar, keep a 2 px gap under the panels instead of letting them touch the bottom edge.
+    QMargins margins = centralWidget()->layout()->contentsMargins();
+    margins.setBottom(visible ? 0 : 2);
+    centralWidget()->layout()->setContentsMargins(margins);
+}
+
 void MainWindow::swapPanels()
 {
     const Location l = m_left->location();
@@ -1607,10 +1633,6 @@ void MainWindow::openSettings(int page)
     proxy.save(settings);
     network::setProxy(proxy);
 
-    if (dialog.colorScheme() != theme::colorSchemeSetting()) {
-        QSettings().setValue(QStringLiteral("ui/colorScheme"), dialog.colorScheme());
-        theme::applyColorScheme(dialog.colorScheme()); // right away, unlike the language
-    }
     if (dialog.language() != languageSetting()) {
         setLanguageSetting(dialog.language());
         // Every window builds its texts once, at construction: the language applies on restart.
@@ -2585,6 +2607,9 @@ void MainWindow::restoreWindowState()
     m_actions.value(QStringLiteral("showHidden"))->setChecked(hidden);
     m_left->setShowHidden(hidden);
     m_right->setShowHidden(hidden);
+    const bool keyBar = settings.value(QStringLiteral("view/functionKeyBar"), false).toBool();
+    m_actions.value(QStringLiteral("showFunctionKeyBar"))->setChecked(keyBar);
+    setFunctionKeyBarVisible(keyBar);
     settings.beginGroup(QStringLiteral("panels/left"));
     m_leftTabs->restoreState(settings);
     settings.endGroup();
@@ -2601,6 +2626,8 @@ void MainWindow::saveWindowState() const
     settings.setValue(QStringLiteral("mainWindow/state"), saveState());
     settings.setValue(QStringLiteral("mainWindow/splitter"), m_splitter->saveState());
     settings.setValue(QStringLiteral("view/showHidden"), m_left->showHidden());
+    settings.setValue(QStringLiteral("view/functionKeyBar"),
+                      m_actions.value(QStringLiteral("showFunctionKeyBar"))->isChecked());
     settings.setValue(QStringLiteral("panels/active"),
                       m_active == m_right ? QStringLiteral("right") : QStringLiteral("left"));
     settings.beginGroup(QStringLiteral("panels/left"));

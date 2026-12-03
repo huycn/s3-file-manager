@@ -2345,6 +2345,10 @@
         <translation>显示隐藏文件(&amp;H)</translation>
     </message>
     <message>
+        <source>Function &amp;Key Bar</source>
+        <translation>功能键栏(&amp;K)</translation>
+    </message>
+    <message>
         <source>&amp;Swap Panels</source>
         <translation>交换面板(&amp;S)</translation>
     </message>
@@ -5241,22 +5245,6 @@ Started by: %2</source>
     <message>
         <source>&amp;Language:</source>
         <translation>语言(&amp;L)：</translation>
-    </message>
-    <message>
-        <source>System default</source>
-        <translation>跟随系统</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <translation>浅色</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>深色</translation>
-    </message>
-    <message>
-        <source>&amp;Colors:</source>
-        <translation>配色(&amp;C)：</translation>
     </message>
     <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>

@@ -2356,6 +2356,10 @@
         <translation>Mostrar archivos &amp;ocultos</translation>
     </message>
     <message>
+        <source>Function &amp;Key Bar</source>
+        <translation>Barra de teclas de &amp;función</translation>
+    </message>
+    <message>
         <source>&amp;Swap Panels</source>
         <translation>&amp;Intercambiar paneles</translation>
     </message>
@@ -5291,22 +5295,6 @@ Iniciada por: %2</translation>
     <message>
         <source>&amp;Language:</source>
         <translation>&amp;Idioma:</translation>
-    </message>
-    <message>
-        <source>System default</source>
-        <translation>Predeterminado del sistema</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <translation>Claro</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>Oscuro</translation>
-    </message>
-    <message>
-        <source>&amp;Colors:</source>
-        <translation>C&amp;olores:</translation>
     </message>
     <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>

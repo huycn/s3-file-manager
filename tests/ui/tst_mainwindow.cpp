@@ -2,6 +2,7 @@
 #include "models/EntryListModel.h"
 #include "providers/local/LocalProvider.h"
 #include "transfer/TransferJob.h"
+#include "ui/RowDelegate.h"
 #include "ui/docks/TransferDock.h"
 #include "ui/mainwindow/MainWindow.h"
 #include "ui/panel/PanelView.h"
@@ -12,8 +13,10 @@
 #include <QFile>
 #include <QHeaderView>
 #include <QLabel>
+#include <QLayout>
 #include <QMenuBar>
 #include <QScopeGuard>
+#include <QSettings>
 #include <QSignalSpy>
 #include <QStandardPaths>
 #include <QStatusBar>
@@ -59,7 +62,46 @@ private Q_SLOTS:
         QCOMPARE(window.activePanel(), window.leftPanel());
         QVERIFY(window.action(QStringLiteral("copy")));
         QCOMPARE(window.action(QStringLiteral("copy"))->shortcut(), QKeySequence(Qt::Key_F5));
+        // Rows keep some padding also in styles without any of their own (Fusion here).
+        PanelView* view = window.leftPanel()->view();
+        QTRY_VERIFY(view->model()->rowCount() > 0);
+        QVERIFY(view->sizeHintForRow(0) >= view->fontMetrics().height() + 6);
+        QVERIFY(dynamic_cast<RowDelegate*>(window.transferDock()->view()->itemDelegate()));
         QVERIFY(window.close());
+    }
+
+    void functionKeyBarHiddenByDefault()
+    {
+        QSettings().remove(QStringLiteral("view/functionKeyBar"));
+        {
+            MainWindow window(&m_registry);
+            window.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&window));
+            auto* bar = window.findChild<QWidget*>(QStringLiteral("functionKeyBar"));
+            QVERIFY(bar);
+            QVERIFY(!bar->isVisible());
+            QAction* toggle = window.action(QStringLiteral("showFunctionKeyBar"));
+            QVERIFY(toggle && toggle->isCheckable() && !toggle->isChecked());
+            const auto bottomMargin = [&] {
+                return window.centralWidget()->layout()->contentsMargins().bottom();
+            };
+            QCOMPARE(bottomMargin(), 2); // a small gap stands in for the hidden bar
+            toggle->trigger();
+            QVERIFY(bar->isVisible());
+            QCOMPARE(bottomMargin(), 0);
+            QVERIFY(window.close());
+        }
+        {
+            MainWindow window(&m_registry); // the choice is remembered
+            window.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&window));
+            QVERIFY(window.findChild<QWidget*>(QStringLiteral("functionKeyBar"))->isVisible());
+            QVERIFY(window.action(QStringLiteral("showFunctionKeyBar"))->isChecked());
+            window.action(QStringLiteral("showFunctionKeyBar"))->trigger();
+            QVERIFY(!window.findChild<QWidget*>(QStringLiteral("functionKeyBar"))->isVisible());
+            QVERIFY(window.close());
+        }
+        QSettings().remove(QStringLiteral("view/functionKeyBar"));
     }
 
     void tabSwitchesActivePanel()
@@ -207,9 +249,13 @@ private Q_SLOTS:
         QCOMPARE(window.leftPanel()->view()->palette().color(QPalette::Active, QPalette::Window),
                  QPalette().color(QPalette::Active, QPalette::Window));
 
-        // The status bar only exists from its first message on.
+        // The status bar is always there, also without a message.
+        QVERIFY(window.statusBar()->isVisible());
+        QCOMPARE(window.statusBar()->contentsMargins(), QMargins(0, 3, 0, 3));
         window.statusBar()->showMessage(QStringLiteral("hello"));
         QTRY_COMPARE(window.statusBar()->palette().color(QPalette::Active, QPalette::Window), bg);
+        window.statusBar()->clearMessage();
+        QVERIFY(window.statusBar()->isVisible());
 
         // Transfers dock: frame and toolbar take the header colours, the job list does not.
         TransferDock* dock = window.transferDock();

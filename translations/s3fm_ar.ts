@@ -2400,6 +2400,10 @@
         <translation>إظهار الملفات المخفية(&amp;H)</translation>
     </message>
     <message>
+        <source>Function &amp;Key Bar</source>
+        <translation>شريط مفاتيح الوظائف(&amp;K)</translation>
+    </message>
+    <message>
         <source>&amp;Swap Panels</source>
         <translation>تبديل اللوحتين(&amp;S)</translation>
     </message>
@@ -5491,22 +5495,6 @@ Started by: %2</source>
     <message>
         <source>&amp;Language:</source>
         <translation>اللغة(&amp;L):</translation>
-    </message>
-    <message>
-        <source>System default</source>
-        <translation>افتراضي النظام</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <translation>فاتح</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>داكن</translation>
-    </message>
-    <message>
-        <source>&amp;Colors:</source>
-        <translation>الألوان(&amp;C):</translation>
     </message>
     <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>

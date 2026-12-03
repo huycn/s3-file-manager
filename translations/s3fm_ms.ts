@@ -2354,6 +2354,10 @@
         <translation>Tunjukkan Fail &amp;Tersembunyi</translation>
     </message>
     <message>
+        <source>Function &amp;Key Bar</source>
+        <translation>Bar Kekunci &amp;Fungsi</translation>
+    </message>
+    <message>
         <source>&amp;Swap Panels</source>
         <translation>Tukar Ganti &amp;Panel</translation>
     </message>
@@ -5241,22 +5245,6 @@ Dimulakan oleh: %2</translation>
     <message>
         <source>&amp;Language:</source>
         <translation>&amp;Bahasa:</translation>
-    </message>
-    <message>
-        <source>System default</source>
-        <translation>Lalai sistem</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <translation>Cerah</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>Gelap</translation>
-    </message>
-    <message>
-        <source>&amp;Colors:</source>
-        <translation>&amp;Warna:</translation>
     </message>
     <message>
         <source>&lt;small&gt;A new language is used after restarting S3 File Manager.&lt;/small&gt;</source>
