@@ -174,6 +174,69 @@ target_link_libraries(s3fm PRIVATE s3fm_ui)
 set_target_properties(s3fm PROPERTIES OUTPUT_NAME s3fm)
 s3fm_set_project_warnings(s3fm)
 
+set(S3FM_APP_ID io.github.huycn.s3fm)
+if(WIN32)
+    set(S3FM_ICO_FILE "${PROJECT_SOURCE_DIR}/resources/icons/app.ico")
+    configure_file(app/s3fm.rc.in "${CMAKE_CURRENT_BINARY_DIR}/s3fm.rc" @ONLY)
+    target_sources(s3fm PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/s3fm.rc")
+elseif(APPLE)
+    set(S3FM_ICNS_FILE "${PROJECT_SOURCE_DIR}/resources/icons/app.icns")
+    set_source_files_properties("${S3FM_ICNS_FILE}" PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+    target_sources(s3fm PRIVATE "${S3FM_ICNS_FILE}")
+    set_target_properties(s3fm PROPERTIES
+        OUTPUT_NAME "S3 File Manager"
+        MACOSX_BUNDLE_BUNDLE_NAME "S3 File Manager"
+        MACOSX_BUNDLE_GUI_IDENTIFIER ${S3FM_APP_ID}
+        MACOSX_BUNDLE_ICON_FILE app.icns
+        MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION}
+        MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
+        MACOSX_BUNDLE_COPYRIGHT "Copyright (c) 2026 Huy Cuong Nguyen")
+    # The SVG icon plugins load Qt Svg at runtime, but macdeployqt only ships them when
+    # the app links Qt Svg; ld64 keeps the reference even though no symbol is used.
+    find_package(Qt6 REQUIRED COMPONENTS Svg)
+    target_link_libraries(s3fm PRIVATE Qt6::Svg)
+endif()
+
 install(TARGETS s3fm
     BUNDLE DESTINATION .
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+
+# Windows and macOS: `cmake --install` (and so CPack, see cmake/Packaging.cmake) also
+# copies Qt next to the app with windeployqt / macdeployqt. Linux packages use the
+# distribution's Qt (Arch, Flatpak runtime) or linuxdeploy (AppImage) instead.
+if(WIN32 OR APPLE)
+    set(S3FM_DEPLOY_OPTIONS)
+    if(WIN32)
+        # --svg: our icons are SVG, and the icon engine plugin loads Qt Svg at runtime,
+        # which windeployqt cannot see from the exe's imports. The software OpenGL
+        # renderer and the shader compilers (~30 MB) are for Qt Quick, not widgets.
+        list(APPEND S3FM_DEPLOY_OPTIONS DEPLOY_TOOL_OPTIONS --svg --no-opengl-sw
+            --no-system-d3d-compiler --no-system-dxc-compiler)
+    endif()
+    qt_generate_deploy_app_script(TARGET s3fm
+        OUTPUT_SCRIPT S3FM_DEPLOY_SCRIPT
+        NO_COMPILER_RUNTIME # Windows: InstallRequiredSystemLibraries (cmake/Packaging.cmake)
+        ${S3FM_DEPLOY_OPTIONS})
+    install(SCRIPT "${S3FM_DEPLOY_SCRIPT}")
+    if(APPLE)
+        # macdeployqt changes the binaries; sign the bundle again (ad hoc: no identity) so
+        # it starts on Apple silicon.
+        install(CODE [[
+            execute_process(
+                COMMAND codesign --force --deep --sign - "${CMAKE_INSTALL_PREFIX}/S3 File Manager.app"
+                COMMAND_ERROR_IS_FATAL ANY)
+        ]])
+    endif()
+endif()
+
+# Desktop integration (Linux/BSD). The file names follow the desktop file name set in
+# app/main.cpp (QGuiApplication::setDesktopFileName), which is also the Wayland app id.
+if(UNIX AND NOT APPLE)
+    install(FILES "${PROJECT_SOURCE_DIR}/resources/linux/${S3FM_APP_ID}.desktop"
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+    install(FILES "${PROJECT_SOURCE_DIR}/resources/linux/${S3FM_APP_ID}.metainfo.xml"
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo)
+    install(FILES "${PROJECT_SOURCE_DIR}/resources/icons/app.svg"
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps
+        RENAME ${S3FM_APP_ID}.svg)
+endif()

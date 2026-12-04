@@ -68,6 +68,21 @@ A dual-panel (Commander-style) file manager for Amazon S3 and S3-compatible stor
   S3 URLs in the panels (`s3fm --help` for the options); a file or object opens its folder
   with it selected
 
+## Installing
+
+Each [GitHub release](https://github.com/huycn/s3-file-manager/releases) has:
+
+| System | Package |
+|--------|---------|
+| Windows 10/11 (x64) | `s3-file-manager-<version>-windows-x64.exe` installer, or the portable `.zip` |
+| macOS (Apple silicon) | `s3-file-manager-<version>-macos-arm64.dmg`. Not signed by Apple: the first time, right-click the app → **Open** |
+| Linux (glibc ≥ 2.35) | `s3-file-manager-<version>-x86_64.AppImage`: `chmod +x` and run |
+| Linux (Flatpak) | `s3-file-manager-<version>-x86_64.flatpak`: `flatpak install --user <file>` (pulls the KDE runtime from Flathub) |
+| Arch Linux | AUR: `s3-file-manager-qt6-bin` (prebuilt) or `s3-file-manager-git` (built from source) |
+
+`SHA256SUMS` lists the checksums. The Windows installer is not code-signed either, so
+SmartScreen may ask for confirmation.
+
 ## Using it
 
 1. Start the app and open **Connections → Manage Connections…** (Ctrl+K).
@@ -121,6 +136,23 @@ ctest --preset windows-vcpkg
 ```
 
 vcpkg builds the AWS SDK (S3 only) from `vcpkg.json` on the first configure.
+
+### Packages
+
+Pushing a tag `v<version>` (matching `project(VERSION)` in `CMakeLists.txt`) runs
+`.github/workflows/release.yml`, which builds every package and creates a draft release;
+run the workflow by hand for a dry run. Locally:
+
+- Windows / macOS: after a Release build, `cpack` in the build folder (NSIS installer and
+  ZIP, or DMG; `cmake/Packaging.cmake`). The NSIS installer needs `makensis` on the `PATH`.
+- AppImage: `packaging/appimage/build-appimage.sh` in an `ubuntu:22.04` container.
+- Arch prebuilt archive: `packaging/arch/build-prebuilt.sh` in an `archlinux` container.
+- Flatpak: `flatpak-builder --user --install-deps-from=flathub --install --force-clean
+  build/flatpak packaging/flatpak/io.github.huycn.s3fm.yml`.
+
+The AppImage, Flatpak and Arch archive link the AWS SDK statically
+(`scripts/build-aws-sdk.sh`). App icons for Windows and macOS are generated from
+`resources/icons/app.svg` by `scripts/make-icons.py`.
 
 ## Development
 

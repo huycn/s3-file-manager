@@ -1,0 +1,253 @@
+name: Release
+
+# Pushing a tag v<version> builds every package and creates a draft GitHub release with
+# them; check it and publish it by hand. The tag must match project(VERSION) in
+# CMakeLists.txt. Run it by hand (workflow_dispatch) for a dry run: the packages are
+# kept as workflow artifacts and no release is made.
+#
+#   Arch Linux    s3-file-manager-<v>-arch-x86_64.tar.zst   (AUR: s3-file-manager-qt6-bin)
+#   Linux         s3-file-manager-<v>-x86_64.AppImage
+#   Linux         s3-file-manager-<v>-x86_64.flatpak
+#   Windows       s3-file-manager-<v>-windows-x64.exe (installer) and .zip (portable)
+#   macOS         s3-file-manager-<v>-macos-arm64.dmg (Apple silicon)
+#   SHA256SUMS
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  version:
+    name: Version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: version
+        run: |
+          project=$(sed -n 's/^ *VERSION \([0-9.]*\)$/\1/p' CMakeLists.txt | head -1)
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            tag=${GITHUB_REF_NAME#v}
+            if [[ "$tag" != "$project" ]]; then
+              echo "::error::Tag $GITHUB_REF_NAME does not match project(VERSION $project) in CMakeLists.txt"
+              exit 1
+            fi
+          fi
+          echo "version=$project" >> "$GITHUB_OUTPUT"
+
+  arch:
+    name: Arch Linux (prebuilt)
+    needs: version
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - run: pacman -Syu --noconfirm --needed git zstd
+      - uses: actions/checkout@v7
+      - name: Cache static AWS SDK
+        uses: actions/cache@v6
+        with:
+          path: /opt/aws-sdk-static
+          key: aws-sdk-arch-${{ hashFiles('scripts/build-aws-sdk.sh') }}
+      - run: packaging/arch/build-prebuilt.sh deps
+      - run: packaging/arch/build-prebuilt.sh build dist ${{ needs.version.outputs.version }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: arch
+          path: dist/*.tar.zst
+          if-no-files-found: error
+
+  appimage:
+    name: AppImage
+    needs: version
+    runs-on: ubuntu-latest
+    container: ubuntu:22.04
+    steps:
+      - run: apt-get update && apt-get install -y --no-install-recommends git ca-certificates zstd
+      - uses: actions/checkout@v7
+      - name: Cache static AWS SDK and Qt
+        uses: actions/cache@v6
+        with:
+          path: |
+            /opt/aws-sdk-static
+            /opt/qt
+          key: appimage-${{ hashFiles('scripts/build-aws-sdk.sh', 'packaging/appimage/build-appimage.sh') }}
+      - run: packaging/appimage/build-appimage.sh deps
+      - run: packaging/appimage/build-appimage.sh build "$PWD/dist" ${{ needs.version.outputs.version }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: appimage
+          path: dist/*.AppImage
+          if-no-files-found: error
+
+  flatpak:
+    name: Flatpak
+    needs: version
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install flatpak-builder
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder
+          # Ubuntu 24.04 blocks the unprivileged user namespaces bubblewrap needs.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+      - name: Cache flatpak-builder state
+        uses: actions/cache@v6
+        with:
+          path: .flatpak-builder
+          key: flatpak-${{ hashFiles('packaging/flatpak/*.yml') }}-${{ github.sha }}
+          restore-keys: flatpak-${{ hashFiles('packaging/flatpak/*.yml') }}-
+      - name: Build
+        run: |
+          flatpak-builder --user --install-deps-from=flathub --disable-rofiles-fuse \
+            --repo=repo --force-clean build-flatpak packaging/flatpak/io.github.huycn.s3fm.yml
+          mkdir -p dist
+          flatpak build-bundle repo "dist/s3-file-manager-${{ needs.version.outputs.version }}-x86_64.flatpak" \
+            io.github.huycn.s3fm --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo
+      - uses: actions/upload-artifact@v7
+        with:
+          name: flatpak
+          path: dist/*.flatpak
+          if-no-files-found: error
+
+  windows:
+    name: Windows installer
+    needs: version
+    runs-on: windows-latest
+    env:
+      VCPKG_BINARY_SOURCES: clear;files,${{ github.workspace }}\vcpkg-cache,readwrite
+    steps:
+      - uses: actions/checkout@v7
+      - name: Cache vcpkg binaries
+        uses: actions/cache@v6
+        with:
+          path: ${{ github.workspace }}\vcpkg-cache
+          key: vcpkg-${{ runner.os }}-${{ hashFiles('vcpkg.json') }}
+          restore-keys: vcpkg-${{ runner.os }}-
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          arch: win64_msvc2022_64
+          cache: true
+      - name: Set up MSVC environment
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vs = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $vs) { throw "No Visual Studio with the MSVC x64 tools found" }
+          $out = cmd /c "`"$(Join-Path $vs 'VC\Auxiliary\Build\vcvars64.bat')`" >nul && set"
+          if ($LASTEXITCODE -ne 0) { throw "vcvars64.bat failed ($LASTEXITCODE)" }
+          foreach ($line in $out) {
+            if ($line -match '^([^=]+)=(.*)$') {
+              "$($Matches[1])=$($Matches[2])" | Out-File -FilePath $env:GITHUB_ENV -Append
+            }
+          }
+      - name: Prepare vcpkg and NSIS
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "${{ github.workspace }}\vcpkg-cache" | Out-Null
+          "VCPKG_ROOT=$env:VCPKG_INSTALLATION_ROOT" | Out-File -FilePath $env:GITHUB_ENV -Append
+          if (-not (Get-Command makensis -ErrorAction SilentlyContinue)) {
+            $nsis = "${env:ProgramFiles(x86)}\NSIS"
+            if (-not (Test-Path "$nsis\makensis.exe")) { choco install nsis -y --no-progress }
+            $nsis | Out-File -FilePath $env:GITHUB_PATH -Append
+          }
+      - name: Configure
+        run: cmake --preset windows-vcpkg -DS3FM_WARNINGS_AS_ERRORS=ON
+      - name: Build
+        run: cmake --build --preset windows-vcpkg
+      - name: Test
+        run: ctest --preset windows-vcpkg -LE "integration|perf" --repeat until-pass:2
+      - name: Package
+        working-directory: build/windows-vcpkg
+        run: cpack -C Release
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: |
+            build/windows-vcpkg/s3-file-manager-*.exe
+            build/windows-vcpkg/s3-file-manager-*.zip
+          if-no-files-found: error
+
+  macos:
+    name: macOS disk image
+    needs: version
+    runs-on: macos-15
+    env:
+      VCPKG_ROOT: ${{ github.workspace }}/vcpkg
+      VCPKG_BINARY_SOURCES: clear;files,${{ github.workspace }}/vcpkg-cache,readwrite
+    steps:
+      - uses: actions/checkout@v7
+      - name: Cache vcpkg binaries
+        uses: actions/cache@v6
+        with:
+          path: ${{ github.workspace }}/vcpkg-cache
+          key: vcpkg-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('vcpkg.json') }}
+          restore-keys: vcpkg-${{ runner.os }}-${{ runner.arch }}-
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          host: mac
+          target: desktop
+          arch: clang_64
+          cache: true
+      - name: Prepare vcpkg and Ninja
+        run: |
+          brew install ninja
+          mkdir -p vcpkg-cache
+          baseline=$(python3 -c 'import json; print(json.load(open("vcpkg.json"))["builtin-baseline"])')
+          git clone --quiet https://github.com/microsoft/vcpkg.git "$VCPKG_ROOT"
+          git -C "$VCPKG_ROOT" checkout --quiet "$baseline"
+          "$VCPKG_ROOT/bootstrap-vcpkg.sh" -disableMetrics
+      - name: Configure
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
+            -DVCPKG_TARGET_TRIPLET=arm64-osx -DCMAKE_OSX_ARCHITECTURES=arm64
+      - name: Build
+        run: cmake --build build
+      - name: Test
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: ctest --test-dir build --output-on-failure -LE "integration|perf" --repeat until-pass:2
+      - name: Package
+        working-directory: build
+        run: cpack
+      - uses: actions/upload-artifact@v7
+        with:
+          name: macos
+          path: build/s3-file-manager-*.dmg
+          if-no-files-found: error
+
+  release:
+    name: GitHub release (draft)
+    needs: [version, arch, appimage, flatpak, windows, macos]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Checksums
+        working-directory: dist
+        run: sha256sum * > SHA256SUMS && cat SHA256SUMS
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --draft \
+            --verify-tag --title "S3 File Manager ${{ needs.version.outputs.version }}" --generate-notes

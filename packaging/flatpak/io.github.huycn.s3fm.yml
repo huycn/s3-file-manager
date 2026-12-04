@@ -1,0 +1,89 @@
+# Flatpak manifest. Build and install locally:
+#   flatpak-builder --user --install-deps-from=flathub --install --force-clean \
+#       build/flatpak packaging/flatpak/io.github.huycn.s3fm.yml
+# The release workflow (.github/workflows/release.yml) builds it into a single-file bundle,
+# s3-file-manager-<version>-x86_64.flatpak (`flatpak install --user <file>`).
+app-id: io.github.huycn.s3fm
+runtime: org.kde.Platform
+runtime-version: '6.11'
+sdk: org.kde.Sdk
+command: s3fm
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # A file manager: the local panel browses the home folder (and reads ~/.aws profiles).
+  - --filesystem=home
+  # Secrets (access keys, SSE-C keys, proxy password) go to the system keychain.
+  - --talk-name=org.freedesktop.secrets
+  - --talk-name=org.kde.kwalletd6
+  - --talk-name=org.kde.kwalletd5
+cleanup:
+  - /include
+  - /lib/cmake
+  - /lib/pkgconfig
+  - '*.a'
+  - /share/doc
+modules:
+  - name: qtkeychain
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_WITH_QT6=ON
+      - -DBUILD_TRANSLATIONS=OFF
+      - -DBUILD_TEST_APPLICATION=OFF
+      - -DBUILD_TESTING=OFF
+    sources:
+      - type: git
+        url: https://github.com/frankosterfeld/qtkeychain.git
+        tag: 0.18.0
+        commit: e86bc3cbb50b172be61ed857803a372412b6ad85
+
+  - name: qrencode
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_SHARED_LIBS=ON
+      - -DWITH_TOOLS=OFF
+    sources:
+      - type: git
+        url: https://github.com/fukuchi/libqrencode.git
+        tag: v4.1.1
+        commit: 715e29fd4cd71b6e452ae0f4e36d917b43122ce8
+
+  # Static, S3 only; same version and options as scripts/build-aws-sdk.sh.
+  - name: aws-sdk-cpp
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_INSTALL_LIBDIR=lib
+      - -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+      - -DBUILD_ONLY=s3
+      - -DBUILD_SHARED_LIBS=OFF
+      - -DUSE_OPENSSL=ON
+      - -DENABLE_TESTING=OFF
+      - -DAUTORUN_UNIT_TESTS=OFF
+      - -DAWS_SDK_WARNINGS_ARE_ERRORS=OFF
+      - -DCUSTOM_MEMORY_MANAGEMENT=OFF
+      - -DENABLE_UNITY_BUILD=ON
+    sources:
+      - type: git
+        url: https://github.com/aws/aws-sdk-cpp.git
+        tag: 1.11.944
+        commit: 31215d28bd9f7e4768137740cef7ee36d59f0126
+
+  - name: s3fm
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DS3FM_BUILD_TESTS=OFF
+      - -DS3FM_FETCH_QTKEYCHAIN=OFF
+    sources:
+      - type: dir
+        path: ../..
+        skip:
+          - build
+          - .flatpak-builder
+          - .qtcreator

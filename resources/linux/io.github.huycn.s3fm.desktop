@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=S3 File Manager
+GenericName=Cloud Storage Browser
+Comment=Dual-panel file manager for Amazon S3 and S3-compatible storage
+Exec=s3fm
+Icon=io.github.huycn.s3fm
+Terminal=false
+Categories=Qt;Network;FileTransfer;
+Keywords=S3;AWS;MinIO;R2;bucket;cloud;storage;commander;
+StartupWMClass=s3fm
