@@ -2445,6 +2445,10 @@
         <translation>স্থানান্তর সেটিংস(&amp;S)…</translation>
     </message>
     <message>
+        <source>Check for &amp;Updates…</source>
+        <translation>আপডেট খুঁজুন(&amp;U)…</translation>
+    </message>
+    <message>
         <source>&amp;About</source>
         <translation>পরিচিতি(&amp;A)</translation>
     </message>
@@ -3144,6 +3148,30 @@
     <message>
         <source>Jump to name</source>
         <translation>নামে যান</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>আপডেট খুঁজুন</translation>
+    </message>
+    <message>
+        <source>You have the latest version of S3 File Manager (%1).</source>
+        <translation>আপনার কাছে S3 File Manager-এর সর্বশেষ সংস্করণ (%1) আছে।</translation>
+    </message>
+    <message>
+        <source>Update Available</source>
+        <translation>আপডেট উপলব্ধ</translation>
+    </message>
+    <message>
+        <source>S3 File Manager %1 is available. You have version %2.</source>
+        <translation>S3 File Manager %1 উপলব্ধ। আপনার সংস্করণ %2।</translation>
+    </message>
+    <message>
+        <source>Download it from the release page and install it over the current version.</source>
+        <translation>রিলিজ পেজ থেকে এটি ডাউনলোড করে বর্তমান সংস্করণের উপর ইনস্টল করুন।</translation>
+    </message>
+    <message>
+        <source>Open Release Page</source>
+        <translation>রিলিজ পেজ খুলুন</translation>
     </message>
     <message>
         <source>About S3 File Manager</source>
@@ -5301,6 +5329,10 @@ Started by: %2</source>
         <translation>&lt;small&gt;S3 ফাইল ম্যানেজার পুনরায় চালু করার পরে নতুন ভাষা ব্যবহার হবে।&lt;/small&gt;</translation>
     </message>
     <message>
+        <source>Check for updates once a &amp;week</source>
+        <translation>সপ্তাহে একবার আপডেট খুঁজুন(&amp;W)</translation>
+    </message>
+    <message>
         <source>Use the &amp;system proxy settings</source>
         <translation>সিস্টেমের প্রক্সি সেটিংস ব্যবহার করুন(&amp;S)</translation>
     </message>
@@ -6205,6 +6237,25 @@ Started by: %2</source>
     <message>
         <source>&lt;small&gt;Part sizes grow automatically for very large files (S3 allows at most 10,000 parts). Changes apply to transfers started afterwards; the bandwidth limit applies immediately.&lt;/small&gt;</source>
         <translation>&lt;small&gt;খুব বড় ফাইলের জন্য অংশের আকার স্বয়ংক্রিয়ভাবে বাড়ে (S3 সর্বোচ্চ 10,000টি অংশ অনুমোদন করে)। পরিবর্তনগুলো এরপর শুরু হওয়া স্থানান্তরে প্রযোজ্য; ব্যান্ডউইথ সীমা সঙ্গে সঙ্গে প্রযোজ্য হয়।&lt;/small&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::UpdateChecker</name>
+    <message>
+        <source>The update information from GitHub is not valid.</source>
+        <translation>GitHub থেকে পাওয়া আপডেটের তথ্য বৈধ নয়।</translation>
+    </message>
+    <message>
+        <source>GitHub did not answer in time.</source>
+        <translation>GitHub সময়মতো সাড়া দেয়নি।</translation>
+    </message>
+    <message>
+        <source>No release was found on GitHub.</source>
+        <translation>GitHub-এ কোনো রিলিজ পাওয়া যায়নি।</translation>
+    </message>
+    <message>
+        <source>Could not reach GitHub.</source>
+        <translation>GitHub-এ পৌঁছানো যায়নি।</translation>
     </message>
 </context>
 <context>

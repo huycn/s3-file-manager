@@ -12,6 +12,7 @@ add_library(s3fm_core STATIC
     connections/S3Urls.cpp connections/S3Urls.h
     connections/NetworkSettings.cpp connections/NetworkSettings.h
     connections/SecretStore.cpp connections/SecretStore.h
+    connections/UpdateCheck.cpp connections/UpdateCheck.h
 
     core/Async.cpp core/Async.h
     core/BandwidthLimiter.cpp core/BandwidthLimiter.h
@@ -68,6 +69,7 @@ target_link_libraries(s3fm_core
     PRIVATE S3FM::Keychain)
 target_compile_definitions(s3fm_core PUBLIC
     S3FM_VERSION="${PROJECT_VERSION}"
+    S3FM_UPDATE_CHECK=$<BOOL:${S3FM_UPDATE_CHECK}>
     QT_NO_URL_CAST_FROM_STRING)
 s3fm_set_project_warnings(s3fm_core)
 

@@ -10,7 +10,7 @@ name: Release
 #   Linux         s3-file-manager-<v>-x86_64.flatpak
 #   Windows       s3-file-manager-<v>-windows-x64.exe (installer) and .zip (portable)
 #   macOS         s3-file-manager-<v>-macos-arm64.dmg (Apple silicon)
-#   SHA256SUMS
+#   latest.json (read by the app's update check), SHA256SUMS
 
 on:
   push:
@@ -242,6 +242,13 @@ jobs:
         with:
           path: dist
           merge-multiple: true
+      # The app's update check reads this from .../releases/latest/download/latest.json
+      # (connections/UpdateCheck.h): GitHub serves it from the newest published release.
+      - name: Update information
+        run: |
+          printf '{"version": "%s", "page": "https://github.com/%s/releases/tag/%s"}\n' \
+            "${{ needs.version.outputs.version }}" "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" > dist/latest.json
+          cat dist/latest.json
       - name: Checksums
         working-directory: dist
         run: sha256sum * > SHA256SUMS && cat SHA256SUMS

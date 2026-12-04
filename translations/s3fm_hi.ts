@@ -2436,6 +2436,10 @@
         <translation>ट्रांसफ़र सेटिंग्स(&amp;S)…</translation>
     </message>
     <message>
+        <source>Check for &amp;Updates…</source>
+        <translation>अपडेट जाँचें(&amp;U)…</translation>
+    </message>
+    <message>
         <source>&amp;About</source>
         <translation>परिचय(&amp;A)</translation>
     </message>
@@ -3144,6 +3148,30 @@
     <message>
         <source>Jump to name</source>
         <translation>नाम पर जाएँ</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>अपडेट जाँचें</translation>
+    </message>
+    <message>
+        <source>You have the latest version of S3 File Manager (%1).</source>
+        <translation>आपके पास S3 File Manager का नवीनतम संस्करण (%1) है।</translation>
+    </message>
+    <message>
+        <source>Update Available</source>
+        <translation>अपडेट उपलब्ध है</translation>
+    </message>
+    <message>
+        <source>S3 File Manager %1 is available. You have version %2.</source>
+        <translation>S3 File Manager %1 उपलब्ध है। आपके पास संस्करण %2 है।</translation>
+    </message>
+    <message>
+        <source>Download it from the release page and install it over the current version.</source>
+        <translation>इसे रिलीज़ पेज से डाउनलोड करें और मौजूदा संस्करण के ऊपर इंस्टॉल करें।</translation>
+    </message>
+    <message>
+        <source>Open Release Page</source>
+        <translation>रिलीज़ पेज खोलें</translation>
     </message>
     <message>
         <source>About S3 File Manager</source>
@@ -5301,6 +5329,10 @@ Started by: %2</source>
         <translation>&lt;small&gt;नई भाषा S3 फ़ाइल मैनेजर को पुनः आरंभ करने के बाद लागू होगी।&lt;/small&gt;</translation>
     </message>
     <message>
+        <source>Check for updates once a &amp;week</source>
+        <translation>सप्ताह में एक बार अपडेट जाँचें(&amp;W)</translation>
+    </message>
+    <message>
         <source>Use the &amp;system proxy settings</source>
         <translation>सिस्टम की प्रॉक्सी सेटिंग्स का उपयोग करें(&amp;S)</translation>
     </message>
@@ -6205,6 +6237,25 @@ Started by: %2</source>
     <message>
         <source>&lt;small&gt;Part sizes grow automatically for very large files (S3 allows at most 10,000 parts). Changes apply to transfers started afterwards; the bandwidth limit applies immediately.&lt;/small&gt;</source>
         <translation>&lt;small&gt;बहुत बड़ी फ़ाइलों के लिए पार्ट आकार अपने-आप बढ़ जाता है (S3 अधिकतम 10,000 पार्ट की अनुमति देता है)। परिवर्तन बाद में शुरू किए गए ट्रांसफ़र पर लागू होते हैं; बैंडविड्थ सीमा तुरंत लागू होती है।&lt;/small&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::UpdateChecker</name>
+    <message>
+        <source>The update information from GitHub is not valid.</source>
+        <translation>GitHub से मिली अपडेट जानकारी मान्य नहीं है।</translation>
+    </message>
+    <message>
+        <source>GitHub did not answer in time.</source>
+        <translation>GitHub ने समय पर उत्तर नहीं दिया।</translation>
+    </message>
+    <message>
+        <source>No release was found on GitHub.</source>
+        <translation>GitHub पर कोई रिलीज़ नहीं मिली।</translation>
+    </message>
+    <message>
+        <source>Could not reach GitHub.</source>
+        <translation>GitHub तक नहीं पहुँच सके।</translation>
     </message>
 </context>
 <context>

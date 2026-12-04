@@ -7,6 +7,7 @@
 
 #include <optional>
 
+class QCheckBox;
 class QComboBox;
 class QDialogButtonBox;
 class QLabel;
@@ -19,7 +20,7 @@ namespace s3fm {
 
 class TransferSettingsPage;
 
-// Application settings (task 11.6): General (language, colours), Transfers (the engine's
+// Application settings (task 11.6): General (language, update check), Transfers (the engine's
 // concurrency, multipart, bandwidth and retries) and Network (the proxy for every connection).
 // Per-connection options (endpoint, timeouts, certificates) stay in the connection manager.
 class SettingsDialog : public QDialog
@@ -42,7 +43,8 @@ public:
 
     // Chosen UI language code ("de", "zh_CN", ...); empty = follow the system.
     QString language() const;
-    // "system", "light" or "dark".
+    // Weekly update check (General page; only in builds with S3FM_UPDATE_CHECK).
+    bool checkForUpdates() const;
     TransferSettings transferSettings() const;
     ProxySettings proxy() const;
     // The proxy password to store: a new one, or empty to remove it (the user name was
@@ -57,6 +59,7 @@ private:
     QTabWidget* m_tabs;
     QDialogButtonBox* m_buttons = nullptr;
     QComboBox* m_language;
+    QCheckBox* m_checkUpdates = nullptr;
     TransferSettingsPage* m_transfers;
     QRadioButton* m_proxySystem;
     QRadioButton* m_proxyNone;

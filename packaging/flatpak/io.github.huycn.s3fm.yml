@@ -80,6 +80,7 @@ modules:
       - -DCMAKE_BUILD_TYPE=Release
       - -DS3FM_BUILD_TESTS=OFF
       - -DS3FM_FETCH_QTKEYCHAIN=OFF
+      - -DS3FM_UPDATE_CHECK=OFF # Flatpak updates it
     sources:
       - type: dir
         path: ../..

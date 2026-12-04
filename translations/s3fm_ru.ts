@@ -2456,6 +2456,10 @@
         <translation>&amp;Настройки передачи…</translation>
     </message>
     <message>
+        <source>Check for &amp;Updates…</source>
+        <translation>Проверить о&amp;бновления…</translation>
+    </message>
+    <message>
         <source>&amp;About</source>
         <translation>&amp;О программе</translation>
     </message>
@@ -3177,6 +3181,30 @@
     <message>
         <source>Jump to name</source>
         <translation>Переход к имени</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>Проверка обновлений</translation>
+    </message>
+    <message>
+        <source>You have the latest version of S3 File Manager (%1).</source>
+        <translation>У вас последняя версия S3 File Manager (%1).</translation>
+    </message>
+    <message>
+        <source>Update Available</source>
+        <translation>Доступно обновление</translation>
+    </message>
+    <message>
+        <source>S3 File Manager %1 is available. You have version %2.</source>
+        <translation>Доступна версия S3 File Manager %1. У вас версия %2.</translation>
+    </message>
+    <message>
+        <source>Download it from the release page and install it over the current version.</source>
+        <translation>Скачайте её со страницы выпуска и установите поверх текущей версии.</translation>
+    </message>
+    <message>
+        <source>Open Release Page</source>
+        <translation>Открыть страницу выпуска</translation>
     </message>
     <message>
         <source>About S3 File Manager</source>
@@ -5351,6 +5379,10 @@ Started by: %2</source>
         <translation>&lt;small&gt;Новый язык будет применён после перезапуска S3 File Manager.&lt;/small&gt;</translation>
     </message>
     <message>
+        <source>Check for updates once a &amp;week</source>
+        <translation>Проверять обновления раз в &amp;неделю</translation>
+    </message>
+    <message>
         <source>Use the &amp;system proxy settings</source>
         <translation>Использовать системные настройки п&amp;рокси</translation>
     </message>
@@ -6273,6 +6305,25 @@ Started by: %2</source>
     <message>
         <source>&lt;small&gt;Part sizes grow automatically for very large files (S3 allows at most 10,000 parts). Changes apply to transfers started afterwards; the bandwidth limit applies immediately.&lt;/small&gt;</source>
         <translation>&lt;small&gt;Для очень больших файлов размер части увеличивается автоматически (S3 допускает не более 10 000 частей). Изменения применяются к передачам, запущенным после этого; ограничение скорости действует сразу.&lt;/small&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::UpdateChecker</name>
+    <message>
+        <source>The update information from GitHub is not valid.</source>
+        <translation>Сведения об обновлении от GitHub недействительны.</translation>
+    </message>
+    <message>
+        <source>GitHub did not answer in time.</source>
+        <translation>GitHub не ответил вовремя.</translation>
+    </message>
+    <message>
+        <source>No release was found on GitHub.</source>
+        <translation>На GitHub не найдено ни одного выпуска.</translation>
+    </message>
+    <message>
+        <source>Could not reach GitHub.</source>
+        <translation>Не удалось подключиться к GitHub.</translation>
     </message>
 </context>
 <context>

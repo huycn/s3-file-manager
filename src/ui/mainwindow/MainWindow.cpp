@@ -3,6 +3,7 @@
 #include "connections/AddressResolver.h"
 #include "connections/ConnectionStore.h"
 #include "connections/S3Urls.h"
+#include "connections/UpdateCheck.h"
 #include "core/Async.h"
 #include "core/Logging.h"
 #include "core/OperationContext.h"
@@ -397,6 +398,12 @@ void MainWindow::createActions()
               &MainWindow::showCommandPalette);
     addAction(QStringLiteral("shortcuts"), tr("&Keyboard Shortcuts…"), {K(Qt::Key_F1)},
               &MainWindow::showShortcuts);
+    if (updates::kAvailable) {
+        m_updates = new UpdateChecker(this);
+        connect(m_updates, &UpdateChecker::checked, this, &MainWindow::updateChecked);
+        connect(m_updates, &UpdateChecker::failed, this, &MainWindow::updateCheckFailed);
+        addAction(QStringLiteral("checkForUpdates"), tr("Check for &Updates…"), {}, &MainWindow::checkForUpdates);
+    }
     addAction(QStringLiteral("about"), tr("&About"), {}, &MainWindow::showAbout);
 }
 
@@ -482,7 +489,11 @@ void MainWindow::createMenus()
     connect(connectionsMenu, &QMenu::aboutToShow, this,
             [this, connectionsMenu] { populateConnectionsMenu(connectionsMenu); });
     populateConnectionsMenu(connectionsMenu);
-    add(menuBar()->addMenu(tr("&Help")), {QStringLiteral("shortcuts"), QStringLiteral("about")});
+    QStringList help = {QStringLiteral("shortcuts"), {}};
+    if (m_updates)
+        help.push_back(QStringLiteral("checkForUpdates"));
+    help.push_back(QStringLiteral("about"));
+    add(menuBar()->addMenu(tr("&Help")), help);
 
     // Where each action lives, for the command palette and the shortcuts dialog (the first
     // menu wins: some actions are in two).
@@ -1632,6 +1643,8 @@ void MainWindow::openSettings(int page)
     }
     proxy.save(settings);
     network::setProxy(proxy);
+    if (updates::kAvailable)
+        updates::setEnabled(dialog.checkForUpdates());
 
     if (dialog.language() != languageSetting()) {
         setLanguageSetting(dialog.language());
@@ -2560,6 +2573,61 @@ void MainWindow::showShortcuts()
     ShortcutsDialog dialog(commands, currentShortcuts(), fixed, this);
     if (dialog.exec() == QDialog::Accepted)
         setShortcuts(dialog.shortcuts());
+}
+
+void MainWindow::startUpdateChecks()
+{
+    if (!m_updates)
+        return;
+    // Not during startup itself; then every few hours, so a window left open for weeks still
+    // checks. checkIfDue() keeps it to once a week (and does nothing while disabled).
+    QTimer::singleShot(std::chrono::seconds(15), m_updates, &UpdateChecker::checkIfDue);
+    auto* timer = new QTimer(this);
+    timer->setInterval(std::chrono::hours(6));
+    connect(timer, &QTimer::timeout, m_updates, &UpdateChecker::checkIfDue);
+    timer->start();
+}
+
+void MainWindow::checkForUpdates()
+{
+    if (m_updates)
+        m_updates->check(false);
+}
+
+void MainWindow::updateChecked(const updates::Release& latest, bool automatic)
+{
+    const QVersionNumber current = updates::currentVersion();
+    if (latest.version <= current) {
+        if (!automatic)
+            QMessageBox::information(this, tr("Check for Updates"),
+                                     tr("You have the latest version of S3 File Manager (%1).").arg(current.toString()));
+        return;
+    }
+    qCInfo(lcUi).noquote() << "S3 File Manager" << latest.version.toString() << "is available:" << latest.page.toString();
+    // Not modal: an automatic check must not get in the way of what the user is doing.
+    if (m_updateBox)
+        m_updateBox->close();
+    auto* box = new QMessageBox(QMessageBox::Information, tr("Update Available"),
+                                tr("S3 File Manager %1 is available. You have version %2.")
+                                    .arg(latest.version.toString(), current.toString()),
+                                QMessageBox::Close, this);
+    box->setObjectName(QStringLiteral("updateAvailable"));
+    box->setInformativeText(tr("Download it from the release page and install it over the current version."));
+    QPushButton* open = box->addButton(tr("Open Release Page"), QMessageBox::AcceptRole);
+    open->setObjectName(QStringLiteral("openReleasePage"));
+    connect(open, &QPushButton::clicked, this, [page = latest.page] { QDesktopServices::openUrl(page); });
+    box->setDefaultButton(open);
+    box->setAttribute(Qt::WA_DeleteOnClose);
+    box->setModal(false);
+    m_updateBox = box;
+    box->show();
+}
+
+void MainWindow::updateCheckFailed(const Error& error, bool automatic)
+{
+    if (automatic) // logged by the checker; tried again later
+        return;
+    showErrorMessage(this, tr("Check for Updates"), error);
 }
 
 void MainWindow::showAbout()

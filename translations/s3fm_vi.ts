@@ -2434,6 +2434,10 @@
         <translation>&amp;Cài đặt truyền…</translation>
     </message>
     <message>
+        <source>Check for &amp;Updates…</source>
+        <translation>Kiểm tra &amp;cập nhật…</translation>
+    </message>
+    <message>
         <source>&amp;About</source>
         <translation>&amp;Giới thiệu</translation>
     </message>
@@ -3111,6 +3115,30 @@
     <message>
         <source>Jump to name</source>
         <translation>Nhảy đến tên</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>Kiểm tra cập nhật</translation>
+    </message>
+    <message>
+        <source>You have the latest version of S3 File Manager (%1).</source>
+        <translation>Bạn đang dùng phiên bản mới nhất của S3 File Manager (%1).</translation>
+    </message>
+    <message>
+        <source>Update Available</source>
+        <translation>Có bản cập nhật</translation>
+    </message>
+    <message>
+        <source>S3 File Manager %1 is available. You have version %2.</source>
+        <translation>S3 File Manager %1 đã có. Bạn đang dùng phiên bản %2.</translation>
+    </message>
+    <message>
+        <source>Download it from the release page and install it over the current version.</source>
+        <translation>Hãy tải về từ trang phát hành và cài đặt đè lên phiên bản hiện tại.</translation>
+    </message>
+    <message>
+        <source>Open Release Page</source>
+        <translation>Mở trang phát hành</translation>
     </message>
     <message>
         <source>About S3 File Manager</source>
@@ -5251,6 +5279,10 @@ Bắt đầu bởi: %2</translation>
         <translation>&lt;small&gt;Ngôn ngữ mới sẽ được dùng sau khi khởi động lại S3 File Manager.&lt;/small&gt;</translation>
     </message>
     <message>
+        <source>Check for updates once a &amp;week</source>
+        <translation>Kiểm tra cập nhật &amp;mỗi tuần một lần</translation>
+    </message>
+    <message>
         <source>Use the &amp;system proxy settings</source>
         <translation>Dùng cài đặt proxy của &amp;hệ thống</translation>
     </message>
@@ -6137,6 +6169,25 @@ Bắt đầu bởi: %2</translation>
     <message>
         <source>&lt;small&gt;Part sizes grow automatically for very large files (S3 allows at most 10,000 parts). Changes apply to transfers started afterwards; the bandwidth limit applies immediately.&lt;/small&gt;</source>
         <translation>&lt;small&gt;Kích thước phần tự động tăng với tệp rất lớn (S3 cho phép tối đa 10.000 phần). Thay đổi áp dụng cho các lần truyền bắt đầu sau đó; giới hạn băng thông áp dụng ngay lập tức.&lt;/small&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::UpdateChecker</name>
+    <message>
+        <source>The update information from GitHub is not valid.</source>
+        <translation>Thông tin cập nhật từ GitHub không hợp lệ.</translation>
+    </message>
+    <message>
+        <source>GitHub did not answer in time.</source>
+        <translation>GitHub không phản hồi kịp thời.</translation>
+    </message>
+    <message>
+        <source>No release was found on GitHub.</source>
+        <translation>Không tìm thấy bản phát hành nào trên GitHub.</translation>
+    </message>
+    <message>
+        <source>Could not reach GitHub.</source>
+        <translation>Không thể kết nối tới GitHub.</translation>
     </message>
 </context>
 <context>

@@ -133,6 +133,7 @@ int main(int argc, char* argv[])
     {
         s3fm::MainWindow window(&registry, &connections, &transfers);
         window.show();
+        window.startUpdateChecks();
         window.openStartupLocations(startLeft, startRight, commandLine.newTab);
         window.restoreTransfers();
         // Developer aid: S3FM_SCREENSHOT=<file.png> saves a screenshot after startup and quits.

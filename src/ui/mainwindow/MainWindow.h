@@ -15,6 +15,7 @@
 #include <optional>
 
 class QMenu;
+class QMessageBox;
 class QPushButton;
 class QSplitter;
 class QStyle;
@@ -35,6 +36,11 @@ class QuickViewDock;
 class TransferJob;
 struct SyncPlan;
 class TransferQueue;
+class UpdateChecker;
+struct Error;
+namespace updates {
+struct Release;
+}
 
 class MainWindow : public QMainWindow
 {
@@ -77,6 +83,11 @@ public:
     CommandPalette* commandPalette() const { return m_palette; }
 
     QAction* action(const QString& name) const { return m_actions.value(name); }
+    // Automatic update checks: shortly after start, then whenever one is due (weekly), while
+    // enabled in Settings. Called by main(); windows in tests never check on their own. Null
+    // in builds without S3FM_UPDATE_CHECK.
+    void startUpdateChecks();
+    UpdateChecker* updateChecker() const { return m_updates; }
     RemoteFiles* remoteFiles() const { return m_remote; }
     TransferQueue* transferQueue() const { return m_transfers; }
     TransferDock* transferDock() const { return m_transferDock; }
@@ -189,6 +200,9 @@ private:
     void targetToOther();
     void showShortcuts();
     void showAbout();
+    void checkForUpdates();
+    void updateChecked(const updates::Release& latest, bool automatic);
+    void updateCheckFailed(const Error& error, bool automatic);
     void manageConnections();
     void showProperties();
     void editObjects();
@@ -231,6 +245,8 @@ private:
     QuickViewDock* m_quickView = nullptr;
     LogDock* m_logDock = nullptr;
     TransferDock* m_transferDock = nullptr;
+    UpdateChecker* m_updates = nullptr;
+    QPointer<QMessageBox> m_updateBox;
     QList<QPair<QPointer<TransferJob>, ConflictInfo>> m_pendingConflicts;
     bool m_conflictOpen = false;
     TransferOptions m_lastOptions;

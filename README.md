@@ -83,6 +83,14 @@ Each [GitHub release](https://github.com/huycn/s3-file-manager/releases) has:
 `SHA256SUMS` lists the checksums. The Windows installer is not code-signed either, so
 SmartScreen may ask for confirmation.
 
+### Updates
+
+The Windows, macOS and AppImage builds check GitHub for a new release once a week and tell
+you when one is out (turn it off under **Settings → General**, or check now with
+**Help → Check for Updates…**). They do not update themselves: download the new version from the
+release page and install it over the old one. The AUR and Flatpak packages are updated by their
+package manager and do not check (built with `-DS3FM_UPDATE_CHECK=OFF`).
+
 ## Using it
 
 1. Start the app and open **Connections → Manage Connections…** (Ctrl+K).

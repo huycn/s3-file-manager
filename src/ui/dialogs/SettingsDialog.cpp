@@ -1,10 +1,12 @@
 #include "ui/dialogs/SettingsDialog.h"
 
+#include "connections/UpdateCheck.h"
 #include "ui/I18n.h"
 #include "ui/Theme.h"
 #include "ui/dialogs/TransferSettingsPage.h"
 
 #include <QButtonGroup>
+#include <QCheckBox>
 #include <QCollator>
 #include <QComboBox>
 #include <QDialogButtonBox>
@@ -69,6 +71,14 @@ QWidget* SettingsDialog::createGeneralPage()
         new QLabel(tr("<small>A new language is used after restarting S3 File Manager.</small>"), page);
     note->setWordWrap(true);
     layout->addWidget(note);
+
+    if (updates::kAvailable) {
+        m_checkUpdates = new QCheckBox(tr("Check for updates once a &week"), page);
+        m_checkUpdates->setObjectName(QStringLiteral("checkUpdates"));
+        m_checkUpdates->setChecked(updates::enabled());
+        layout->addSpacing(8);
+        layout->addWidget(m_checkUpdates);
+    }
     layout->addStretch(1);
     return page;
 }
@@ -178,6 +188,11 @@ SettingsDialog::Page SettingsDialog::currentPage() const
 QString SettingsDialog::language() const
 {
     return m_language->currentData().toString();
+}
+
+bool SettingsDialog::checkForUpdates() const
+{
+    return m_checkUpdates ? m_checkUpdates->isChecked() : updates::enabled();
 }
 
 TransferSettings SettingsDialog::transferSettings() const

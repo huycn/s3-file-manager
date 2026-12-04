@@ -2480,6 +2480,10 @@
         <translation>إعدادات النقل(&amp;S)…</translation>
     </message>
     <message>
+        <source>Check for &amp;Updates…</source>
+        <translation>التحقق من التحديثات(&amp;U)…</translation>
+    </message>
+    <message>
         <source>&amp;About</source>
         <translation>حول(&amp;A)</translation>
     </message>
@@ -3276,6 +3280,30 @@
     <message>
         <source>Jump to name</source>
         <translation>الانتقال إلى الاسم</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>التحقق من التحديثات</translation>
+    </message>
+    <message>
+        <source>You have the latest version of S3 File Manager (%1).</source>
+        <translation>لديك أحدث إصدار من S3 File Manager (%1).</translation>
+    </message>
+    <message>
+        <source>Update Available</source>
+        <translation>يتوفر تحديث</translation>
+    </message>
+    <message>
+        <source>S3 File Manager %1 is available. You have version %2.</source>
+        <translation>يتوفر S3 File Manager %1. لديك الإصدار %2.</translation>
+    </message>
+    <message>
+        <source>Download it from the release page and install it over the current version.</source>
+        <translation>نزّله من صفحة الإصدار وثبّته فوق الإصدار الحالي.</translation>
+    </message>
+    <message>
+        <source>Open Release Page</source>
+        <translation>فتح صفحة الإصدار</translation>
     </message>
     <message>
         <source>About S3 File Manager</source>
@@ -5501,6 +5529,10 @@ Started by: %2</source>
         <translation>&lt;small&gt;تُستخدم اللغة الجديدة بعد إعادة تشغيل S3 File Manager.&lt;/small&gt;</translation>
     </message>
     <message>
+        <source>Check for updates once a &amp;week</source>
+        <translation>التحقق من التحديثات مرة أسبوعيًا(&amp;W)</translation>
+    </message>
+    <message>
         <source>Use the &amp;system proxy settings</source>
         <translation>استخدام إعدادات الوكيل في النظام(&amp;S)</translation>
     </message>
@@ -6477,6 +6509,25 @@ Started by: %2</source>
     <message>
         <source>&lt;small&gt;Part sizes grow automatically for very large files (S3 allows at most 10,000 parts). Changes apply to transfers started afterwards; the bandwidth limit applies immediately.&lt;/small&gt;</source>
         <translation>&lt;small&gt;تزداد أحجام الأجزاء تلقائيًا للملفات الكبيرة جدًا (يسمح S3 بـ 10,000 جزء كحد أقصى). تنطبق التغييرات على عمليات النقل التي تبدأ بعد ذلك؛ ويُطبَّق حد عرض النطاق الترددي فورًا.&lt;/small&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::UpdateChecker</name>
+    <message>
+        <source>The update information from GitHub is not valid.</source>
+        <translation>معلومات التحديث الواردة من GitHub غير صالحة.</translation>
+    </message>
+    <message>
+        <source>GitHub did not answer in time.</source>
+        <translation>لم يستجب GitHub في الوقت المحدد.</translation>
+    </message>
+    <message>
+        <source>No release was found on GitHub.</source>
+        <translation>لم يُعثر على أي إصدار في GitHub.</translation>
+    </message>
+    <message>
+        <source>Could not reach GitHub.</source>
+        <translation>تعذّر الوصول إلى GitHub.</translation>
     </message>
 </context>
 <context>

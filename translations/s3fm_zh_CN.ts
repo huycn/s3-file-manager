@@ -2425,6 +2425,10 @@
         <translation>传输设置(&amp;S)…</translation>
     </message>
     <message>
+        <source>Check for &amp;Updates…</source>
+        <translation>检查更新(&amp;U)…</translation>
+    </message>
+    <message>
         <source>&amp;About</source>
         <translation>关于(&amp;A)</translation>
     </message>
@@ -3111,6 +3115,30 @@
     <message>
         <source>Jump to name</source>
         <translation>跳转到名称</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>检查更新</translation>
+    </message>
+    <message>
+        <source>You have the latest version of S3 File Manager (%1).</source>
+        <translation>您使用的是 S3 File Manager 的最新版本 (%1)。</translation>
+    </message>
+    <message>
+        <source>Update Available</source>
+        <translation>有可用更新</translation>
+    </message>
+    <message>
+        <source>S3 File Manager %1 is available. You have version %2.</source>
+        <translation>S3 File Manager %1 已发布。您的版本是 %2。</translation>
+    </message>
+    <message>
+        <source>Download it from the release page and install it over the current version.</source>
+        <translation>请从发布页面下载，并覆盖安装当前版本。</translation>
+    </message>
+    <message>
+        <source>Open Release Page</source>
+        <translation>打开发布页面</translation>
     </message>
     <message>
         <source>About S3 File Manager</source>
@@ -5251,6 +5279,10 @@ Started by: %2</source>
         <translation>&lt;small&gt;重启 S3 File Manager 后将使用新语言。&lt;/small&gt;</translation>
     </message>
     <message>
+        <source>Check for updates once a &amp;week</source>
+        <translation>每周检查一次更新(&amp;W)</translation>
+    </message>
+    <message>
         <source>Use the &amp;system proxy settings</source>
         <translation>使用系统代理设置(&amp;S)</translation>
     </message>
@@ -6137,6 +6169,25 @@ Started by: %2</source>
     <message>
         <source>&lt;small&gt;Part sizes grow automatically for very large files (S3 allows at most 10,000 parts). Changes apply to transfers started afterwards; the bandwidth limit applies immediately.&lt;/small&gt;</source>
         <translation>&lt;small&gt;对于非常大的文件，分段大小会自动增大（S3 最多允许 10,000 个分段）。更改适用于之后启动的传输；带宽限制立即生效。&lt;/small&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::UpdateChecker</name>
+    <message>
+        <source>The update information from GitHub is not valid.</source>
+        <translation>来自 GitHub 的更新信息无效。</translation>
+    </message>
+    <message>
+        <source>GitHub did not answer in time.</source>
+        <translation>GitHub 未及时响应。</translation>
+    </message>
+    <message>
+        <source>No release was found on GitHub.</source>
+        <translation>在 GitHub 上未找到任何发布版本。</translation>
+    </message>
+    <message>
+        <source>Could not reach GitHub.</source>
+        <translation>无法连接到 GitHub。</translation>
     </message>
 </context>
 <context>

@@ -23,6 +23,7 @@ s3fm_add_test(tst_fuzzymatch SOURCES tst_fuzzymatch.cpp LABELS unit LIBS s3fm_co
 s3fm_add_test(tst_commandline SOURCES tst_commandline.cpp LABELS unit LIBS s3fm_core)
 s3fm_add_test(tst_logbuffer SOURCES tst_logbuffer.cpp LABELS unit LIBS s3fm_core)
 s3fm_add_test(tst_privatefiles SOURCES tst_privatefiles.cpp LABELS unit LIBS s3fm_core)
+s3fm_add_test(tst_updatecheck SOURCES tst_updatecheck.cpp ../common/TinyHttpServer.h LABELS unit LIBS s3fm_core)
 # Run by tst_privatefiles (next to it) to leave a temporary folder behind like a crash.
 add_executable(privatefiles_helper privatefiles_helper.cpp)
 target_link_libraries(privatefiles_helper PRIVATE s3fm_core)

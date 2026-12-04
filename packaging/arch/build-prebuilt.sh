@@ -6,6 +6,7 @@
 #   packaging/arch/build-prebuilt.sh deps
 #   packaging/arch/build-prebuilt.sh build <out dir> [version]
 #
+# Updates come from the AUR, so the app's own update check is off (S3FM_UPDATE_CHECK).
 # Qt, QtKeychain and qrencode come from Arch (shared, as the AUR package's depends say).
 # The AWS SDK is linked statically (scripts/build-aws-sdk.sh, cached in $AWS_SDK_PREFIX):
 # its Arch libraries have unversioned sonames, so an SDK update could break this binary.
@@ -35,7 +36,8 @@ build)
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX=/usr \
         -DCMAKE_PREFIX_PATH="$AWS_SDK_PREFIX" \
-        -DS3FM_FETCH_QTKEYCHAIN=OFF
+        -DS3FM_FETCH_QTKEYCHAIN=OFF \
+        -DS3FM_UPDATE_CHECK=OFF
     cmake --build "$BUILD_DIR/build"
     # Integration tests need an S3 server; perf tests are benchmarks. A failed test runs
     # once more: UI tests with timeouts can miss one on a loaded machine (CI covers them).

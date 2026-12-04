@@ -2434,6 +2434,10 @@
         <translation>転送の設定(&amp;S)…</translation>
     </message>
     <message>
+        <source>Check for &amp;Updates…</source>
+        <translation>更新を確認(&amp;U)…</translation>
+    </message>
+    <message>
         <source>&amp;About</source>
         <translation>バージョン情報(&amp;A)</translation>
     </message>
@@ -3111,6 +3115,30 @@
     <message>
         <source>Jump to name</source>
         <translation>名前にジャンプ</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>更新の確認</translation>
+    </message>
+    <message>
+        <source>You have the latest version of S3 File Manager (%1).</source>
+        <translation>S3 File Manager の最新バージョン (%1) を使用しています。</translation>
+    </message>
+    <message>
+        <source>Update Available</source>
+        <translation>更新があります</translation>
+    </message>
+    <message>
+        <source>S3 File Manager %1 is available. You have version %2.</source>
+        <translation>S3 File Manager %1 が利用可能です。現在のバージョンは %2 です。</translation>
+    </message>
+    <message>
+        <source>Download it from the release page and install it over the current version.</source>
+        <translation>リリースページからダウンロードし、現在のバージョンに上書きしてインストールしてください。</translation>
+    </message>
+    <message>
+        <source>Open Release Page</source>
+        <translation>リリースページを開く</translation>
     </message>
     <message>
         <source>About S3 File Manager</source>
@@ -5251,6 +5279,10 @@ Started by: %2</source>
         <translation>&lt;small&gt;新しい言語は S3 File Manager の再起動後に使用されます。&lt;/small&gt;</translation>
     </message>
     <message>
+        <source>Check for updates once a &amp;week</source>
+        <translation>週に一度更新を確認する(&amp;W)</translation>
+    </message>
+    <message>
         <source>Use the &amp;system proxy settings</source>
         <translation>システムのプロキシ設定を使用(&amp;S)</translation>
     </message>
@@ -6137,6 +6169,25 @@ Started by: %2</source>
     <message>
         <source>&lt;small&gt;Part sizes grow automatically for very large files (S3 allows at most 10,000 parts). Changes apply to transfers started afterwards; the bandwidth limit applies immediately.&lt;/small&gt;</source>
         <translation>&lt;small&gt;非常に大きなファイルでは、パートサイズが自動的に大きくなります（S3 で許可されるパート数は最大 10,000 です）。変更は、その後に開始した転送に適用されます。帯域幅の制限はすぐに適用されます。&lt;/small&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::UpdateChecker</name>
+    <message>
+        <source>The update information from GitHub is not valid.</source>
+        <translation>GitHub からの更新情報が無効です。</translation>
+    </message>
+    <message>
+        <source>GitHub did not answer in time.</source>
+        <translation>GitHub が時間内に応答しませんでした。</translation>
+    </message>
+    <message>
+        <source>No release was found on GitHub.</source>
+        <translation>GitHub にリリースが見つかりませんでした。</translation>
+    </message>
+    <message>
+        <source>Could not reach GitHub.</source>
+        <translation>GitHub に接続できませんでした。</translation>
     </message>
 </context>
 <context>

@@ -2434,6 +2434,10 @@
         <translation>전송 설정(&amp;S)…</translation>
     </message>
     <message>
+        <source>Check for &amp;Updates…</source>
+        <translation>업데이트 확인(&amp;U)…</translation>
+    </message>
+    <message>
         <source>&amp;About</source>
         <translation>정보(&amp;A)</translation>
     </message>
@@ -3111,6 +3115,30 @@
     <message>
         <source>Jump to name</source>
         <translation>이름으로 이동</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>업데이트 확인</translation>
+    </message>
+    <message>
+        <source>You have the latest version of S3 File Manager (%1).</source>
+        <translation>S3 File Manager 최신 버전(%1)을 사용 중입니다.</translation>
+    </message>
+    <message>
+        <source>Update Available</source>
+        <translation>업데이트 가능</translation>
+    </message>
+    <message>
+        <source>S3 File Manager %1 is available. You have version %2.</source>
+        <translation>S3 File Manager %1을(를) 사용할 수 있습니다. 현재 버전은 %2입니다.</translation>
+    </message>
+    <message>
+        <source>Download it from the release page and install it over the current version.</source>
+        <translation>릴리스 페이지에서 다운로드하여 현재 버전 위에 설치하세요.</translation>
+    </message>
+    <message>
+        <source>Open Release Page</source>
+        <translation>릴리스 페이지 열기</translation>
     </message>
     <message>
         <source>About S3 File Manager</source>
@@ -5251,6 +5279,10 @@ Started by: %2</source>
         <translation>&lt;small&gt;새 언어는 S3 File Manager을(를) 다시 시작한 후에 적용됩니다.&lt;/small&gt;</translation>
     </message>
     <message>
+        <source>Check for updates once a &amp;week</source>
+        <translation>일주일에 한 번 업데이트 확인(&amp;W)</translation>
+    </message>
+    <message>
         <source>Use the &amp;system proxy settings</source>
         <translation>시스템 프록시 설정 사용(&amp;S)</translation>
     </message>
@@ -6137,6 +6169,25 @@ Started by: %2</source>
     <message>
         <source>&lt;small&gt;Part sizes grow automatically for very large files (S3 allows at most 10,000 parts). Changes apply to transfers started afterwards; the bandwidth limit applies immediately.&lt;/small&gt;</source>
         <translation>&lt;small&gt;매우 큰 파일의 경우 파트 크기가 자동으로 커집니다(S3는 최대 10,000개의 파트를 허용). 변경 내용은 이후에 시작되는 전송에 적용되며, 대역폭 제한은 즉시 적용됩니다.&lt;/small&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::UpdateChecker</name>
+    <message>
+        <source>The update information from GitHub is not valid.</source>
+        <translation>GitHub의 업데이트 정보가 올바르지 않습니다.</translation>
+    </message>
+    <message>
+        <source>GitHub did not answer in time.</source>
+        <translation>GitHub가 제시간에 응답하지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>No release was found on GitHub.</source>
+        <translation>GitHub에서 릴리스를 찾을 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Could not reach GitHub.</source>
+        <translation>GitHub에 연결할 수 없습니다.</translation>
     </message>
 </context>
 <context>

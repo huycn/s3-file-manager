@@ -2456,6 +2456,10 @@
         <translation>&amp;Ustawienia transferów…</translation>
     </message>
     <message>
+        <source>Check for &amp;Updates…</source>
+        <translation>Sprawdź &amp;aktualizacje…</translation>
+    </message>
+    <message>
         <source>&amp;About</source>
         <translation>&amp;O programie</translation>
     </message>
@@ -3177,6 +3181,30 @@
     <message>
         <source>Jump to name</source>
         <translation>Przejdź do nazwy</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>Sprawdź aktualizacje</translation>
+    </message>
+    <message>
+        <source>You have the latest version of S3 File Manager (%1).</source>
+        <translation>Masz najnowszą wersję S3 File Manager (%1).</translation>
+    </message>
+    <message>
+        <source>Update Available</source>
+        <translation>Dostępna aktualizacja</translation>
+    </message>
+    <message>
+        <source>S3 File Manager %1 is available. You have version %2.</source>
+        <translation>Dostępny jest S3 File Manager %1. Masz wersję %2.</translation>
+    </message>
+    <message>
+        <source>Download it from the release page and install it over the current version.</source>
+        <translation>Pobierz go ze strony wydania i zainstaluj na bieżącej wersji.</translation>
+    </message>
+    <message>
+        <source>Open Release Page</source>
+        <translation>Otwórz stronę wydania</translation>
     </message>
     <message>
         <source>About S3 File Manager</source>
@@ -5351,6 +5379,10 @@ Rozpoczęte przez: %2</translation>
         <translation>&lt;small&gt;Nowy język zostanie użyty po ponownym uruchomieniu programu S3 File Manager.&lt;/small&gt;</translation>
     </message>
     <message>
+        <source>Check for updates once a &amp;week</source>
+        <translation>Sprawdzaj aktualizacje raz w ty&amp;godniu</translation>
+    </message>
+    <message>
         <source>Use the &amp;system proxy settings</source>
         <translation>Użyj ustawień proxy s&amp;ystemu</translation>
     </message>
@@ -6273,6 +6305,25 @@ Rozpoczęte przez: %2</translation>
     <message>
         <source>&lt;small&gt;Part sizes grow automatically for very large files (S3 allows at most 10,000 parts). Changes apply to transfers started afterwards; the bandwidth limit applies immediately.&lt;/small&gt;</source>
         <translation>&lt;small&gt;Rozmiary części rosną automatycznie dla bardzo dużych plików (S3 pozwala na maksymalnie 10 000 części). Zmiany dotyczą transferów rozpoczętych później; limit przepustowości obowiązuje natychmiast.&lt;/small&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>s3fm::UpdateChecker</name>
+    <message>
+        <source>The update information from GitHub is not valid.</source>
+        <translation>Informacje o aktualizacji z GitHuba są nieprawidłowe.</translation>
+    </message>
+    <message>
+        <source>GitHub did not answer in time.</source>
+        <translation>GitHub nie odpowiedział na czas.</translation>
+    </message>
+    <message>
+        <source>No release was found on GitHub.</source>
+        <translation>Nie znaleziono żadnego wydania na GitHubie.</translation>
+    </message>
+    <message>
+        <source>Could not reach GitHub.</source>
+        <translation>Nie można połączyć się z GitHubem.</translation>
     </message>
 </context>
 <context>

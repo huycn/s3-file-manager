@@ -14,6 +14,8 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 option(S3FM_BUILD_TESTS "Build the test suite" ON)
 option(S3FM_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
 option(S3FM_FETCH_QTKEYCHAIN "Download and build QtKeychain when it is not installed" ON)
+# Off for builds that a package manager updates (AUR, Flatpak): see connections/UpdateCheck.h.
+option(S3FM_UPDATE_CHECK "Check GitHub once a week for a new release and tell the user" ON)
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 
