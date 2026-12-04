@@ -215,10 +215,21 @@ if(WIN32 OR APPLE)
         list(APPEND S3FM_DEPLOY_OPTIONS DEPLOY_TOOL_OPTIONS --svg --no-opengl-sw
             --no-system-d3d-compiler --no-system-dxc-compiler)
     endif()
-    qt_generate_deploy_app_script(TARGET s3fm
-        OUTPUT_SCRIPT S3FM_DEPLOY_SCRIPT
-        NO_COMPILER_RUNTIME # Windows: InstallRequiredSystemLibraries (cmake/Packaging.cmake)
-        ${S3FM_DEPLOY_OPTIONS})
+    if(APPLE)
+        # What qt_generate_deploy_app_script writes for a bundle, but with the path quoted:
+        # Qt 6.8 leaves it bare, which splits "S3 File Manager.app" at the spaces.
+        qt_generate_deploy_script(TARGET s3fm
+            OUTPUT_SCRIPT S3FM_DEPLOY_SCRIPT
+            CONTENT "
+qt_deploy_runtime_dependencies(
+    EXECUTABLE \"$<TARGET_FILE_NAME:s3fm>.app\")
+")
+    else()
+        qt_generate_deploy_app_script(TARGET s3fm
+            OUTPUT_SCRIPT S3FM_DEPLOY_SCRIPT
+            NO_COMPILER_RUNTIME # InstallRequiredSystemLibraries (cmake/Packaging.cmake)
+            ${S3FM_DEPLOY_OPTIONS})
+    endif()
     install(SCRIPT "${S3FM_DEPLOY_SCRIPT}")
     if(APPLE)
         # macdeployqt changes the binaries; sign the bundle again (ad hoc: no identity) so

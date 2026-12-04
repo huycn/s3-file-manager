@@ -27,8 +27,10 @@ qt_standard_project_setup(REQUIRES 6.8
 set(CMAKE_AUTORCC ON)
 
 # AWS SDK for C++ (Linux: distro packages; Windows: vcpkg manifest in vcpkg.json).
-# A static SDK's exported config (scripts/build-aws-sdk.sh) uses ZLIB::ZLIB without finding it.
+# A static SDK's exported config (scripts/build-aws-sdk.sh, Flatpak) uses ZLIB::ZLIB and the
+# curl target (CURL::libcurl_shared with a curl that ships CURLConfig.cmake) without finding them.
 find_package(ZLIB QUIET)
+find_package(CURL QUIET)
 find_package(AWSSDK CONFIG REQUIRED COMPONENTS s3)
 
 include(QtKeychain)

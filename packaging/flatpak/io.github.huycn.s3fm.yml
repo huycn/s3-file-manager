@@ -31,6 +31,7 @@ modules:
     buildsystem: cmake-ninja
     config-opts:
       - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_INSTALL_LIBDIR=lib # not lib64: Flatpak only searches /app/lib
       - -DBUILD_WITH_QT6=ON
       - -DBUILD_TRANSLATIONS=OFF
       - -DBUILD_TEST_APPLICATION=OFF
@@ -45,6 +46,7 @@ modules:
     buildsystem: cmake-ninja
     config-opts:
       - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_INSTALL_LIBDIR=lib
       - -DBUILD_SHARED_LIBS=ON
       - -DWITH_TOOLS=OFF
       - -DCMAKE_POLICY_VERSION_MINIMUM=3.5 # 4.1.1 asks for CMake 2.x; CMake 4 refuses that
