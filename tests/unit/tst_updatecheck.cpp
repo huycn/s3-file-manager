@@ -188,9 +188,10 @@ private slots:
         QCOMPARE(run(checker, &ok).value(0).value<Error>().code, ErrorCode::InvalidArgument);
         QVERIFY(!ok);
 
-        const QString closed = server.base();
-        server.close();
-        checker.setUrl(QUrl(closed + u"/latest.json"_s));
+        // A server that hangs up without answering. (Not a closed port: connecting to one can hang
+        // until the timeout on the macOS runners instead of being refused.)
+        server.dropConnections = true;
+        checker.setUrl(QUrl(server.base() + u"/latest.json"_s));
         QCOMPARE(run(checker, &ok).value(0).value<Error>().code, ErrorCode::Network);
         QVERIFY(!ok);
     }

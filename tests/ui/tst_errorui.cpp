@@ -80,7 +80,9 @@ private Q_SLOTS:
     void errorBoxShowsHintAndDetails()
     {
         const auto box = createErrorBox(nullptr, u"Delete"_s, u"Could not delete a.txt"_s, s3Error());
+#ifndef Q_OS_MACOS // macOS message boxes have no title: Qt drops it
         QCOMPARE(box->windowTitle(), u"Delete"_s);
+#endif
         QCOMPARE(box->text(), u"Could not delete a.txt"_s);
         QVERIFY(box->informativeText().contains(u"Access denied"_s));
         QVERIFY(box->informativeText().contains(u"Ask the bucket owner."_s));

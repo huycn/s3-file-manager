@@ -24,11 +24,17 @@ public:
     QHash<QString, TinyResponse> routes; // path ("/latest.json") -> response; others get 404
     QStringList requests;                // request heads, in order (Qt 6.8 sends lowercase names)
     QByteArray requiredProxyAuth;        // e.g. "bob:pw": 407 until Proxy-Authorization matches
+    bool dropConnections = false;        // close each connection at once, without an answer
 
     TinyHttpServer()
     {
         connect(this, &QTcpServer::newConnection, this, [this] {
             while (QTcpSocket* socket = nextPendingConnection()) {
+                if (dropConnections) {
+                    socket->abort();
+                    socket->deleteLater();
+                    continue;
+                }
                 connect(socket, &QTcpSocket::readyRead, socket, [this, socket] { serve(socket); });
                 connect(socket, &QTcpSocket::disconnected, socket, [this, socket] {
                     m_buffers.remove(socket);
