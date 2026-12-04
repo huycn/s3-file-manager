@@ -29,6 +29,7 @@
 #include <QMimeData>
 #include <QMutex>
 #include <QPushButton>
+#include <QScopedValueRollback>
 #include <QSettings>
 #include <QTimer>
 #include <QToolButton>
@@ -220,6 +221,26 @@ PanelWidget::PanelWidget(ProviderRegistry* registry, QWidget* parent)
     m_view->setColumnHidden(EntryListModel::VersionColumn, true);
     m_view->setColumnHidden(EntryListModel::CompareColumn, true);
     header->resizeSection(EntryListModel::CompareColumn, 130);
+    m_columnWidths.fill(header->defaultSectionSize(), EntryListModel::ColumnCount);
+    m_columnWidths[EntryListModel::SizeColumn] = 90;
+    m_columnWidths[EntryListModel::ModifiedColumn] = 130;
+    m_columnWidths[EntryListModel::TypeColumn] = 150;
+    m_columnWidths[EntryListModel::CompareColumn] = 130;
+    // Name stretches with the panel, other columns appear and disappear: fit them again after
+    // either. A column the user drags (or double-clicks to fit) keeps that width as its usual one.
+    connect(header, &QHeaderView::sectionResized, this, [this](int column, int oldSize, int newSize) {
+        if (m_fittingColumns)
+            return;
+        if (column != EntryListModel::NameColumn && oldSize > 0 && newSize > 0
+            && QApplication::mouseButtons() != Qt::NoButton)
+            m_columnWidths[column] = newSize;
+        else
+            scheduleFitColumns();
+    });
+    connect(header, &QHeaderView::sectionHandleDoubleClicked, this, [this, header](int column) {
+        if (column != EntryListModel::NameColumn)
+            m_columnWidths[column] = header->sectionSize(column);
+    });
     header->setContextMenuPolicy(Qt::CustomContextMenu);
     connect(header, &QHeaderView::customContextMenuRequested, this, [this, header](const QPoint& pos) {
         QMenu menu;
@@ -1136,15 +1157,66 @@ void PanelWidget::updateStatus()
     m_status->setText(text);
 }
 
+void PanelWidget::fitColumns()
+{
+    m_fitScheduled = false;
+    QHeaderView* header = m_view->header();
+    const int available = m_view->viewport()->width();
+    if (!m_view->isVisible() || available < 100)
+        return; // not laid out yet
+    QList<int> columns;
+    int usual = 0;
+    int floor = 0;
+    const auto minimum = [&](int column) {
+        // Room for the header text and sort arrow; for times, the whole time.
+        const QFontMetrics fm = header->fontMetrics();
+        int w = fm.horizontalAdvance(m_model->headerData(column, Qt::Horizontal).toString()) + 28;
+        if (column == EntryListModel::ModifiedColumn)
+            w = qMax(w, fm.horizontalAdvance(QStringLiteral("2026-12-31 23:59")) + 16);
+        return qMin(qMax(w, 60), m_columnWidths[column]);
+    };
+    for (int c = 0; c < EntryListModel::ColumnCount; ++c) {
+        if (c == EntryListModel::NameColumn || header->isSectionHidden(c))
+            continue;
+        columns.push_back(c);
+        usual += m_columnWidths[c];
+        floor += minimum(c);
+    }
+    const int room = available - qMax(150, available / 3); // what Name leaves for the others
+    // At the usual widths if they fit; otherwise each column gives up the same share of what
+    // it has above its minimum.
+    const double share = usual <= room ? 1.0 : room <= floor ? 0.0 : double(room - floor) / double(usual - floor);
+    QScopedValueRollback guard(m_fittingColumns, true);
+    for (int c : std::as_const(columns)) {
+        const int min = minimum(c);
+        header->resizeSection(c, min + int((m_columnWidths[c] - min) * share));
+    }
+}
+
+void PanelWidget::scheduleFitColumns()
+{
+    if (m_fitScheduled)
+        return;
+    m_fitScheduled = true;
+    QTimer::singleShot(0, this, &PanelWidget::fitColumns);
+}
+
 void PanelWidget::saveState(QSettings& settings) const
 {
     settings.setValue(QStringLiteral("location"), location().toString());
     settings.setValue(QStringLiteral("header"), m_view->header()->saveState());
+    // The usual widths, not the narrowed ones of a small window.
+    QVariantList widths;
+    for (int w : m_columnWidths)
+        widths.push_back(w);
+    settings.setValue(QStringLiteral("columnWidths"), widths);
 }
 
 void PanelWidget::copyViewSettings(const PanelWidget& other)
 {
     m_view->header()->restoreState(other.m_view->header()->saveState());
+    m_columnWidths = other.m_columnWidths;
+    scheduleFitColumns();
     m_view->setColumnHidden(EntryListModel::CompareColumn, true);
     setShowHidden(other.showHidden());
 }
@@ -1152,8 +1224,16 @@ void PanelWidget::copyViewSettings(const PanelWidget& other)
 void PanelWidget::restoreState(QSettings& settings)
 {
     const QByteArray header = settings.value(QStringLiteral("header")).toByteArray();
-    if (!header.isEmpty())
+    if (!header.isEmpty()) {
         m_view->header()->restoreState(header);
+        const QVariantList widths = settings.value(QStringLiteral("columnWidths")).toList();
+        for (int c = 0; c < EntryListModel::ColumnCount; ++c) {
+            const int w = c < widths.size() ? widths[c].toInt() : m_view->header()->sectionSize(c);
+            if (c != EntryListModel::NameColumn && w > 0)
+                m_columnWidths[c] = w;
+        }
+        scheduleFitColumns();
+    }
     m_view->setColumnHidden(EntryListModel::CompareColumn, true);
     const Location saved = Location::fromString(settings.value(QStringLiteral("location")).toString());
     if (saved.isValid())

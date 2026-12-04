@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.25)
 
 project(S3FileManager
-    VERSION 0.1.0
+    VERSION 1.0.0
     DESCRIPTION "Dual-panel file manager for Amazon S3 and S3-compatible storage"
     HOMEPAGE_URL "https://github.com/huycn/s3-file-manager"
     LANGUAGES CXX)

@@ -22,6 +22,24 @@
       <li>Secrets kept in the system keychain; AWS profiles (SSO, assume-role) imported from ~/.aws</li>
     </ul>
   </description>
+  <screenshots>
+    <screenshot type="default">
+      <caption>A local folder and an S3 bucket side by side</caption>
+      <image>https://raw.githubusercontent.com/huycn/s3-file-manager/v1.0.0/docs/screenshots/main.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>A local folder compared with a bucket</caption>
+      <image>https://raw.githubusercontent.com/huycn/s3-file-manager/v1.0.0/docs/screenshots/compare.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Quick View of a JSON file, with dark colors</caption>
+      <image>https://raw.githubusercontent.com/huycn/s3-file-manager/v1.0.0/docs/screenshots/quick-view-dark.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Properties of an S3 object</caption>
+      <image>https://raw.githubusercontent.com/huycn/s3-file-manager/v1.0.0/docs/screenshots/properties.png</image>
+    </screenshot>
+  </screenshots>
   <launchable type="desktop-id">io.github.huycn.s3fm.desktop</launchable>
   <provides>
     <binary>s3fm</binary>
@@ -33,4 +51,11 @@
     <category>FileTransfer</category>
   </categories>
   <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-12-03">
+      <description>
+        <p>First release.</p>
+      </description>
+    </release>
+  </releases>
 </component>

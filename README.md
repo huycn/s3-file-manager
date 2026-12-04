@@ -1,27 +1,61 @@
 # S3 File Manager
 
 A dual-panel (Commander-style) file manager for Amazon S3 and S3-compatible storage
-(MinIO, Cloudflare R2, Wasabi, Backblaze B2, Ceph RGW…), built with C++20 and Qt 6.
+(MinIO, Cloudflare R2, Wasabi, Backblaze B2, DigitalOcean Spaces, Ceph RGW…), for Windows,
+macOS and Linux. Local folders and buckets side by side, driven from the keyboard, with a
+transfer queue that survives restarts. Built with C++20 and Qt 6.
 
-> Status: early development. See [PLAN.md](PLAN.md) for the roadmap and progress.
+![A local folder and an S3 bucket side by side](docs/screenshots/main.png)
 
-## Features so far
+| Compare a folder with a bucket | Quick View, dark colors |
+|---|---|
+| [![Compare Panels](docs/screenshots/compare.png)](docs/screenshots/compare.png) | [![Quick View](docs/screenshots/quick-view-dark.png)](docs/screenshots/quick-view-dark.png) |
+| **Object properties** | **Connections** |
+| [![Properties](docs/screenshots/properties.png)](docs/screenshots/properties.png) | [![Connections](docs/screenshots/connections.png)](docs/screenshots/connections.png) |
 
-- Two panels, Commander-style keyboard workflow (F3 view, F4 edit, F5 copy, F6 move,
-  F7 new folder, F8 delete, Tab to switch panels, Insert/Space to select; F1 lists the keys
-  and lets you change them)
+## Features
+
+### Panels
+
+- Two panels, Commander-style: F3 view, F4 edit, F5 copy, F6 move, F7 new folder, F8 delete,
+  Tab to switch panels, Insert/Space to select. Every key can be changed (F1); see the
+  [keyboard reference](docs/keyboard.md)
 - Local disk and S3 in either panel; copy and move in any direction
   (local ↔ S3, S3 ↔ S3 server-side or across connections)
+- Tabs on each side (Ctrl+T new, Ctrl+W close, Ctrl+Tab next, Ctrl+Up opens the folder under
+  the cursor in a new tab), restored at the next start
+- Bookmarks (Ctrl+D to add, Ctrl+Shift+D to manage) and recent locations (Alt+Down), also in
+  the Alt+F1 / Alt+F2 places menus
+- The address bar accepts `s3://bucket/key` and pasted `https://…amazonaws.com/…` URLs
+- Drag and drop between panels (Shift moves) and from the desktop file manager; dragging
+  S3 items to another application downloads them to a private temporary folder first
+  (up to 1 GB; only when the drag leaves the window)
+- Quick View (Ctrl+Shift+Q): a dock that shows the file under the cursor: text, indented
+  JSON (keys and numbers as written), CSV/TSV as a table, images and hex. Only the beginning
+  is read (an S3 Range GET; Load More reads further), images up to 16 MB whole
+- Internal viewer, edit-and-upload with conflict detection, copy S3 URI / HTTP URL / ARN
+- Folder sizes on demand: Space on a folder (or Alt+Shift+Enter for the selected or all
+  folders) counts everything below it in the background and shows the total in the Size
+  column, with running totals; on S3 one flat listing of the prefix, nothing downloaded
+- Command palette (Ctrl+Shift+P): type part of any command, bookmark, connection or recent
+  folder to run or open it
+
+### Transfers
+
 - Transfer queue (Ctrl+J): several jobs and files in parallel, pause/resume/cancel,
-  reorder, retry failed items, bandwidth limit; interrupted transfers resume after a
-  restart (even a crash) from the last completed multipart part or downloaded byte;
-  integrity checks (Content-MD5, ETag/MD5, size); conflict choices (overwrite, skip,
+  reorder, retry failed items, bandwidth limit
+- Interrupted transfers resume after a restart (even a crash) from the last completed
+  multipart part or downloaded byte
+- Integrity checks (Content-MD5, ETag/MD5, size); conflict choices (overwrite, skip,
   keep both, if newer, if size differs, apply to all); include/exclude filters
-- S3 connections for Amazon S3, MinIO, Cloudflare R2, Wasabi, Backblaze B2,
-  DigitalOcean Spaces or any S3-compatible endpoint; secrets in the OS keychain;
-  AWS profiles (SSO, assume-role, credential_process) can be imported from `~/.aws`
 - Large uploads and copies use parallel multipart transfers; paginated listings
   handle big prefixes
+
+### S3
+
+- Connections for Amazon S3, MinIO, Cloudflare R2, Wasabi, Backblaze B2,
+  DigitalOcean Spaces or any S3-compatible endpoint; secrets in the OS keychain;
+  AWS profiles (SSO, assume-role, credential_process) can be imported from `~/.aws`
 - Object properties with tabs to edit metadata, tags, storage class, encryption
   (SSE-S3, SSE-KMS, SSE-C with keys in the keychain), ACLs and Object Lock, and to
   compare stored checksums with a local file; the same changes in bulk (Ctrl+E)
@@ -29,8 +63,12 @@ A dual-panel (Commander-style) file manager for Amazon S3 and S3-compatible stor
 - Versioning: show all versions and delete markers, browse a bucket as of a point in
   time, version history (download, make current, delete, undelete); restore from
   Glacier / Deep Archive; find and abort incomplete multipart uploads
-- Internal viewer, edit-and-upload with conflict detection, copy S3 URI / HTTP URL / ARN
-- The address bar accepts `s3://bucket/key` and pasted `https://…amazonaws.com/…` URLs
+- Buckets: create and delete; Bucket Properties (Ctrl+Shift+B) for versioning, default
+  encryption, lifecycle rules, CORS, policy, public access block, tags, static website,
+  Object Lock and statistics (what the endpoint does not support is disabled)
+
+### Find, compare, synchronize
+
 - Find Files (Alt+F7): recursive search by name (wildcards or regular expression), path,
   size, date and storage class; on S3 a path prefix is filtered by the server. Results open
   in the panel, where every operation works on them (Ctrl+G goes to a file's folder)
@@ -41,27 +79,17 @@ A dual-panel (Commander-style) file manager for Amazon S3 and S3-compatible stor
   lacks) or two-way between any two folders, local or S3. Shows a dry run first, where each
   row's action can be changed or skipped; include/exclude patterns; runs as resumable jobs
   in the transfer queue
-- Quick View (Ctrl+Shift+Q): a dock that shows the file under the cursor: text, indented
-  JSON (keys and numbers as written), CSV/TSV as a table, images and hex. Only the beginning
-  is read (an S3 Range GET; Load More reads further), images up to 16 MB whole
-- Folder sizes on demand: Space on a folder (or Alt+Shift+Enter for the selected or all
-  folders) counts everything below it in the background and shows the total in the Size
-  column, with running totals; on S3 one flat listing of the prefix, nothing downloaded
-- Drag and drop between panels (Shift moves) and from the desktop file manager; dragging
-  S3 items to another application downloads them to a private temporary folder first
-  (up to 1 GB; only when the drag leaves the window)
-- Tabs on each side (Ctrl+T new, Ctrl+W close, Ctrl+Tab next, Ctrl+Up opens the folder under
-  the cursor in a new tab), restored at the next start
-- Bookmarks (Ctrl+D to add, Ctrl+Shift+D to manage) and recent locations (Alt+Down), also in
-  the Alt+F1 / Alt+F2 places menus
+
+### And also
+
 - Errors say what to do next (expired SSO session, missing permission or KMS access, wrong
   region, clock skew…) and keep the S3 request ids: "Copy Details" in any error box, and
   View > Log (Ctrl+Alt+L) lists recent messages with filters, copy and save
-- Command palette (Ctrl+Shift+P): type part of any command, bookmark, connection or recent
-  folder to run or open it
-- Settings (Ctrl+,): language, light or dark colors (or follow the system), transfer
-  concurrency, part sizes, bandwidth limit and retries, and the proxy for all connections
-  (system, none, or manual with optional user name; the password is kept in the keychain)
+- Settings (Ctrl+,): language, transfer concurrency, part sizes, bandwidth limit and
+  retries, and the proxy for all connections (system, none, or manual with optional user
+  name; the password is kept in the keychain). Colors follow the system's light or dark scheme
+- 17 languages: English, Arabic, Bengali, Chinese (Simplified), Dutch, French, German, Hindi,
+  Italian, Japanese, Korean, Malay, Polish, Portuguese, Russian, Spanish, Vietnamese
 - Keyboard and screen reader friendly: every control is named and reachable with Tab;
   Ctrl+F6 moves between the panel and the open docks
 - Command line: `s3fm [left] [right]` opens local folders or files, `s3://bucket/prefix` or
@@ -91,12 +119,17 @@ you when one is out (turn it off under **Settings → General**, or check now wi
 release page and install it over the old one. The AUR and Flatpak packages are updated by their
 package manager and do not check (built with `-DS3FM_UPDATE_CHECK=OFF`).
 
-## Using it
+## Getting started
 
 1. Start the app and open **Connections → Manage Connections…** (Ctrl+K).
-2. Add a connection (pick the provider preset), enter the keys, press
-   **Test Connection**, then **Open**.
+2. Add a connection (pick the provider preset, or **Import AWS Profiles…** to use the
+   profiles in `~/.aws`), enter the keys, press **Test Connection**, then **Open**.
 3. Press Alt+F1 / Alt+F2 to switch either panel between local places and S3 connections.
+4. Select files with Insert or Space and press F5 to copy them to the other panel; Ctrl+J
+   shows the transfer queue.
+
+The [keyboard reference](docs/keyboard.md) lists every default key; F1 shows the keys in use
+and changes them.
 
 ## Building
 
@@ -191,6 +224,20 @@ S3FM_PERF_FILES=10000 build/ci/tests/perf/tst_perf_transfer      # 10k-file uplo
 With the MinIO variables exported, `tst_perf_transfer` also uploads to MinIO, and
 `S3FM_PERF_S3_LISTING=1` makes `tst_perf_listing` list that many real objects (uploaded once
 under `perf-listing-<n>/` and kept). `S3FM_PERF_STRICT=1` fails a run that exceeds its budgets.
+
+### Screenshots and keyboard reference
+
+`docs/screenshots/` is made by `tests/integration/tst_screenshots.cpp` against MinIO, with
+made-up content (`S3FM_SCREENSHOT_WORKDIR` is the local folder that shows in the address bar):
+
+```sh
+eval "$(scripts/dev-minio.sh env)"
+TZ=UTC S3FM_SCREENSHOT_DIR=$PWD/docs/screenshots S3FM_SCREENSHOT_WORKDIR=/tmp/demo \
+    QT_QPA_PLATFORM=offscreen build/debug/tests/integration/tst_screenshots
+```
+
+`docs/keyboard.md` is generated from the default shortcuts; `tst_keyboarddoc` fails when it is
+out of date, and `S3FM_UPDATE_DOCS=1 build/debug/tests/ui/tst_keyboarddoc` rewrites it.
 
 ### Minimum Qt check
 

@@ -193,6 +193,11 @@ private:
     void navigate(const Location& location, const Location& select, bool recordHistory);
     void applyPendingSelection();
     void updateStatus();
+    // Keeps the Name column readable (at least a third of the list) by narrowing the other
+    // columns when the panel is too small for their usual widths; they return to those widths
+    // when there is room again. Usual widths: the defaults, or what the user dragged them to.
+    void fitColumns();
+    void scheduleFitColumns();
     // The error banner: `text`, the error's hint below it, and Details… for the technical
     // details (request ids) when `error` is given. Errors are also logged.
     void showError(const QString& text, const std::optional<Error>& error = std::nullopt);
@@ -243,6 +248,9 @@ private:
     bool m_active = false;
     bool m_refreshWhenShown = false;
     QString m_compareSummary;
+    QList<int> m_columnWidths; // usual width per column (see fitColumns())
+    bool m_fittingColumns = false;
+    bool m_fitScheduled = false;
 };
 
 } // namespace s3fm

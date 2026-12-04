@@ -16,3 +16,4 @@ s3fm_add_test(tst_awsregions SOURCES tst_awsregions.cpp LABELS integration LIBS 
 # Real Amazon S3, read-only search with a named profile: skips unless S3FM_TEST_AWS_PROFILE,
 # S3FM_TEST_AWS_BUCKET and S3FM_TEST_AWS_SEARCH_PREFIX are set.
 s3fm_add_test(tst_awssearch SOURCES tst_awssearch.cpp LABELS integration LIBS s3fm_core)
+s3fm_add_test(tst_screenshots SOURCES tst_screenshots.cpp LABELS integration LIBS s3fm_ui)

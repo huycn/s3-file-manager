@@ -16,12 +16,32 @@
 
 namespace s3fm {
 
+namespace {
+
+// Names lose their middle (the extension stays visible); the other columns (type, storage
+// class, comparison) read better cut at the end.
+class PanelDelegate final : public RowDelegate
+{
+public:
+    using RowDelegate::RowDelegate;
+
+protected:
+    void initStyleOption(QStyleOptionViewItem* option, const QModelIndex& index) const override
+    {
+        RowDelegate::initStyleOption(option, index);
+        if (index.column() != EntryListModel::NameColumn)
+            option->textElideMode = Qt::ElideRight;
+    }
+};
+
+} // namespace
+
 PanelView::PanelView(QWidget* parent) : QTreeView(parent)
 {
     setRootIsDecorated(false);
     setItemsExpandable(false);
     setUniformRowHeights(true);
-    setItemDelegate(new RowDelegate(this));
+    setItemDelegate(new PanelDelegate(this));
     setAllColumnsShowFocus(true);
     setSortingEnabled(true);
     setSelectionMode(QAbstractItemView::ExtendedSelection);

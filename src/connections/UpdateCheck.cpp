@@ -159,8 +159,8 @@ UpdateChecker::UpdateChecker(QObject* parent)
 
 UpdateChecker::~UpdateChecker()
 {
-    if (m_reply)
-        m_reply->abort();
+    if (QNetworkReply* reply = m_reply.data())
+        reply->abort();
 }
 
 void UpdateChecker::check(bool automatic)
@@ -183,8 +183,9 @@ void UpdateChecker::check(bool automatic)
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
     m_reply = m_nam->get(request);
     connect(m_reply, &QNetworkReply::downloadProgress, this, [this](qint64 received, qint64) {
-        if (received > kMaxSize && m_reply)
-            m_reply->abort();
+        QNetworkReply* reply = m_reply.data();
+        if (received > kMaxSize && reply)
+            reply->abort();
     });
     connect(m_reply, &QNetworkReply::finished, this, &UpdateChecker::finish);
 }

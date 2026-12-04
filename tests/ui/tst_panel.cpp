@@ -7,6 +7,8 @@
 
 #include <QDir>
 #include <QFile>
+#include <QHeaderView>
+#include <QSettings>
 #include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTemporaryDir>
@@ -165,6 +167,45 @@ private Q_SLOTS:
         panel.setLocation(Location::local(m_tmp.path() + QStringLiteral("/missing")));
         QVERIFY(waitIdle(panel));
         QCOMPARE(panel.location(), Location::local(m_tmp.path()));
+    }
+
+    // A narrow panel with many columns keeps the Name column readable; the others shrink and
+    // return to their usual widths when the panel is wide again.
+    void columnsLeaveRoomForNames()
+    {
+        PanelWidget panel(&m_registry);
+        panel.resize(1600, 400);
+        panel.show();
+        panel.setLocation(Location::local(m_tmp.path()));
+        QVERIFY(waitIdle(panel));
+        QHeaderView* header = panel.view()->header();
+        for (int c : {EntryListModel::StorageClassColumn, EntryListModel::CompareColumn})
+            panel.view()->setColumnHidden(c, false);
+        const auto widths = [&] {
+            QList<int> w;
+            for (int c : {EntryListModel::SizeColumn, EntryListModel::ModifiedColumn, EntryListModel::TypeColumn})
+                w << header->sectionSize(c);
+            return w;
+        };
+        QTRY_COMPARE(widths(), (QList<int>{90, 130, 150}));
+
+        // Too narrow for the usual widths (600 px besides Name), wide enough for the minimums.
+        panel.resize(800, 400);
+        QTRY_VERIFY(header->sectionSize(EntryListModel::TypeColumn) < 150);
+        QVERIFY(header->sectionSize(EntryListModel::NameColumn) >= panel.view()->viewport()->width() / 3 - 2);
+        // Times stay whole (or the column keeps its usual width, if they never fitted).
+        QVERIFY(header->sectionSize(EntryListModel::ModifiedColumn)
+                >= qMin(130, header->fontMetrics().horizontalAdvance(QStringLiteral("2026-12-31 23:59"))));
+
+        panel.resize(1600, 400);
+        QTRY_COMPARE(widths(), (QList<int>{90, 130, 150}));
+
+        // The usual widths are saved, not the narrowed ones.
+        panel.resize(640, 400);
+        QTRY_VERIFY(header->sectionSize(EntryListModel::TypeColumn) < 150);
+        QSettings settings(m_tmp.filePath(QStringLiteral("panel.ini")), QSettings::IniFormat);
+        panel.saveState(settings);
+        QCOMPARE(settings.value(QStringLiteral("columnWidths")).toList().value(EntryListModel::TypeColumn).toInt(), 150);
     }
 };
 
