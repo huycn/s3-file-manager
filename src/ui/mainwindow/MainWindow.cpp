@@ -50,6 +50,7 @@
 #include "ui/panel/PanelTabs.h"
 #include "ui/panel/PanelView.h"
 #include "ui/panel/PanelWidget.h"
+#include "ui/widgets/BlankSplitter.h"
 
 #include <QApplication>
 #include <QChildEvent>
@@ -87,18 +88,6 @@ namespace s3fm {
 
 namespace {
 
-// The gap between the panels stays draggable but draws nothing, so the header colour shows
-// through it. Not done with a style sheet: that would apply to everything in the panels and
-// stop palettes (the header colours) from reaching their widgets.
-class BlankSplitterHandle : public QSplitterHandle
-{
-public:
-    using QSplitterHandle::QSplitterHandle;
-
-protected:
-    void paintEvent(QPaintEvent*) override {}
-};
-
 // Paints the menu bar background with its own palette (the header colours, which follow
 // window activation). Breeze would otherwise fill it from the colour scheme in the active
 // colour even when the window is inactive.
@@ -116,15 +105,6 @@ public:
             return;
         QProxyStyle::drawControl(element, option, painter, widget);
     }
-};
-
-class BlankSplitter : public QSplitter
-{
-public:
-    using QSplitter::QSplitter;
-
-protected:
-    QSplitterHandle* createHandle() override { return new BlankSplitterHandle(orientation(), this); }
 };
 
 } // namespace
@@ -169,6 +149,7 @@ MainWindow::MainWindow(ProviderRegistry* registry, ConnectionStore* connections,
                 [this, tabs](PanelWidget* current, PanelWidget* previous) {
                     onTabChanged(tabs, current, previous);
                 });
+        connect(tabs, &PanelTabs::countChanged, this, &MainWindow::updateActionStates);
         connect(tabs, &PanelTabs::tabBarActivated, this, [this, tabs] {
             setActivePanel(tabs->current());
             tabs->current()->focusView();
@@ -393,6 +374,17 @@ void MainWindow::createActions()
               &MainWindow::clearFinishedTransfers);
     addAction(QStringLiteral("transferSettings"), tr("Transfer &Settings…"), {},
               &MainWindow::transferSettings);
+    // The dock already tracks whether anything can be paused, resumed or cleared, live from the
+    // queue; the menu entries follow its toolbar buttons.
+    for (const auto& [mine, dock] : {std::pair{"pauseAllTransfers", "pauseAll"},
+                                     std::pair{"resumeAllTransfers", "resumeAll"},
+                                     std::pair{"clearFinishedTransfers", "clearFinished"}}) {
+        QAction* menuAction = m_actions.value(QLatin1String(mine));
+        QAction* dockAction = m_transferDock->action(QLatin1String(dock));
+        menuAction->setEnabled(dockAction->isEnabled());
+        connect(dockAction, &QAction::changed, menuAction,
+                [menuAction, dockAction] { menuAction->setEnabled(dockAction->isEnabled()); });
+    }
 
     addAction(QStringLiteral("commandPalette"), tr("Command &Palette…"), {K(Qt::CTRL | Qt::SHIFT | Qt::Key_P)},
               &MainWindow::showCommandPalette);
@@ -410,6 +402,7 @@ void MainWindow::createActions()
 void MainWindow::createMenus()
 {
     auto add = [this](QMenu* menu, const QStringList& names) {
+        connect(menu, &QMenu::aboutToShow, this, &MainWindow::updateActionStates);
         for (const QString& n : names) {
             if (n.isEmpty())
                 menu->addSeparator();
@@ -531,6 +524,8 @@ QWidget* MainWindow::createFunctionKeyBar()
         button->setFocusPolicy(Qt::NoFocus);
         button->setFlat(true);
         connect(button, &QPushButton::clicked, a, &QAction::trigger);
+        button->setEnabled(a->isEnabled());
+        connect(a, &QAction::changed, button, [button, a] { button->setEnabled(a->isEnabled()); });
         layout->addWidget(button, 1);
         m_functionKeys.push_back({button, name});
     }
@@ -559,6 +554,67 @@ void MainWindow::updateFunctionKeyBar()
         button->setText(key.isEmpty() ? label
                                       : QStringLiteral("%1 %2").arg(key.toString(QKeySequence::NativeText), label));
     }
+}
+
+void MainWindow::updateActionStates()
+{
+    PanelWidget* panel = m_active;
+    if (!panel || m_actions.isEmpty())
+        return; // still constructing
+    const Location here = panel->location();
+    const std::optional<Entry> current = panel->currentEntry();
+    const bool targets = panel->hasTargets();
+    const bool search = panel->isSearchResults();
+    const bool atConnection = here.isS3Connection(); // the bucket list
+    const bool inBucket = here.isS3() && !here.bucket().isEmpty();
+    const bool file = current && !current->isDirectory();
+    const bool content = current && !current->isDeleteMarker;
+    const auto provider = m_registry->providerFor(here);
+    const Capabilities caps = provider ? provider->capabilities(here) : Capabilities(Capability::None);
+    bool aws = false;
+    if (m_connections && here.isS3()) {
+        const auto profile = m_connections->profile(here.connectionId());
+        aws = profile && profile->endpoint.isEmpty();
+    }
+    const PanelTabs* tabs = tabsOf(panel);
+    const bool severalTabs = tabs && tabs->count() > 1;
+    const QAction* versions = m_actions.value(QStringLiteral("showVersions"));
+
+    auto set = [this](const char* name, bool enabled) {
+        if (QAction* a = m_actions.value(QLatin1String(name)))
+            a->setEnabled(enabled);
+    };
+    // The handlers still check (and explain) the finer cases, e.g. versions that cannot be moved.
+    set("view", content);
+    set("edit", file && content);
+    set("copy", targets);
+    set("move", targets && !atConnection);
+    set("rename", current && current->type != Entry::Type::Bucket);
+    set("mkdir", !search && (atConnection || caps.testFlag(Capability::MakeDirectory)));
+    set("delete", targets && (atConnection || panel->showsVersions() || caps.testFlag(Capability::Remove)));
+    set("copyS3Uri", targets && here.isS3());
+    set("copyUrl", targets && here.isS3());
+    set("copyArn", targets && aws);
+    set("shareLink", file && content && current->location.isS3());
+    set("versionHistory", file && current->location.isS3());
+    set("editObjects", targets && inBucket);
+    set("restoreArchive", targets && inBucket);
+    set("incompleteUploads", inBucket);
+    // Checked: stays enabled, so the view can be left from anywhere.
+    set("showVersions", (inBucket && !search) || (versions && versions->isChecked()));
+    set("browseAsOf", (inBucket && !search) || panel->listOptions().asOf.isValid());
+    set("newBucket", here.isS3() && !here.connectionId().isEmpty());
+    set("bucketProperties", inBucket || (current && current->type == Entry::Type::Bucket));
+    set("containingFolder", current && search);
+    set("back", panel->canGoBack());
+    set("forward", panel->canGoForward());
+    // Not Next/Previous Tab: a disabled shortcut reaches the list, and Ctrl+Tab there is Tab
+    // (switch panels).
+    set("closeTab", severalTabs);
+    const QString syncProblem = m_left && m_right ? syncRefusal() : QString();
+    set("synchronize", syncProblem.isEmpty());
+    if (QAction* sync = m_actions.value(QStringLiteral("synchronize")))
+        sync->setStatusTip(syncProblem); // why it is disabled, on hover
 }
 
 ShortcutMap MainWindow::currentShortcuts() const
@@ -639,6 +695,7 @@ void MainWindow::openStartupLocations(const Location& left, const Location& righ
 
 void MainWindow::showCommandPalette()
 {
+    updateActionStates();
     QList<CommandPalette::Item> items;
     for (QAction* a : std::as_const(m_actionOrder)) {
         if (a->objectName() == u"commandPalette")
@@ -839,6 +896,13 @@ PanelWidget* MainWindow::createPanel(QWidget* parent)
         setActivePanel(otherPanel());
         m_active->focusView();
     });
+    connect(panel, &PanelWidget::sideRequested, this, [this](Qt::Edge side) {
+        PanelWidget* target = side == Qt::LeftEdge ? m_left : m_right;
+        if (!target || target == m_active)
+            return;
+        setActivePanel(target);
+        m_active->focusView();
+    });
     connect(panel, &PanelWidget::openFileRequested, this, &MainWindow::openEntry);
     connect(panel, &PanelWidget::searchRequested, this, [this, panel] {
         setActivePanel(panel);
@@ -862,10 +926,13 @@ PanelWidget* MainWindow::createPanel(QWidget* parent)
     connect(panel, &PanelWidget::currentChanged, this, [this, panel] {
         if (panel == m_active && m_quickView)
             m_quickView->setEntry(panel->currentEntry());
+        updateActionStates();
     });
+    connect(panel, &PanelWidget::selectionChanged, this, &MainWindow::updateActionStates);
     connect(panel, &PanelWidget::locationChanged, this, [this, panel](const Location& location) {
         if (!panel->isSearchResults())
             m_places->addRecent(location);
+        updateActionStates();
     });
     for (QWidget* w : panel->chromeWidgets())
         applyHeaderPalette(w);
@@ -1142,6 +1209,7 @@ void MainWindow::setActivePanel(PanelWidget* panel)
         versions->setChecked(panel->listOptions().versions);
     if (m_quickView)
         m_quickView->setEntry(panel->currentEntry());
+    updateActionStates();
 }
 
 void MainWindow::refreshActive()
@@ -2379,6 +2447,7 @@ void MainWindow::shareLink()
 void MainWindow::showContextMenu(PanelWidget* panel, const QPoint& globalPos)
 {
     setActivePanel(panel);
+    updateActionStates();
     const auto current = panel->currentEntry();
     const bool s3 = panel->location().isS3() && !panel->location().bucket().isEmpty();
     QMenu menu(this);
@@ -2564,9 +2633,11 @@ void MainWindow::showShortcuts()
     }
     const QList<ShortcutsDialog::FixedKey> fixed = {
         {tr("Tab"), tr("Switch panel")},
+        {tr("Left / Right"), tr("Activate the left / right panel")},
         {tr("Enter / Backspace"), tr("Open / parent folder")},
         {tr("Insert / Space"),
          tr("Toggle selection (and move down) / toggle selection and calculate the size of a folder")},
+        {tr("Arrows"), tr("Move the selection")},
         {tr("Shift+Arrows"), tr("Extend selection")},
         {tr("Type letters"), tr("Jump to name")},
     };

@@ -5,12 +5,18 @@
 #include "ui/dialogs/PropertiesDialog.h"
 #include "ui/dialogs/ViewerDialog.h"
 
+#include <QApplication>
 #include <QFile>
 #include <QFileInfo>
 #include <QImage>
 #include <QMainWindow>
 #include <QSignalSpy>
 #include <QStandardPaths>
+#include <QTabWidget>
+#include <QFormLayout>
+#include <QLabel>
+#include <QProxyStyle>
+#include <QScopeGuard>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -114,6 +120,58 @@ private Q_SLOTS:
         QVERIFY(labels.contains(QStringLiteral("S3 URI:")));
         QVERIFY(labels.contains(QStringLiteral("URL:")));
         QVERIFY(labels.contains(QStringLiteral("ETag:")));
+    }
+
+    // The values of the General tab wrap within the dialog's width, and each shows all its lines.
+    // A QFormLayout got both wrong: under Breeze's policy a label kept its narrow size hint, and
+    // its rows were too short for values that wrap.
+    void propertiesValuesUseFullWidth()
+    {
+        // Long enough that the location, S3 URI and URL wrap at the dialog's width.
+        const QString kLongKey = QStringLiteral("some/long/folder/name/that/goes/on/and/on/and/on/"
+                                                "an-object-with-a-rather-long-name-v1.2.3-build-20250115.exe");
+        m_mem->put(QStringLiteral("b"), kLongKey, "remote");
+        Entry listed;
+        listed.name = QStringLiteral("an-object-with-a-long-name.exe");
+        listed.location = m_mem->loc(QStringLiteral("b"), kLongKey);
+        ConnectionProfile profile = ConnectionProfile::fromPreset(ConnectionProfile::Preset::MinIO);
+        profile.id = QStringLiteral("mem");
+        // Breeze's form policy (Fusion's lets every field grow, which hides the first bug).
+        struct FormStyle : QProxyStyle
+        {
+            int styleHint(StyleHint hint, const QStyleOption* option, const QWidget* widget,
+                          QStyleHintReturn* ret) const override
+            {
+                return hint == SH_FormLayoutFieldGrowthPolicy ? QFormLayout::ExpandingFieldsGrow
+                                                              : QProxyStyle::styleHint(hint, option, widget, ret);
+            }
+        };
+        const QString styleName = QApplication::style()->name();
+        QApplication::setStyle(new FormStyle); // takes ownership
+        const auto restore = qScopeGuard([&] { QApplication::setStyle(styleName); });
+        PropertiesDialog dialog(&m_registry, listed, profile);
+        dialog.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+        QTRY_VERIFY(!dialog.isLoading());
+        QTest::qWait(50); // let the layout settle after the rows came in
+        const auto* tabs = dialog.findChild<QTabWidget*>();
+        QVERIFY(tabs);
+        const QWidget* general = tabs->widget(0);
+        int values = 0;
+        int wrapped = 0;
+        for (const QLabel* label : general->findChildren<QLabel*>()) {
+            if (!label->wordWrap() || !label->isVisible())
+                continue;
+            ++values;
+            if (label->heightForWidth(label->width()) > label->fontMetrics().lineSpacing() * 3 / 2)
+                ++wrapped;
+            QVERIFY2(label->width() >= general->width() / 2,
+                     qPrintable(QStringLiteral("%1 is %2 px wide").arg(label->text()).arg(label->width())));
+            QVERIFY2(label->height() >= label->heightForWidth(label->width()),
+                     qPrintable(QStringLiteral("%1 is clipped").arg(label->text())));
+        }
+        QVERIFY(values >= 3);
+        QVERIFY(wrapped >= 2);
     }
 
     void fetchForViewing()

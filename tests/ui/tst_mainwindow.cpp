@@ -1,7 +1,9 @@
 #include "core/ProviderRegistry.h"
 #include "models/EntryListModel.h"
+#include "models/EntrySortProxy.h"
 #include "providers/local/LocalProvider.h"
 #include "transfer/TransferJob.h"
+#include "transfer/TransferQueue.h"
 #include "ui/RowDelegate.h"
 #include "ui/docks/TransferDock.h"
 #include "ui/mainwindow/MainWindow.h"
@@ -9,12 +11,17 @@
 #include "ui/panel/PanelWidget.h"
 
 #include <QAction>
+#include <QApplication>
+#include <QEnterEvent>
+#include <QStyleOptionFrame>
 #include <QDir>
 #include <QFile>
 #include <QHeaderView>
+#include <QItemSelectionModel>
 #include <QLabel>
 #include <QLayout>
 #include <QMenuBar>
+#include <QPushButton>
 #include <QScopeGuard>
 #include <QSettings>
 #include <QSignalSpy>
@@ -117,6 +124,46 @@ private Q_SLOTS:
         QCOMPARE(window.activePanel(), window.leftPanel());
     }
 
+    // Left/Right activate the panel on that side; on its own side the key does nothing.
+    void leftRightActivateSides()
+    {
+        MainWindow window(&m_registry);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        PanelWidget* left = window.leftPanel();
+        PanelWidget* right = window.rightPanel();
+        left->setLocation(Location::local(m_tmp.path() + QStringLiteral("/left")));
+        QVERIFY(waitIdle(left));
+        window.setActivePanel(left);
+        left->focusView();
+        QTest::keyClick(left->view(), Qt::Key_Down);
+        const QModelIndex current = left->view()->currentIndex();
+        const auto names = [](const EntryList& entries) {
+            QStringList out;
+            for (const Entry& e : entries)
+                out.push_back(e.name);
+            return out;
+        };
+        const QStringList selected = names(left->selectedEntries());
+        QVERIFY(!selected.isEmpty());
+
+        QTest::keyClick(left->view(), Qt::Key_Left); // already the left panel
+        QCOMPARE(window.activePanel(), left);
+        QCOMPARE(left->view()->currentIndex(), current);
+        QCOMPARE(names(left->selectedEntries()), selected);
+
+        QTest::keyClick(left->view(), Qt::Key_Right);
+        QCOMPARE(window.activePanel(), right);
+        QVERIFY(right->view()->hasFocus());
+        QCOMPARE(names(left->selectedEntries()), selected); // the left side keeps its selection
+
+        QTest::keyClick(right->view(), Qt::Key_Right); // stays
+        QCOMPARE(window.activePanel(), right);
+        QTest::keyClick(right->view(), Qt::Key_Left);
+        QCOMPARE(window.activePanel(), left);
+        QVERIFY(left->view()->hasFocus());
+    }
+
     void mouseBackForwardButtons()
     {
         MainWindow window(&m_registry);
@@ -140,6 +187,214 @@ private Q_SLOTS:
         QTest::mouseClick(right->view()->viewport(), Qt::ForwardButton);
         QVERIFY(waitIdle(right));
         QCOMPARE(right->location(), child);
+    }
+
+    // Menu entries and the F-key bar are enabled for what the active panel's location, current row
+    // and selection allow.
+    void actionsFollowSelection()
+    {
+        MainWindow window(&m_registry);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        PanelWidget* left = window.leftPanel();
+        PanelWidget* right = window.rightPanel();
+        left->setLocation(Location::local(m_tmp.path() + QStringLiteral("/left")));
+        right->setLocation(Location::local(m_tmp.path() + QStringLiteral("/right")));
+        QVERIFY(waitIdle(left));
+        QVERIFY(waitIdle(right));
+        window.setActivePanel(left);
+        const auto enabled = [&](const char* name) { return window.action(QLatin1String(name))->isEnabled(); };
+        const auto setCurrent = [&](const QString& name) {
+            const int row = name.isEmpty() ? 0 : left->model()->rowForName(name); // "" = ".."
+            QVERIFY(row >= 0);
+            // The cursor only: the selection stays.
+            left->view()->selectionModel()->setCurrentIndex(
+                left->proxy()->mapFromSource(left->model()->index(row, 0)), QItemSelectionModel::NoUpdate);
+        };
+        const auto keyButton = [&](const QString& key) -> QPushButton* {
+            const auto buttons = window.findChild<QWidget*>(QStringLiteral("functionKeyBar"))->findChildren<QPushButton*>();
+            for (QPushButton* b : buttons) {
+                if (b->text().startsWith(key + u' '))
+                    return b;
+            }
+            return nullptr;
+        };
+        QVERIFY(keyButton(QStringLiteral("F3")) && keyButton(QStringLiteral("F8")));
+
+        // "..": nothing to act on, but the folder itself has properties and takes new folders.
+        setCurrent({});
+        for (const char* name : {"view", "edit", "copy", "move", "rename", "delete", "copyS3Uri"})
+            QVERIFY2(!enabled(name), name);
+        for (const char* name : {"properties", "mkdir", "copyLocation", "refresh"})
+            QVERIFY2(enabled(name), name);
+        QVERIFY(!keyButton(QStringLiteral("F3"))->isEnabled());
+        QVERIFY(!keyButton(QStringLiteral("F8"))->isEnabled());
+        QVERIFY(keyButton(QStringLiteral("F7"))->isEnabled());
+
+        // A local file: file operations, but nothing S3.
+        setCurrent(QStringLiteral("file.txt"));
+        for (const char* name : {"view", "edit", "copy", "move", "rename", "delete"})
+            QVERIFY2(enabled(name), name);
+        for (const char* name : {"copyS3Uri", "shareLink", "versionHistory", "editObjects", "restoreArchive",
+                                 "showVersions", "browseAsOf", "newBucket", "bucketProperties"})
+            QVERIFY2(!enabled(name), name);
+        QVERIFY(keyButton(QStringLiteral("F3"))->isEnabled());
+        QVERIFY(keyButton(QStringLiteral("F8"))->isEnabled());
+
+        // A folder opens with View but cannot be edited.
+        setCurrent(QStringLiteral("folder"));
+        QVERIFY(enabled("view"));
+        QVERIFY(!enabled("edit"));
+
+        // The selection counts even when the cursor is back on "..".
+        left->selectAll();
+        setCurrent({});
+        QVERIFY(enabled("copy"));
+        QVERIFY(enabled("delete"));
+        QVERIFY(!enabled("view"));
+        left->deselectAll();
+        QVERIFY(!enabled("copy"));
+
+        // History of the active panel.
+        window.setActivePanel(right);
+        right->setLocation(Location::local(m_tmp.path()));
+        QVERIFY(waitIdle(right));
+        right->setLocation(Location::local(m_tmp.path() + QStringLiteral("/right")));
+        QVERIFY(waitIdle(right));
+        QVERIFY(enabled("back"));
+        QVERIFY(!enabled("forward"));
+        while (right->canGoBack()) {
+            right->goBack();
+            QVERIFY(waitIdle(right));
+        }
+        QVERIFY(!enabled("back"));
+        QVERIFY(enabled("forward"));
+        while (right->canGoForward()) {
+            right->goForward();
+            QVERIFY(waitIdle(right));
+        }
+        window.setActivePanel(left);
+
+        // Tabs, and why Synchronize is unavailable.
+        QVERIFY(!enabled("containingFolder")); // only in search results
+        QVERIFY(!enabled("closeTab"));
+        QVERIFY(enabled("synchronize"));
+        right->setLocation(Location::local(m_tmp.path() + QStringLiteral("/left/folder")));
+        QVERIFY(waitIdle(right));
+        QVERIFY(!enabled("synchronize"));
+        QVERIFY(!window.action(QStringLiteral("synchronize"))->statusTip().isEmpty());
+    }
+
+    // A click on empty space leaves nothing to act on: no selection and no row under the cursor.
+    void emptyClickClearsTargets()
+    {
+        MainWindow window(&m_registry);
+        window.resize(900, 600);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        PanelWidget* left = window.leftPanel();
+        left->setLocation(Location::local(m_tmp.path() + QStringLiteral("/left")));
+        QVERIFY(waitIdle(left));
+        PanelView* view = left->view();
+        const QModelIndex file =
+            left->proxy()->mapFromSource(left->model()->index(left->model()->rowForName(QStringLiteral("file.txt")), 0));
+        QTest::mouseClick(view->viewport(), Qt::LeftButton, {}, view->visualRect(file).center());
+        QCOMPARE(left->currentEntry()->name, QStringLiteral("file.txt"));
+        QVERIFY(window.action(QStringLiteral("copy"))->isEnabled());
+
+        const QPoint empty(view->viewport()->width() / 2, view->viewport()->height() - 5);
+        QVERIFY(!view->indexAt(empty).isValid());
+        QTest::mouseClick(view->viewport(), Qt::LeftButton, {}, empty);
+        QVERIFY(!left->currentEntry());
+        QVERIFY(!left->hasTargets());
+        QVERIFY(!window.action(QStringLiteral("copy"))->isEnabled());
+        QVERIFY(!window.action(QStringLiteral("delete"))->isEnabled());
+        QVERIFY(window.action(QStringLiteral("properties"))->isEnabled()); // of the folder
+
+        // The keyboard brings a cursor back.
+        QTest::keyClick(view, Qt::Key_Down);
+        QVERIFY(view->currentIndex().isValid());
+    }
+
+    // Only the active panel (the one actions act on) is highlighted: the mouse passing over a
+    // panel highlights the row under it but not the panel, and the highlight stays while the
+    // focus is elsewhere. Breeze shows these as a focus frame and a hover frame.
+    void onlyTheActivePanelIsHighlighted()
+    {
+        MainWindow window(&m_registry);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        PanelView* left = window.leftPanel()->view();
+        PanelView* right = window.rightPanel()->view();
+        const auto frameState = [](const PanelView* view) {
+            struct Probe : PanelView
+            {
+                static QStyle::State state(const PanelView* v)
+                {
+                    QStyleOptionFrame option;
+                    static_cast<const Probe*>(v)->initStyleOption(&option);
+                    return option.state;
+                }
+            };
+            return Probe::state(view);
+        };
+        window.setActivePanel(window.leftPanel());
+        QVERIFY(frameState(left).testFlag(QStyle::State_HasFocus));
+        QVERIFY(!frameState(right).testFlag(QStyle::State_HasFocus));
+
+        QTest::mouseMove(right->viewport(), QPoint(20, 20));
+        QEnterEvent enter(QPointF(20, 20), QPointF(20, 20), QPointF(20, 20));
+        QApplication::sendEvent(right, &enter);
+        QVERIFY(!frameState(right).testFlag(QStyle::State_MouseOver));
+        QVERIFY(!frameState(right).testFlag(QStyle::State_HasFocus));
+        // The rows do react to the mouse, as in any list of the style.
+        QTreeView plain;
+        plain.ensurePolished();
+        plain.viewport()->ensurePolished();
+        QCOMPARE(right->viewport()->testAttribute(Qt::WA_Hover), plain.viewport()->testAttribute(Qt::WA_Hover));
+
+        window.setActivePanel(window.rightPanel());
+        QVERIFY(frameState(right).testFlag(QStyle::State_HasFocus));
+        QVERIFY(!frameState(left).testFlag(QStyle::State_HasFocus));
+        right->clearFocus(); // e.g. typing in the address bar: still the panel actions act on
+        QVERIFY(!right->hasFocus());
+        QVERIFY(frameState(right).testFlag(QStyle::State_HasFocus));
+    }
+
+    // ".." cannot be selected, so the active panel outlines it while it is the current row (Enter
+    // opens the parent). Other rows show the selection instead.
+    void parentRowOutlinedWhenCurrent()
+    {
+        MainWindow window(&m_registry);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        PanelWidget* right = window.rightPanel();
+        right->setLocation(Location::local(m_tmp.path() + QStringLiteral("/left")));
+        QVERIFY(waitIdle(right));
+        PanelView* view = right->view();
+        const auto rowImage = [&](int row) {
+            const QModelIndex index = view->model()->index(row, 0);
+            QRect rect = view->visualRect(index);
+            rect.setLeft(0);
+            rect.setRight(view->viewport()->width() - 1);
+            return view->viewport()->grab(rect).toImage();
+        };
+        const auto setCurrent = [&](int row) {
+            view->selectionModel()->setCurrentIndex(view->model()->index(row, 0), QItemSelectionModel::NoUpdate);
+        };
+        QVERIFY(view->model()->index(0, 0).data(EntryListModel::IsParentRole).toBool());
+
+        setCurrent(0);
+        window.setActivePanel(window.leftPanel());
+        const QImage inactive = rowImage(0);
+        window.setActivePanel(right);
+        QVERIFY(rowImage(0) != inactive); // outlined
+
+        setCurrent(1); // a normal row: no outline, and ".." loses it
+        QCOMPARE(rowImage(0), inactive);
+        const QImage activeRow = rowImage(1);
+        window.setActivePanel(window.leftPanel());
+        QCOMPARE(rowImage(1), activeRow);
     }
 
     void copyBetweenPanels()
@@ -166,6 +421,35 @@ private Q_SLOTS:
         QVERIFY(QFileInfo::exists(m_tmp.path() + QStringLiteral("/right/file.txt")));
         QVERIFY(QFileInfo(m_tmp.path() + QStringLiteral("/right/folder")).isDir());
         QTRY_VERIFY(window.rightPanel()->model()->rowForName(QStringLiteral("file.txt")) > 0);
+    }
+
+    void transferMenuFollowsQueue()
+    {
+        MainWindow window(&m_registry);
+        QAction* pauseAll = window.action(QStringLiteral("pauseAllTransfers"));
+        QAction* resumeAll = window.action(QStringLiteral("resumeAllTransfers"));
+        QAction* clearFinished = window.action(QStringLiteral("clearFinishedTransfers"));
+        QVERIFY(!pauseAll->isEnabled());
+        QVERIFY(!resumeAll->isEnabled());
+        QVERIFY(!clearFinished->isEnabled());
+        QVERIFY(window.action(QStringLiteral("transferSettings"))->isEnabled());
+
+        QSignalSpy done(&window, &MainWindow::transferFinished);
+        TransferRequest request;
+        request.sources = {
+            LocalProvider::entryFromFileInfo(QFileInfo(m_tmp.path() + QStringLiteral("/left/file.txt")))};
+        request.destination = Location::local(m_tmp.path() + QStringLiteral("/right"));
+        request.destinationIsDirectory = true;
+        request.options.conflict = ConflictPolicy::Overwrite;
+        window.startTransfer(request);
+        QVERIFY(done.wait(5000));
+        QVERIFY(!pauseAll->isEnabled());
+        QVERIFY(!resumeAll->isEnabled());
+        QVERIFY(clearFinished->isEnabled());
+
+        clearFinished->trigger();
+        QVERIFY(window.transferQueue()->jobs().isEmpty());
+        QVERIFY(!clearFinished->isEnabled());
     }
 
     void resolveTargetText_data()

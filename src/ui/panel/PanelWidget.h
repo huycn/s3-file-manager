@@ -65,6 +65,8 @@ public:
 
     // Selected entries, or the current entry when nothing is selected (never "..").
     EntryList targetEntries() const;
+    // !targetEntries().isEmpty(), without copying the selection.
+    bool hasTargets() const;
     EntryList selectedEntries() const;
     std::optional<Entry> currentEntry() const;
     void selectLocationWhenLoaded(const Location& location);
@@ -146,6 +148,8 @@ public:
 Q_SIGNALS:
     void activated(s3fm::PanelWidget* panel);
     void switchPanelRequested();
+    // Left/Right arrow: make the panel on that side (Qt::LeftEdge / Qt::RightEdge) the active one.
+    void sideRequested(Qt::Edge side);
     void openFileRequested(const s3fm::Entry& entry);
     void locationChanged(const s3fm::Location& location);
     void selectionChanged();

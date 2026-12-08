@@ -88,7 +88,7 @@ private Q_SLOTS:
         QCOMPARE(panel.location(), Location::local(m_tmp.path()));
     }
 
-    void insertSpaceAndCursorSelection()
+    void insertSpaceAndArrowSelection()
     {
         PanelWidget panel(&m_registry);
         panel.show();
@@ -100,22 +100,29 @@ private Q_SLOTS:
         QCOMPARE(panel.selectedEntries().size(), 1);
         QCOMPARE(panel.selectedEntries().first().name, QStringLiteral("one.txt"));
         QCOMPARE(currentName(panel), QStringLiteral("three.txt"));
-
-        QTest::keyClick(panel.view(), Qt::Key_Down); // cursor moves, selection stays
-        QCOMPARE(panel.selectedEntries().size(), 1);
-        QCOMPARE(currentName(panel), QStringLiteral("two.txt"));
-
         QTest::keyClick(panel.view(), Qt::Key_Space); // toggle in place
         QCOMPARE(panel.selectedEntries().size(), 2);
-        QCOMPARE(currentName(panel), QStringLiteral("two.txt"));
-
+        QCOMPARE(currentName(panel), QStringLiteral("three.txt"));
         QTest::keyClick(panel.view(), Qt::Key_Space);
         QCOMPARE(panel.selectedEntries().size(), 1);
 
-        // target = selection; without selection = current item
-        QCOMPARE(panel.targetEntries().first().name, QStringLiteral("one.txt"));
-        panel.deselectAll();
-        QCOMPARE(panel.targetEntries().first().name, QStringLiteral("two.txt"));
+        // Arrows select the row they move to (and only it), like a click; Shift extends.
+        QTest::keyClick(panel.view(), Qt::Key_Down);
+        QCOMPARE(currentName(panel), QStringLiteral("two.txt"));
+        QCOMPARE(panel.selectedEntries().size(), 1);
+        QCOMPARE(panel.selectedEntries().first().name, QStringLiteral("two.txt"));
+        QTest::keyClick(panel.view(), Qt::Key_Up, Qt::ShiftModifier);
+        QCOMPARE(panel.selectedEntries().size(), 2);
+        QTest::keyClick(panel.view(), Qt::Key_Up);
+        QCOMPARE(panel.selectedEntries().size(), 1);
+        QCOMPARE(panel.selectedEntries().first().name, QStringLiteral("one.txt"));
+
+        // On "..", nothing is selected (it never is), so nothing is a target.
+        setCurrent(panel, QStringLiteral("alpha"));
+        while (currentName(panel) != u"..")
+            QTest::keyClick(panel.view(), Qt::Key_Up);
+        QVERIFY(panel.selectedEntries().isEmpty());
+        QVERIFY(panel.targetEntries().isEmpty());
     }
 
     void parentRowNeverSelected()

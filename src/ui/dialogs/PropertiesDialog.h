@@ -13,7 +13,6 @@
 class QCheckBox;
 class QComboBox;
 class QDateTimeEdit;
-class QFormLayout;
 class QLabel;
 class QLineEdit;
 class QPushButton;
@@ -24,6 +23,7 @@ namespace s3fm {
 
 class ConnectionStore;
 class EncryptionPicker;
+class InfoForm;
 class KeyValueEditor;
 class ProviderRegistry;
 class S3ObjectService;
@@ -88,7 +88,7 @@ private:
     QLabel* m_title;
     QLabel* m_status;
     QTabWidget* m_tabs;
-    QFormLayout* m_form;
+    InfoForm* m_form;
     QTableWidget* m_metadata;
     QList<QPair<QString, QString>> m_rows;
     bool m_loading = false;

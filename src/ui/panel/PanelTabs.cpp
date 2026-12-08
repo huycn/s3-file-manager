@@ -211,6 +211,7 @@ void PanelTabs::updateTitle(PanelWidget* panel)
 void PanelTabs::updateTabBar()
 {
     m_tabBar->setVisible(count() > 1);
+    Q_EMIT countChanged();
 }
 
 void PanelTabs::showTabMenu(const QPoint& pos)

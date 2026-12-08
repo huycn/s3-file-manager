@@ -15,7 +15,6 @@
 
 class QCheckBox;
 class QComboBox;
-class QFormLayout;
 class QGroupBox;
 class QLabel;
 class QLineEdit;
@@ -31,6 +30,7 @@ class QTimer;
 namespace s3fm {
 
 class JsonEditor;
+class InfoForm;
 class KeyValueEditor;
 
 class BucketTab : public QWidget
@@ -89,7 +89,7 @@ public:
 
 private:
     void addRow(const QString& label, const QString& value);
-    QFormLayout* m_form;
+    InfoForm* m_form;
     QString m_url;
     QList<QPair<QString, QString>> m_rows;
 };

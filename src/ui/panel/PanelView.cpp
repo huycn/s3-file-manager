@@ -11,6 +11,7 @@
 #include <QKeyEvent>
 #include <QMimeData>
 #include <QPainter>
+#include <QStyleOptionFrame>
 
 #include <utility>
 
@@ -56,17 +57,6 @@ PanelView::PanelView(QWidget* parent) : QTreeView(parent)
     setDropIndicatorShown(false); // the target row is outlined instead (drawRow)
     viewport()->setAcceptDrops(true);
     connect(this, &QTreeView::doubleClicked, this, &PanelView::openRequested);
-}
-
-QItemSelectionModel::SelectionFlags PanelView::selectionCommand(const QModelIndex& index,
-                                                                const QEvent* event) const
-{
-    if (event && event->type() == QEvent::KeyPress) {
-        const auto* key = static_cast<const QKeyEvent*>(event);
-        if (!(key->modifiers() & Qt::ShiftModifier))
-            return QItemSelectionModel::NoUpdate; // cursor moves, selection stays
-    }
-    return QTreeView::selectionCommand(index, event);
 }
 
 void PanelView::toggleCurrentSelection(bool moveDown)
@@ -128,10 +118,40 @@ void PanelView::keyPressEvent(QKeyEvent* event)
     case Qt::Key_Backtab:
         Q_EMIT switchPanelRequested();
         return;
+    case Qt::Key_Left:
+    case Qt::Key_Right:
+        // Plain: activate the panel on that side (in a list of whole rows they would only move an
+        // invisible column cursor). Alt: Back/Forward without history, whose disabled shortcut
+        // must not scroll the list either.
+        if (mods == Qt::NoModifier) {
+            Q_EMIT sideRequested(event->key() == Qt::Key_Left ? Qt::LeftEdge : Qt::RightEdge);
+            return;
+        }
+        if (mods == Qt::AltModifier)
+            return;
+        break;
     default:
         break;
     }
     QTreeView::keyPressEvent(event);
+}
+
+void PanelView::initStyleOption(QStyleOptionFrame* option) const
+{
+    QTreeView::initStyleOption(option);
+    // The frame does not react to the mouse (the rows still do): only the active panel is
+    // highlighted. Hover stays on for the view, as Breeze only highlights frames of widgets with it.
+    option->state &= ~QStyle::State_MouseOver;
+    option->state.setFlag(QStyle::State_HasFocus, m_highlighted);
+}
+
+void PanelView::setHighlighted(bool highlighted)
+{
+    if (m_highlighted == highlighted)
+        return;
+    m_highlighted = highlighted;
+    update();
+    viewport()->update(); // the outline of ".."
 }
 
 void PanelView::focusInEvent(QFocusEvent* event)
@@ -143,6 +163,11 @@ void PanelView::focusInEvent(QFocusEvent* event)
 void PanelView::mousePressEvent(QMouseEvent* event)
 {
     QTreeView::mousePressEvent(event);
+    // A plain click on empty space deselects everything (QTreeView) and leaves no row under the
+    // cursor either, so nothing is a target any more.
+    if ((event->button() == Qt::LeftButton || event->button() == Qt::RightButton) && !(event->modifiers() & (Qt::ShiftModifier | Qt::ControlModifier)) &&
+        !indexAt(event->position().toPoint()).isValid())
+        selectionModel()->setCurrentIndex(QModelIndex(), QItemSelectionModel::Clear);
     Q_EMIT focusReceived();
 }
 
@@ -262,6 +287,19 @@ void PanelView::dropEvent(QDropEvent* event)
 void PanelView::drawRow(QPainter* painter, const QStyleOptionViewItem& option, const QModelIndex& index) const
 {
     QTreeView::drawRow(painter, option, index);
+    // ".." is never selected, so outline it while it is the current row of the active panel:
+    // Enter then opens the parent folder. (Styles such as Breeze draw no focus rectangle on rows.)
+    if (m_highlighted && index.row() == currentIndex().row() &&
+        index.siblingAtColumn(0).data(EntryListModel::IsParentRole).toBool()) {
+        // 1 px inside the row like Breeze's selection box, with the corner radius of its frames
+        // and buttons (5 px; the pen runs along the inside edge).
+        painter->save();
+        painter->setRenderHint(QPainter::Antialiasing);
+        painter->setPen(QPen(palette().color(QPalette::Active, QPalette::Highlight), 1));
+        painter->setBrush(Qt::NoBrush);
+        painter->drawRoundedRect(QRectF(option.rect).adjusted(1.5, 1.5, -1.5, -1.5), 4.5, 4.5);
+        painter->restore();
+    }
     if (!m_dropTarget.isValid() || index.row() != m_dropTarget.row())
         return;
     painter->save();

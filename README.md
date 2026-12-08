@@ -18,7 +18,7 @@ transfer queue that survives restarts. Built with C++20 and Qt 6.
 ### Panels
 
 - Two panels, Commander-style: F3 view, F4 edit, F5 copy, F6 move, F7 new folder, F8 delete,
-  Tab to switch panels, Insert/Space to select. Every key can be changed (F1); see the
+  Tab (or Left/Right) to switch panels, Insert/Space to select. Every key can be changed (F1); see the
   [keyboard reference](docs/keyboard.md)
 - Local disk and S3 in either panel; copy and move in any direction
   (local ↔ S3, S3 ↔ S3 server-side or across connections)

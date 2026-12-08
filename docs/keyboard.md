@@ -110,7 +110,9 @@ after changing a default key.
 | Command | Keys |
 |---------|------|
 | Switch panel | `Tab` |
+| Activate the left / right panel | `Left` / `Right` |
 | Open / parent folder | `Enter` / `Backspace` |
 | Toggle selection (and move down) / toggle selection and calculate the size of a folder | `Insert` / `Space` |
+| Move the selection | `Arrows` |
 | Extend selection | `Shift+Arrows` |
 | Jump to name | Type letters |

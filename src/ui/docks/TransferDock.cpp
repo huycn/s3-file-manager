@@ -129,7 +129,8 @@ TransferDock::TransferDock(TransferQueue* queue, QWidget* parent)
         updateActions();
         updateTitle();
     });
-    connect(m_model, &QAbstractItemModel::rowsRemoved, this, [this] {
+    // Not on the model's rowsRemoved: that comes while the job is still in the queue.
+    connect(queue, &TransferQueue::jobRemoved, this, [this] {
         updateActions();
         updateTitle();
     });

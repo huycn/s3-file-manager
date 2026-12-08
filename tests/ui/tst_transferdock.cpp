@@ -141,6 +141,7 @@ private Q_SLOTS:
         QCOMPARE(dock.model()->rowCount(), 1);
         dock.action(QStringLiteral("clearFinished"))->trigger();
         QCOMPARE(dock.model()->rowCount(), 0);
+        QVERIFY(!dock.action(QStringLiteral("clearFinished"))->isEnabled());
     }
 
     void pausedJobActions()

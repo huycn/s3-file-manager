@@ -2,6 +2,7 @@
 
 #include "core/Format.h"
 #include "ui/ErrorMessage.h"
+#include "ui/widgets/InfoForm.h"
 #include "ui/widgets/KeyValueEditor.h"
 
 #include <QCheckBox>
@@ -97,8 +98,8 @@ BucketOverviewTab::BucketOverviewTab(std::shared_ptr<S3BucketService> service, c
     : BucketTab(std::move(service), bucket, parent), m_url(url)
 {
     auto* layout = new QVBoxLayout(this);
-    m_form = new QFormLayout;
-    layout->addLayout(m_form);
+    m_form = new InfoForm(this);
+    layout->addWidget(m_form);
     layout->addStretch(1);
 }
 
@@ -106,10 +107,7 @@ void BucketOverviewTab::addRow(const QString& label, const QString& value)
 {
     if (value.isEmpty())
         return;
-    auto* field = new QLabel(value, this);
-    field->setTextInteractionFlags(Qt::TextSelectableByMouse);
-    field->setWordWrap(true);
-    m_form->addRow(label + u':', field);
+    m_form->addRow(label + u':', value);
     m_rows.push_back({label, value});
 }
 
@@ -119,8 +117,7 @@ void BucketOverviewTab::load()
     const QString bucket = m_bucket;
     fetch<BucketOverview>([service, bucket] { return service->overview(bucket); },
                           [this](const BucketOverview& o) {
-                              while (m_form->rowCount() > 0)
-                                  m_form->removeRow(0);
+                              m_form->clear();
                               m_rows.clear();
                               addRow(tr("Name"), o.name);
                               addRow(tr("Region"), o.region);

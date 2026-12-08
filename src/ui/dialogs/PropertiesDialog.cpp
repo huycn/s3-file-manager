@@ -11,6 +11,7 @@
 #include "ui/Theme.h"
 #include "ui/dialogs/SseKeyDialog.h"
 #include "ui/widgets/EncryptionPicker.h"
+#include "ui/widgets/InfoForm.h"
 #include "ui/widgets/KeyValueEditor.h"
 
 #include <QCheckBox>
@@ -138,10 +139,8 @@ QWidget* PropertiesDialog::buildGeneralTab(const Entry& entry)
 {
     auto* page = new QWidget(this);
     auto* layout = new QVBoxLayout(page);
-    auto* form = new QWidget(page);
-    m_form = new QFormLayout(form);
-    m_form->setContentsMargins(0, 0, 0, 0);
-    layout->addWidget(form);
+    m_form = new InfoForm(page);
+    layout->addWidget(m_form);
     auto* metaBox = new QGroupBox(tr("All headers"), page);
     auto* metaLayout = new QVBoxLayout(metaBox);
     m_metadata = new QTableWidget(0, 2, metaBox);
@@ -388,17 +387,13 @@ void PropertiesDialog::addRow(const QString& label, const QString& value)
 {
     if (value.isEmpty())
         return;
-    auto* v = new QLabel(value, this);
-    v->setTextInteractionFlags(Qt::TextSelectableByMouse);
-    v->setWordWrap(true);
-    m_form->addRow(label, v);
+    m_form->addRow(label, value);
     m_rows.push_back({label, value});
 }
 
 void PropertiesDialog::populate(const Entry& e)
 {
-    while (m_form->rowCount() > 0)
-        m_form->removeRow(0);
+    m_form->clear();
     m_rows.clear();
 
     addRow(tr("Location:"), e.location.displayString());

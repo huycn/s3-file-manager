@@ -334,6 +334,7 @@ PanelWidget::PanelWidget(ProviderRegistry* registry, QWidget* parent)
     });
     connect(m_model, &EntryListModel::folderSizesChanged, this, &PanelWidget::updateStatus);
     connect(m_view, &PanelView::switchPanelRequested, this, &PanelWidget::switchPanelRequested);
+    connect(m_view, &PanelView::sideRequested, this, &PanelWidget::sideRequested);
     connect(m_view, &PanelView::focusReceived, this, [this] { Q_EMIT activated(this); });
     connect(m_address, &AddressBar::navigateRequested, this,
             [this](const Location& l) { navigate(l, {}, true); });
@@ -786,6 +787,11 @@ EntryList PanelWidget::targetEntries() const
     return {};
 }
 
+bool PanelWidget::hasTargets() const
+{
+    return m_view->selectionModel()->hasSelection() || currentEntry().has_value(); // ".." is never selected
+}
+
 CompareItems PanelWidget::compareItems() const
 {
     CompareItems items;
@@ -1052,6 +1058,7 @@ void PanelWidget::showPlacesMenu()
 void PanelWidget::setActive(bool active)
 {
     m_active = active;
+    m_view->setHighlighted(active);
 }
 
 QList<QWidget*> PanelWidget::chromeWidgets() const

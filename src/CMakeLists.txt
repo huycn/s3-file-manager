@@ -124,6 +124,8 @@ add_library(s3fm_ui STATIC
     ui/panel/PanelWidget.cpp ui/panel/PanelWidget.h
     ui/RemoteFiles.cpp ui/RemoteFiles.h
     ui/Shortcuts.cpp ui/Shortcuts.h
+    ui/widgets/BlankSplitter.h
+    ui/widgets/InfoForm.cpp ui/widgets/InfoForm.h
     ui/widgets/EncryptionPicker.cpp ui/widgets/EncryptionPicker.h
     ui/widgets/JsonEditor.cpp ui/widgets/JsonEditor.h
     ui/widgets/KeyValueEditor.cpp ui/widgets/KeyValueEditor.h

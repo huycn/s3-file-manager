@@ -58,6 +58,8 @@ public:
 Q_SIGNALS:
     // The tab shown changed (also when the shown tab was closed); `previous` may be null.
     void currentChanged(s3fm::PanelWidget* current, s3fm::PanelWidget* previous);
+    // A tab was added or closed.
+    void countChanged();
     // The user clicked a tab (also the current one), or used its context menu.
     void tabBarActivated();
 

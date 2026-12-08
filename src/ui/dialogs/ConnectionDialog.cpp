@@ -6,6 +6,7 @@
 #include "providers/s3/S3Session.h"
 #include "ui/ErrorMessage.h"
 #include "ui/Theme.h"
+#include "ui/widgets/BlankSplitter.h"
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -21,9 +22,9 @@
 #include <QMessageBox>
 #include <QPointer>
 #include <QPushButton>
+#include <QScreen>
 #include <QScrollArea>
 #include <QSpinBox>
-#include <QSplitter>
 #include <QStackedWidget>
 #include <QToolButton>
 #include <QVBoxLayout>
@@ -84,9 +85,16 @@ template <class E> E currentData(const QComboBox* combo)
 ConnectionDialog::ConnectionDialog(ConnectionStore* store, QWidget* parent) : QDialog(parent), m_store(store)
 {
     setWindowTitle(tr("Connections"));
-    resize(900, 640);
     buildUi();
     reloadList();
+    // Tall enough for the whole editor, so its scroll bar only shows on small screens.
+    const QMargins margins = layout()->contentsMargins();
+    int height = m_editor->sizeHint().height() + layout()->spacing() + margins.top() + margins.bottom();
+    if (auto* box = findChild<QDialogButtonBox*>())
+        height += box->sizeHint().height();
+    if (const QScreen* screen = parentWidget() ? parentWidget()->screen() : this->screen())
+        height = qMin(height, screen->availableGeometry().height() * 9 / 10);
+    resize(900, qMax(640, height));
     connect(m_store, &ConnectionStore::profilesChanged, this, [this] {
         if (!m_dirty)
             reloadList(m_currentId);
@@ -96,7 +104,7 @@ ConnectionDialog::ConnectionDialog(ConnectionStore* store, QWidget* parent) : QD
 void ConnectionDialog::buildUi()
 {
     auto* layout = new QVBoxLayout(this);
-    auto* splitter = new QSplitter(this);
+    auto* splitter = new BlankSplitter(this);
     layout->addWidget(splitter, 1);
 
     // Left: list + buttons

@@ -62,6 +62,7 @@ public:
 Q_SIGNALS:
     void jobAdded(s3fm::TransferJob* job);
     void jobAboutToBeRemoved(s3fm::TransferJob* job);
+    void jobRemoved(s3fm::TransferJob* job); // no longer in jobs(); deleted later
     void jobMoved(s3fm::TransferJob* job, int from, int to);
     void jobChanged(s3fm::TransferJob* job);
     void jobFinished(s3fm::TransferJob* job);

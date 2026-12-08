@@ -7,6 +7,7 @@
 #include "connections/SecretStore.h"
 #include "core/ProviderRegistry.h"
 #include "models/EntryListModel.h"
+#include "models/EntrySortProxy.h"
 #include "providers/local/LocalProvider.h"
 #include "providers/s3/AwsSdk.h"
 #include "providers/s3/S3ObjectService.h"
@@ -24,6 +25,7 @@
 #include "ui/panel/PanelWidget.h"
 #include "ui/widgets/KeyValueEditor.h"
 
+#include <QAction>
 #include <QDir>
 #include <QLineEdit>
 #include <QPlainTextEdit>
@@ -106,11 +108,33 @@ private Q_SLOTS:
         left->setLocation(Location::s3(QStringLiteral("minio")));
         QVERIFY(waitIdle(left));
         QVERIFY(left->model()->rowForName(m_env.bucket) > 0);
+        // Menu entries follow the location and the current row (see also TestMainWindow).
+        const auto enabled = [&](const char* name) { return window.action(QLatin1String(name))->isEnabled(); };
+        const auto setCurrent = [&](const QString& name) {
+            const int row = left->model()->rowForName(name);
+            QVERIFY(row > 0);
+            left->view()->setCurrentIndex(left->proxy()->mapFromSource(left->model()->index(row, 0)));
+        };
+        window.setActivePanel(left);
+        setCurrent(m_env.bucket);
+        for (const char* name : {"newBucket", "bucketProperties", "mkdir", "delete", "copyS3Uri"})
+            QVERIFY2(enabled(name), name);
+        for (const char* name : {"rename", "move", "edit", "editObjects", "showVersions", "incompleteUploads"})
+            QVERIFY2(!enabled(name), name);
 
         left->setLocation(Location::s3(QStringLiteral("minio"), m_env.bucket));
         QVERIFY(waitIdle(left));
         QVERIFY(left->model()->rowForName(QStringLiteral("docs")) > 0);
         QVERIFY(left->model()->rowForName(QStringLiteral("readme.txt")) > 0);
+        setCurrent(QStringLiteral("readme.txt"));
+        for (const char* name : {"view", "edit", "rename", "move", "delete", "copyS3Uri", "shareLink",
+                                 "versionHistory", "editObjects", "restoreArchive", "showVersions",
+                                 "browseAsOf", "incompleteUploads", "bucketProperties"})
+            QVERIFY2(enabled(name), name);
+        QVERIFY(!enabled("copyArn")); // not AWS
+        setCurrent(QStringLiteral("docs"));
+        for (const char* name : {"edit", "shareLink", "versionHistory"})
+            QVERIFY2(!enabled(name), name);
         QVERIFY(!left->view()->isColumnHidden(EntryListModel::StorageClassColumn));
 
         right->setLocation(Location::s3(QStringLiteral("minio"), m_env.bucket, QStringLiteral("many/")));

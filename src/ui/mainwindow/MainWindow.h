@@ -128,6 +128,8 @@ private:
     void createMenus();
     QWidget* createFunctionKeyBar();
     void updateFunctionKeyBar();
+    // Enables the actions that apply to the active panel's location, current row and selection.
+    void updateActionStates();
     void applyShortcuts(const ShortcutMap& shortcuts);
     // Paints everything but the file and transfer lists (menu bar, address rows, status lines,
     // function-key bar, Transfers dock frame and toolbar, status bar) in the title bar's colours.

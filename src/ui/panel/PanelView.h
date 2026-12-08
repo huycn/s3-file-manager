@@ -44,10 +44,17 @@ public:
 
     void toggleCurrentSelection(bool moveDown);
 
+    // The frame is highlighted (drawn as focused) while this is the panel that actions act on,
+    // whether or not it has the keyboard focus, and never just because the mouse is over it.
+    void setHighlighted(bool highlighted);
+    bool isHighlighted() const { return m_highlighted; }
+
 Q_SIGNALS:
     void openRequested(const QModelIndex& index);
     void upRequested();
     void switchPanelRequested();
+    // Left/Right arrow: make the panel on that side the active one.
+    void sideRequested(Qt::Edge side);
     void focusReceived();
     // Space toggled the selection of `index` (the current row).
     void spacePressed(const QModelIndex& index);
@@ -55,8 +62,7 @@ Q_SIGNALS:
     void dragFinished(QMimeData* mime, Qt::DropAction result);
 
 protected:
-    QItemSelectionModel::SelectionFlags selectionCommand(const QModelIndex& index,
-                                                         const QEvent* event = nullptr) const override;
+    void initStyleOption(QStyleOptionFrame* option) const override;
     void keyPressEvent(QKeyEvent* event) override;
     void focusInEvent(QFocusEvent* event) override;
     void mousePressEvent(QMouseEvent* event) override;
@@ -76,6 +82,7 @@ private:
     DropCheck m_dropCheck;
     DropHandler m_dropHandler;
     QPersistentModelIndex m_dropTarget;
+    bool m_highlighted = false;
 };
 
 } // namespace s3fm

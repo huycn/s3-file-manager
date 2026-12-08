@@ -305,6 +305,7 @@ void TransferQueue::remove(TransferJob* job)
     } else if (job->state() != JobState::Cancelled) {
         discardAsync(job); // cancelled jobs were discarded already
     }
+    Q_EMIT jobRemoved(job);
     job->deleteLater();
 }
 
