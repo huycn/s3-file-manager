@@ -52,6 +52,17 @@
   </categories>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.0.1" date="2026-12-08">
+      <description>
+        <p>Small fixes and keyboard improvements:</p>
+        <ul>
+          <li>Left and Right activate the left or right panel</li>
+          <li>Transfers menu entries are disabled when they would do nothing</li>
+          <li>Clear Finished in the Transfers panel no longer stays enabled after clearing</li>
+          <li>Selectable, wrapping values in the properties dialogs; other small UI fixes</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.0.0" date="2026-12-03">
       <description>
         <p>First release.</p>
