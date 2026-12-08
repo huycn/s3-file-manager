@@ -2841,6 +2841,14 @@
         <translation>Обновление объектов…</translation>
     </message>
     <message>
+        <source>Left / Right</source>
+        <translation>Влево / Вправо</translation>
+    </message>
+    <message>
+        <source>Activate the left / right panel</source>
+        <translation>Сделать активной левую / правую панель</translation>
+    </message>
+    <message>
         <source>Toggle selection (and move down) / toggle selection and calculate the size of a folder</source>
         <translation>Переключить выделение (и вниз) / переключить выделение и вычислить размер папки</translation>
     </message>
@@ -3165,6 +3173,14 @@
     <message>
         <source>Insert / Space</source>
         <translation>Insert / Space</translation>
+    </message>
+    <message>
+        <source>Arrows</source>
+        <translation>Стрелки</translation>
+    </message>
+    <message>
+        <source>Move the selection</source>
+        <translation>Переместить выделение</translation>
     </message>
     <message>
         <source>Shift+Arrows</source>

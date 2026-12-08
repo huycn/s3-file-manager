@@ -2803,6 +2803,14 @@
         <translation>オブジェクトを更新しています…</translation>
     </message>
     <message>
+        <source>Left / Right</source>
+        <translation>← / →</translation>
+    </message>
+    <message>
+        <source>Activate the left / right panel</source>
+        <translation>左 / 右のパネルをアクティブにする</translation>
+    </message>
+    <message>
         <source>Toggle selection (and move down) / toggle selection and calculate the size of a folder</source>
         <translation>選択を切り替え（下へ移動）/ 選択を切り替えてフォルダーのサイズを計算</translation>
     </message>
@@ -3099,6 +3107,14 @@
     <message>
         <source>Insert / Space</source>
         <translation>Insert / Space</translation>
+    </message>
+    <message>
+        <source>Arrows</source>
+        <translation>矢印キー</translation>
+    </message>
+    <message>
+        <source>Move the selection</source>
+        <translation>選択を移動</translation>
     </message>
     <message>
         <source>Shift+Arrows</source>

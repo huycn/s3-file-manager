@@ -2803,6 +2803,14 @@
         <translation>Đang cập nhật đối tượng…</translation>
     </message>
     <message>
+        <source>Left / Right</source>
+        <translation>Trái / Phải</translation>
+    </message>
+    <message>
+        <source>Activate the left / right panel</source>
+        <translation>Kích hoạt bảng trái / phải</translation>
+    </message>
+    <message>
         <source>Toggle selection (and move down) / toggle selection and calculate the size of a folder</source>
         <translation>Đảo chọn (và xuống dòng) / đảo chọn và tính kích thước thư mục</translation>
     </message>
@@ -3099,6 +3107,14 @@
     <message>
         <source>Insert / Space</source>
         <translation>Insert / Space</translation>
+    </message>
+    <message>
+        <source>Arrows</source>
+        <translation>Mũi tên</translation>
+    </message>
+    <message>
+        <source>Move the selection</source>
+        <translation>Di chuyển vùng chọn</translation>
     </message>
     <message>
         <source>Shift+Arrows</source>

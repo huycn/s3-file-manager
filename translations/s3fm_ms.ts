@@ -2803,6 +2803,14 @@
         <translation>Mengemas kini objek…</translation>
     </message>
     <message>
+        <source>Left / Right</source>
+        <translation>Kiri / Kanan</translation>
+    </message>
+    <message>
+        <source>Activate the left / right panel</source>
+        <translation>Aktifkan panel kiri / kanan</translation>
+    </message>
+    <message>
         <source>Toggle selection (and move down) / toggle selection and calculate the size of a folder</source>
         <translation>Togol pilihan (dan turun) / togol pilihan dan kira saiz folder</translation>
     </message>
@@ -3099,6 +3107,14 @@
     <message>
         <source>Insert / Space</source>
         <translation>Insert / Space</translation>
+    </message>
+    <message>
+        <source>Arrows</source>
+        <translation>Anak Panah</translation>
+    </message>
+    <message>
+        <source>Move the selection</source>
+        <translation>Gerakkan pilihan</translation>
     </message>
     <message>
         <source>Shift+Arrows</source>

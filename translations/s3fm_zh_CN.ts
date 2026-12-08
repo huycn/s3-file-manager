@@ -2794,6 +2794,14 @@
         <translation>正在更新对象…</translation>
     </message>
     <message>
+        <source>Left / Right</source>
+        <translation>左 / 右</translation>
+    </message>
+    <message>
+        <source>Activate the left / right panel</source>
+        <translation>激活左 / 右面板</translation>
+    </message>
+    <message>
         <source>Toggle selection (and move down) / toggle selection and calculate the size of a folder</source>
         <translation>切换选择（并下移）/ 切换选择并计算文件夹大小</translation>
     </message>
@@ -3099,6 +3107,14 @@
     <message>
         <source>Insert / Space</source>
         <translation>Insert / Space</translation>
+    </message>
+    <message>
+        <source>Arrows</source>
+        <translation>方向键</translation>
+    </message>
+    <message>
+        <source>Move the selection</source>
+        <translation>移动选择</translation>
     </message>
     <message>
         <source>Shift+Arrows</source>

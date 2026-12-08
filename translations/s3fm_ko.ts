@@ -2803,6 +2803,14 @@
         <translation>객체 업데이트 중…</translation>
     </message>
     <message>
+        <source>Left / Right</source>
+        <translation>왼쪽 / 오른쪽</translation>
+    </message>
+    <message>
+        <source>Activate the left / right panel</source>
+        <translation>왼쪽 / 오른쪽 패널 활성화</translation>
+    </message>
+    <message>
         <source>Toggle selection (and move down) / toggle selection and calculate the size of a folder</source>
         <translation>선택 전환(아래로 이동) / 선택 전환 및 폴더 크기 계산</translation>
     </message>
@@ -3099,6 +3107,14 @@
     <message>
         <source>Insert / Space</source>
         <translation>Insert / Space</translation>
+    </message>
+    <message>
+        <source>Arrows</source>
+        <translation>화살표</translation>
+    </message>
+    <message>
+        <source>Move the selection</source>
+        <translation>선택 이동</translation>
     </message>
     <message>
         <source>Shift+Arrows</source>

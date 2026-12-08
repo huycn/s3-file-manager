@@ -2813,6 +2813,14 @@
         <translation>ऑब्जेक्ट अपडेट किए जा रहे हैं…</translation>
     </message>
     <message>
+        <source>Left / Right</source>
+        <translation>Left / Right</translation>
+    </message>
+    <message>
+        <source>Activate the left / right panel</source>
+        <translation>बायाँ / दायाँ पैनल सक्रिय करें</translation>
+    </message>
+    <message>
         <source>Toggle selection (and move down) / toggle selection and calculate the size of a folder</source>
         <translation>चयन टॉगल करें (और नीचे जाएँ) / चयन टॉगल करें और फ़ोल्डर का आकार गिनें</translation>
     </message>
@@ -3132,6 +3140,14 @@
     <message>
         <source>Insert / Space</source>
         <translation>Insert / Space</translation>
+    </message>
+    <message>
+        <source>Arrows</source>
+        <translation>Arrows</translation>
+    </message>
+    <message>
+        <source>Move the selection</source>
+        <translation>चयन खिसकाएँ</translation>
     </message>
     <message>
         <source>Shift+Arrows</source>

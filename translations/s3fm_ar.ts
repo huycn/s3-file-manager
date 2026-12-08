@@ -2889,6 +2889,14 @@
         <translation>جارٍ تحديث الكائنات…</translation>
     </message>
     <message>
+        <source>Left / Right</source>
+        <translation>Left / Right</translation>
+    </message>
+    <message>
+        <source>Activate the left / right panel</source>
+        <translation>تنشيط اللوحة اليسرى / اليمنى</translation>
+    </message>
+    <message>
         <source>Toggle selection (and move down) / toggle selection and calculate the size of a folder</source>
         <translation>تبديل التحديد (والانتقال للأسفل) / تبديل التحديد وحساب حجم مجلد</translation>
     </message>
@@ -3264,6 +3272,14 @@
     <message>
         <source>Insert / Space</source>
         <translation>Insert / Space</translation>
+    </message>
+    <message>
+        <source>Arrows</source>
+        <translation>Arrows</translation>
+    </message>
+    <message>
+        <source>Move the selection</source>
+        <translation>تحريك التحديد</translation>
     </message>
     <message>
         <source>Shift+Arrows</source>

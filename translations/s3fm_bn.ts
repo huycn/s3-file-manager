@@ -2822,6 +2822,14 @@
         <translation>অবজেক্ট হালনাগাদ করা হচ্ছে…</translation>
     </message>
     <message>
+        <source>Left / Right</source>
+        <translation>Left / Right</translation>
+    </message>
+    <message>
+        <source>Activate the left / right panel</source>
+        <translation>বাম / ডান প্যানেল সক্রিয় করুন</translation>
+    </message>
+    <message>
         <source>Toggle selection (and move down) / toggle selection and calculate the size of a folder</source>
         <translation>নির্বাচন টগল করুন (এবং নিচে যান) / নির্বাচন টগল করুন এবং ফোল্ডারের আকার হিসাব করুন</translation>
     </message>
@@ -3132,6 +3140,14 @@
     <message>
         <source>Insert / Space</source>
         <translation>Insert / Space</translation>
+    </message>
+    <message>
+        <source>Arrows</source>
+        <translation>Arrows</translation>
+    </message>
+    <message>
+        <source>Move the selection</source>
+        <translation>নির্বাচন সরান</translation>
     </message>
     <message>
         <source>Shift+Arrows</source>

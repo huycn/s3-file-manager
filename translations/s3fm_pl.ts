@@ -2841,6 +2841,14 @@
         <translation>Aktualizowanie obiektów…</translation>
     </message>
     <message>
+        <source>Left / Right</source>
+        <translation>Lewo / Prawo</translation>
+    </message>
+    <message>
+        <source>Activate the left / right panel</source>
+        <translation>Uaktywnij lewy / prawy panel</translation>
+    </message>
+    <message>
         <source>Toggle selection (and move down) / toggle selection and calculate the size of a folder</source>
         <translation>Przełącz zaznaczenie (i przejdź w dół) / przełącz zaznaczenie i oblicz rozmiar folderu</translation>
     </message>
@@ -3165,6 +3173,14 @@
     <message>
         <source>Insert / Space</source>
         <translation>Insert / Spacja</translation>
+    </message>
+    <message>
+        <source>Arrows</source>
+        <translation>Strzałki</translation>
+    </message>
+    <message>
+        <source>Move the selection</source>
+        <translation>Przesuń zaznaczenie</translation>
     </message>
     <message>
         <source>Shift+Arrows</source>
